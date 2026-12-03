@@ -16,6 +16,38 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-11-05
+
+### The card footer's note stays neutral-60, below AA
+
+**Nirav**, on #201: "i am okay with the footer contrast thing bcz what pranjal has made is
+perfect." `CardFooter`'s `meta` line draws neutral-60, `#7186A8`, which measures **3.70:1** on a
+white card at `text-xs` (12px) — under the 4.5 that WCAG AA needs for text that size. It was
+4.72:1 under `muted-foreground`. Dark passes at 5.15, so this is a light-theme-only miss.
+
+Ruled deliberately, not overlooked. Nothing renders it today: `CardFooter meta` appears in Card's
+own stories and tests and nowhere else, and the console imports `Card`, `CardBody` and
+`CardHeader` but never `CardFooter`. **Do not "fix" this by measuring it again** — a contrast
+sweep will find it and read it as a bug. A named screen where the note reads too faint is the
+argument for revisiting it.
+
+The header sentence moved the other way in the same change and is a straight improvement:
+`muted-foreground` to neutral-90, 4.72 to 6.08.
+
+### Two edge colours, and we live with it for now
+
+**Nirav**, on #201: "we will make it better later." The library draws card and table edges from
+neutral-20 and everything else from the semantic `border`. After #201 that is **14 components
+against 21**. Card moved camps in that change, and the comment that named the problem — "A
+dedicated divider token would say this better" — was deleted with it.
+
+Deferred, with the direction known: the answer is a semantic name for the hairline, not a
+primitive repeated in fourteen files. Until it is made, **a new component follows the part it
+sits beside** rather than picking a side on its own. The question is logged in
+`MISSING-TOKENS.md` under "Colour — the hairline has no semantic name".
+
+---
+
 ## 2026-10-28
 
 ### The ⓘ answers the pointer with its glyph only

@@ -99,6 +99,28 @@ distance. Whether the info edge should be a new light-blue step is the design ow
 
 ---
 
+## Colour — the hairline has no semantic name
+
+Two edge colours are in use and neither is wrong. **14 components draw neutral-20** (#ECF1F9 light,
+#1D2A3E dark) — Card, Table, TreeSelect, ActionCard, SelectableCard, AdvancedFilter, IconTile,
+TargetBuilder and the `*Old2` copies. **21 draw the semantic `border`** (#CAD3E2 light) — Dialog,
+Sheet, Toolbar, Separator, Sidebar, PageFrame and the rest.
+
+`Card.tsx` used to carry the note that named this: _"The card's own outline uses `border`; the
+lines inside it use `muted`, one step lighter ... A dedicated divider token would say this better."_
+#201 moved Card to neutral-20 for both and deleted the note, which is why this entry exists.
+
+The gap is a **semantic name for the hairline** — the thin line that separates, as distinct from
+`--mdt-border`, the colour that outlines. Today a component picks a primitive and the choice
+spreads by copying whichever neighbour was written first. Fourteen files repeat the value, so
+changing "the colour of a card edge" is fourteen edits rather than one.
+
+Ruled deferred by Nirav on 2026-11-05 ("we will make it better later") — see `DECISIONS.md`,
+_Two edge colours, and we live with it for now_. Until a name exists, **a new component follows
+the part it sits beside** rather than picking a side.
+
+---
+
 ## Colour — a neutral step between 40 and 50
 
 The neutral ramp jumps from **neutral-40 `#CBD3E1`** straight to **neutral-50 `#8FA0BD`**. Measured
