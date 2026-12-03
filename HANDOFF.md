@@ -1,30 +1,41 @@
-# Handoff — 2026-10-11
+# Handoff — 2026-12-03
 
 ## Read first
 
-**2.1.0 is published.** `@mtdt/nextgen-design-system@2.1.0` is live on npm — 1.3 MB,
-2,921 files, 423 runtime exports, provenance attested (sigstore `logIndex
-3203839666`). `main` and npm both read **2.1.0**. Nothing is open: no pull
-requests, no changesets, clean tree.
+**2.4.0 is published.** `@mtdt/nextgen-design-system@2.4.0` is live on npm — 1.5 MB packed,
+6.8 MB unpacked, 3,033 files, provenance attested (sigstore `logIndex 3688744731`). **npm
+reads 2.4.0; `main` is one commit past it** at `9408f5592` with **4 unreleased changesets**
+(3 minor, 1 patch), so the next release is 2.5.0. No open pull requests.
 
 ```
-d317362  chore(release): 2.1.0                                          (#153)
-174b7d3  Date field: withTime, choices are a draft until Apply          (#145)
-8db4ef1  Table: quick filters greyed out, not hidden                    (#144)
-07b8658  More filters: the close ✕, a plain Add filter, the value ink   (#141)
-8746ef4  docs(stepper): the barrel said vertical was separate; it is not (#150)
-77c8864  Tabs: version-8 spacing                                        (#143)
-14b6d6a  Fields: typed value 14/500 in the reading ink                  (#142)
-e9a5515  feat(stepper): layout="vertical"                               (#147)
-947bf78  feat(inline-tags): InlineTags                                  (#146)
-39a7902  feat(input, select, textarea): the typed value is reading text  (#140)
+9408f559  feat(card): borderless surface, a 16 inset, Storybook sections   (#201)
+04de26d1  chore(release): 2.4.0                                            (#200)
+7245f3c1  fix(table): a row opens from a side panel                        (#192)
+1d34de41  feat: the row family — RowList, SelectableRow, LogRow, Timeline  (#196)
+5e6139e2  feat: OrgCard, PickCard, ProblemRow, Banner's page strip         (#197)
+c23fd8cb  feat: the console's form parts — RequiredMark, CopyTip, Slider   (#195)
+84e3021c  chore: three rulings from the table-refinements pile             (#193)
+19d7cf59  feat(popover): one popover, three variants                       (#199)
+113b7c7b  feat: InfoTip glyph-only hover, lighter IconTile, filled tabs    (#194)
+a4ddccc7  feat: console ports — 10 new components, opt-in options on 6     (#188)
+82012e1a  fix(select): honour a controlled value cleared back to nothing   (#198)
+9cf48c86  feat(chart): the Health charts and zones gauge, ten colours      (#190)
+c15bbe21  feat(sheet): the side panel as the console draws it              (#189)
 ```
 
-**2.1.0 closed the console's report.** All nine entries from
-`console-upgrade-report-2026-10-10.md` are in it, every changeset `minor`, so
-nothing in 2.0.0 breaks. **One blocker is left and it is the console's, not
-ours**: the console imports `VerticalStepper`, a name that has never existed
-here — see **The console's upgrade** below.
+**How publishing works here, because it is not what you expect.** `release.yml` is
+`workflow_dispatch` only, `publish` defaults to **false** (a dry run that leaves an installable
+tarball as an artifact), and it uses **Trusted Publishing over OIDC with no token anywhere**.
+npm verifies the identity GitHub mints against the trusted publisher on the package, which names
+this repo **and this exact workflow file** — renaming `release.yml` breaks publishing until that
+entry is updated. Confirmed Valid on 2026-11-04. The workflow's own comment puts it best:
+_"Publishing is a deliberate act, not something a merge does behind your back."_
+
+**Two propagation traps after a publish**, both hit on 2.4.0 and both look like failure:
+metadata lands on the registry before the tarball blob, so `npm install` resolves the version
+and then **404s on the download** for several minutes; and `npm view` serves a cached packument,
+so it reports the old version well after the registry has moved on. Use
+`curl -s https://registry.npmjs.org/@mtdt%2Fnextgen-design-system` and `npm --prefer-online`.
 
 Then `CLAUDE.md` — and note it still says the project lives at
 `G:\Claude Project\...`, which is the old Windows machine. It is
@@ -59,66 +70,63 @@ the reverse in dark, unaided. A `dark:` twin names the _other_ end of the ramp.
 
 ## In progress
 
-**Nothing.** `main` clean at `d317362` and published. **3,678 tests** across 119
-files, branches **90.35%** (statements 93.75, functions 92.82, lines 95.6), lint
-and both typechecks clean, **77 components reachable**, `check:api` **958 names
-and 279 tokens, none ever dropped**, `check:theme` green, colour gate green,
-build and `verify:package` green. The 2.1.0 tarball was installed from npm into
-an empty app before and after publishing and loads under `require()`.
+**Nothing open.** No pull requests, clean tree. Measured on `9408f5592`, 2026-12-03:
+
+```
+tests          4,545 passing across 159 files
+components     97 reachable from the package root (check:exports)
+public API     1,154 names and 304 tokens — none ever dropped
+               (+196 names, +25 tokens since the 2026-10-11 baseline)
+build          clean   ·  typecheck clean  ·  colour gate green
+changesets     4 unreleased (3 minor, 1 patch) → next release is 2.5.0
+```
+
+**The four unreleased changesets** are #201's: Card's borderless surface and 16 inset, Card's
+five changed defaults, `ButtonGroup variant="split"`, and the Stepper's thinner tick. Two of
+them change defaults that reach every existing consumer, and both say so in their own words —
+that is the rule, and it is the one most often skipped silently.
 
 ---
 
 ## The console's upgrade — the live thread
 
-The console runs a **repacked 0.5.1** built from Pranjal's local library copy,
-which was 113 files ahead of anything published. Their 9 Oct report listed what
-breaks on upgrading; their 10 Oct report turned the rest into rulings. **All of
-it is now published in 2.1.0.**
+**The console is on 2.3.0**, pinned exactly in
+`Functional/next-gen-ui/package.json` (line 20), upgraded 2026-11-05 in `8a91b2fb`. npm is on
+2.4.0, so they are **one version behind** — not stuck, just not current.
 
-**What 2.1.0 carries for them**, with the pull request to read the diff in:
+**A path trap when you check this.** From inside `Functional/next-gen-ui`,
+`git show origin/staging:package.json` reads the **repo-root** `package.json`, not the console's
+— git resolves that path from the repo root. The root file pins `^1.0.0`, which looks alarming
+and is a different package set entirely. Always use the full path:
+`git show origin/staging:Functional/next-gen-ui/package.json`.
 
-|                             |                                                                                                                                                                            |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| the form ladder             | the typed value is reading text again — 14/500, `neutral-130`, placeholder faint at 400; the clear ✕, the picked dropdown row, the searchable single `Select` (#140, #142) |
-| More filters                | the close ✕, a plain "Add filter", the value ink, and the panel stays open on an outside press — the `--mdt-nudge` glow (#141)                                             |
-| Tabs                        | version-8 spacing: no line under page tabs, the 25 chip, the paper chip, no panel margin (#143)                                                                            |
-| Table                       | quick filters **greyed out rather than hidden** under an applied advanced filter; the search ✕; the empty state clears what is applied (#144)                              |
-| `DateInput`                 | `withTime`, and choices are a **draft until Apply** — what makes their "Suspend at" cancellable (#145)                                                                     |
-| `InlineTags`                | a row of `TagPill`s with a dashed "Add tag" (#146)                                                                                                                         |
-| `Stepper layout="vertical"` | the rail as a variant, not a new component (#147)                                                                                                                          |
-| earlier                     | Banner's edge and Tabler glyphs (#133), the five filter helpers under both names (#136), the Windows build (#135) — all in 2.0.0                                           |
+**The `VerticalStepper` blocker is closed.** This file used to record that the console imported
+a name that never existed here (the rail is `Stepper layout="vertical"`), and that Create
+organization would not load until the import changed. **Zero occurrences in their source today**
+— they fixed it on the way to 2.2.0.
 
-**The one blocker left is theirs.** The console imports **`VerticalStepper`**,
-and that name has never existed in this library — the rail is
-`Stepper layout="vertical"`. Verified by installing 2.1.0 from npm and reading
-the names out of the package: `InlineTags` yes, `Stepper` yes, `StepperLayout`
-yes, `VerticalStepper` no. Until that import changes, Create organization does
-not load.
+**What 2.4.0 carries that they do not have yet.** Twelve pull requests, 87 → 97 components,
+4,181 → 4,541 tests, 196 new public names and 25 new tokens, nothing dropped. Most of it was
+ported _from_ the console, so the upgrade mostly lets them delete local copies:
 
-**It is a rename, not a gap**, and that distinction is load-bearing. The upgrade
-guide we sent says "if the package does not have it, keep the console's own
-copy". Applied here that would vendor a second step rail that drifts from ours
-forever. The reply spells out that the rule does not apply to a renamed export.
+|                   |                                                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `Select` fix      | a controlled value cleared to `null` no longer leaves Radix uncontrolled (#198) — **a bug the console reported** |
+| ten console ports | `KeyValuesBuilder`, `ChipInput`, `TargetBuilder`, `TreeSelect` and six more (#188)                               |
+| the row family    | `RowList`, `SelectableRow`, `LogRow`, `KeyValueList`, `Timeline` (#196)                                          |
+| Health charts     | the zones gauge and ten `--mdt-chart-*` colours (#190)                                                           |
+| the side panel    | title 14, a breadcrumb with no back arrow, pages in place, sections 32 apart (#189)                              |
+| `Popover`         | one component, three variants — card, action menu, quick filter (#199)                                           |
+| form parts        | `RequiredMark`, `CopyTip`, `OverflowTip`, `Slider` (#195)                                                        |
+| `Card`            | `surface="borderless"`, `padding="medium"`, and five changed defaults (#201)                                     |
 
-**What was sent** (`~/Downloads/library-reply-to-console-report-2026-10-11.md`):
-2.1.0 is live and install it from the registry rather than packing the repo; the
-nine entries with their pull requests; the one import to change; **leave the local
-`VerticalStepper` file in place** — switching the import and deleting a component
-are two changes that would fail as one; and then **stop and have Pranjal look at
-the rail on Create organization**, in both themes, because a green build proves
-the name resolves and not that ours is the right component. `InlineTags` gets the
-same review on Create organization, the Edit details drawer and the organization
-header. Where it differs, the photo decides — and if the console's is right, the
-library changes to match rather than the console patching locally.
+**Two bugs they reported that nobody has fixed**, both still open in 2.4.0:
+`Select.renderValue` is declared in `Select.types.ts:163` and then destructured as `_renderValue`
+and thrown away; `AiMark.tsx:170` writes `<stop offset="var(--mdt-ai-gradient-via-position)">`,
+which is not a valid SVG attribute value.
 
-**A claim this file used to make, now withdrawn.** It said the console's "text in
-fields is lighter and smaller" was just 1.0.0's documented `md` → `sm` default
-and that `size="md"` restored it, no library change needed. **That was wrong, and
-it was measured wrong.** `md` leaves the 32px height alone but would push fields
-to 36px, and it does not restore the ink or the weight at all — the real change
-was size 14→13, weight 500→400 and ink `#1D2B3E`→`#516281`. #140 and #142 fixed
-it properly in the library. Four mentions of the bad advice were corrected in the
-shared guide before it went out.
+**The rule about their repo has not changed.** Read it, run it, do not write it. Use
+`git fetch` and `git show origin/staging:<path>` — never `pull`, `checkout`, or a commit.
 
 ---
 
@@ -156,6 +164,62 @@ history.
 ---
 
 ## Next steps
+
+**New since 2.4.0 — none of these is authorised, each is one pull request.**
+
+**A. `SelectOld2.tsx:337` still carries the bug #198 fixed.** Identical line,
+`{...(singleValue && { value: singleValue })}` — `&&` cannot tell `null` or `""` from
+`undefined`, so a controlled Select cleared back to nothing drops the prop and Radix goes
+uncontrolled holding its last pick. The display stays correct; only the event is lost, which is
+why it survived so long. `Select.tsx:384` now reads
+`value={typeof singleValue === 'string' ? singleValue : ''}`.
+
+**B. The `*Old2` copies have provably drifted.** `TableOld2` imports the _current_ `Avatar`, so
+it is not the faithful snapshot its name promises, and `SelectOld2` carries a bug the live one
+does not. Worth a deliberate sweep: either freeze them properly or retire them.
+
+**C. `main` has 10+ prettier-dirty files.** Prettier is a pre-commit hook, not a CI gate, so a
+commit made any other way lands unformatted and nothing says so. Found by running
+`prettier --check` on the whole tree while resolving a conflict. Either gate it in CI or stop
+claiming the tree is formatted.
+
+**D. `Select.renderValue` is accepted and thrown away.** Declared at `Select.types.ts:163`,
+destructured as `_renderValue` at `Select.tsx:2171` to silence the unused-variable rule. A
+consumer passing it gets no error and no effect. Reported by the console.
+
+**E. `AiMark.tsx:170` writes an invalid SVG attribute** —
+`<stop offset="var(--mdt-ai-gradient-via-position)">`. `offset` does not accept a custom
+property. Reported by the console.
+
+**F. `PopoverAnchor` and `PopoverClose` do not switch on variant.** #199 made `Popover` render
+either a Radix Popover or a DropdownMenu depending on `variant`, but those two parts stay
+`PopoverPrimitive.*` unconditionally (`Popover.tsx:108` and `:150`), so using either inside a
+menu variant throws a Radix context error. Documented in JSDoc only.
+
+**G. Storybook has no Patterns or Behaviours section**, and the content for both already exists
+— it is just unindexed. `Foundation/Page structure` holds nine arrangement stories and four
+behaviour stories; `New Components/Drawer` holds six; `TableCellRecipes` is stranded inside
+deprecated `TableOld`. Measured: of 96 components, **all 96 have JSDoc but only 21 contain any
+"when to use / do not use / instead of" wording** — the docs explain why a thing is built the
+way it is, not when to reach for it. The shape that avoids a second place to maintain:
+behaviours stay on the component as a tagged JSDoc section (`@useWhen`, `@behaviour`), patterns
+get a real top-level section because they are cross-component and have no owner. Teaching
+`scripts/extract-capabilities.mjs` the tags would then feed Storybook, `npm run find`,
+`capability-catalog.json` and the MCP server from one piece of writing. Today the extractor
+takes **only the first sentence** of each JSDoc.
+
+**H. The sidebar is organised by churn, not by kind.** `New Components` / `Components` /
+`Deprecated` answers "has anyone touched this lately" (Pranjal's rule, 2026-11-04). That is a
+maintenance axis. Nothing in the sidebar answers "how do I build a page", which is the question
+a consumer arrives with.
+
+**I. The `observeops-ds` MCP server is configured but returns 404.** Its tools are exactly the
+shape of the missing layer — `get_recipe`, `get_contract`, `get_layout`, `get_theme`,
+`get_component`, `search_components`, `resolve_token`, `list_gaps`, `validate_usage` — and it
+has never been used. There is no `.mcp.json` in this repo; the only record of it is this file.
+**Find out what it serves before building a catalogue server** (see item 9 below).
+
+---
 
 **1. `CodeWell surface="dark"` is wrong in dark mode**, and it is the only live
 `dark:` pair left that is a colour. The terminal look wants a ground that
@@ -382,17 +446,25 @@ tsconfig.test.json` separately.
 
 ## Waiting on the design owner
 
-| Question                                                                                                                                                                                 | Cost to act              |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| **The console's review of the two new parts.** 2.1.0 published everything; the rail and `InlineTags` now need a designer's eyes on Create organization before the upgrade is signed off. | An hour with the screens |
-| **`Select` nests a button in a button** — invalid, keyboard-unreachable, and has now shipped through two majors **and 2.1.0** without a decision.                                        | Half a day               |
-| **`CodeWell` needs a theme-invariant surface token** — the terminal ground, still near-white in dark.                                                                                    | A palette decision       |
-| **Banner's tint is 1.03–1.08:1 on white** now the edge is gone. Deliberate on a card; invisible on a bare page.                                                                          | Confirm or revisit       |
-| **Six orphaned `--mdt-feedback-*-border` tokens** — nothing uses them since Banner dropped its edge.                                                                                     | Keep or retire           |
-| **`check:tokens` is at 231 hardcoded values and climbing** (216 a day ago). Grandfather and block new ones, the shape `check:api` now uses?                                              | An hour to wire the gate |
-| **A neutral step between 40 and 50** — the ramp's widest gap, why `Switch` carries a raw hex.                                                                                            | A palette decision       |
-| **Fourteen deprecated families** have shipped under two majors and a minor. When do they go?                                                                                             | A release decision       |
-| **Has anyone run the parity gate?** It needs the console on `:4187`.                                                                                                                     | An hour to find out      |
-| **`required_approvals` is 0** with four people now holding write access.                                                                                                                 | One API call             |
-| **Close issues #1, #2, #5?** All three are built.                                                                                                                                        | Minutes                  |
-| `CLAUDE.md` still points at `G:\Claude Project\...` on a Mac.                                                                                                                            | One line                 |
+**Settled since this table was written:** the console's upgrade (they are on 2.3.0),
+`VerticalStepper` (gone from their source), the parity gate (Pranjal runs it — #201 reports 13
+twins), and `required_approvals` (`main` now requires one approving review with `CODEOWNERS`).
+
+**Two rulings were made on 2026-11-05 and are in `DECISIONS.md`:** the card footer's note stays
+at 3.70:1 below AA, and the two edge colours stay as they are for now.
+
+| Question                                                                                                                                  | Cost to act              |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| **A semantic name for the hairline.** 14 components draw neutral-20, 21 draw the semantic `border`. Deferred 2026-11-05, direction known. | A palette decision       |
+| **`Select` nests a button in a button** — invalid, keyboard-unreachable, shipped through two majors and four minors with no decision.     | Half a day               |
+| **`CodeWell` needs a theme-invariant surface token** — the terminal ground, still near-white in dark.                                     | A palette decision       |
+| **`check:tokens` reports violations and nothing gates it.** Grandfather the existing ones and block new, the shape `check:api` uses?      | An hour to wire the gate |
+| **Prettier is a hook, not a gate**, and `main` carries 10+ unformatted files as a result.                                                 | An hour                  |
+| **Six console `--mdt-client-view` copper tokens** appeared in their `tokens.css` and were never proposed here.                            | A palette decision       |
+| **A neutral step between 40 and 50** — the ramp's widest gap, why `Switch` carries a raw hex.                                             | A palette decision       |
+| **Banner's tint is 1.03–1.08:1 on white** now the edge is gone. Deliberate on a card; invisible on a bare page.                           | Confirm or revisit       |
+| **Six orphaned `--mdt-feedback-*-border` tokens** — nothing uses them since Banner dropped its edge.                                      | Keep or retire           |
+| **Fourteen deprecated families** have shipped under two majors and four minors. When do they go?                                          | A release decision       |
+| **The 27 hollow dot icons** — deferred 2026-10-12, fix is one rule in the generator plus a re-cut.                                        | Half a day               |
+| **Close issues #1, #2, #5?** All three are built. And #177 is still open.                                                                 | Minutes                  |
+| `CLAUDE.md` still points at `G:\Claude Project\...` on a Mac.                                                                             | One line                 |
