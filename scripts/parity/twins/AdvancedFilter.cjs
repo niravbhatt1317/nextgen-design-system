@@ -15,9 +15,15 @@
  * shape the story's demo door has (span.mdt-relative > button). The old selector found nothing, every console read
  * timed out after 30 s and the mock stood in for all 67 frames. The pointer is parked at 0,0 before every frame is
  * built, so a frame after a hover frame never reads under the pointer. The panel's new manners (the header ✕, the
- * outside press swallowed, Escape closes) change no selector below: the rows are still the panel's second child. */
+ * outside press swallowed, Escape closes) change no selector below.
+ *
+ * REPAIRED 2026-12-09: since the panel scrolls inside itself (#141) the rows and Add filter sit in the [data-scroll]
+ * body, not straight under the dialog. The old paths pointed at the body and at the footer, so the walk pressed
+ * Clear all for Add filter and every frame past the door came back missing. BODY, ROWS and ADD name them now. */
 const DLG = '[role="dialog"][aria-label="Filters"]';
-const ROWS = DLG + ' > div:nth-child(2)';
+const BODY = DLG + ' > [data-scroll]';
+const ROWS = BODY + ' > div:first-child';
+const ADD = BODY + ' > div:last-child > button';
 const ROW = (i) => ROWS + ' > :nth-child(' + (i + 1) + ')';
 const MULTI = '[data-radix-popper-content-wrapper] [role="dialog"]';
 const STORY = 'new-components-advancedfilter--empty';
@@ -55,7 +61,7 @@ const reach = (stage) => async (page) => {
     await rows.nth(0).click(); await W(page, 200); await rows.nth(1).click(); await W(page, 200);
     await page.keyboard.press('Escape'); await W(page, 250);
   });
-  await step('rows2', async () => { await page.click(DLG + ' > div:nth-child(3) > button', { timeout: 10000 }); await W(page, 300); });
+  await step('rows2', async () => { await page.click(ADD, { timeout: 10000 }); await W(page, 300); });
   await step('row1', async () => {
     await page.click(ROW(1) + ' > :nth-child(2) > button', { timeout: 10000 }); await W(page, 300);
     await option(page, 'Source of truth').click(); await W(page, 250);
@@ -67,7 +73,7 @@ const reach = (stage) => async (page) => {
   });
   await step('menu', async () => { await page.click(ROW(1) + ' [data-action]', { timeout: 10000 }); await W(page, 350); });
   await step('group', async () => { await page.locator('[role="menu"] [role="menuitem"]', { hasText: /^Create group$/ }).click(); await W(page, 350); });
-  await step('rows3', async () => { await page.click(DLG + ' > div:nth-child(3) > button', { timeout: 10000 }); await W(page, 300); });
+  await step('rows3', async () => { await page.click(ADD, { timeout: 10000 }); await W(page, 300); });
   await step('text', async () => {
     await page.click(ROW(2) + ' > :nth-child(2) > button', { timeout: 10000 }); await W(page, 300);
     await option(page, 'Name').click(); await W(page, 250);
@@ -108,11 +114,11 @@ const M = (select, open) => ({ file: MOCK, select, open });
 module.exports = {
   component: 'AdvancedFilter',
   frames: [
-    /* ── the door (the console's own MoreFiltersButton; the story's demo door must wear the same) ── */
+    /* ── the door (the library ToolbarButton on both sides: the table draws it in the console, the story draws it itself) ── */
     { name: 'door · rest', props: [...BTN, 'columnGap'], story: { id: STORY, select: STORY_DOOR, open: shutStory }, console: { path: '/users', select: CONSOLE_DOOR, open: restConsole }, mock: M('#door', mockOpen('#door')) },
     { name: 'door · glyph', props: GLYPH, story: { id: STORY, select: STORY_DOOR + ' > svg', open: shutStory }, console: { path: '/users', select: CONSOLE_DOOR + ' > svg', open: restConsole }, mock: M('#door > svg', mockOpen('#door')) },
     { name: 'door · hover', props: ['backgroundColor', 'borderTopColor', 'color'], state: 'hover', story: { id: STORY, select: STORY_DOOR, open: shutStory }, console: { path: '/users', select: CONSOLE_DOOR, open: restConsole }, mock: M('#door', mockOpen('#door')) },
-    { name: 'door · applied · count', props: ['rectWidth', 'rectHeight', 'minWidth', 'paddingLeft', 'borderTopLeftRadius', 'backgroundColor', 'color', 'fontSize', 'fontWeight', 'lineHeight'], story: S(STORY_DOOR + ' > span:last-child', 'applied'), console: C(CONSOLE_DOOR + ' [data-testid="toolbar-button-count"]', 'applied') /* the ToolbarButton's count is a Badge; its last span is the sr-only words */, mock: M('#door .cnt') },
+    { name: 'door · applied · count', props: ['rectWidth', 'rectHeight', 'minWidth', 'paddingLeft', 'borderTopLeftRadius', 'backgroundColor', 'color', 'fontSize', 'fontWeight', 'lineHeight'], story: S(STORY_DOOR + ' [data-testid="toolbar-button-count"]', 'applied'), console: C(CONSOLE_DOOR + ' [data-testid="toolbar-button-count"]', 'applied') /* one ToolbarButton on both sides since 2026-12-09; its last span is the sr-only words */, mock: M('#door .cnt') },
     /* ── the panel ── */
     { name: 'panel', props: [...BOX, 'position', 'zIndex'], story: S(DLG), console: C(DLG), mock: M('#pop') },
     { name: 'panel · title row', props: ['rectHeight', 'marginBottom'], story: S(DLG + ' > div:first-child'), console: C(DLG + ' > div:first-child'), mock: M('#pop .head') },
@@ -172,10 +178,10 @@ module.exports = {
     { name: 'group · ✕ · hover', props: ['backgroundColor', 'color'], state: 'hover', story: S(DLG + ' [data-remove]', 'group'), console: C(DLG + ' [data-remove]', 'group'), mock: M('.grp .x') },
     { name: 'group · Add filter', props: BTN, story: S(DLG + ' [data-panel] > div:last-child > button', 'group'), console: C(DLG + ' [data-panel] > div:last-child > button', 'group'), mock: M('.grp .add') },
     /* ── Add filter and the footer ── */
-    { name: 'Add filter · disabled', props: [...BTN, 'opacity', 'marginTop'], story: S(DLG + ' > div:nth-child(3) > button'), console: C(DLG + ' > div:nth-child(3) > button'), mock: null },
-    { name: 'Add filter · enabled', props: [...BTN, 'opacity'], story: S(DLG + ' > div:nth-child(3) > button', 'multi'), console: C(DLG + ' > div:nth-child(3) > button', 'multi'), mock: M('#add') },
-    { name: 'Add filter · glyph', props: GLYPH, story: S(DLG + ' > div:nth-child(3) > button svg', 'multi'), console: C(DLG + ' > div:nth-child(3) > button svg', 'multi'), mock: M('#add svg') },
-    { name: 'Add filter · hover', props: ['backgroundColor', 'borderTopColor', 'color'], state: 'hover', story: S(DLG + ' > div:nth-child(3) > button', 'multi'), console: C(DLG + ' > div:nth-child(3) > button', 'multi'), mock: M('#add') },
+    { name: 'Add filter · disabled', props: [...BTN, 'opacity', 'marginTop'], story: S(ADD), console: C(ADD), mock: null },
+    { name: 'Add filter · enabled', props: [...BTN, 'opacity'], story: S(ADD, 'multi'), console: C(ADD, 'multi'), mock: M('#add') },
+    { name: 'Add filter · glyph', props: GLYPH, story: S(ADD + ' svg', 'multi'), console: C(ADD + ' svg', 'multi'), mock: M('#add svg') },
+    { name: 'Add filter · hover', props: ['backgroundColor', 'borderTopColor', 'color'], state: 'hover', story: S(ADD, 'multi'), console: C(ADD, 'multi'), mock: M('#add') },
     { name: 'footer', props: ['marginTop', 'paddingTop', 'borderTopWidth', 'borderTopColor'], story: S(DLG + ' > div:last-child'), console: C(DLG + ' > div:last-child'), mock: M('.foot') },
     { name: 'Clear all · rest', props: BTN, story: S(DLG + ' > div:last-child > button:first-child'), console: C(DLG + ' > div:last-child > button:first-child'), mock: M('#clear') },
     { name: 'Clear all · hover', props: ['backgroundColor', 'borderTopColor', 'color'], state: 'hover', story: S(DLG + ' > div:last-child > button:first-child'), console: C(DLG + ' > div:last-child > button:first-child'), mock: M('#clear') },

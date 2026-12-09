@@ -70,6 +70,16 @@
       "differences": 1,
       "agreed": "2026-11-05",
       "note": "recorded with --accept"
+    },
+    "AdvancedFilter": {
+      "differences": 1,
+      "agreed": "2026-12-09",
+      "note": "the many-value menu's option row: 36 high in the story, 32 in the console. Not the panel: Select's rows went to 36 in #182 (released in 2.4.0) and the console still runs 2.3.0 (plus the All / Any change, built locally). Pranjal 2026-12-09: send the change now, this is still to solve. It closes, back to 0, when the console moves to 2.4.0 or later."
+    },
+    "Table": {
+      "differences": 0,
+      "agreed": "2026-12-09",
+      "note": "recorded with --accept"
     }
   }
 }

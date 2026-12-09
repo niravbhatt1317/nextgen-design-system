@@ -303,10 +303,13 @@ function foldQuickIntoAdvanced<Row>(
       };
     } else {
       /* a pick key always carries a list, as the panel's operator field sets it; a text key a lone string */
+      /* ticks have always meant any of them: on a key whose rows hold several values the row says so, or the
+       * panel's default for such a key - all of them - would narrow the list the squares were showing */
       rows.push({
         key: def.id,
         op: 'is',
         value: def.type === 'pick' || values.length > 1 ? values : values[0],
+        ...(def.many && values.length > 1 ? { match: 'any' as const } : {}),
       });
     }
   }
