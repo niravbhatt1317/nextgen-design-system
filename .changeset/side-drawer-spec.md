@@ -4,7 +4,7 @@
 
 The side drawer, section by section - Nikhil's Side Drawer spec (2026-11-03 to 2026-11-05), built from the
 library's parts and shown in Storybook under **New Components / Side Drawer** with its sub-pages Header, Header
-section, Footer and Sizes: six stories - three detail drawers (detail view, profile view, tabbed view), a form, a
+section, Footer and Sizes: six stories - three detail drawers (detail view, identity view, tabbed view), a form, a
 wizard and the anatomy - each composed from a header kind, a header section kind, a count of banners, a body kind and
 a size as controls, live on a mock page at true size; the Header and Footer pages show the title row and the footer
 alone. **Foundation / Side drawer structure** is the page beside Page structure: where a drawer's sections go and
