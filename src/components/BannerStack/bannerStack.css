@@ -183,6 +183,19 @@
   opacity: 0;
 }
 
+/* taking turns (rotate): the new front fades in over the one it replaces, which stays whole under it until it has -
+ * only the opacity eases, on the turn's own 400ms; the strips' corners and padding and the rail change at once */
+@media (prefers-reduced-motion: no-preference) {
+  .mdt-bstack--turning:not(.mdt-bstack--held) .mdt-bstack__card {
+    transition: opacity var(--bs-turn) !important;
+    transition-delay: 0ms !important;
+  }
+  .mdt-bstack--turning:not(.mdt-bstack--held) .mdt-bstack__card > .mdt-bstack__strip,
+  .mdt-bstack--turning:not(.mdt-bstack--held) .mdt-bstack__rail {
+    transition: none !important;
+  }
+}
+
 /* held: first paint, a resize, a theme switch - and reduced motion throughout */
 .mdt-bstack--held,
 .mdt-bstack--held * {

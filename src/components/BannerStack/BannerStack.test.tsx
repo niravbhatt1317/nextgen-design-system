@@ -371,6 +371,34 @@ describe('BannerStack', () => {
       expect(delays()).toEqual(['0ms', '26ms', '52ms']);
     });
 
+    it('re-measures when a notice changes height', () => {
+      const callbacks: ResizeObserverCallback[] = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback: ResizeObserverCallback) {
+            callbacks.push(callback);
+          }
+          observe = vi.fn();
+          unobserve = vi.fn();
+          disconnect = vi.fn();
+        }
+      );
+      try {
+        render(<BannerStack items={ITEMS} />);
+        expect(group()).toHaveStyle({ height: '44px' });
+        heightSpy?.mockReturnValue(60);
+        act(() => {
+          callbacks.forEach((callback) => {
+            callback([], {} as ResizeObserver);
+          });
+        });
+        expect(group()).toHaveStyle({ height: '60px' });
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
     it('holds the transitions again on a window resize', async () => {
       render(<BannerStack items={ITEMS} />);
       await act(
@@ -385,6 +413,250 @@ describe('BannerStack', () => {
         window.dispatchEvent(new Event('resize'));
       });
       expect(group()).toHaveClass('mdt-bstack--held');
+    });
+  });
+
+  describe('taking turns (rotate)', () => {
+    const tick = (ms: number) =>
+      act(() => {
+        vi.advanceTimersByTime(ms);
+      });
+    const titleOf = (c: HTMLElement) =>
+      c.querySelector('[data-slot="banner-title"]')?.textContent ?? '';
+    /** The cards drawn as the bar - two mid-turn: the new front over the one leaving. */
+    const fronts = () =>
+      cards()
+        .filter((c) => c.classList.contains('mdt-bstack__card--front'))
+        .map(titleOf);
+    const marked = () =>
+      cards()
+        .filter((c) => c.hasAttribute('data-bstack-front'))
+        .map(titleOf);
+    /** Which tick of a card’s rail is lit. */
+    const lit = (card: HTMLElement) =>
+      Array.from(card.querySelectorAll('.mdt-bstack__tick')).findIndex((t) =>
+        t.classList.contains('is-front')
+      );
+
+    it('never turns without rotate', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} />);
+      tick(60000);
+      expect(fronts()).toEqual(['Suspended']);
+      expect(marked()).toEqual(['Suspended']);
+      expect(group()).not.toHaveClass('mdt-bstack--turning');
+    });
+
+    it('has nothing to turn with one notice', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={[ITEMS[0]!]} rotate={1000} />);
+      tick(5000);
+      expect(group()).toHaveClass('mdt-bstack--one');
+      expect(group()).not.toHaveClass('mdt-bstack--turning');
+    });
+
+    it('brings the next notice to the front every rotate ms, crossfading over the one leaving', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      expect(group().style.getPropertyValue('--bs-turn')).toBe('400ms ease');
+      tick(999);
+      expect(fronts()).toEqual(['Suspended']);
+      tick(1);
+      // mid-turn: both drawn as the bar, the new front over the one leaving, which takes no pointer
+      expect(group()).toHaveClass('mdt-bstack--turning');
+      expect(fronts()).toEqual(['Suspended', 'Import complete']);
+      expect(marked()).toEqual(['Suspended', 'Import complete']);
+      const [leaving, front] = cards();
+      expect(leaving).toHaveStyle({ opacity: '1', pointerEvents: 'none' });
+      expect(front).toHaveStyle({ opacity: '1' });
+      expect(front!.style.pointerEvents).toBe('');
+      expect(Number(front!.style.zIndex)).toBeGreaterThan(Number(leaving!.style.zIndex));
+      expect(lit(front!)).toBe(1);
+      tick(459);
+      expect(group()).toHaveClass('mdt-bstack--turning');
+      tick(1);
+      // settled: the one that left waits behind the bar again, the rail is the new front’s alone
+      expect(group()).not.toHaveClass('mdt-bstack--turning');
+      expect(fronts()).toEqual(['Import complete']);
+      expect(marked()).toEqual(['Import complete']);
+      expect(leaving).toHaveStyle({ opacity: '0', pointerEvents: 'none' });
+      expect(rail()).toBe(front!.querySelector('[data-slot="banner-stack-rail"]'));
+      expect(lit(front!)).toBe(1);
+    });
+
+    /* React flushes a timer's state update when the act() around it ends, so each turn is advanced
+     * on its own: the interval's tick (the clock is then on the turn), then the 460 of the settle */
+    const turn = (afterMs: number) => {
+      tick(afterMs);
+      tick(460);
+    };
+
+    it('goes on to the third, then wraps back to the first', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      turn(1000);
+      tick(540);
+      expect(marked()).toEqual(['Import complete', 'Missing details']);
+      tick(460);
+      expect(fronts()).toEqual(['Missing details']);
+      expect(lit(cards()[2]!)).toBe(2);
+      tick(540);
+      expect(marked()).toEqual(['Suspended', 'Missing details']);
+      tick(460);
+      expect(fronts()).toEqual(['Suspended']);
+      expect(lit(cards()[0]!)).toBe(0);
+    });
+
+    it('fans out from the notice in front', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      turn(1000);
+      hover();
+      expect(cards().map((c) => c.style.transform)).toEqual([
+        'translateY(104px)',
+        'translateY(0px)',
+        'translateY(52px)',
+      ]);
+    });
+
+    it('does not turn while the fan is open, and counts again from when it folds', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      hover();
+      tick(3000);
+      expect(fronts()).toEqual(['Suspended']);
+      act(() => {
+        fireEvent.pointerLeave(group(), { pointerType: 'mouse' });
+      });
+      tick(160);
+      expect(group()).not.toHaveClass('is-open');
+      tick(999);
+      expect(fronts()).toEqual(['Suspended']);
+      tick(1);
+      expect(marked()).toEqual(['Suspended', 'Import complete']);
+    });
+
+    it('does not turn while the pointer rests on it', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      const matches = vi
+        .spyOn(group(), 'matches')
+        .mockImplementation((selector: string) => selector === ':hover');
+      tick(2000);
+      expect(fronts()).toEqual(['Suspended']);
+      matches.mockRestore();
+      tick(1000);
+      expect(marked()).toEqual(['Suspended', 'Import complete']);
+    });
+
+    it('does not turn while pinned by a tap', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      act(() => {
+        fireEvent.pointerDown(cards()[0]!, { pointerType: 'touch' });
+      });
+      expect(group()).toHaveClass('is-open');
+      tick(3000);
+      expect(fronts()).toEqual(['Suspended']);
+    });
+
+    it('does not turn while focus is inside, and turns again once it leaves', () => {
+      vi.useFakeTimers();
+      render(
+        <BannerStack
+          rotate={1000}
+          items={[
+            {
+              id: 'a',
+              tone: 'danger',
+              title: 'A',
+              actions: (
+                <Button variant="ghost" size="sm">
+                  Reactivate
+                </Button>
+              ),
+            },
+            { id: 'b', tone: 'neutral', title: 'B' },
+          ]}
+        />
+      );
+      const button = screen.getByRole('button', { name: 'Reactivate' });
+      act(() => {
+        button.focus();
+      });
+      // focus set by script, not tabbed in: the fan stays folded, and still no turn
+      expect(group()).not.toHaveClass('is-open');
+      tick(2000);
+      expect(fronts()).toEqual(['A']);
+      act(() => {
+        button.blur();
+      });
+      tick(1000);
+      expect(marked()).toEqual(['A', 'B']);
+    });
+
+    it('does not turn while a popover grown from a notice is open', () => {
+      vi.useFakeTimers();
+      render(
+        <BannerStack
+          rotate={1000}
+          items={[
+            {
+              id: 'a',
+              tone: 'danger',
+              title: 'A',
+              actions: (
+                <Button variant="ghost" size="sm" aria-expanded>
+                  Why
+                </Button>
+              ),
+            },
+            { id: 'b', tone: 'neutral', title: 'B' },
+          ]}
+        />
+      );
+      tick(3000);
+      expect(fronts()).toEqual(['A']);
+    });
+
+    it('does not turn while the page is hidden', () => {
+      vi.useFakeTimers();
+      render(<BannerStack items={ITEMS} rotate={1000} />);
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      try {
+        tick(2000);
+        expect(fronts()).toEqual(['Suspended']);
+      } finally {
+        Reflect.deleteProperty(document, 'hidden');
+      }
+      tick(1000);
+      expect(marked()).toEqual(['Suspended', 'Import complete']);
+    });
+
+    it('starts over from the first when the set of notices changes', () => {
+      vi.useFakeTimers();
+      const { rerender } = render(<BannerStack items={ITEMS} rotate={1000} />);
+      turn(1000);
+      expect(fronts()).toEqual(['Import complete']);
+      rerender(
+        <BannerStack items={[...ITEMS, { id: 'new', tone: 'info', title: 'New' }]} rotate={1000} />
+      );
+      expect(fronts()).toEqual(['Suspended']);
+      expect(marked()).toEqual(['Suspended']);
+      expect(group()).not.toHaveClass('mdt-bstack--turning');
+      tick(999);
+      expect(fronts()).toEqual(['Suspended']);
+      tick(1);
+      expect(marked()).toEqual(['Suspended', 'Import complete']);
+    });
+
+    it('keeps its turn when a notice behind is removed', () => {
+      vi.useFakeTimers();
+      const { rerender } = render(<BannerStack items={ITEMS} rotate={1000} />);
+      turn(1000);
+      rerender(<BannerStack items={ITEMS.filter((it) => it.id !== 'low')} rotate={1000} />);
+      expect(fronts()).toEqual(['Import complete']);
+      expect(marked()).toEqual(['Import complete']);
     });
   });
 });

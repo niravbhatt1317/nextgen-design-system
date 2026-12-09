@@ -1,12 +1,12 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1352,
+  "capabilityCount": 1552,
   "counts": {
-    "story": 923,
-    "component": 337,
-    "utility": 53,
-    "hook": 39
+    "story": 1039,
+    "component": 402,
+    "utility": 69,
+    "hook": 42
   },
   "capabilities": [
     {
@@ -42,6 +42,36 @@
         "children"
       ],
       "propDocs": " The glyph or logo in the 36px tile on the left (`compact`: a bare 14 glyph by the title). Leave out for no tile. The name on the first line. When the card is clickable this is also its accessible name. A Badge beside the title: Live, Off, Draft, Test failed. The second line. An array is drawn as a meta line split by hairlines: \"SAML 2.0 | 2,104 sign-ins\". Controls on the right: a Switch, a Button, an AvatarStack. They stay clickable on their own. The ⋯ button at the far right, set off from `actions` by a hairline. Fades the tile: a retired or switched-off item that is kept. Fires when the card itself is clicked: open a modal, a drawer, an inline edit, change the content. Makes the card a link: a click follows it. Where `href` opens. `_blank` adds `rel=\"noopener noreferrer\"`. Whether the card responds to a click at all. With `onClick` or `href` it does by default; pass `false` to hold it still (read-only, a busy row). The `edit` variant's body: the field being edited. Replaces title and description."
+    },
+    {
+      "name": "ActionMenu",
+      "kind": "story",
+      "file": "src/components/Popover/Popover.stories.tsx",
+      "area": "Popover",
+      "summary": "Story: New Components/Popover / ActionMenu",
+      "doc": "New Components/Popover ActionMenu",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ActionMenuGroups",
+      "kind": "story",
+      "file": "src/components/Popover/Popover.stories.tsx",
+      "area": "Popover",
+      "summary": "Story: New Components/Popover / ActionMenuGroups",
+      "doc": "New Components/Popover ActionMenuGroups",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ActionMenuNoDanger",
+      "kind": "story",
+      "file": "src/components/Popover/Popover.stories.tsx",
+      "area": "Popover",
+      "summary": "Story: New Components/Popover / ActionMenuNoDanger",
+      "doc": "New Components/Popover ActionMenuNoDanger",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "ActionPlacement",
@@ -186,10 +216,10 @@
     {
       "name": "Alignment",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / Alignment",
-      "doc": "New Components/Popover Alignment",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / Alignment",
+      "doc": "Deprecated 2/Popover Old Alignment",
       "props": [],
       "propDocs": ""
     },
@@ -230,6 +260,26 @@
       "area": "HoverCard",
       "summary": "Story: Components/HoverCard / Alignments",
       "doc": "Components/HoverCard Alignments",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "AllKinds",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerFooter.stories.tsx",
+      "area": "Footer",
+      "summary": "Story: New Components/Side Drawer/Footer / AllKinds",
+      "doc": "New Components/Side Drawer/Footer AllKinds",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "AllKinds",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerHeader.stories.tsx",
+      "area": "Header",
+      "summary": "Story: New Components/Side Drawer/Header / AllKinds",
+      "doc": "New Components/Side Drawer/Header AllKinds",
       "props": [],
       "propDocs": ""
     },
@@ -394,6 +444,46 @@
       "propDocs": ""
     },
     {
+      "name": "Anatomy",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/anatomy.tsx",
+      "area": "Sheet",
+      "summary": "The anatomy block: the heading, the four notes on the left, the redlined figure on the right.",
+      "doc": "The anatomy block: the heading, the four notes on the left, the redlined figure on the right.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Anatomy",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawer.stories.tsx",
+      "area": "Side Drawer",
+      "summary": "Story: New Components/Side Drawer / Anatomy",
+      "doc": "New Components/Side Drawer Anatomy",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "AnatomyFigure",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/anatomy.tsx",
+      "area": "Sheet",
+      "summary": "The figure with its redlines: a bare drawer (no page, no scrim) in a 560 × 600 box, scaled to the room it has, and beside it a tag per part on a dashed line at the part's top edge.",
+      "doc": "The figure with its redlines: a bare drawer (no page, no scrim) in a 560 × 600 box, scaled to the room it has, and beside it a tag per part on a dashed line at the part's top edge. The tags are placed after layout and again on every resize; one that would overlap the tag before it moves down.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "AnEmptyBody",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / AnEmptyBody",
+      "doc": "Record details AnEmptyBody",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AnEmptySurface",
       "kind": "story",
       "file": "src/components/PageFrame/PageFrame.stories.tsx",
@@ -424,6 +514,16 @@
       "propDocs": ""
     },
     {
+      "name": "APageInsideTheDrawer",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / APageInsideTheDrawer",
+      "doc": "Record details APageInsideTheDrawer",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Applied",
       "kind": "story",
       "file": "src/components/AdvancedFilter/AdvancedFilter.stories.tsx",
@@ -450,6 +550,16 @@
       "area": "ToolbarButton",
       "summary": "Story: New Components/ToolbarButton / AsATrigger",
       "doc": "New Components/ToolbarButton AsATrigger",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "asItems",
+      "kind": "utility",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -494,6 +604,16 @@
       "propDocs": ""
     },
     {
+      "name": "AStepperInTheBand",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / AStepperInTheBand",
+      "doc": "Record details AStepperInTheBand",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AsymmetricGaps",
       "kind": "story",
       "file": "src/components/Grid/Grid.stories.tsx",
@@ -514,12 +634,32 @@
       "propDocs": ""
     },
     {
+      "name": "ATaskHasAFooter",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / ATaskHasAFooter",
+      "doc": "Record details ATaskHasAFooter",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AtTheLimit",
       "kind": "story",
       "file": "src/components/Upload/Upload.stories.tsx",
       "area": "Upload",
       "summary": "Story: New Components/Upload / AtTheLimit",
       "doc": "New Components/Upload AtTheLimit",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "AttributeBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "The attribute drawer (User attributes and Organization attributes, one drawer): the title is the type; Field name; Options for a Dropdown or Multi-select; one outline card of switches, each opening its own field; Required apart on the sunk strip; a Value section with the limit for the type; Visibility and Applies to, edge to edge.",
+      "doc": "The attribute drawer (User attributes and Organization attributes, one drawer): the title is the type; Field name; Options for a Dropdown or Multi-select; one outline card of switches, each opening its own field; Required apart on the sunk strip; a Value section with the limit for the type; Visibility and Applies to, edge to edge.",
       "props": [],
       "propDocs": ""
     },
@@ -634,6 +774,16 @@
       "propDocs": ""
     },
     {
+      "name": "BarList",
+      "kind": "component",
+      "file": "src/components/Chart/BarList.tsx",
+      "area": "Chart",
+      "summary": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it.",
+      "doc": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" ```tsx <BarList rows={[ { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' }, { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' }, ]} /> ```",
+      "props": ["rows", "track", "className"],
+      "propDocs": "A pale full-width track under every bar, and 12px bars with round ends. @default false"
+    },
+    {
       "name": "BetaExample",
       "kind": "story",
       "file": "src/components/ButtonOld/ButtonOld.stories.tsx",
@@ -689,7 +839,27 @@
       "file": "src/components/Breadcrumb/Breadcrumb.tsx",
       "area": "Breadcrumb",
       "summary": "Breadcrumb - says where you are, and offers the way back.",
-      "doc": "Breadcrumb - says where you are, and offers the way back. Depth, not sequence: a crumb is the path down to here, and every place on it already exists. A journey with steps that have not happened yet is `Stepper`; doors you can take in any order are `Tabs`. Two forms. The `page` form sits in the header band after the panel icon and lets the ancestors be followed. The `drawer` form replaces a drawer's title while a page is open inside it - a back button, a nick, the parent in the faint ink, a chevron, the step - and there **only the back button navigates**, so the way back is one thing and it is visible before anyone commits. Every name stays on one line and is never shortened - the console's crumb is `white-space: nowrap` throughout. Announced as a navigation landmark named \"Breadcrumb\" holding a list, with the last item marked as the current page. The chevrons are drawing only. <Breadcrumb items={[{ label: 'Settings', href: '/settings' }, { label: 'Users' }]} /> <Breadcrumb variant=\"drawer\" items={[{ label: 'User management' }, { label: 'Edit details' }]} onBack={closeEdit} />",
+      "doc": "Breadcrumb - says where you are, and offers the way back. Depth, not sequence: a crumb is the path down to here, and every place on it already exists. A journey with steps that have not happened yet is `Stepper`; doors you can take in any order are `Tabs`. Two forms. The `page` form sits in the header band after the panel icon and lets the ancestors be followed. The `drawer` form replaces a drawer's title while a page is open inside it - a back button, a nick, the parent in the faint ink, a chevron, the step - so the way back is visible before anyone commits. The back button goes one step up; **every earlier step given an `onSelect` or an `href` is a way back too**, and the last step never is - you are already there. Every name stays on one line and is never shortened - the console's crumb is `white-space: nowrap` throughout. Announced as a navigation landmark named \"Breadcrumb\" holding a list, with the last item marked as the current page. The chevrons are drawing only. <Breadcrumb items={[{ label: 'Settings', href: '/settings' }, { label: 'Users' }]} /> <Breadcrumb variant=\"drawer\" items={[{ label: 'User management', onSelect: closeEdit }, { label: 'Edit details' }]} onBack={clos",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Breadcrumbs",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerHeader.stories.tsx",
+      "area": "Header",
+      "summary": "Story: New Components/Side Drawer/Header / Breadcrumbs",
+      "doc": "New Components/Side Drawer/Header Breadcrumbs",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "BreadcrumbsAndDropdown",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerHeader.stories.tsx",
+      "area": "Header",
+      "summary": "Story: New Components/Side Drawer/Header / BreadcrumbsAndDropdown",
+      "doc": "New Components/Side Drawer/Header BreadcrumbsAndDropdown",
       "props": [],
       "propDocs": ""
     },
@@ -777,7 +947,7 @@
       "summary": "ButtonGroup component for grouping related buttons together.",
       "doc": "ButtonGroup component for grouping related buttons together. Supports both horizontal and vertical orientations, with options for attached (seamless) or separated button layouts. ```tsx // Horizontal attached buttons <ButtonGroup> <Button variant=\"outline\">Left</Button> <Button variant=\"outline\">Middle</Button> <Button variant=\"outline\">Right</Button> </ButtonGroup> // Vertical button group <ButtonGroup orientation=\"vertical\"> <Button variant=\"outline\">Top</Button> <Button variant=\"outline\">Middle</Button> <Button variant=\"outline\">Bottom</Button> </ButtonGroup> // Separated buttons <ButtonGroup variant=\"default\"> <Button>Save</Button> <Button variant=\"outline\">Cancel</Button> </ButtonGroup> ```",
       "props": ["children", "orientation", "variant", "size", "fullWidth"],
-      "propDocs": "Button elements to group together Orientation of the button group Visual style variant - 'attached': Buttons are seamlessly connected - 'default': Buttons have spacing between them Size variant (affects spacing) Whether the button group should take full width"
+      "propDocs": "Button elements to group together Orientation of the button group Visual style variant - 'attached': Buttons are seamlessly connected - 'default': Buttons have spacing between them - 'split': One filled action and its menu, joined, with a hairline seam between them Size variant (affects spacing) Whether the button group should take full width"
     },
     {
       "name": "ButtonGroup",
@@ -839,6 +1009,16 @@
         "toneLabel"
       ],
       "propDocs": "Which of the six tones. Defaults to `neutral`, which is the quiet one. How much room it takes. See {@link CalloutSize}. How much surface it draws. See {@link CalloutVariant}. A short line above the body, in the same calm ink as the body. Optional: a one-sentence callout does not need a heading repeating it. The reading. Anything - a sentence, a list of what is about to be deleted, a definition list, a pair of controls. This is the difference between a callout and a toast. A toast takes two strings because it is read in passing; a callout is part of the page and holds whatever the page holds. A glyph of your own, or `false` for none. Left alone, each tone brings its own. `false` is for a callout that is a grouped block rather than a warning - an icon there labels a group that does not need labelling. Controls along the bottom, usually one or two buttons. Below the reading rather than beside it: a callout's action is what you do *after* reading, and putting it on the right invites pressing it first. Makes it dismissible, and is called when the close is pressed. Absent by default, which is the opposite of `Toast`. A toast always has a way out because it arrived uninvited; a callout is"
+    },
+    {
+      "name": "Cancel",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "Card",
@@ -1011,6 +1191,36 @@
       "propDocs": ""
     },
     {
+      "name": "Changed",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / Changed",
+      "doc": "New Components/Slider Changed",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ChartOnly",
+      "kind": "story",
+      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / ChartOnly",
+      "doc": "New Components/Chart/Stacked bars ChartOnly",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ChartTip",
+      "kind": "component",
+      "file": "src/components/Chart/ChartTip.tsx",
+      "area": "Chart",
+      "summary": "ChartTip - the one-line hover on a chart mark: the mark and its value, opening at once above it.",
+      "doc": "ChartTip - the one-line hover on a chart mark: the mark and its value, opening at once above it. Ported from the console Health's shared `Tip` (Pranjal, 2026-10-28: \"keep them direct to the point. in charts if it shows number then just number if other then other\"; \"why do we need to show name of all the agents in the first place\"). One line - \"1–2 days silent · 69 agents\", \"Linux · 412 agents\", \"14:00 · 98.2%\" - never a list of names, a breakdown, a \"Select to see them\" line or an \"example\" tag. It takes one string, so a second line cannot creep back. The bubble is the library Tooltip, `instant`, on top, wrapping at 320. ```tsx <ChartTip text=\"6–24h silent · 10 agents\"> <button type=\"button\">…</button> </ChartTip> ```",
+      "props": ["text", "children"],
+      "propDocs": "The one line: the mark and its value - \"6–24h silent · 10 agents\", \"Metrics · Crashing · 40 agents\", \"0–0.5 % · 43 hosts\". A string on purpose, so a second line, a list of names or a \"Select to see them\" hint cannot creep back in (Pranjal, 2026-10-28: \"keep them direct to the point\"). The mark: a focusable element (a button, or an element with tabIndex)."
+    },
+    {
       "name": "ChatMessages",
       "kind": "story",
       "file": "src/components/ScrollArea/ScrollArea.stories.tsx",
@@ -1180,6 +1390,16 @@
       "propDocs": ""
     },
     {
+      "name": "ChoiceBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Circle",
       "kind": "story",
       "file": "src/components/Skeleton/Skeleton.stories.tsx",
@@ -1310,6 +1530,16 @@
       "propDocs": ""
     },
     {
+      "name": "ClosingTheDrawer",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / ClosingTheDrawer",
+      "doc": "Record details ClosingTheDrawer",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "cn",
       "kind": "utility",
       "file": "src/utils/cn.ts",
@@ -1390,6 +1620,36 @@
       "propDocs": ""
     },
     {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/Chart/ColumnChart.stories.tsx",
+      "area": "Columns",
+      "summary": "Story: New Components/Chart/Columns / Collectors",
+      "doc": "New Components/Chart/Columns Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/Chart/HeatTable.stories.tsx",
+      "area": "Heat table",
+      "summary": "Story: New Components/Chart/Heat table / Collectors",
+      "doc": "New Components/Chart/Heat table Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Collectors",
+      "doc": "New Components/Chart/Stacked bars Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Colors",
       "kind": "story",
       "file": "src/components/Icon/Icon.stories.tsx",
@@ -1418,6 +1678,16 @@
       "doc": "Components/Spinner ColorVariants",
       "props": [],
       "propDocs": ""
+    },
+    {
+      "name": "ColumnChart",
+      "kind": "component",
+      "file": "src/components/Chart/ColumnChart.tsx",
+      "area": "Chart",
+      "summary": "ColumnChart - one column per group with its count above it, scaled to the biggest; each column opens its members.",
+      "doc": "ColumnChart - one column per group with its count above it, scaled to the biggest; each column opens its members. Ported from the console Health's `Columns` (Agent Fleet's \"Silent for how long\", Collector Fleet's \"How full they are\"). With `fill` (Pranjal 2026-10-26: \"why make it so close to each other giving it so much negative space ... it should not look cluttered\") the columns fill their card, each column can carry its own tone (grey while it may come back, red from a day on), and `marker` draws a dashed line with its word where that starts. Every column has a one-line hover; a zero column is disabled. ```tsx <ColumnChart fill marker={{ at: 3, label: '1 day' }} cols={[ { label: 'Under 1h', n: 0, tone: 'quiet', tip: 'Under 1h silent · 0 agents' }, { label: '1–2 days', n: 18, tone: 'crit', tip: '1–2 days silent · 18 agents', onPick: open }, ]} /> ```",
+      "props": ["cols", "tone", "fill", "marker", "className"],
+      "propDocs": "The columns, left to right. Every column's colour unless the column names its own. @default 'bar' The columns fill their card: the chart grows to the card's height (at least 210), the gaps are 12, the counts 14/600 and each column at most 64 wide. The fleet Overviews' \"Silent for how long\" and \"How full they are\". A dashed line with its word, just before the column at index `at`: where \"1 day\" or \"At capacity\" starts."
     },
     {
       "name": "ColumnControls",
@@ -1610,6 +1880,26 @@
       "propDocs": ""
     },
     {
+      "name": "ComposedDrawer",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/compose.tsx",
+      "area": "Sheet",
+      "summary": "One drawer from its setup, open on the stage at true size.",
+      "doc": "One drawer from its setup, open on the stage at true size.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ComposedInside",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/compose.tsx",
+      "area": "Sheet",
+      "summary": "The drawer's content on its own, for a stage that already exists.",
+      "doc": "The drawer's content on its own, for a stage that already exists.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Confirmation",
       "kind": "story",
       "file": "src/components/Dialog/Dialog.deprecated.stories.tsx",
@@ -1667,6 +1957,16 @@
       "propDocs": ""
     },
     {
+      "name": "ContactStrip",
+      "kind": "story",
+      "file": "src/components/Card/Card.stories.tsx",
+      "area": "Card",
+      "summary": "Story: New Components/Card / ContactStrip",
+      "doc": "New Components/Card ContactStrip",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Container",
       "kind": "component",
       "file": "src/components/Container/Container.tsx",
@@ -1683,6 +1983,16 @@
       "area": "Badge Old",
       "summary": "Story: Deprecated/Badge Old / Content",
       "doc": "Deprecated/Badge Old Content",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ContentBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The record without tabs: three sections in one scroller.",
+      "doc": "The record without tabs: three sections in one scroller.",
       "props": [],
       "propDocs": ""
     },
@@ -1729,10 +2039,10 @@
     {
       "name": "Controlled",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / Controlled",
-      "doc": "New Components/Popover Controlled",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / Controlled",
+      "doc": "Deprecated 2/Popover Old Controlled",
       "props": [],
       "propDocs": ""
     },
@@ -1864,6 +2174,36 @@
       "area": "IconTile",
       "summary": "Story: New Components/IconTile / CopyOnClick",
       "doc": "New Components/IconTile CopyOnClick",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "CopyTip",
+      "kind": "component",
+      "file": "src/components/CopyField/CopyTip.tsx",
+      "area": "CopyField",
+      "summary": "CopyTip - wraps a copy control so a press copies the text and the library tooltip says \"Copied\"; under the pointer it says \"Copy\".",
+      "doc": "CopyTip - wraps a copy control so a press copies the text and the library tooltip says \"Copied\"; under the pointer it says \"Copy\". ```tsx <CopyTip text={entityId}> <Button iconOnly variant=\"ghost\" size=\"sm\" ariaLabel=\"Copy entity ID\" leftIcon={<Icon name=\"copy\" size=\"sm\" />} /> </CopyTip> <CopyTip text={inviteUrl} hoverTip={false}> <Button variant=\"secondary\" leftIcon={<Icon name=\"copy\" size=\"sm\" />}>Copy link</Button> </CopyTip> ```",
+      "props": ["text", "tip", "hoverTip", "side", "onCopy", "children"],
+      "propDocs": "What a press copies. A function is read at the moment of the press, for a value that is put together late (a link with today's token in it). The word in the tooltip while the pointer rests on the control. After a press it reads \"Copied\" for 1.4 seconds. Shows `tip` under the pointer. Turn it off for a control that already reads \"Copy\" (\"Copy link\", \"Copy all URNs\"): the bubble then shows only once it has copied. Which side of the control the bubble opens on. Near a screen edge it flips by itself. Called with the copied text after every press. The copy control. A press copies `text` and still runs the control's own `onClick` first."
+    },
+    {
+      "name": "CopyTipIconOnly",
+      "kind": "story",
+      "file": "src/components/CopyField/CopyField.stories.tsx",
+      "area": "CopyField",
+      "summary": "Story: New Components/CopyField / CopyTipIconOnly",
+      "doc": "New Components/CopyField CopyTipIconOnly",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "CopyTipOnAButton",
+      "kind": "story",
+      "file": "src/components/CopyField/CopyField.stories.tsx",
+      "area": "CopyField",
+      "summary": "Story: New Components/CopyField / CopyTipOnAButton",
+      "doc": "New Components/CopyField CopyTipOnAButton",
       "props": [],
       "propDocs": ""
     },
@@ -2090,10 +2430,10 @@
     {
       "name": "CustomSideOffset",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / CustomSideOffset",
-      "doc": "New Components/Popover CustomSideOffset",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / CustomSideOffset",
+      "doc": "Deprecated 2/Popover Old CustomSideOffset",
       "props": [],
       "propDocs": ""
     },
@@ -2180,10 +2520,10 @@
     {
       "name": "CustomWidth",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / CustomWidth",
-      "doc": "New Components/Popover CustomWidth",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / CustomWidth",
+      "doc": "Deprecated 2/Popover Old CustomWidth",
       "props": [],
       "propDocs": ""
     },
@@ -2537,6 +2877,36 @@
       "propDocs": ""
     },
     {
+      "name": "Decision",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerFooter.stories.tsx",
+      "area": "Footer",
+      "summary": "Story: New Components/Side Drawer/Footer / Decision",
+      "doc": "New Components/Side Drawer/Footer Decision",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "DecisionBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "DecisionPage",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/pages.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "DecorativeIcons",
       "kind": "story",
       "file": "src/components/Icon/Icon.stories.tsx",
@@ -2653,6 +3023,76 @@
       "area": "Callout",
       "summary": "Story: Deprecated/Callout / Default",
       "doc": "Deprecated/Callout Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Default",
+      "doc": "New Components/Chart/Bar list Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/ColumnChart.stories.tsx",
+      "area": "Columns",
+      "summary": "Story: New Components/Chart/Columns / Default",
+      "doc": "New Components/Chart/Columns Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/HeatTable.stories.tsx",
+      "area": "Heat table",
+      "summary": "Story: New Components/Chart/Heat table / Default",
+      "doc": "New Components/Chart/Heat table Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Default",
+      "doc": "New Components/Chart/Histogram Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Default",
+      "doc": "New Components/Chart/Stacked bars Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Default",
+      "doc": "New Components/Chart/Status blocks Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Chart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / Default",
+      "doc": "New Components/Chart/Trend line Default",
       "props": [],
       "propDocs": ""
     },
@@ -2929,6 +3369,16 @@
     {
       "name": "Default",
       "kind": "story",
+      "file": "src/components/OverflowTip/OverflowTip.stories.tsx",
+      "area": "OverflowTip",
+      "summary": "Story: New Components/OverflowTip / Default",
+      "doc": "New Components/OverflowTip Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
       "file": "src/components/Pagination/Pagination.stories.tsx",
       "area": "Pagination",
       "summary": "Story: New Components/Pagination / Default",
@@ -2943,16 +3393,6 @@
       "area": "PhoneInput",
       "summary": "Story: New Components/PhoneInput / Default",
       "doc": "New Components/PhoneInput Default",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "Default",
-      "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / Default",
-      "doc": "New Components/Popover Default",
       "props": [],
       "propDocs": ""
     },
@@ -2989,10 +3429,30 @@
     {
       "name": "Default",
       "kind": "story",
+      "file": "src/components/RequiredMark/RequiredMark.stories.tsx",
+      "area": "RequiredMark",
+      "summary": "Story: New Components/RequiredMark / Default",
+      "doc": "New Components/RequiredMark Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
       "file": "src/components/Resizable/Resizable.stories.tsx",
       "area": "Resizable",
       "summary": "Story: Components/Resizable / Default",
       "doc": "Components/Resizable Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / Default",
+      "doc": "New Components/RowList Default",
       "props": [],
       "propDocs": ""
     },
@@ -3073,6 +3533,16 @@
       "area": "Skeleton",
       "summary": "Story: Components/Skeleton / Default",
       "doc": "Components/Skeleton Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / Default",
+      "doc": "New Components/Slider Default",
       "props": [],
       "propDocs": ""
     },
@@ -3297,6 +3767,26 @@
       "propDocs": ""
     },
     {
+      "name": "Dense",
+      "kind": "story",
+      "file": "src/components/Chart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Dense",
+      "doc": "New Components/Chart/Status blocks Dense",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Densities",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / Densities",
+      "doc": "New Components/RowList Densities",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Density",
       "kind": "story",
       "file": "src/components/TableOld/TableOld.stories.tsx",
@@ -3403,6 +3893,16 @@
       "area": "Button Old",
       "summary": "Story: Deprecated/Button Old / DestructiveFamily",
       "doc": "Deprecated/Button Old DestructiveFamily",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "DetailView",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawer.stories.tsx",
+      "area": "Side Drawer",
+      "summary": "Story: New Components/Side Drawer / DetailView",
+      "doc": "New Components/Side Drawer DetailView",
       "props": [],
       "propDocs": ""
     },
@@ -3895,6 +4395,36 @@
       "propDocs": ""
     },
     {
+      "name": "DrawerStage",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/stage.tsx",
+      "area": "Sheet",
+      "summary": "DrawerStage - a mock page with the drawer open inside it, at true size.",
+      "doc": "DrawerStage - a mock page with the drawer open inside it, at true size. The page gives way first (down to 120px beside the drawer); only then does the whole stage scale, and the readout says by how much.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "DrawerTabs",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The underline strip with its own hairline, as every drawer band has it.",
+      "doc": "The underline strip with its own hairline, as every drawer band has it.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "DrawerThreeSteps",
+      "kind": "story",
+      "file": "src/components/Breadcrumb/Breadcrumb.stories.tsx",
+      "area": "Breadcrumb",
+      "summary": "Story: New Components/Breadcrumb / DrawerThreeSteps",
+      "doc": "New Components/Breadcrumb DrawerThreeSteps",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "DrawerWithStepperBand",
       "kind": "story",
       "file": "src/components/Sheet/Sheet.stories.tsx",
@@ -3911,6 +4441,16 @@
       "area": "Sheet",
       "summary": "Story: New Components/Sheet / DrawerWithTabsBand",
       "doc": "New Components/Sheet DrawerWithTabsBand",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Dropdown",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerHeader.stories.tsx",
+      "area": "Header",
+      "summary": "Story: New Components/Side Drawer/Header / Dropdown",
+      "doc": "New Components/Side Drawer/Header Dropdown",
       "props": [],
       "propDocs": ""
     },
@@ -4065,6 +4605,16 @@
       "propDocs": ""
     },
     {
+      "name": "DummyTable",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "A table of dummy rows.",
+      "doc": "A table of dummy rows.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "DurationInput",
       "kind": "component",
       "file": "src/components/DurationInput/DurationInput.tsx",
@@ -4171,6 +4721,16 @@
     {
       "name": "Empty",
       "kind": "story",
+      "file": "src/components/Chart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Empty",
+      "doc": "New Components/Chart/Bar list Empty",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Empty",
+      "kind": "story",
       "file": "src/components/DatePicker/DatePicker.stories.tsx",
       "area": "DatePicker",
       "summary": "Story: New Components/DatePicker / Empty",
@@ -4185,6 +4745,16 @@
       "area": "InlineTags",
       "summary": "Story: New Components/InlineTags / Empty",
       "doc": "New Components/InlineTags Empty",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "EmptyCard",
+      "kind": "story",
+      "file": "src/components/Popover/Popover.stories.tsx",
+      "area": "Popover",
+      "summary": "Story: New Components/Popover / EmptyCard",
+      "doc": "New Components/Popover EmptyCard",
       "props": [],
       "propDocs": ""
     },
@@ -4225,6 +4795,16 @@
       "area": "Table Old Cell Recipes",
       "summary": "Story: Deprecated/Table Old Cell Recipes / EmptyValueRecipe",
       "doc": "Deprecated/Table Old Cell Recipes EmptyValueRecipe",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "EndsOnRuler",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / EndsOnRuler",
+      "doc": "New Components/Slider EndsOnRuler",
       "props": [],
       "propDocs": ""
     },
@@ -4329,12 +4909,42 @@
       "propDocs": ""
     },
     {
+      "name": "FactRows",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / FactRows",
+      "doc": "New Components/RowList FactRows",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "FactRowsWide",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / FactRowsWide",
+      "doc": "New Components/RowList FactRowsWide",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "FieldError",
       "kind": "story",
       "file": "src/components/Upload/Upload.stories.tsx",
       "area": "Upload",
       "summary": "Story: New Components/Upload / FieldError",
       "doc": "New Components/Upload FieldError",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Fields",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "A section of label · value rows.",
+      "doc": "A section of label · value rows.",
       "props": [],
       "propDocs": ""
     },
@@ -4491,6 +5101,26 @@
     {
       "name": "Form",
       "kind": "story",
+      "file": "src/components/Sheet/SideDrawer.stories.tsx",
+      "area": "Side Drawer",
+      "summary": "Story: New Components/Side Drawer / Form",
+      "doc": "New Components/Side Drawer Form",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Form",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerFooter.stories.tsx",
+      "area": "Footer",
+      "summary": "Story: New Components/Side Drawer/Footer / Form",
+      "doc": "New Components/Side Drawer/Footer Form",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Form",
+      "kind": "story",
       "file": "src/components/Skeleton/Skeleton.stories.tsx",
       "area": "Skeleton",
       "summary": "Story: Components/Skeleton / Form",
@@ -4505,6 +5135,16 @@
       "area": "Flex",
       "summary": "Story: Layout/Flex / FormActions",
       "doc": "Layout/Flex FormActions",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "formatCount",
+      "kind": "utility",
+      "file": "src/components/Chart/chartFormat.ts",
+      "area": "Chart",
+      "summary": "A count as the charts print it: whole, with thousands separators (\"1,979\").",
+      "doc": "A count as the charts print it: whole, with thousands separators (\"1,979\").",
       "props": [],
       "propDocs": ""
     },
@@ -4533,8 +5173,8 @@
       "kind": "utility",
       "file": "src/components/DurationInput/DurationInput.tsx",
       "area": "DurationInput",
-      "summary": "Minutes to the words the profile carries: 90 -> \"1 hour 30 minutes\", 0 -> \"\".",
-      "doc": "Minutes to the words the profile carries: 90 -> \"1 hour 30 minutes\", 0 -> \"\".",
+      "summary": "Minutes to the words the profile carries: 90 -> \"1 hour 30 minutes\", 0 -> \"\", null -> \"No limit\".",
+      "doc": "Minutes to the words the profile carries: 90 -> \"1 hour 30 minutes\", 0 -> \"\", null -> \"No limit\".",
       "props": [],
       "propDocs": ""
     },
@@ -4559,12 +5199,42 @@
       "propDocs": ""
     },
     {
+      "name": "formatReading",
+      "kind": "utility",
+      "file": "src/components/Chart/chartFormat.ts",
+      "area": "Chart",
+      "summary": "A reading with up to two decimals and no trailing zeros (\"0.75\", \"12\").",
+      "doc": "A reading with up to two decimals and no trailing zeros (\"0.75\", \"12\").",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "formatSliderValue",
+      "kind": "utility",
+      "file": "src/components/Slider/sliderTicks.ts",
+      "area": "Slider",
+      "summary": "A value with its unit, as the console writes it: a \"%\" sits on the number (\"5%\"), any other unit after a space (\"60 min\"), and a counted unit reads singular at 1 (\"1 restart\", \"1 day\" - 2026-10-17); \"min\" and \"MB\" stay.",
+      "doc": "A value with its unit, as the console writes it: a \"%\" sits on the number (\"5%\"), any other unit after a space (\"60 min\"), and a counted unit reads singular at 1 (\"1 restart\", \"1 day\" - 2026-10-17); \"min\" and \"MB\" stay.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "FormattingToolbar",
       "kind": "story",
       "file": "src/components/Toggle/Toggle.stories.tsx",
       "area": "Toggle",
       "summary": "Story: Components/Toggle / FormattingToolbar",
       "doc": "Components/Toggle FormattingToolbar",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "FormBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -4879,6 +5549,36 @@
       "propDocs": ""
     },
     {
+      "name": "GaugeStatus",
+      "kind": "story",
+      "file": "src/components/KpiCard/KpiCard.stories.tsx",
+      "area": "KPI Card",
+      "summary": "Story: New Components/KPI Card / GaugeStatus",
+      "doc": "New Components/KPI Card GaugeStatus",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "GaugeZones",
+      "kind": "story",
+      "file": "src/components/KpiCard/KpiCard.stories.tsx",
+      "area": "KPI Card",
+      "summary": "Story: New Components/KPI Card / GaugeZones",
+      "doc": "New Components/KPI Card GaugeZones",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "GaugeZonesTones",
+      "kind": "story",
+      "file": "src/components/KpiCard/KpiCard.stories.tsx",
+      "area": "KPI Card",
+      "summary": "Story: New Components/KPI Card / GaugeZonesTones",
+      "doc": "New Components/KPI Card GaugeZonesTones",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Ghost",
       "kind": "story",
       "file": "src/components/ButtonOld/ButtonOld.stories.tsx",
@@ -4989,12 +5689,32 @@
       "propDocs": ""
     },
     {
+      "name": "hasContent",
+      "kind": "utility",
+      "file": "src/components/RowList/RowText.tsx",
+      "area": "RowList",
+      "summary": "Something to show - neither left out, nor null, nor an empty string.",
+      "doc": "Something to show - neither left out, nor null, nor an empty string.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Header",
       "kind": "story",
       "file": "src/components/Flex/Flex.stories.tsx",
       "area": "Flex",
       "summary": "Story: Layout/Flex / Header",
       "doc": "Layout/Flex Header",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HeaderAndBody",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / HeaderAndBody",
+      "doc": "Record details HeaderAndBody",
       "props": [],
       "propDocs": ""
     },
@@ -5039,6 +5759,16 @@
       "propDocs": ""
     },
     {
+      "name": "HeatTable",
+      "kind": "component",
+      "file": "src/components/Chart/HeatTable.tsx",
+      "area": "Chart",
+      "summary": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it.",
+      "doc": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it. Ported from the console Health's `HeatTable` (\"Where the problems are\", both fleets). Each cell shows its count and, under it, its share of the row; a cell is a button opening its members, with a one-line hover (\"Retail stores · Silent · 16 agents\"); hover darkens the cell's own shade, keyboard focus rings it. A zero cell is disabled. On the two darkest shades the share reads in the full ink, where the quiet grey would lose its contrast. ```tsx <HeatTable head=\"Zone\" countLabel=\"Agents\" cols={['Silent', 'Over budget']} rows={[{ label: 'Retail stores', n: 1075, cells: [{ n: 16, of: 1075, fleetRate: 0.015, tip: 'Retail stores · Silent · 16 agents', onPick }] }]} /> ```",
+      "props": ["head", "countLabel", "cols", "rows", "className"],
+      "propDocs": "The first column's heading: what the rows are (\"Zone\", \"Platform\"). The count column's heading: \"Agents\", \"Collectors\". The problem columns' headings."
+    },
+    {
       "name": "Held",
       "kind": "story",
       "file": "src/components/Input/Input.stories.tsx",
@@ -5057,6 +5787,16 @@
       "doc": "Components/InputGroup HelperAddon",
       "props": [],
       "propDocs": ""
+    },
+    {
+      "name": "Histogram",
+      "kind": "component",
+      "file": "src/components/Chart/Histogram.tsx",
+      "area": "Chart",
+      "summary": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
+      "doc": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit=\"%\" onPick={(members, range) => open(members, range)} /> ```",
+      "props": ["vals", "budget", "unit", "noun", "format", "onPick", "className"],
+      "propDocs": "One reading per member (a host), in the budget's unit. The budget. Every bar is a tenth of it wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; bars past it are red. The unit, after the numbers: \"%\", \"MB\", \"Mbps\". What one reading is, in the hovers: singular at 1. @default { one: 'host', many: 'hosts' } How a bar's edges are written. @default up to two decimals (\"0.5\", \"12\") Makes every bar with members a button handing back which `vals` fall in it (their indexes) and its range (\"0.5–1 %\")."
     },
     {
       "name": "Horizontal",
@@ -5085,6 +5825,76 @@
       "area": "Stack",
       "summary": "Story: Layout/Stack / HorizontalWithDivider",
       "doc": "Layout/Stack HorizontalWithDivider",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Hover",
+      "doc": "New Components/Chart/Bar list Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/ColumnChart.stories.tsx",
+      "area": "Columns",
+      "summary": "Story: New Components/Chart/Columns / Hover",
+      "doc": "New Components/Chart/Columns Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/HeatTable.stories.tsx",
+      "area": "Heat table",
+      "summary": "Story: New Components/Chart/Heat table / Hover",
+      "doc": "New Components/Chart/Heat table Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Hover",
+      "doc": "New Components/Chart/Histogram Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Hover",
+      "doc": "New Components/Chart/Stacked bars Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Hover",
+      "doc": "New Components/Chart/Status blocks Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/Chart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / Hover",
+      "doc": "New Components/Chart/Trend line Hover",
       "props": [],
       "propDocs": ""
     },
@@ -5148,6 +5958,26 @@
       "doc": "HoverCardTrigger - element that triggers the hover card.",
       "props": ["children", "asChild"],
       "propDocs": "Content to render inside the trigger Change the default rendered element for the one passed as a child, merging their props and behavior."
+    },
+    {
+      "name": "Hovered",
+      "kind": "story",
+      "file": "src/components/OverflowTip/OverflowTip.stories.tsx",
+      "area": "OverflowTip",
+      "summary": "Story: New Components/OverflowTip / Hovered",
+      "doc": "New Components/OverflowTip Hovered",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HoveredOnATintedCard",
+      "kind": "story",
+      "file": "src/components/InfoTip/InfoTip.stories.tsx",
+      "area": "InfoTip",
+      "summary": "Story: New Components/InfoTip / HoveredOnATintedCard",
+      "doc": "New Components/InfoTip HoveredOnATintedCard",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "HowManySteps",
@@ -5260,6 +6090,36 @@
       "propDocs": ""
     },
     {
+      "name": "Identity",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerSection.stories.tsx",
+      "area": "Header section",
+      "summary": "Story: New Components/Side Drawer/Header section / Identity",
+      "doc": "New Components/Side Drawer/Header section Identity",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "IdentityView",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawer.stories.tsx",
+      "area": "Side Drawer",
+      "summary": "Story: New Components/Side Drawer / IdentityView",
+      "doc": "New Components/Side Drawer IdentityView",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "IdentityWithFigures",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerSection.stories.tsx",
+      "area": "Header section",
+      "summary": "Story: New Components/Side Drawer/Header section / IdentityWithFigures",
+      "doc": "New Components/Side Drawer/Header section IdentityWithFigures",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "ImageGallery",
       "kind": "story",
       "file": "src/components/Grid/Grid.stories.tsx",
@@ -5276,6 +6136,16 @@
       "area": "ScrollArea",
       "summary": "Story: Components/ScrollArea / ImageGallery",
       "doc": "Components/ScrollArea ImageGallery",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "InACard",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / InACard",
+      "doc": "New Components/Slider InACard",
       "props": [],
       "propDocs": ""
     },
@@ -5456,6 +6326,16 @@
       "area": "DataTable Old",
       "summary": "Story: Deprecated/DataTable Old / InfiniteScroll",
       "doc": "Deprecated/DataTable Old InfiniteScroll",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Info",
+      "kind": "story",
+      "file": "src/components/Chart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / Info",
+      "doc": "New Components/Chart/Trend line Info",
       "props": [],
       "propDocs": ""
     },
@@ -5736,6 +6616,16 @@
       "propDocs": ""
     },
     {
+      "name": "insetFor",
+      "kind": "utility",
+      "file": "src/components/Sheet/stories/stage.tsx",
+      "area": "Sheet",
+      "summary": "The drawer frame's inset, as the console's drawers set it (read off every drawer of its eleven modules, 2026-11-11): a record - a view, its tabs, its lists - keeps 20 at every width; a task - a form, a stepper, a decision - takes 24, and 20 at 480.",
+      "doc": "The drawer frame's inset, as the console's drawers set it (read off every drawer of its eleven modules, 2026-11-11): a record - a view, its tabs, its lists - keeps 20 at every width; a task - a form, a stepper, a decision - takes 24, and 20 at 480.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Instant",
       "kind": "story",
       "file": "src/components/Tooltip/Tooltip.stories.tsx",
@@ -5856,6 +6746,16 @@
       "propDocs": ""
     },
     {
+      "name": "InTheFields",
+      "kind": "story",
+      "file": "src/components/RequiredMark/RequiredMark.stories.tsx",
+      "area": "RequiredMark",
+      "summary": "Story: New Components/RequiredMark / InTheFields",
+      "doc": "New Components/RequiredMark InTheFields",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "InUse",
       "kind": "story",
       "file": "src/components/AiMark/AiMark.stories.tsx",
@@ -5904,6 +6804,16 @@
       "doc": "Nothing in this library has ever used it, and the rows that do exist — the dropdown's, the command palette's, the table's — each build their own. A general-purpose row that no specific row is built from is a fifth way to do the thing, not the one way. Item component - a flexible list item for menus, dropdowns, and lists. ```tsx <Item> <UserIcon /> <span>Profile</span> </Item> ```",
       "props": ["icon", "label", "description", "disabled", "active", "onClick"],
       "propDocs": "Icon to display before the label Main label text Secondary description text Whether the item is disabled Whether the item is currently active/selected Click handler"
+    },
+    {
+      "name": "ItemPage",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/pages.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "joinPhone",
@@ -5967,6 +6877,36 @@
       "propDocs": ""
     },
     {
+      "name": "KeyValueItem",
+      "kind": "component",
+      "file": "src/components/RowList/KeyValueList.tsx",
+      "area": "RowList",
+      "summary": "KeyValueItem - one key and its value in a KeyValueList; the value wraps rather than cuts, with an optional quiet line under it.",
+      "doc": "KeyValueItem - one key and its value in a KeyValueList; the value wraps rather than cuts, with an optional quiet line under it. ```tsx <KeyValueItem label=\"Expires\" hint=\"in 83 days\">20 Jan 2027</KeyValueItem> ```",
+      "props": ["label", "children", "hint"],
+      "propDocs": "The key, 11 in the secondary ink. The value, 12/500 in the reading ink; it wraps rather than cuts. One quiet line under the value."
+    },
+    {
+      "name": "KeyValueList",
+      "kind": "component",
+      "file": "src/components/RowList/KeyValueList.tsx",
+      "area": "RowList",
+      "summary": "KeyValueList - a compact description list (key · value) on the table's type, one label width for every row, top-aligned, with an optional line between rows.",
+      "doc": "KeyValueList - a compact description list (key · value) on the table's type, one label width for every row, top-aligned, with an optional line between rows. For a summary card or a setup step; a drawer's About tab uses SheetField. ```tsx <KeyValueList separated labelWidth={180}> <KeyValueItem label=\"Store type\">HashiCorp Vault</KeyValueItem> <KeyValueItem label=\"Endpoint\" hint=\"mutual TLS\">vault.acmehealth.org</KeyValueItem> </KeyValueList> ```",
+      "props": ["labelWidth", "separated", "children"],
+      "propDocs": "The label column's width in px - one width for the whole list. @default 150 A 1px neutral-20 line under every row but the last."
+    },
+    {
+      "name": "KeyValues",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / KeyValues",
+      "doc": "New Components/RowList KeyValues",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "KeyValuesBuilder",
       "kind": "component",
       "file": "src/components/TargetBuilder/KeyValuesBuilder.tsx",
@@ -6021,14 +6961,45 @@
       "propDocs": ""
     },
     {
+      "name": "KpiFigure",
+      "kind": "story",
+      "file": "src/components/Card/Card.stories.tsx",
+      "area": "Card",
+      "summary": "Story: New Components/Card / KpiFigure",
+      "doc": "New Components/Card KpiFigure",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "KpiGauge",
       "kind": "component",
       "file": "src/components/KpiCard/KpiCharts.tsx",
       "area": "KpiCard",
       "summary": "A half ring: a share of a limit, the percent inside, a caption under it.",
-      "doc": "A half ring: a share of a limit, the percent inside, a caption under it. `shape=\"ring\"` draws the full health ring.",
-      "props": ["percent", "caption", "label", "shape", "bad"],
-      "propDocs": "0 to 100. The word under the number: \"capacity\". Drawn by the half gauge only; the ring only speaks it. Spoken description; defaults to \"<percent>% <caption>\". `half`: 104 × 62 in the neutral ladder, for a KpiCard's chart area. `ring`: the console Overview's health ring, 150 × 150, in the success green; a thin outer ring at 100%. Ring only: the fill in the danger colour instead of the success green. @default false"
+      "doc": "A half ring: a share of a limit, the percent inside, a caption under it. `shape=\"zones\"` splits the ring into status zones with a dot where the value sits; `shape=\"ring\"` draws the full health ring. On the half ring, `tone` paints the fill in a status colour and `target` adds the \"good at\" tick.",
+      "props": [
+        "percent",
+        "caption",
+        "label",
+        "shape",
+        "bad",
+        "tone",
+        "target",
+        "zones",
+        "min",
+        "max"
+      ],
+      "propDocs": "0 to 100. For `shape=\"zones\"`, the value on the `min` to `max` scale. The word under the number: \"capacity\". Drawn by the half gauge only; the ring only speaks it, and the zones gauge speaks it as what the number counts (\"98.5% sending data: On target\"). Spoken description; defaults to \"<percent>% <caption>\". `half`: 104 × 62 in the neutral ladder, for a KpiCard's chart area. `zones`: the console Health's headline gauge, drawn on 120 × 76 and shown at 104 × 62 - the half ring split into its `zones`, each faint in its status colour, a dot in the full colour where the value sits, the value and its zone's word in the middle, the two ends labelled. The target is the green zone, so no \"good at\" line is needed. `ring`: the console Overview's health ring, 150 × 150, in the success green; a thin outer ring at 100%. Ring only: the fill in the danger colour instead of the success green. @default false Half only: the fill in a status colour from the chart palette instead of the neutral ladder (the console's status gauge). A toned gauge reads a status, so its number keeps one decimal (96.4%) and its dot shows even at 0%. Half only: a tick on the ring at this percent, in the ink colour - the \"g"
+    },
+    {
+      "name": "KpiRow",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "A tab's KPI cards: one library KpiCard group on the quiet fill (the fleet drawers' card), its segments split by hairlines, the sm figure.",
+      "doc": "A tab's KPI cards: one library KpiCard group on the quiet fill (the fleet drawers' card), its segments split by hairlines, the sm figure. In the 480 drawer the group breaks into rows of two.",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "KpiStrip",
@@ -6326,6 +7297,16 @@
       "propDocs": ""
     },
     {
+      "name": "LegendOff",
+      "kind": "story",
+      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / LegendOff",
+      "doc": "New Components/Chart/Stacked bars LegendOff",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Lighter",
       "kind": "story",
       "file": "src/components/Skeleton/Skeleton.stories.tsx",
@@ -6356,6 +7337,16 @@
       "propDocs": ""
     },
     {
+      "name": "LineClamp",
+      "kind": "story",
+      "file": "src/components/OverflowTip/OverflowTip.stories.tsx",
+      "area": "OverflowTip",
+      "summary": "Story: New Components/OverflowTip / LineClamp",
+      "doc": "New Components/OverflowTip LineClamp",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Link",
       "kind": "story",
       "file": "src/components/ButtonOld/ButtonOld.stories.tsx",
@@ -6372,6 +7363,16 @@
       "area": "Pagination",
       "summary": "Story: New Components/Pagination / LinksOrButtons",
       "doc": "New Components/Pagination LinksOrButtons",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "List",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The drawers' list: one bordered container, a hairline between rows (the console's RowList), on the sessions rows' scale.",
+      "doc": "The drawers' list: one bordered container, a hairline between rows (the console's RowList), on the sessions rows' scale.",
       "props": [],
       "propDocs": ""
     },
@@ -6396,12 +7397,42 @@
       "propDocs": ""
     },
     {
+      "name": "ListBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "ListExample",
       "kind": "story",
       "file": "src/components/Separator/Separator.stories.tsx",
       "area": "Separator",
       "summary": "Story: Layout/Separator / ListExample",
       "doc": "Layout/Separator ListExample",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ListToPage",
+      "kind": "story",
+      "file": "src/components/Sheet/Drawer.stories.tsx",
+      "area": "Drawer",
+      "summary": "Story: New Components/Drawer / ListToPage",
+      "doc": "New Components/Drawer ListToPage",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ListToPageOpen",
+      "kind": "story",
+      "file": "src/components/Sheet/Drawer.stories.tsx",
+      "area": "Drawer",
+      "summary": "Story: New Components/Drawer / ListToPageOpen",
+      "doc": "New Components/Drawer ListToPageOpen",
       "props": [],
       "propDocs": ""
     },
@@ -6516,6 +7547,16 @@
       "propDocs": ""
     },
     {
+      "name": "Locked",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / Locked",
+      "doc": "New Components/Slider Locked",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "LoginFormExample",
       "kind": "story",
       "file": "src/components/Separator/Separator.stories.tsx",
@@ -6532,6 +7573,26 @@
       "area": "SelectableCard",
       "summary": "Story: New Components/SelectableCard / LogoTiles",
       "doc": "New Components/SelectableCard LogoTiles",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "LogRow",
+      "kind": "component",
+      "file": "src/components/RowList/LogRow.tsx",
+      "area": "RowList",
+      "summary": "LogRow - one line of a log or an activity feed inside a RowList: a glyph, what happened with who or why under it, and when at the right end.",
+      "doc": "LogRow - one line of a log or an activity feed inside a RowList: a glyph, what happened with who or why under it, and when at the right end. ```tsx <RowList density=\"compact\"> <LogRow icon={<Icon name=\"check\" size={13} />} message=\"Connection tested\" time=\"2h ago\" /> <LogRow icon={<Icon name=\"pencil\" size={13} />} message=\"Rotation policy changed\" meta=\"by Meera K.\" time=\"1d ago\" /> </RowList> ```",
+      "props": ["icon", "message", "meta", "time"],
+      "propDocs": "A glyph or a dot before the message. What happened, 12/500. Who or why, 11 under the message. When - formatted by you, right-aligned by the row, so every log reads its time the same way."
+    },
+    {
+      "name": "LogRows",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / LogRows",
+      "doc": "New Components/RowList LogRows",
       "props": [],
       "propDocs": ""
     },
@@ -6746,6 +7807,16 @@
       "propDocs": ""
     },
     {
+      "name": "Memory",
+      "kind": "story",
+      "file": "src/components/Chart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Memory",
+      "doc": "New Components/Chart/Histogram Memory",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "MenuList",
       "kind": "story",
       "file": "src/components/Item/Item.stories.tsx",
@@ -6816,12 +7887,42 @@
       "propDocs": ""
     },
     {
+      "name": "ModuleCard",
+      "kind": "story",
+      "file": "src/components/Card/Card.stories.tsx",
+      "area": "Card",
+      "summary": "Story: New Components/Card / ModuleCard",
+      "doc": "New Components/Card ModuleCard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ModuleRows",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "Tab 3's items as the agent drawer's module rows, each with a page of its own: the ⇅ page.",
+      "doc": "Tab 3's items as the agent drawer's module rows, each with a page of its own: the ⇅ page.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "MonthLevel",
       "kind": "story",
       "file": "src/components/DatePicker/DatePicker.stories.tsx",
       "area": "DatePicker",
       "summary": "Story: New Components/DatePicker / MonthLevel",
       "doc": "New Components/DatePicker MonthLevel",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "More",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The ⋯: every verb that is not the one action - edits and lifecycle first, the destructive verb red and last.",
+      "doc": "The ⋯: every verb that is not the one action - edits and lifecycle first, the destructive verb red and last.",
       "props": [],
       "propDocs": ""
     },
@@ -7192,6 +8293,16 @@
       "propDocs": ""
     },
     {
+      "name": "nounFor",
+      "kind": "utility",
+      "file": "src/components/Chart/chartFormat.ts",
+      "area": "Chart",
+      "summary": "The noun for a count: singular at exactly 1.",
+      "doc": "The noun for a count: singular at exactly 1.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "NoUsersYet",
       "kind": "story",
       "file": "src/components/Table/DataTable.stories.tsx",
@@ -7372,12 +8483,32 @@
       "propDocs": ""
     },
     {
+      "name": "OpensAlreadyFiltered",
+      "kind": "story",
+      "file": "src/components/Table/DataTable.stories.tsx",
+      "area": "Table",
+      "summary": "Story: New Components/Table / OpensAlreadyFiltered",
+      "doc": "New Components/Table OpensAlreadyFiltered",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "OrderedByTone",
       "kind": "story",
       "file": "src/components/BannerStack/BannerStack.stories.tsx",
       "area": "BannerStack",
       "summary": "Story: New Components/BannerStack / OrderedByTone",
       "doc": "New Components/BannerStack OrderedByTone",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "OrgCard",
+      "kind": "story",
+      "file": "src/components/Card/Card.stories.tsx",
+      "area": "Card",
+      "summary": "Story: New Components/Card / OrgCard",
+      "doc": "New Components/Card OrgCard",
       "props": [],
       "propDocs": ""
     },
@@ -7438,6 +8569,16 @@
       "area": "OverflowCount",
       "summary": "OverflowCount - the quiet \"+N\" that ends a row of badges, avatars or tags, with the hidden values in its tooltip.",
       "doc": "OverflowCount - the quiet \"+N\" that ends a row of badges, avatars or tags, with the hidden values in its tooltip. One counter everywhere (Pranjal, 2026-10-11): the value wears the badge, the counter does not. `Table`'s TagList renders this rather than its own copy - it was drawn twice for one release and that is exactly how two of them drift.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "OverflowTip",
+      "kind": "component",
+      "file": "src/components/OverflowTip/OverflowTip.tsx",
+      "area": "OverflowTip",
+      "summary": "OverflowTip - shows the full text of anything cut short with \"…\" (or a line clamp) in the library tooltip when the pointer rests on it.",
+      "doc": "OverflowTip - shows the full text of anything cut short with \"…\" (or a line clamp) in the library tooltip when the pointer rests on it. Mount it once, near the root of the app; no cell or label has to be wrapped. Text that fits gets nothing. It stands aside inside a tooltip, on a trigger that already opens its own tooltip, and inside anything marked `data-no-overflow-tip`. ```tsx <TooltipProvider> <App /> <OverflowTip /> </TooltipProvider> ```",
       "props": [],
       "propDocs": ""
     },
@@ -7727,7 +8868,7 @@
       "file": "src/components/DurationInput/DurationInput.tsx",
       "area": "DurationInput",
       "summary": "\"5 days 4 hours 45 minutes\" (day / hour / hr / minute / min, singular or plural, any order) to minutes.",
-      "doc": "\"5 days 4 hours 45 minutes\" (day / hour / hr / minute / min, singular or plural, any order) to minutes.",
+      "doc": "\"5 days 4 hours 45 minutes\" (day / hour / hr / minute / min, singular or plural, any order) to minutes. Text that names no duration at all - the profiles' \"No limit\", or nothing - is `null`, never 0: no limit is not zero minutes (Nirav's review of #188, 2026-10-29; the console models unlimited as `null` too, EnrollFlow.jsx).",
       "props": [],
       "propDocs": ""
     },
@@ -7837,6 +8978,76 @@
       "propDocs": ""
     },
     {
+      "name": "PickCard",
+      "kind": "component",
+      "file": "src/components/SelectableCard/PickCard.tsx",
+      "area": "SelectableCard",
+      "summary": "PickCard - a choice that has already been made, shown as one selectable card: the option's tile, its name and its one line, with a \"Change\" door on the right that opens all the options in its place.",
+      "doc": "PickCard - a choice that has already been made, shown as one selectable card: the option's tile, its name and its one line, with a \"Change\" door on the right that opens all the options in its place. Pair it with a `SelectableCardGroup` of the same options: show the Pick card once one is chosen, swap in the group when it is pressed, and fold back to the Pick card when the next one is picked. ```tsx {open ? ( <SelectableCardGroup value={way} onValueChange={(v) => { setWay(v); setOpen(false); }}>…</SelectableCardGroup> ) : ( <PickCard icon={<Icon name=\"cloud\" />} title=\"Direct to SaaS\" description=\"Straight to the platform, with no collector in between\" aria-label=\"How it ships: Direct to SaaS. Change\" onChange={() => setOpen(true)} /> )} ```",
+      "props": ["icon", "title", "description", "onChange", "changeLabel", "aria-label"],
+      "propDocs": "The chosen option's glyph, drawn at 20 on the 40 tile in the sunken fill - the same glyph its option card wears. The chosen option's name: \"Direct to SaaS\". Its one-line explanation. Always one line, cut with an ellipsis when long. Pressing the card: the cue to open all the options (the option cards) in its place, and to fold back to the Pick card once one is picked. The word that takes the selector glyph's place on hover and keyboard focus. What a screen reader hears: the field, the pick and the door - \"How it ships: Direct to SaaS. Change\". Defaults to the title and the change word when the title is a string."
+    },
+    {
+      "name": "PickCardAtRest",
+      "kind": "story",
+      "file": "src/components/SelectableCard/SelectableCard.stories.tsx",
+      "area": "SelectableCard",
+      "summary": "Story: New Components/SelectableCard / PickCardAtRest",
+      "doc": "New Components/SelectableCard PickCardAtRest",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PickCardFolds",
+      "kind": "story",
+      "file": "src/components/SelectableCard/SelectableCard.stories.tsx",
+      "area": "SelectableCard",
+      "summary": "Story: New Components/SelectableCard / PickCardFolds",
+      "doc": "New Components/SelectableCard PickCardFolds",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PickCardHovered",
+      "kind": "story",
+      "file": "src/components/SelectableCard/SelectableCard.stories.tsx",
+      "area": "SelectableCard",
+      "summary": "Story: New Components/SelectableCard / PickCardHovered",
+      "doc": "New Components/SelectableCard PickCardHovered",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PickCardLook",
+      "kind": "story",
+      "file": "src/components/Card/Card.stories.tsx",
+      "area": "Card",
+      "summary": "Story: New Components/Card / PickCardLook",
+      "doc": "New Components/Card PickCardLook",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PickList",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / PickList",
+      "doc": "New Components/RowList PickList",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PickListBoxAtEnd",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / PickListBoxAtEnd",
+      "doc": "New Components/RowList PickListBoxAtEnd",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "PicksAValue",
       "kind": "story",
       "file": "src/components/InputAction/InputAction.stories.tsx",
@@ -7883,6 +9094,16 @@
       "area": "Banner",
       "summary": "Story: New Components/Banner / Placement",
       "doc": "New Components/Banner Placement",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Plain",
+      "kind": "story",
+      "file": "src/components/Chart/ColumnChart.stories.tsx",
+      "area": "Columns",
+      "summary": "Story: New Components/Chart/Columns / Plain",
+      "doc": "New Components/Chart/Columns Plain",
       "props": [],
       "propDocs": ""
     },
@@ -7961,10 +9182,10 @@
       "kind": "component",
       "file": "src/components/Popover/Popover.tsx",
       "area": "Popover",
-      "summary": "",
-      "doc": "",
-      "props": ["open", "onOpenChange", "modal"],
-      "propDocs": "The controlled open state of the popover Callback when the open state changes The modality of the popover. When set to true, interaction with outside elements will be disabled"
+      "summary": "The root: holds the open state and says which variant the parts inside draw.",
+      "doc": "The root: holds the open state and says which variant the parts inside draw.",
+      "props": ["variant", "open", "onOpenChange", "modal"],
+      "propDocs": "Which popover this is. The two menus draw `PopoverActionMenu` / `PopoverQuickFilter` inside; the card draws `PopoverContent`. The controlled open state of the popover Callback when the open state changes The modality of the popover. When set to true, interaction with outside elements will be disabled"
     },
     {
       "name": "Popover",
@@ -7977,12 +9198,22 @@
       "propDocs": ""
     },
     {
+      "name": "PopoverActionMenu",
+      "kind": "component",
+      "file": "src/components/Popover/Popover.tsx",
+      "area": "Popover",
+      "summary": "The action menu's list (inside `<Popover variant=\"action-menu\">`).",
+      "doc": "The action menu's list (inside `<Popover variant=\"action-menu\">`). The page gives the actions; the order and the dividers are the component's: each group in the order given with a divider between groups, then - when there is one - the one red action, last, under its own divider. A group that comes out empty is dropped with its divider.",
+      "props": ["groups", "danger", "align"],
+      "propDocs": "The actions, in groups: a divider between each group and the next. One group = no dividers. An empty group is dropped. The one red (destructive) action. There is room for one only; it is always drawn last, under a divider. "
+    },
+    {
       "name": "PopoverAnchor",
       "kind": "component",
       "file": "src/components/Popover/Popover.tsx",
       "area": "Popover",
-      "summary": "An optional element to anchor the popover to.",
-      "doc": "An optional element to anchor the popover to.",
+      "summary": "An optional element to anchor the card to (the card variant only).",
+      "doc": "An optional element to anchor the card to (the card variant only).",
       "props": [],
       "propDocs": ""
     },
@@ -7991,8 +9222,8 @@
       "kind": "component",
       "file": "src/components/Popover/Popover.tsx",
       "area": "Popover",
-      "summary": "An optional close button for the popover.",
-      "doc": "An optional close button for the popover.",
+      "summary": "An optional close button for the card.",
+      "doc": "An optional close button for the card.",
       "props": [],
       "propDocs": ""
     },
@@ -8001,8 +9232,8 @@
       "kind": "component",
       "file": "src/components/Popover/Popover.tsx",
       "area": "Popover",
-      "summary": "The floating panel: the overlay surface, 4 under its trigger, 16 of padding, 288 wide unless told otherwise.",
-      "doc": "The floating panel: the overlay surface, 4 under its trigger, 16 of padding, 288 wide unless told otherwise.",
+      "summary": "The empty card: the overlay surface, 4 under its trigger, 16 of padding, 288 wide unless told otherwise.",
+      "doc": "The empty card: the overlay surface, 4 under its trigger, 16 of padding, 288 wide unless told otherwise.",
       "props": ["align", "sideOffset"],
       "propDocs": "The preferred alignment against the trigger The distance in pixels from the trigger"
     },
@@ -8025,6 +9256,66 @@
       "doc": "PopoverOld root component - controls the open state. ```tsx <PopoverOld> <PopoverOldTrigger>Click me</PopoverOldTrigger> <PopoverOldContent>PopoverOld content</PopoverOldContent> </PopoverOld> ```",
       "props": ["open", "onOpenChange", "modal"],
       "propDocs": "The controlled open state of the popover Callback when the open state changes The modality of the popover. When set to true, interaction with outside elements will be disabled"
+    },
+    {
+      "name": "PopoverOld2",
+      "kind": "component",
+      "file": "src/components/PopoverOld2/PopoverOld2.tsx",
+      "area": "PopoverOld2",
+      "summary": "",
+      "doc": "",
+      "props": ["open", "onOpenChange", "modal"],
+      "propDocs": "The controlled open state of the popover Callback when the open state changes The modality of the popover. When set to true, interaction with outside elements will be disabled"
+    },
+    {
+      "name": "PopoverOld2Anchor",
+      "kind": "component",
+      "file": "src/components/PopoverOld2/PopoverOld2.tsx",
+      "area": "PopoverOld2",
+      "summary": "An optional element to anchor the popover to.",
+      "doc": "An optional element to anchor the popover to.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PopoverOld2Close",
+      "kind": "component",
+      "file": "src/components/PopoverOld2/PopoverOld2.tsx",
+      "area": "PopoverOld2",
+      "summary": "An optional close button for the popover.",
+      "doc": "An optional close button for the popover.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PopoverOld2Content",
+      "kind": "component",
+      "file": "src/components/PopoverOld2/PopoverOld2.tsx",
+      "area": "PopoverOld2",
+      "summary": "The floating panel: the overlay surface, 4 under its trigger, 16 of padding, 288 wide unless told otherwise.",
+      "doc": "The floating panel: the overlay surface, 4 under its trigger, 16 of padding, 288 wide unless told otherwise.",
+      "props": ["align", "sideOffset"],
+      "propDocs": "The preferred alignment against the trigger The distance in pixels from the trigger"
+    },
+    {
+      "name": "popoverOld2Surface",
+      "kind": "utility",
+      "file": "src/components/PopoverOld2/PopoverOld2.tsx",
+      "area": "PopoverOld2",
+      "summary": "The overlay surface as one class list: ground, ink, hairline edge, radius, the elevated shadow.",
+      "doc": "The overlay surface as one class list: ground, ink, hairline edge, radius, the elevated shadow.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PopoverOld2Trigger",
+      "kind": "component",
+      "file": "src/components/PopoverOld2/PopoverOld2.tsx",
+      "area": "PopoverOld2",
+      "summary": "The button that toggles the popover.",
+      "doc": "The button that toggles the popover.",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "PopoverOldAnchor",
@@ -8067,6 +9358,24 @@
       "propDocs": ""
     },
     {
+      "name": "PopoverQuickFilter",
+      "kind": "component",
+      "file": "src/components/Popover/Popover.tsx",
+      "area": "Popover",
+      "summary": "The quick filter's list (inside `<Popover variant=\"quick-filter\">`), as the table toolbar draws it: the heading that names what it filters, an optional search (focused on open), then a checkbox row per value - several at once, and a tick does not close it.",
+      "doc": "The quick filter's list (inside `<Popover variant=\"quick-filter\">`), as the table toolbar draws it: the heading that names what it filters, an optional search (focused on open), then a checkbox row per value - several at once, and a tick does not close it. As wide as its longest value, up to 380; past that a value ends in an ellipsis and carries its full text as a title. A list with a search starts at 240 so the box has room; one without keeps 192.",
+      "props": [
+        "heading",
+        "options",
+        "value",
+        "onValueChange",
+        "searchable",
+        "searchLabel",
+        "align"
+      ],
+      "propDocs": "The heading that names what it filters (\"Filter by status\"). Left out, the list has none. The values ticked. A search box over the values, focused on open. @default false The search box's name for a screen reader. @default \"Search <heading>\" "
+    },
+    {
       "name": "popoverSurface",
       "kind": "utility",
       "file": "src/components/Popover/Popover.tsx",
@@ -8081,8 +9390,8 @@
       "kind": "component",
       "file": "src/components/Popover/Popover.tsx",
       "area": "Popover",
-      "summary": "The button that toggles the popover.",
-      "doc": "The button that toggles the popover.",
+      "summary": "The button that toggles the popover - the menu's trigger in the two menu variants.",
+      "doc": "The button that toggles the popover - the menu's trigger in the two menu variants.",
       "props": [],
       "propDocs": ""
     },
@@ -8137,6 +9446,16 @@
       "propDocs": ""
     },
     {
+      "name": "ProblemCard",
+      "kind": "story",
+      "file": "src/components/Card/Card.stories.tsx",
+      "area": "Card",
+      "summary": "Story: New Components/Card / ProblemCard",
+      "doc": "New Components/Card ProblemCard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "ProductGrid",
       "kind": "story",
       "file": "src/components/Grid/Grid.stories.tsx",
@@ -8169,10 +9488,10 @@
     {
       "name": "ProfileExample",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / ProfileExample",
-      "doc": "New Components/Popover ProfileExample",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / ProfileExample",
+      "doc": "Deprecated 2/Popover Old ProfileExample",
       "props": [],
       "propDocs": ""
     },
@@ -8227,12 +9546,32 @@
       "propDocs": ""
     },
     {
+      "name": "QuickFilter",
+      "kind": "story",
+      "file": "src/components/Popover/Popover.stories.tsx",
+      "area": "Popover",
+      "summary": "Story: New Components/Popover / QuickFilter",
+      "doc": "New Components/Popover QuickFilter",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "QuickFiltersDisabledUnderAnAdvancedFilter",
       "kind": "story",
       "file": "src/components/Table/DataTable.stories.tsx",
       "area": "Table",
       "summary": "Story: New Components/Table / QuickFiltersDisabledUnderAnAdvancedFilter",
       "doc": "New Components/Table QuickFiltersDisabledUnderAnAdvancedFilter",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "QuickFilterSearchable",
+      "kind": "story",
+      "file": "src/components/Popover/Popover.stories.tsx",
+      "area": "Popover",
+      "summary": "Story: New Components/Popover / QuickFilterSearchable",
+      "doc": "New Components/Popover QuickFilterSearchable",
       "props": [],
       "propDocs": ""
     },
@@ -8255,6 +9594,16 @@
       "doc": "RadioGroupItem component for individual radio button items. ```tsx // Default radio <RadioGroupItem value=\"option1\" id=\"r1\" /> // Card variant <RadioGroupItem value=\"option1\" id=\"r1\" variant=\"card\"> <div className=\"flex items-center justify-between\"> <div> <div className=\"font-medium\">Option 1</div> <div className=\"text-sm text-muted-foreground\">Description</div> </div> </div> </RadioGroupItem> // One segment of a segmented group <RadioGroupItem value=\"low\">Low</RadioGroupItem> ```",
       "props": ["children", "size"],
       "propDocs": "What the item holds: the label of a segment, or the content of a card. Overrides the group's size for this segment alone."
+    },
+    {
+      "name": "RadioPick",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / RadioPick",
+      "doc": "New Components/RowList RadioPick",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "RadioWithFollowUp",
@@ -8293,6 +9642,36 @@
       "area": "Textarea Old",
       "summary": "Story: Deprecated 2/Textarea Old / ReadOnly",
       "doc": "Deprecated 2/Textarea Old ReadOnly",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "recordFigures",
+      "kind": "utility",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The record's four figures.",
+      "doc": "The record's four figures. Figure 2 carries a problem and is a door to the Item 1 page.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "RecordIdentity",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The identity row: mark, name, a pill for state, the meta line; the one action; ⋯ for the rest.",
+      "doc": "The identity row: mark, name, a pill for state, the meta line; the one action; ⋯ for the rest.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "recordNotices",
+      "kind": "utility",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "The record's standing facts: one line each, worst first, a quiet action where there is one.",
+      "doc": "The record's standing facts: one line each, worst first, a quiet action where there is one.",
       "props": [],
       "propDocs": ""
     },
@@ -8405,6 +9784,16 @@
       "doc": "New Components/Form RequiredField",
       "props": [],
       "propDocs": ""
+    },
+    {
+      "name": "RequiredMark",
+      "kind": "component",
+      "file": "src/components/RequiredMark/RequiredMark.tsx",
+      "area": "RequiredMark",
+      "summary": "RequiredMark - the red asterisk after the label of a field that must be filled in, with the word \"required\" for a screen reader.",
+      "doc": "RequiredMark - the red asterisk after the label of a field that must be filled in, with the word \"required\" for a screen reader. Input, Textarea, Select, Combobox and FormLabel draw it themselves when given `required`. Put it after the text of a label you draw yourself. ```tsx <FormLabel htmlFor=\"name\" required>Name</FormLabel> <span className=\"my-label\">Organization name<RequiredMark /></span> ```",
+      "props": ["announce", "className"],
+      "propDocs": "Says \"required\" to a screen reader, after the label's own words. The star itself is for the eye only. Turn it off where the field already tells a screen reader it is required - a native `required` or `aria-required` on the control - so the word is not heard twice."
     },
     {
       "name": "RequiredThatDepends",
@@ -8527,6 +9916,16 @@
       "propDocs": ""
     },
     {
+      "name": "Review",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerFooter.stories.tsx",
+      "area": "Footer",
+      "summary": "Story: New Components/Side Drawer/Footer / Review",
+      "doc": "New Components/Side Drawer/Footer Review",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "RichContent",
       "kind": "story",
       "file": "src/components/TooltipOld/TooltipOld.stories.tsx",
@@ -8557,12 +9956,61 @@
       "propDocs": ""
     },
     {
+      "name": "Row",
+      "kind": "component",
+      "file": "src/components/RowList/RowList.tsx",
+      "area": "RowList",
+      "summary": "Row - one record in a RowList: something before the text, the text, and controls at the right end.",
+      "doc": "Row - one record in a RowList: something before the text, the text, and controls at the right end. With `onClick` it is a real button, so the keyboard reaches it and it tints under the pointer; without, it is a plain block. ```tsx <Row leading={<Avatar initials=\"Sahil Thadani\" size=\"sm\" />} actions={menu}> <RowTitle primary=\"Sahil Thadani\" secondary=\"Platform Ops\" /> </Row> ```",
+      "props": [
+        "onClick",
+        "disabled",
+        "selected",
+        "state",
+        "leading",
+        "children",
+        "actions",
+        "title"
+      ],
+      "propDocs": "Makes the row a real `<button>` - keyboard, focus ring and the hover tint come with it. Without it the row is a plain block and does not change under the pointer. Not pressable: the row drops its `onClick`, stays a plain block and shows at 55%. The picked row: the pale blue-10 fill. `dimmed` or `disabled`. When given it is what the row shows, whatever `disabled` says. Before the text: an avatar, a tile, a glyph. The text - usually a `RowTitle`. After the text, at the right end: a ⋯ menu, a chevron, a badge. A press or a key in here never reaches the row, so a menu in a pressable row opens the menu and not the row. The whole row's tooltip."
+    },
+    {
       "name": "RowActions",
       "kind": "story",
       "file": "src/components/TableOld/TableCellRecipes.stories.tsx",
       "area": "Table Old Cell Recipes",
       "summary": "Story: Deprecated/Table Old Cell Recipes / RowActions",
       "doc": "Deprecated/Table Old Cell Recipes RowActions",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "RowList",
+      "kind": "component",
+      "file": "src/components/RowList/RowList.tsx",
+      "area": "RowList",
+      "summary": "RowList - the frame a list of rows sits in: one edge, one separator between rows, one hover, the table's three row heights.",
+      "doc": "RowList - the frame a list of rows sits in: one edge, one separator between rows, one hover, the table's three row heights. Rows inside it are `Row`, `SelectableRow` (a pick list with a tick box or radio) or `LogRow`. ```tsx <RowList density=\"two-line\"> <Row onClick={open} actions={<Icon name=\"chevron-right\" size={16} />}> <RowTitle primary=\"Inventory\" secondary=\"Last run 2m ago\" /> </Row> </RowList> ```",
+      "props": ["density", "bordered", "children"],
+      "propDocs": " The 1px neutral-20 edge with the 8 corners around the whole list. Off, the rows keep their separators and lose only the frame - for a list that sits inside a card that already has one."
+    },
+    {
+      "name": "RowPage",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/pages.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Rows",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "A section of rows.",
+      "doc": "A section of rows.",
       "props": [],
       "propDocs": ""
     },
@@ -8577,6 +10025,16 @@
       "propDocs": ""
     },
     {
+      "name": "RowsOpenFromASidePanel",
+      "kind": "story",
+      "file": "src/components/Table/DataTable.stories.tsx",
+      "area": "Table",
+      "summary": "Story: New Components/Table / RowsOpenFromASidePanel",
+      "doc": "New Components/Table RowsOpenFromASidePanel",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "RowStates",
       "kind": "story",
       "file": "src/components/LeftNav/LeftNav.stories.tsx",
@@ -8587,12 +10045,52 @@
       "propDocs": ""
     },
     {
+      "name": "RowsWithAndWithoutActions",
+      "kind": "story",
+      "file": "src/components/Table/DataTable.stories.tsx",
+      "area": "Table",
+      "summary": "Story: New Components/Table / RowsWithAndWithoutActions",
+      "doc": "New Components/Table RowsWithAndWithoutActions",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "RowText",
+      "kind": "component",
+      "file": "src/components/RowList/RowText.tsx",
+      "area": "RowList",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "RowTitle",
+      "kind": "component",
+      "file": "src/components/RowList/RowList.tsx",
+      "area": "RowList",
+      "summary": "RowTitle - a row's own two-line lockup: the name on the first line (badges beside it), one quiet line under it; on the table cell's type, so a list and a table read alike.",
+      "doc": "RowTitle - a row's own two-line lockup: the name on the first line (badges beside it), one quiet line under it; on the table cell's type, so a list and a table read alike. ```tsx <RowTitle primary=\"Helpdesk Access\" secondary=\"IT Support, Security Team\" badges={<Badge size=\"sm\">Custom</Badge>} /> ```",
+      "props": ["primary", "secondary", "mono", "badges"],
+      "propDocs": "The first line, 12/500 in the reading ink. One line, \"…\" when it does not fit, the whole of it on hover. The line under it, 11 in the secondary ink. Left out (or empty), the row is one line. The first line in the monospace face - ids, hosts, keys. Beside the first line: a badge or two."
+    },
+    {
       "name": "sampleUsers",
       "kind": "utility",
       "file": "src/components/Table/sampleUsers.ts",
       "area": "Table",
       "summary": "",
       "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Saved",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / Saved",
+      "doc": "New Components/Slider Saved",
       "props": [],
       "propDocs": ""
     },
@@ -8673,6 +10171,16 @@
       "area": "Page structure",
       "summary": "Story: Foundation/Page structure / ScrollBehaviour",
       "doc": "Foundation/Page structure ScrollBehaviour",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ScrollBehaviour",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / ScrollBehaviour",
+      "doc": "Record details ScrollBehaviour",
       "props": [],
       "propDocs": ""
     },
@@ -8828,6 +10336,26 @@
       "propDocs": " The chosen card's `value` in a radio set. Called with the picked card's `value` in a radio set.  A grid of 2 to 5 columns. Unset, the grid fits as many 220px columns as it can, and tiles sit five to a row. Holds every card in the set."
     },
     {
+      "name": "SelectableRow",
+      "kind": "component",
+      "file": "src/components/RowList/SelectableRow.tsx",
+      "area": "RowList",
+      "summary": "SelectableRow - one pick in a short list inside a RowList: a tick box or a radio, before the text or at the row's right end, with a label and a hint line (or your own row text) and something at the right.",
+      "doc": "SelectableRow - one pick in a short list inside a RowList: a tick box or a radio, before the text or at the row's right end, with a label and a hint line (or your own row text) and something at the right. The whole row is the control's label, so a press anywhere on it picks. ```tsx <RowList> <SelectableRow checked={on} onChange={setOn} label=\"Sahil Thadani\" hint=\"sahil@acmehealth.org\" /> <SelectableRow type=\"radio\" checked={pick === 'a'} onChange={() => setPick('a')} label=\"col-ams-01\" hint=\"Amsterdam\" /> </RowList> ```",
+      "props": [
+        "type",
+        "checked",
+        "onChange",
+        "disabled",
+        "label",
+        "hint",
+        "right",
+        "control",
+        "children"
+      ],
+      "propDocs": "A tick box (several at once) or a radio (one of the list). @default 'checkbox' A tick box hands back its new state; a radio always hands back `true`, as a native radio does - picking it again changes nothing. Not pickable and at 55%. The row's first line, when no `children` are given. The line under the label, when no `children` are given. At the right end of the row: a badge, a status, a note. `start` (the default) puts the box before the text; `end` puts it at the right end of the row, after `right` (the Add access list, Pranjal 2026-09-22: \"checkbox should be on the right\"). Your own row text, in place of `label` and `hint`."
+    },
+    {
       "name": "SelectableRows",
       "kind": "story",
       "file": "src/components/TableOld/TableOld.stories.tsx",
@@ -8980,10 +10508,10 @@
     {
       "name": "SettingsExample",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / SettingsExample",
-      "doc": "New Components/Popover SettingsExample",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / SettingsExample",
+      "doc": "Deprecated 2/Popover Old SettingsExample",
       "props": [],
       "propDocs": ""
     },
@@ -9058,6 +10586,16 @@
       "propDocs": ""
     },
     {
+      "name": "shareOf",
+      "kind": "utility",
+      "file": "src/components/Chart/chartFormat.ts",
+      "area": "Chart",
+      "summary": "A share in percent to one decimal: 40 of 2,114 is 1.9.",
+      "doc": "A share in percent to one decimal: 40 of 2,114 is 1.9. Zero when there is nothing to share.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Sheet",
       "kind": "component",
       "file": "src/components/Sheet/Sheet.tsx",
@@ -9083,9 +10621,9 @@
       "file": "src/components/Sheet/Sheet.tsx",
       "area": "Sheet",
       "summary": "SheetBody - the drawer frame's content: everything between the header (and band) and the footer, and the only part that scrolls.",
-      "doc": "SheetBody - the drawer frame's content: everything between the header (and band) and the footer, and the only part that scrolls. 20 above and below, the frame's inset at the sides.",
-      "props": ["children"],
-      "propDocs": ""
+      "doc": "SheetBody - the drawer frame's content: everything between the header (and band) and the footer, and the only part that scrolls. 20 above and below, the frame's inset at the sides. THE HEADER SECTION THAT SCROLLS AWAY (the fleet drawers, Nikhil's side drawer spec of 2026-11-03): give it a `lead` - the banners and the identity band - and `tabs`, and the body becomes the one scroller the console's record drawers have: the lead scrolls off, the tab strip sticks to the top on the page's paper, the content is always tall enough for the strip to pin, and a tab switch brings a body scrolled past the strip back to it (`tab`). Inside a SheetNavigation the body also remembers where each page was scrolled to, so back returns there. Without `lead` or `tabs` it is the body as it always was. <SheetBody lead={ <> <BannerStack rotate={10000} items={notices} /> <SheetBand hairline={false}><SheetIdentity … /></SheetBand> </> } tabs={<Tabs value={tab} onValueChange={setTab}>…</Tabs>} tab={tab} > {content} </SheetBody>",
+      "props": ["children", "lead", "tabs", "tab"],
+      "propDocs": "What leads the body and scrolls away with it, edge to edge: the drawer's banners (a `BannerStack`) and its header section (a `SheetBand` holding the `SheetIdentity` and its `SheetFigures`). Nothing here is padded - the band brings the inset, the stack bleeds. A `BannerStack` placed here takes the frame's inset as its gutter. The tab strip. It sticks to the top of the scroller once the lead has scrolled past it, on the page's paper with the frame's inset; a strip that carries its own hairline draws the only line. The content under it is always tall enough for the strip to pin, so the scroll position means the same on every tab, and the scrollbar is hidden. The value of the tab showing. When it changes, a body scrolled past the strip comes back to it, so the new tab starts right under the pinned strip (the fleet rule); a body above the strip stays where it is. Nothing else moves."
     },
     {
       "name": "SheetClose",
@@ -9113,9 +10651,10 @@
         "inset",
         "closeOnOutsideClick",
         "closeOnEscape",
-        "overlay"
+        "overlay",
+        "container"
       ],
-      "propDocs": "The side of the screen the sheet slides in from Whether to show the close button pinned to the corner The width from the drawer scale (left and right sheets only): sm 480 · md 560 · lg 720 · xl 780. Unset keeps the original width (75% on mobile, capped at 24rem). A width class in `className` still wins. A free width for a left or right sheet, instead of the `size` scale: a number is pixels (`600`), a string is any CSS length (`'40%'`, `'600px'`, `'50vw'`). Wins over `size`, and never grows past the screen. `drawer` turns the content into the console's drawer frame - compose it from `SheetHeader`, `SheetBand`, `SheetBody` and `SheetFooter`. The side inset of the drawer frame's header, band, body and footer, in px. Whether a press outside the panel - on the scrim, or on the page when there is no scrim - closes it. Turn it off for a form whose draft a stray click would lose. Whether Escape closes it. A control marked `data-escape-stays` keeps the key either way. Whether the scrim dims the page behind. Without it the page still cannot be used while the panel is open; pass `modal={false}` on `Sheet` as well to keep the page live beside it."
+      "propDocs": "The side of the screen the sheet slides in from Whether to show the close button pinned to the corner The width from the drawer scale (left and right sheets only): sm 480 · md 560 · lg 720 · xl 780. Unset keeps the original width (75% on mobile, capped at 24rem). A width class in `className` still wins. A free width for a left or right sheet, instead of the `size` scale: a number is pixels (`600`), a string is any CSS length (`'40%'`, `'600px'`, `'50vw'`). Wins over `size`, and never grows past the screen. `drawer` turns the content into the console's drawer frame - compose it from `SheetHeader`, `SheetBand`, `SheetBody` and `SheetFooter`. The side inset of the drawer frame's header, band, body and footer, in px. Whether a press outside the panel - on the scrim, or on the page when there is no scrim - closes it. Turn it off for a form whose draft a stray click would lose. Whether Escape closes it. A control marked `data-escape-stays` keeps the key either way. Whether the scrim dims the page behind. Without it the page still cannot be used while the panel is open; pass `modal={false}` on `Sheet` as well to keep the page live beside it. Where the panel is portalled. Left out, the doc"
     },
     {
       "name": "SheetDescription",
@@ -9132,10 +10671,30 @@
       "kind": "component",
       "file": "src/components/Sheet/SheetParts.tsx",
       "area": "Sheet",
-      "summary": "SheetField - one label · value row of a drawer, half and half: the label in the slate ink on the left, the value (13/500) or its control on the right.",
-      "doc": "SheetField - one label · value row of a drawer, half and half: the label in the slate ink on the left, the value (13/500) or its control on the right. The same row reads a record and edits it. <SheetField label=\"Email\">sarah.johnson@company.com</SheetField> <SheetField label=\"Job title\" htmlFor=\"job\"><Input id=\"job\" defaultValue=\"HR Coordinator\" /></SheetField>",
-      "props": ["label", "htmlFor", "children"],
-      "propDocs": "The label on the left, in the slate ink. Ties the label to a control on the right, so a press on the label focuses it. The value or the control on the right."
+      "summary": "SheetField - one label · value row of a drawer (the fact row of every About tab and profile): the label in the secondary ink with an optional ⓘ, the value (13/500) or its control beside it, in halves or 3 : 7.",
+      "doc": "SheetField - one label · value row of a drawer (the fact row of every About tab and profile): the label in the secondary ink with an optional ⓘ, the value (13/500) or its control beside it, in halves or 3 : 7. The same row reads a record and edits it. <SheetField label=\"Email\">sarah.johnson@company.com</SheetField> <SheetField label=\"Network zone\" info=\"Taken from the agent's address.\" ratio=\"3:7\">Retail core</SheetField> <SheetField label=\"Job title\" htmlFor=\"job\"><Input id=\"job\" defaultValue=\"HR Coordinator\" /></SheetField>",
+      "props": ["label", "htmlFor", "info", "infoLabel", "ratio", "align", "children"],
+      "propDocs": "The label on the left, in the secondary ink. Ties the label to a control on the right, so a press on the label focuses it. An explanation behind an ⓘ beside the label (the library InfoTip), for a value that needs one: \"Taken from the agent's address.\" The ⓘ's name for a screen reader. @default `About <label>` when the label is a string `1:1` - two halves, every profile's rows (rulebook S-98). `3:7` - a narrow label beside a wide value, for rows whose value is a list of chips with a control at its end (the agent's About). `center` lines the label up with the middle of the value; `top` with its first line, for a value that runs to several lines. The value or the control on the right. Text, badges and controls sit on one line 6 apart and wrap when they must. Left out, the row reads \"-\"."
+    },
+    {
+      "name": "SheetFields",
+      "kind": "component",
+      "file": "src/components/Sheet/SheetParts.tsx",
+      "area": "Sheet",
+      "summary": "SheetFields - the stack a drawer's fact rows sit in: SheetField rows 18 apart, the console's About-tab pitch (rulebook S-98).",
+      "doc": "SheetFields - the stack a drawer's fact rows sit in: SheetField rows 18 apart, the console's About-tab pitch (rulebook S-98). <SheetSection title=\"Overview\"> <SheetFields> <SheetField label=\"Agent version\">7.4.0</SheetField> <SheetField label=\"Address\">10.32.0.14</SheetField> </SheetFields> </SheetSection>",
+      "props": ["children"],
+      "propDocs": "SheetField rows."
+    },
+    {
+      "name": "SheetFigures",
+      "kind": "component",
+      "file": "src/components/Sheet/SheetFigures.tsx",
+      "area": "Sheet",
+      "summary": "SheetFigures - a record's standing numbers on the identity's own ground: the Users contact card, the discovery run's counts, the zone's two numbers, the agent's four.",
+      "doc": "SheetFigures - a record's standing numbers on the identity's own ground: the Users contact card, the discovery run's counts, the zone's two numbers, the agent's four. The library `KpiCard` on its quiet fill (`variant=\"filled\"`), the figures as its segments: the label 12/500 in the secondary ink over the value 13/500 in the reading ink. A figure that needs looking at keeps its tone on the number (the fleet drawers' card). A figure given `onOpen` is the card's clickable segment - the inset fill and the dotted label under the pointer, the link glyph beside the label - to where the number comes from. Four figures go two by two in the 480 drawer. Put it in a `SheetIdentity`'s children. KPI cards with a 24 number are something else: they belong to a tab's content, not under the header. <SheetIdentity name=\"mssql-24-0001\" …> <SheetFigures figures={[ { label: 'Modules', value: 4 }, { label: 'Degraded', value: 1, tone: 'warning', onOpen: openMetrics }, { label: 'Points a minute', value: 86 }, { label: 'Buffered', value: 0 }, ]} /> </SheetIdentity>",
+      "props": ["figures", "label"],
+      "propDocs": "Two to four figures. Four go two by two in the 480 drawer. The group's accessible name. @default 'Key figures'"
     },
     {
       "name": "SheetFooter",
@@ -9146,6 +10705,16 @@
       "doc": "SheetFooter - container for action buttons. Three parts (the console's O9 footer): `start` pinned left - the escape, or a destructive action - a spacer the footer owns, then the children as the end group - the supporting action and the primary verb. Without `start` the children sit right-aligned as before. In the drawer frame it is pinned under the body with a hairline over it.",
       "props": ["children", "start"],
       "propDocs": "The end group (right): the supporting action, then the primary verb. The start group (left): the escape (Cancel / Close) or a destructive action. When set, the footer is one row - start, a spacer, then the children - in any layout."
+    },
+    {
+      "name": "SheetFrameContext",
+      "kind": "component",
+      "file": "src/components/Sheet/Sheet.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "SheetHeader",
@@ -9163,7 +10732,7 @@
       "file": "src/components/Sheet/SheetParts.tsx",
       "area": "Sheet",
       "summary": "SheetIdentity - the identity block an object drawer opens with: the mark, the name and its status, the quiet lines under them, and Edit / ⋯ at the top right (the console's IdentityBand, Users and Access profiles).",
-      "doc": "SheetIdentity - the identity block an object drawer opens with: the mark, the name and its status, the quiet lines under them, and Edit / ⋯ at the top right (the console's IdentityBand, Users and Access profiles). <SheetIdentity mark={<IconTile icon={<Icon name=\"key-round\" />} tone=\"blue\" size=\"xl\" />} name=\"Helpdesk Access\" status={<Badge tone=\"success\" dot>Active</Badge>} lines={[['IT Support, Security Team', 'Teams'], ['Created by Natasha Manglore', '12 Aug 2026']]} actions={<Button variant=\"outline\" size=\"sm\">Edit</Button>} />",
+      "doc": "SheetIdentity - the identity block an object drawer opens with: the mark, the name and its status, the quiet lines under them, and Edit / ⋯ at the top right (the console's IdentityBand, Users and Access profiles). THE ONE ACTION (Nikhil's side drawer spec, 2026-11-03): `actions` holds the record's one action as an outline button and a ⋯ menu for every other verb - never a row of buttons. In the 480 drawer (`size=\"sm\"`) the actions drop under the name, so the name keeps its room. The record's figures (`SheetFigures`) go in `children`, on the identity's own ground. <SheetIdentity mark={<IconTile icon={<Icon name=\"key-round\" />} tone=\"blue\" size=\"2xl\" />} name=\"Helpdesk Access\" status={<Badge tone=\"success\" dot>Active</Badge>} lines={[['IT Support, Security Team', 'Teams'], ['Created by Natasha Manglore', '12 Aug 2026']]} actions={<Button variant=\"outline\" size=\"sm\">Edit</Button>} />",
       "props": ["mark", "name", "status", "lines", "actions", "children"],
       "propDocs": "The mark on the left: an IconTile, an Avatar, a logo. The object's name, 16/600, truncated on one line. A Badge beside the name: Active, Tenant owner. The lines under the name, in the quiet ink. A line given as an array is split by short hairlines: `['IT Support, Security Team', 'Teams']`. Controls at the top right: Edit, the ⋯ menu. What sits under the identity row: a strip of key facts, say."
     },
@@ -9172,8 +10741,8 @@
       "kind": "component",
       "file": "src/components/Sheet/SheetNavigation.tsx",
       "area": "Sheet",
-      "summary": "SheetNavigation - pages inside one drawer: press Edit and the drawer's content becomes the edit page, its header shows the path (\"User management › Edit details\"), and back brings the previous page back.",
-      "doc": "SheetNavigation - pages inside one drawer: press Edit and the drawer's content becomes the edit page, its header shows the path (\"User management › Edit details\"), and back brings the previous page back. Generic: any page can push any other, as deep as it needs. Put it inside `SheetContent`; it starts over at `root` every time the drawer opens, because the content unmounts when it closes. <SheetContent layout=\"drawer\"> <SheetNavigation root={{ id: 'view', title: 'User management' }}> <SheetHeader><SheetTitle><SheetNavigationTitle /></SheetTitle></SheetHeader> <SheetPage id=\"view\"><ProfileView /></SheetPage> <SheetPage id=\"edit\"><EditForm /></SheetPage> </SheetNavigation> </SheetContent> // anywhere inside: const { push, back } = useSheetNavigation(); // push({ id: 'edit', title: 'Edit details' })",
+      "summary": "SheetNavigation - pages inside one drawer: a side panel turns into its next page in place, at the same width, under a breadcrumb of the way it came.",
+      "doc": "SheetNavigation - pages inside one drawer: a side panel turns into its next page in place, at the same width, under a breadcrumb of the way it came. Press Edit (or a row of a list) and the drawer's content becomes that page, its header shows the path (\"‹ | Needs attention › Crashing modules\"): the back button ‹ goes one page up and any earlier step of that path goes back to it (Nikhil, 2026-12-09: \"keep the ‹ back arrow\", over Pranjal's 2026-10-26 trail with no back button). Generic: any page can push any other, as deep as it needs. Put it inside `SheetContent`; it starts over at `root` every time the drawer opens, because the content unmounts when it closes. A page brings its own band, body and footer; a footer every page shares (Close) can sit after the pages instead. A panel written as its own drawer becomes a page of another by moving its band, body and footer into a `SheetPage` - its title becomes the last step of the trail. <SheetContent layout=\"drawer\" size=\"lg\"> <SheetNavigation root={{ id: 'list', title: 'Needs attention' }}> <SheetHeader><SheetTitle><SheetNavigationTitle /></SheetTitle></SheetHeader> <SheetPage id=\"list\"><ProblemList /></SheetPage> <SheetPage id=\"problem\"",
       "props": ["root", "onPageChange", "children"],
       "propDocs": "The page the drawer opens on. Called with the new current page and the whole stack after every push, back and reset."
     },
@@ -9183,7 +10752,7 @@
       "file": "src/components/Sheet/SheetNavigation.tsx",
       "area": "Sheet",
       "summary": "SheetNavigationTitle - the header's words: the first page's title on its own, and on any page after it the trail with a back button (the Breadcrumb's drawer form).",
-      "doc": "SheetNavigationTitle - the header's words: the first page's title on its own, and on any page after it the trail with a back button (the Breadcrumb's drawer form). Put it inside SheetTitle, so the drawer is named by its place. Focus follows the page: after a push it lands on back, after the last back on the title - the button that was pressed has gone with its page.",
+      "doc": "SheetNavigationTitle - the header's words: the first page's title on its own, and on any page after it the trail with a back button (the Breadcrumb's drawer form). The back button goes one page up; every earlier step of the trail goes straight to its page. Put it inside SheetTitle, so the drawer is named by its place (\"‹ | Needs attention › Crashing modules\"). Focus follows the page: after a push it lands on the back button - the way back one page - and on the first page again, on the title; the button that was pressed has gone with its page.",
       "props": [],
       "propDocs": ""
     },
@@ -9223,9 +10792,19 @@
       "file": "src/components/Sheet/SheetParts.tsx",
       "area": "Sheet",
       "summary": "SheetSection - a titled section of a drawer's body: a 14/600 heading with an action at its right end, an optional hint, then the content.",
-      "doc": "SheetSection - a titled section of a drawer's body: a 14/600 heading with an action at its right end, an optional hint, then the content. Sections that follow one another are split by a hairline, never by a card inside a drawer. <SheetSection title=\"Access details\" hint=\"Set how long guest users can access your organization\"> <SheetField label=\"Access started\">Apr 1, 2026</SheetField> </SheetSection>",
+      "doc": "SheetSection - a titled section of a drawer's body: a 14/600 heading with an action at its right end, an optional hint, then the content. Sections that follow one another are split by a hairline in neutral-20 with 22 above and below it - the Users drawer's divider - never by a card inside a drawer. The heading row 24 high at least, the heading 14/600 in the title ink on its 1.5 line, 12 to the action; the hint 12 on a 1.5 line in the quiet ink, 4 under the heading; the content 16 under them. The hairline is Nikhil's ruling of 2026-12-09 (\"keep my hairline\"), settling the open question between the fleets' 32 with no line (his step 309, 2026-10-13) and the Users drawer. <SheetSection title=\"Health\" hint=\"The last 24 hours.\"> <SheetField label=\"Uptime\">99.2%</SheetField> </SheetSection>",
       "props": ["title", "hint", "action", "children"],
       "propDocs": "The heading, 14/600. One quiet line under the heading. A control at the right end of the heading row: Add, Edit."
+    },
+    {
+      "name": "SheetSwitcher",
+      "kind": "component",
+      "file": "src/components/Sheet/SheetSwitcher.tsx",
+      "area": "Sheet",
+      "summary": "SheetSwitcher - the ⇅ title of a page with siblings: «Metrics 2/4 ⇅» at the end of the trail on a module page, where the next module is one key away.",
+      "doc": "SheetSwitcher - the ⇅ title of a page with siblings: «Metrics 2/4 ⇅» at the end of the trail on a module page, where the next module is one key away. The current name reads as the title with a small «2/4» after it (`count={false}` drops the number; the list's heading and the accessible name still say where); a click lists the siblings with a tick on the current one; ↑ and ↓ on the closed title step to the one before or after without opening the list, and focus stays on the title. Picking replaces the page's body in place - it is not a navigation, so ‹ still goes up. Put it as the last crumb's label (`Breadcrumb variant=\"drawer\"`), or alone inside `SheetTitle`. <Breadcrumb variant=\"drawer\" onBack={back} items={[ { id: 'modules', label: 'Modules' }, { id: 'module', label: <SheetSwitcher label=\"Module\" items={MODULES} value={mod} onValueChange={setMod} /> }, ]} />",
+      "props": ["items", "value", "onValueChange", "label", "count", "className"],
+      "propDocs": "The siblings, in order. The current one's value. Called with the sibling picked - from the list, or by ↑ ↓ on the closed title. What the siblings are: \"Module\", \"Host\". Names the control and heads the list. The small «2/4» after the name. Default true; `false` drops it - the list's heading and the accessible name still say where."
     },
     {
       "name": "SheetTitle",
@@ -9233,9 +10812,30 @@
       "file": "src/components/Sheet/Sheet.tsx",
       "area": "Sheet",
       "summary": "SheetTitle - the title of the sheet.",
-      "doc": "SheetTitle - the title of the sheet. In the drawer frame: 16/600 in the heading ink (18 was off the type scale - Pranjal 2026-08-24), taking the row's free width so the actions and the ✕ stay at the right end.",
+      "doc": "SheetTitle - the title of the sheet. In the drawer frame: 14/600 on a 20 line in the heading ink, taking the row's free width so the actions and the ✕ stay at the right end. Every drawer heading is 14 - its breadcrumb (the Breadcrumb's drawer form) and a heading that opens a menu too (Pranjal 2026-10-26: \"all sidebar header should have 13px heading size even the breadcrumb should be the same. Even for the dropdown version of heading\", then \"actually make the sidedrawer heading to be 14px\"; it was 16, and 18 before that).",
       "props": [],
       "propDocs": ""
+    },
+    {
+      "name": "SheetTitleMenu",
+      "kind": "component",
+      "file": "src/components/Sheet/SheetTitleMenu.tsx",
+      "area": "Sheet",
+      "summary": "SheetTitleMenu - a drawer title that is a choice: «Text ▾» on the attribute drawers, where the title is the field's type.",
+      "doc": "SheetTitleMenu - a drawer title that is a choice: «Text ▾» on the attribute drawers, where the title is the field's type. The words read as the title; a chevron after them says they open. The menu under it lists the options in their groups, split by hairlines, each with its glyph and a tick on the current one, with a search box when there are eight or more. ↑ and ↓ on the closed title step to the option before or after without opening it. `locked` renders the current option as plain text - an attribute's type once it exists. Put it inside `SheetTitle`, so the drawer is named by its choice. <SheetHeader> <SheetTitle> <SheetTitleMenu label=\"Field type\" value={type} onValueChange={setType} options={FIELD_TYPES} /> </SheetTitle> </SheetHeader>",
+      "props": [
+        "value",
+        "onValueChange",
+        "options",
+        "label",
+        "searchable",
+        "searchPlaceholder",
+        "emptyMessage",
+        "headings",
+        "locked",
+        "className"
+      ],
+      "propDocs": "The current option's value. Called with the option picked - from the menu, or by ↑ ↓ on the closed title. The choices, in order. What is being chosen: \"Field type\". Names the title for a screen reader and heads the menu. A search box at the top of the menu. @default true when there are more than seven options  What the menu says when the search matches nothing. @default 'Nothing matches' Draws each group's name over it. Left out, groups are split by hairlines only. @default false The choice can no longer change - an attribute's type once it is created. The title reads as plain text, as any other drawer title."
     },
     {
       "name": "SheetTrigger",
@@ -9688,6 +11288,67 @@
       "propDocs": ""
     },
     {
+      "name": "Slider",
+      "kind": "component",
+      "file": "src/components/Slider/Slider.tsx",
+      "area": "Slider",
+      "summary": "Slider - one number picked between two limits by dragging a handle along a track, with the value riding on the handle and a ruler of the limits under it.",
+      "doc": "Slider - one number picked between two limits by dragging a handle along a track, with the value riding on the handle and a ruler of the limits under it. It can show where the saved value sits and set it back, and its value tag can be typed into. ```tsx <Slider label=\"Session timeout\" unit=\"min\" min={15} max={240} value={v} onChange={setV} saved={60} hint=\"Signs a person out after this long without activity.\" /> <Slider label=\"Restart attempts\" unit=\"restarts\" min={1} max={10} value={n} onChange={setN} info=\"How many times an agent is restarted before it is held.\" hideEnds typeable /> ```",
+      "props": [
+        "label",
+        "value",
+        "min",
+        "max",
+        "onChange",
+        "unit",
+        "hint",
+        "info",
+        "mark",
+        "aside",
+        "folded",
+        "saved",
+        "typeable",
+        "startName",
+        "endName",
+        "endsOnRuler",
+        "hideEnds",
+        "disabled",
+        "divided",
+        "className"
+      ],
+      "propDocs": "The setting's name, at 14/500 above the track. It also names the track for a screen reader. The value. One outside `min`..`max` is shown at the nearer limit. The lower limit: the ruler's first number. The upper limit: the ruler's last number. Called with the new number (not the event) while dragging, on a typed value, and on a reset to the saved value. Written after every number: \"%\" sits on it (\"5%\"), anything else after a space (\"60 min\"); a counted unit reads singular at 1 (\"1 restart\"). One line under the name, in the muted ink, saying what the setting does. The explanation in an ⓘ beside the name (\"About session timeout\") instead of a written `hint` - for a page with too much text to write each one out. A node after the name and its ⓘ - an \"Edited\" badge, say. It does not change the name a screen reader hears. A node at the right end of the name row - the \"include it in this change\" switch, say. Keeps only the name row; the track waits hidden until the caller opens it (with the switch in `aside`, usually). The value as it is saved. When `value` moves off it the tag turns the solid ink, a yellow mark stays on the track where the saved value sits, and a chip above the track show"
+    },
+    {
+      "name": "SliderRuler",
+      "kind": "component",
+      "file": "src/components/Slider/SliderRuler.tsx",
+      "area": "Slider",
+      "summary": "The tick scale under a Slider's track, the two end names in its numbers' row.",
+      "doc": "The tick scale under a Slider's track, the two end names in its numbers' row.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "SliderTag",
+      "kind": "component",
+      "file": "src/components/Slider/SliderTag.tsx",
+      "area": "Slider",
+      "summary": "The value riding on a Slider's handle; with `typeable`, the field to type it into.",
+      "doc": "The value riding on a Slider's handle; with `typeable`, the field to type it into.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "sliderTicks",
+      "kind": "utility",
+      "file": "src/components/Slider/sliderTicks.ts",
+      "area": "Slider",
+      "summary": "The ticks under a slider from `min` to `max`, in order.",
+      "doc": "The ticks under a slider from `min` to `max`, in order. Purely visual.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Small",
       "kind": "story",
       "file": "src/components/KpiCard/KpiCard.stories.tsx",
@@ -9838,12 +11499,52 @@
       "propDocs": ""
     },
     {
+      "name": "StackedBars",
+      "kind": "component",
+      "file": "src/components/Chart/StackedBars.tsx",
+      "area": "Chart",
+      "summary": "StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
+      "doc": "StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBars title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} crashing`, alert: r.values.crashing > 0, rest: ' · 184 restarts' })} onPick={(row, key) => open(row, key)} /> ```",
+      "props": [
+        "title",
+        "series",
+        "rows",
+        "unit",
+        "side",
+        "sideLabel",
+        "onPick",
+        "children",
+        "className"
+      ],
+      "propDocs": "The card's heading, at the left of its title row (the legend sits at the right): \"Module health\" with its ⓘ. The colours, in the order each bar draws them and the legend lists them. The bars, in the caller's order. What the counts count: { one: 'agent', many: 'agents' }. The axis is named with `many`. The column beside the chart: each row's name again and this line. Left out, the chart takes the card's width. The spoken name of the column beside: \"Crashing and restarts per module\". A row (`'all'`) or one colour of its bar (that series' key) was clicked. Rendered inside the card after its body: the caller's drawer."
+    },
+    {
+      "name": "StandsAside",
+      "kind": "story",
+      "file": "src/components/OverflowTip/OverflowTip.stories.tsx",
+      "area": "OverflowTip",
+      "summary": "Story: New Components/OverflowTip / StandsAside",
+      "doc": "New Components/OverflowTip StandsAside",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "States",
       "kind": "story",
       "file": "src/components/DateInput/DateInput.stories.tsx",
       "area": "DateInput",
       "summary": "Story: New Components/DateInput / States",
       "doc": "New Components/DateInput States",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "States",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / States",
+      "doc": "New Components/RowList States",
       "props": [],
       "propDocs": ""
     },
@@ -9918,6 +11619,16 @@
       "propDocs": "Component status type Additional message to display in tooltip"
     },
     {
+      "name": "StatusBlocks",
+      "kind": "component",
+      "file": "src/components/Chart/StatusBlocks.tsx",
+      "area": "Chart",
+      "summary": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
+      "doc": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocks label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
+      "props": ["blocks", "axis", "label", "what", "good", "warn", "control", "className"],
+      "propDocs": "One block per period, oldest first. More than 60 and the gaps close to 2. The labels under the row, spread evenly: [\"24h ago\", \"12h ago\", \"Now\"]. The spoken name of the row: \"Agents sending data, the last 24 hours\". What the share counts, after the number in each hover: \"sending data\" reads \"Now · 98.2% sending data\". At or above this, a block is green. @default 98 At or above this (and under `good`), amber; under it, red. @default 96 A control on the legend's row, at its right (a range switch)."
+    },
+    {
       "name": "StatusRecipe",
       "kind": "story",
       "file": "src/components/TableOld/TableCellRecipes.stories.tsx",
@@ -9958,12 +11669,42 @@
       "propDocs": ""
     },
     {
+      "name": "Stepper",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerFooter.stories.tsx",
+      "area": "Footer",
+      "summary": "Story: New Components/Side Drawer/Footer / Stepper",
+      "doc": "New Components/Side Drawer/Footer Stepper",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StepperBody",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/bodies.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "StepperRail",
       "kind": "component",
       "file": "src/components/Stepper/StepperRail.tsx",
       "area": "Stepper",
       "summary": "The rail.",
       "doc": "The rail. A step is a button only when you can actually go there: `onStepSelect` is given, you have got that far, and it is not the one you are on. A locked step is plain text, marked disabled, and says what opens it.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "stepTo",
+      "kind": "utility",
+      "file": "src/components/Sheet/sheetTitleChoice.ts",
+      "area": "Sheet",
+      "summary": "Where ↑ or ↓ on a closed title choice goes: the option before or after the current one, wrapping at the ends; `null` for any other key.",
+      "doc": "Where ↑ or ↓ on a closed title choice goes: the option before or after the current one, wrapping at the ends; `null` for any other key.",
       "props": [],
       "propDocs": ""
     },
@@ -9998,12 +11739,52 @@
       "propDocs": ""
     },
     {
+      "name": "Strip",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/strip.tsx",
+      "area": "Sheet",
+      "summary": "The frame: a bare drawer (no page, no scrim) clipped to the one part it shows.",
+      "doc": "The frame: a bare drawer (no page, no scrim) clipped to the one part it shows.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Strip",
+      "kind": "story",
+      "file": "src/components/Banner/Banner.stories.tsx",
+      "area": "Banner",
+      "summary": "Story: New Components/Banner / Strip",
+      "doc": "New Components/Banner Strip",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StripDismissUntilNew",
+      "kind": "story",
+      "file": "src/components/Banner/Banner.stories.tsx",
+      "area": "Banner",
+      "summary": "Story: New Components/Banner / StripDismissUntilNew",
+      "doc": "New Components/Banner StripDismissUntilNew",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "StripedRows",
       "kind": "story",
       "file": "src/components/TableOld/TableOld.stories.tsx",
       "area": "Table Old",
       "summary": "Story: Deprecated/Table Old / StripedRows",
       "doc": "Deprecated/Table Old StripedRows",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StripTones",
+      "kind": "story",
+      "file": "src/components/Banner/Banner.stories.tsx",
+      "area": "Banner",
+      "summary": "Story: New Components/Banner / StripTones",
+      "doc": "New Components/Banner StripTones",
       "props": [],
       "propDocs": ""
     },
@@ -10044,6 +11825,16 @@
       "area": "useForm",
       "summary": "Story: New Components/Form/useForm / SubmittingThenReset",
       "doc": "New Components/Form/useForm SubmittingThenReset",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "SubRowPage",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/pages.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -10124,6 +11915,26 @@
       "area": "Page structure",
       "summary": "Story: Foundation/Page structure / TabBarAndToolbarTogether",
       "doc": "Foundation/Page structure TabBarAndToolbarTogether",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TabbedView",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawer.stories.tsx",
+      "area": "Side Drawer",
+      "summary": "Story: New Components/Side Drawer / TabbedView",
+      "doc": "New Components/Side Drawer TabbedView",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TabContent",
+      "kind": "component",
+      "file": "src/components/Sheet/stories/record.tsx",
+      "area": "Sheet",
+      "summary": "One tab's content: its own KPI cards when asked, then its sections.",
+      "doc": "One tab's content: its own KPI cards when asked, then its sections.",
       "props": [],
       "propDocs": ""
     },
@@ -11342,6 +13153,16 @@
       "propDocs": "The types offered in the picker, in order. The targets added so far, drawn as rows above the add row. Called with the whole new list after an Add, a Save on a row, or a Remove. The field's label over the builder - \"Include targets\", \"Exclusions\". The type the picker opens on, and returns to after each Add. Left empty, the picker shows `placeholder` until a type is chosen. Called when the picked type changes - by hand, or back to `defaultKind` after an Add. The picker's placeholder while no type is picked. @default 'Add a target - choose a type…' The badge tone on every row: `info` for targets that are included, `danger` for exclusions. A `file` kind's Upload: return the chosen file's name to add it as an entry, or nothing to add none. Left unset, Upload adds `<kind>.csv`. The line beside Upload for a `file` kind. @default 'Single-column CSV - one entry per row, no header.'"
     },
     {
+      "name": "Text",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerHeader.stories.tsx",
+      "area": "Header",
+      "summary": "Story: New Components/Side Drawer/Header / Text",
+      "doc": "New Components/Side Drawer/Header Text",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TextAddons",
       "kind": "story",
       "file": "src/components/InputGroup/InputGroup.stories.tsx",
@@ -11502,12 +13323,42 @@
       "propDocs": ""
     },
     {
+      "name": "TheSurface",
+      "kind": "story",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / TheSurface",
+      "doc": "Deprecated 2/Popover Old TheSurface",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TheThreeWidths",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / TheThreeWidths",
+      "doc": "Record details TheThreeWidths",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TheWholeStack",
       "kind": "story",
       "file": "src/components/PageFrame/PageFrame.stories.tsx",
       "area": "Page structure",
       "summary": "Story: Foundation/Page structure / TheWholeStack",
       "doc": "Foundation/Page structure TheWholeStack",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TheWholeStack",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / TheWholeStack",
+      "doc": "Record details TheWholeStack",
       "props": [],
       "propDocs": ""
     },
@@ -11542,12 +13393,62 @@
       "propDocs": ""
     },
     {
+      "name": "thumbAt",
+      "kind": "utility",
+      "file": "src/components/Slider/sliderTicks.ts",
+      "area": "Slider",
+      "summary": "Where a value at `p` percent of the range sits: on the native thumb's centre.",
+      "doc": "Where a value at `p` percent of the range sits: on the native thumb's centre. The thumb is 16 wide, so P% of the track less 16, plus 8. The value tag, the saved mark and every tick ride on it.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Timeline",
+      "kind": "component",
+      "file": "src/components/RowList/Timeline.tsx",
+      "area": "RowList",
+      "summary": "Timeline - an audit trail or history, newest first: a dot per event joined by a thin rail, what happened with who or why under it, and when at the right end.",
+      "doc": "Timeline - an audit trail or history, newest first: a dot per event joined by a thin rail, what happened with who or why under it, and when at the right end. ```tsx <Timeline> <TimelineItem tone=\"success\" title=\"Credential rotated\" meta=\"automatic\" time=\"2h ago\" /> <TimelineItem tone=\"warning\" title=\"Test connection failed\" meta=\"timeout after 30s\" time=\"3d ago\" /> </Timeline> ```",
+      "props": ["children"],
+      "propDocs": ""
+    },
+    {
+      "name": "TimelineItem",
+      "kind": "component",
+      "file": "src/components/RowList/Timeline.tsx",
+      "area": "RowList",
+      "summary": "TimelineItem - one event on a Timeline: its dot (grey, or the success, warning or danger ink), the title, a quiet line and the time.",
+      "doc": "TimelineItem - one event on a Timeline: its dot (grey, or the success, warning or danger ink), the title, a quiet line and the time. ```tsx <TimelineItem tone=\"danger\" title=\"Store unreachable\" meta=\"3 retries\" time=\"5d ago\" last /> ```",
+      "props": ["title", "meta", "time", "tone", "last"],
+      "propDocs": "What happened, 12/500. Who or why, 11 under it. When, at the right end.  Ends the rail here even when more follows in the DOM. The last child ends it on its own."
+    },
+    {
+      "name": "TimelineTrail",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / TimelineTrail",
+      "doc": "New Components/RowList TimelineTrail",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "timeSlots",
       "kind": "utility",
       "file": "src/components/DatePicker/date.ts",
       "area": "DatePicker",
       "summary": "Every time of day on a step of `step` minutes: \"00:00\" ..",
       "doc": "Every time of day on a step of `step` minutes: \"00:00\" .. \"23:30\" for 30. A step outside 1..720 falls back to 30.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "titleOf",
+      "kind": "utility",
+      "file": "src/components/Sheet/stories/compose.tsx",
+      "area": "Sheet",
+      "summary": "What the title row says on the first page.",
+      "doc": "What the title row says on the first page.",
       "props": [],
       "propDocs": ""
     },
@@ -11990,6 +13891,16 @@
       "propDocs": ""
     },
     {
+      "name": "trailFor",
+      "kind": "utility",
+      "file": "src/components/Sheet/stories/pages.tsx",
+      "area": "Sheet",
+      "summary": "The crumbs a page shows in the title row, by page.",
+      "doc": "The crumbs a page shows in the title row, by page.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TreeSelect",
       "kind": "component",
       "file": "src/components/TreeSelect/TreeSelect.tsx",
@@ -12043,6 +13954,16 @@
         "showValues"
       ],
       "propDocs": "The entries at the top of the tree. The picked item's value. Its folders open on mount. Called with an item's value when it is clicked, or pressed with Enter or Space. The folders open on mount, by their ids - their labels from the top, joined with \"/\" (\"secret/\", \"secret//data/\"). The open folders, controlled - pair it with `onExpandedChange`. Called with the open folders' ids when a folder opens or shuts. The glyph on every item that names none of its own. @default 'file' Draws each item's value at the row's end in small mono - the full path beside its name."
+    },
+    {
+      "name": "TrendLine",
+      "kind": "component",
+      "file": "src/components/Chart/TrendLine.tsx",
+      "area": "Chart",
+      "summary": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point.",
+      "doc": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLine points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
+      "props": ["points", "lo", "hi", "tone", "tip", "axis", "unit", "className"],
+      "propDocs": "The readings, oldest first. The bottom of the scale. The top of the scale. The line and its wash: the good green or the neutral blue. @default 'info' Each point's one-line hover: \"14:00 · 98.2%\". The three labels under the line: the start, the middle and the end (\"Now\"). After each number on the side scale. @default '%'"
     },
     {
       "name": "TriggerVariants",
@@ -12115,6 +14036,26 @@
       "propDocs": ""
     },
     {
+      "name": "TwoLineCells",
+      "kind": "story",
+      "file": "src/components/Table/DataTable.stories.tsx",
+      "area": "Table",
+      "summary": "Story: New Components/Table / TwoLineCells",
+      "doc": "New Components/Table TwoLineCells",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Typeable",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / Typeable",
+      "doc": "New Components/Slider Typeable",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TypedDelete",
       "kind": "story",
       "file": "src/components/ConfirmDialog/ConfirmDialog.stories.tsx",
@@ -12151,6 +14092,16 @@
       "area": "Combobox",
       "summary": "Story: New Components/Combobox / TypeInTwoLine",
       "doc": "New Components/Combobox TypeInTwoLine",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Typing",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / Typing",
+      "doc": "New Components/Slider Typing",
       "props": [],
       "propDocs": ""
     },
@@ -12305,6 +14256,16 @@
       "propDocs": ""
     },
     {
+      "name": "useDismissUntilNew",
+      "kind": "hook",
+      "file": "src/components/Banner/useDismissUntilNew.ts",
+      "area": "Banner",
+      "summary": "useDismissUntilNew - remembers that a notice was dismissed until something new happens: its ✕ hides it for the things it is about today, and it comes back only when one more joins them.",
+      "doc": "useDismissUntilNew - remembers that a notice was dismissed until something new happens: its ✕ hides it for the things it is about today, and it comes back only when one more joins them. Give it the ids the notice is about (\"these collectors aren't placed in a network zone\"). Dismissing remembers that set under `key`; the notice shows again as soon as an id outside it appears. An id that leaves the set is forgotten, so the same thing counts as new if it ever comes back. The set is kept in this browser (`localStorage` unless told otherwise); with no storage it is hidden for this visit. Ported from the console (Pranjal, 2026-10-26, Collector Fleet's \"A collector isn't placed in a network zone\" strip: \"this should not be visible all the time\"; option A - shown once per new one, with a Dismiss). ```tsx const unplaced = useDismissUntilNew(`unplaced.dismissed.${tenantId}`, stranded.map((c) => c.id)); {unplaced.visible && ( <Banner placement=\"strip\" tone=\"warning\" title=\"A collector isn't placed in a network zone\" actions={<Button variant=\"ghost\" size=\"sm\" onClick={review}>Review</Button>} onDismiss={unplaced.dismiss} /> )} ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "useEditableTabs",
       "kind": "hook",
       "file": "src/components/Tabs/useEditableTabs.ts",
@@ -12409,8 +14370,8 @@
       "kind": "hook",
       "file": "src/components/Sheet/SheetNavigation.tsx",
       "area": "Sheet",
-      "summary": "useSheetLeaveGuard - lets a page stop back from leaving it: return `false` to stay (open \"Discard unsaved changes?\", say), then call `back({ force: true })` once the answer is yes.",
-      "doc": "useSheetLeaveGuard - lets a page stop back from leaving it: return `false` to stay (open \"Discard unsaved changes?\", say), then call `back({ force: true })` once the answer is yes. It guards the page it is used in, and only while that page is mounted. useSheetLeaveGuard(() => { if (!dirty) return true; setAsking(true); return false; });",
+      "summary": "useSheetLeaveGuard - lets a page stop the trail or back from leaving it: return `false` to stay (open \"Discard unsaved changes?\", say), and call the `leave` it is handed once the answer is yes - it goes where the person asked, one step back or straight to the first page.",
+      "doc": "useSheetLeaveGuard - lets a page stop the trail or back from leaving it: return `false` to stay (open \"Discard unsaved changes?\", say), and call the `leave` it is handed once the answer is yes - it goes where the person asked, one step back or straight to the first page. It guards the page it is used in, and only while that page is mounted. useSheetLeaveGuard((leave) => { if (!dirty) return true; setAsking(() => leave); return false; });",
       "props": [],
       "propDocs": ""
     },
@@ -12419,8 +14380,28 @@
       "kind": "hook",
       "file": "src/components/Sheet/SheetNavigation.tsx",
       "area": "Sheet",
-      "summary": "useSheetNavigation - the drawer's page stack, from anywhere inside a SheetNavigation: `push` a page, go `back`, `reset` to the first, and read where you are (`current`, `depth`, `stack`).",
-      "doc": "useSheetNavigation - the drawer's page stack, from anywhere inside a SheetNavigation: `push` a page, go `back`, `reset` to the first, and read where you are (`current`, `depth`, `stack`).",
+      "summary": "useSheetNavigation - the drawer's page stack, from anywhere inside a SheetNavigation: `push` a page, go `back` one, `backTo` an earlier one, `reset` to the first, and read where you are (`current`, `depth`, `stack`).",
+      "doc": "useSheetNavigation - the drawer's page stack, from anywhere inside a SheetNavigation: `push` a page, go `back` one, `backTo` an earlier one, `reset` to the first, and read where you are (`current`, `depth`, `stack`).",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "useSheetPageScroll",
+      "kind": "hook",
+      "file": "src/components/Sheet/SheetNavigation.tsx",
+      "area": "Sheet",
+      "summary": "useSheetPageScroll - the current page's remembered scroll position, so that back brings a page back where it was left: `read` on mount, `write` on every scroll.",
+      "doc": "useSheetPageScroll - the current page's remembered scroll position, so that back brings a page back where it was left: `read` on mount, `write` on every scroll. `null` outside a SheetNavigation, where there is nothing to come back to. SheetBody uses it; a body of your own can too.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "useStage",
+      "kind": "hook",
+      "file": "src/components/Sheet/stories/stage.tsx",
+      "area": "Sheet",
+      "summary": "The stage's API from inside a drawer.",
+      "doc": "The stage's API from inside a drawer. Outside a stage it does nothing.",
       "props": [],
       "propDocs": ""
     },
@@ -12845,6 +14826,36 @@
       "propDocs": ""
     },
     {
+      "name": "W480",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerSizes.stories.tsx",
+      "area": "Sizes",
+      "summary": "Story: New Components/Side Drawer/Sizes / W480",
+      "doc": "New Components/Side Drawer/Sizes W480",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "W560",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerSizes.stories.tsx",
+      "area": "Sizes",
+      "summary": "Story: New Components/Side Drawer/Sizes / W560",
+      "doc": "New Components/Side Drawer/Sizes W560",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "W720",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerSizes.stories.tsx",
+      "area": "Sizes",
+      "summary": "Story: New Components/Side Drawer/Sizes / W720",
+      "doc": "New Components/Side Drawer/Sizes W720",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "weekday",
       "kind": "utility",
       "file": "src/components/DatePicker/date.ts",
@@ -12955,6 +14966,16 @@
       "propDocs": ""
     },
     {
+      "name": "WithAHeaderSection",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / WithAHeaderSection",
+      "doc": "Record details WithAHeaderSection",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithAHeading",
       "kind": "story",
       "file": "src/components/DropdownMenu/DropdownMenu.stories.tsx",
@@ -13015,6 +15036,16 @@
       "propDocs": ""
     },
     {
+      "name": "WithATabStrip",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / WithATabStrip",
+      "doc": "Record details WithATabStrip",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithAToolbarBand",
       "kind": "story",
       "file": "src/components/PageFrame/PageFrame.stories.tsx",
@@ -13061,6 +15092,16 @@
       "area": "Tabs Old",
       "summary": "Story: Deprecated 2/Tabs Old / WithBadgeCounter",
       "doc": "Deprecated 2/Tabs Old WithBadgeCounter",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithBanners",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
+      "area": "Record details",
+      "summary": "Story: Record details / WithBanners",
+      "doc": "Record details WithBanners",
       "props": [],
       "propDocs": ""
     },
@@ -13457,10 +15498,10 @@
     {
       "name": "WithForm",
       "kind": "story",
-      "file": "src/components/Popover/Popover.stories.tsx",
-      "area": "Popover",
-      "summary": "Story: New Components/Popover / WithForm",
-      "doc": "New Components/Popover WithForm",
+      "file": "src/components/PopoverOld2/PopoverOld2.stories.tsx",
+      "area": "Popover Old",
+      "summary": "Story: Deprecated 2/Popover Old / WithForm",
+      "doc": "Deprecated 2/Popover Old WithForm",
       "props": [],
       "propDocs": ""
     },
@@ -13965,6 +16006,16 @@
       "propDocs": ""
     },
     {
+      "name": "WithRowMenu",
+      "kind": "story",
+      "file": "src/components/RowList/RowList.stories.tsx",
+      "area": "RowList",
+      "summary": "Story: New Components/RowList / WithRowMenu",
+      "doc": "New Components/RowList WithRowMenu",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithRows",
       "kind": "story",
       "file": "src/components/Textarea/Textarea.stories.tsx",
@@ -14041,6 +16092,16 @@
       "area": "Icon",
       "summary": "Story: New Components/Icon / WithStatusColors",
       "doc": "New Components/Icon WithStatusColors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithSwitch",
+      "kind": "story",
+      "file": "src/components/Slider/Slider.stories.tsx",
+      "area": "Slider",
+      "summary": "Story: New Components/Slider / WithSwitch",
+      "doc": "New Components/Slider WithSwitch",
       "props": [],
       "propDocs": ""
     },
@@ -14125,12 +16186,32 @@
       "propDocs": ""
     },
     {
+      "name": "WithTrack",
+      "kind": "story",
+      "file": "src/components/Chart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / WithTrack",
+      "doc": "New Components/Chart/Bar list WithTrack",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithTrendChip",
       "kind": "story",
       "file": "src/components/KpiCard/KpiCard.stories.tsx",
       "area": "KPI Card",
       "summary": "Story: New Components/KPI Card / WithTrendChip",
       "doc": "New Components/KPI Card WithTrendChip",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Wizard",
+      "kind": "story",
+      "file": "src/components/Sheet/SideDrawer.stories.tsx",
+      "area": "Side Drawer",
+      "summary": "Story: New Components/Side Drawer / Wizard",
+      "doc": "New Components/Side Drawer Wizard",
       "props": [],
       "propDocs": ""
     },

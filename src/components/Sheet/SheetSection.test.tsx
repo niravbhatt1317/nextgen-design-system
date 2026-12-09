@@ -54,12 +54,14 @@ describe('SheetSection - the console drawer section', () => {
     );
   });
 
-  it('stands a following section 32 below with nothing drawn between them', () => {
+  it('splits a following section off by a neutral-20 hairline, 22 above and below it', () => {
     render(<SheetSection title="Health" />);
     const el = section();
-    expect(el?.className).toContain('[&+&]:mdt-mt-8');
-    expect(el?.className).not.toContain('mdt-border-t');
-    expect(el?.className).not.toContain('mdt-pt-5');
+    expect(el?.className).toContain('[&+&]:mdt-mt-[22px]');
+    expect(el?.className).toContain('[&+&]:mdt-border-t');
+    expect(el?.className).toContain('[&+&]:mdt-border-neutral-20');
+    expect(el?.className).toContain('[&+&]:mdt-pt-[22px]');
+    expect(el?.className).not.toContain('[&+&]:mdt-mt-8');
   });
 
   it('draws no hint and no content box when given none', () => {

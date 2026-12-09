@@ -2,9 +2,21 @@
 
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { createContext, forwardRef, useContext, type ReactNode } from 'react';
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ForwardedRef,
+  type ReactNode,
+  type UIEvent,
+} from 'react';
 import { cn } from '@/utils';
 import { Icon } from '@/components/Icon';
+import { useSheetPageScroll } from './SheetNavigation';
 import type {
   SheetBandProps,
   SheetBodyProps,
@@ -187,6 +199,29 @@ const SIZE_CLASS: Record<SheetSize, string> = {
 const asLength = (width: number | string): string =>
   typeof width === 'number' || /^\d+(\.\d+)?$/.test(width) ? `${String(width)}px` : width;
 
+/* THE DRAWERS' LINES (the console's Users, Teams, Roles, Access profiles, Service accounts, Organizations, attributes
+ * and fleet drawers, measured 2026-11-10): every hairline a drawer draws - under the header, under the band, over the
+ * footer, between two sections - is neutral-20, the console's `--mdt-border`. Written out rather than `border-border`:
+ * the library's own border token is two steps darker, and the console repoints it. */
+const HAIRLINE_B = 'mdt-border-b mdt-border-neutral-20';
+
+/* THE LINE UNDER A TAB STRIP RUNS EDGE TO EDGE (the agent and collector drawers, measured 2026-11-10): the band or
+ * the pinned strip draws it in the tabs' own neutral-30 across the whole drawer, and the strip - whose underline
+ * list carries the same line at the inset - is pulled 1 down so the two lines are one (the console's DrawerTabs
+ * `marginBottom: -1`). A strip without a hairline keeps the band's neutral-20 line. */
+const TABS_LINE = cn(
+  'has-[[data-hairline="true"]]:mdt-border-neutral-30',
+  'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-px'
+);
+
+/* THE DRAWER'S SCROLLBAR where nothing pins (the console's global rule, every admin drawer): a 10 bar, the thumb a
+ * pill in neutral-20, no track. Where a tab strip pins, the bar is hidden instead, as the fleet drawers have it. */
+const SCROLLBAR = [
+  '[&::-webkit-scrollbar]:mdt-w-2.5 [&::-webkit-scrollbar]:mdt-h-2.5',
+  '[&::-webkit-scrollbar-thumb]:mdt-rounded-full [&::-webkit-scrollbar-thumb]:mdt-bg-neutral-20',
+  '[&::-webkit-scrollbar-track]:mdt-bg-transparent',
+].join(' ');
+
 /* the drawer's side inset - the console's `pad`: 24 by default, 20 for the Users and
  * Organizations drawers, 16 asked for once */
 const INSET_CLASS: Record<SheetInset, string> = {
@@ -198,6 +233,8 @@ const INSET_CLASS: Record<SheetInset, string> = {
 interface SheetFrame {
   layout: SheetLayout;
   inset: SheetInset;
+  /** The width from the scale, when the content was given one - so a part can fold at 480. */
+  size?: SheetSize | undefined;
 }
 
 /* the content tells its header, band, body and footer which frame they sit in */
@@ -283,6 +320,7 @@ const SheetContent = forwardRef<
       style,
       onEscapeKeyDown,
       onInteractOutside,
+      container,
       ...props
     },
     ref
@@ -300,9 +338,9 @@ const SheetContent = forwardRef<
     const widthStyle = ownWidth ? { width: asLength(width), maxWidth: '100vw' } : undefined;
 
     return (
-      <SheetPortal>
+      <SheetPortal container={container}>
         {overlay && <SheetOverlay />}
-        <SheetFrameContext.Provider value={{ layout, inset }}>
+        <SheetFrameContext.Provider value={{ layout, inset, size }}>
           <DialogPrimitive.Content
             ref={ref}
             data-layout={layout}
@@ -386,7 +424,7 @@ const SheetHeader = forwardRef<HTMLDivElement, SheetHeaderProps>(
            * both centred on it (Pranjal 2026-09-17: "align this x in centre") */
           'mdt-flex mdt-min-h-[60px] mdt-shrink-0 mdt-flex-row mdt-items-center mdt-justify-between mdt-gap-3 mdt-py-1.5',
           INSET_CLASS[inset],
-          'mdt-border-b mdt-border-border',
+          HAIRLINE_B,
           className
         )}
         {...props}
@@ -439,9 +477,9 @@ const SheetBand = forwardRef<HTMLDivElement, SheetBandProps>(
           'mdt-shrink-0',
           INSET_CLASS[inset],
           hairline && [
-            'mdt-border-b mdt-border-border',
+            HAIRLINE_B,
             'has-[[data-slot="stepper"][data-layout="underline"]]:mdt-border-b-0',
-            'has-[[data-hairline="true"]]:mdt-border-b-0',
+            TABS_LINE,
           ],
           className
         )}
@@ -452,25 +490,164 @@ const SheetBand = forwardRef<HTMLDivElement, SheetBandProps>(
 );
 SheetBand.displayName = 'SheetBand';
 
+/* one element, two refs: the body's own, and whatever the caller passed */
+const assignRef = <T,>(forwarded: ForwardedRef<T>, own: { current: T | null }, el: T | null) => {
+  own.current = el;
+  if (typeof forwarded === 'function') forwarded(el);
+  else if (forwarded) forwarded.current = el;
+};
+
 /**
  * SheetBody - the drawer frame's content: everything between the header (and band) and the
  * footer, and the only part that scrolls. 20 above and below, the frame's inset at the sides.
+ *
+ * THE HEADER SECTION THAT SCROLLS AWAY (the fleet drawers, Nikhil's side drawer spec of
+ * 2026-11-03): give it a `lead` - the banners and the identity band - and `tabs`, and the body
+ * becomes the one scroller the console's record drawers have: the lead scrolls off, the tab strip
+ * sticks to the top on the page's paper, the content is always tall enough for the strip to pin,
+ * and a tab switch brings a body scrolled past the strip back to it (`tab`). Inside a
+ * SheetNavigation the body also remembers where each page was scrolled to, so back returns there.
+ * Without `lead` or `tabs` it is the body as it always was.
+ *
+ * @example
+ * <SheetBody
+ *   lead={
+ *     <>
+ *       <BannerStack rotate={10000} items={notices} />
+ *       <SheetBand hairline={false}><SheetIdentity … /></SheetBand>
+ *     </>
+ *   }
+ *   tabs={<Tabs value={tab} onValueChange={setTab}>…</Tabs>}
+ *   tab={tab}
+ * >
+ *   {content}
+ * </SheetBody>
  */
-const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(({ className, ...props }, ref) => {
-  const { inset } = useContext(SheetFrameContext);
-  return (
-    <div
-      ref={ref}
-      data-slot="sheet-body"
-      className={cn(
-        'mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto mdt-py-5',
-        INSET_CLASS[inset],
-        className
-      )}
-      {...props}
-    />
-  );
-});
+const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(
+  ({ className, children, lead, tabs, tab, onScroll, ...props }, ref) => {
+    const { inset } = useContext(SheetFrameContext);
+    const memory = useSheetPageScroll();
+    const own = useRef<HTMLDivElement | null>(null);
+    const leadRef = useRef<HTMLDivElement | null>(null);
+    const stripRef = useRef<HTMLDivElement | null>(null);
+    const [floor, setFloor] = useState(0);
+    const firstTab = useRef(true);
+    const hasLead = hasContent(lead);
+    const hasTabs = hasContent(tabs);
+
+    /* a page comes back where it was left - once more after the floor is set, when the body is tall enough to get there */
+    useLayoutEffect(() => {
+      if (memory !== null && own.current !== null) own.current.scrollTop = memory.read();
+    }, [memory, floor]);
+
+    /* the fleet rule: a tabbed body can always scroll far enough for the strip to pin */
+    useLayoutEffect(() => {
+      const el = own.current;
+      if (!hasTabs || el === null) return undefined;
+      const fit = (): void => {
+        setFloor(Math.max(0, el.clientHeight - (stripRef.current?.offsetHeight ?? 0)));
+      };
+      fit();
+      const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
+      ro?.observe(el);
+      if (stripRef.current !== null) ro?.observe(stripRef.current);
+      return () => {
+        ro?.disconnect();
+      };
+    }, [hasTabs]);
+
+    /* a tab switch keeps the strip where it is: scrolled past it, the body comes back to it */
+    useLayoutEffect(() => {
+      if (firstTab.current) {
+        firstTab.current = false;
+        return;
+      }
+      const el = own.current;
+      if (el === null || !hasTabs) return;
+      const stripTop = leadRef.current?.offsetHeight ?? 0;
+      if (el.scrollTop > stripTop) el.scrollTop = stripTop;
+    }, [tab]); // eslint-disable-line react-hooks/exhaustive-deps -- runs on a tab change only
+
+    const scrolled = (event: UIEvent<HTMLDivElement>): void => {
+      memory?.write(event.currentTarget.scrollTop);
+      onScroll?.(event);
+    };
+
+    if (!hasLead && !hasTabs) {
+      return (
+        <div
+          ref={(el) => {
+            assignRef(ref, own, el);
+          }}
+          data-slot="sheet-body"
+          className={cn(
+            'mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto mdt-py-5',
+            INSET_CLASS[inset],
+            SCROLLBAR,
+            className
+          )}
+          onScroll={scrolled}
+          {...props}
+        >
+          {children}
+        </div>
+      );
+    }
+
+    /* a BannerStack in the lead takes the frame's inset as its gutter */
+    const gutter = {
+      '--mdt-bstack-gutter-start': `${String(inset)}px`,
+      '--mdt-bstack-gutter-end': `${String(inset)}px`,
+    } as CSSProperties;
+
+    return (
+      <div
+        ref={(el) => {
+          assignRef(ref, own, el);
+        }}
+        data-slot="sheet-body"
+        data-lead={hasLead ? 'on' : 'off'}
+        data-tabs={hasTabs ? 'on' : 'off'}
+        className={cn(
+          'mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto',
+          /* where a strip pins the scrollbar is hidden, as the fleet drawers have it */
+          hasTabs ? '[scrollbar-width:none] [&::-webkit-scrollbar]:mdt-hidden' : SCROLLBAR,
+          className
+        )}
+        onScroll={scrolled}
+        {...props}
+      >
+        {hasLead && (
+          <div ref={leadRef} data-slot="sheet-body-lead" style={gutter}>
+            {lead}
+          </div>
+        )}
+        {hasTabs && (
+          <div
+            ref={stripRef}
+            data-slot="sheet-body-tabs"
+            className={cn(
+              'mdt-sticky mdt-top-0 mdt-z-10 mdt-bg-background',
+              INSET_CLASS[inset],
+              /* the line edge to edge, the strip's own line sitting on it - one line, never two */
+              HAIRLINE_B,
+              TABS_LINE
+            )}
+          >
+            {tabs}
+          </div>
+        )}
+        <div
+          data-slot="sheet-body-content"
+          className={cn('mdt-py-5', INSET_CLASS[inset])}
+          style={hasTabs ? { minHeight: floor } : undefined}
+        >
+          {children}
+        </div>
+      </div>
+    );
+  }
+);
 SheetBody.displayName = 'SheetBody';
 
 /**
@@ -495,7 +672,10 @@ const SheetFooter = forwardRef<HTMLDivElement, SheetFooterProps>(
           hasStart
             ? 'mdt-flex mdt-flex-row mdt-items-center mdt-gap-2'
             : 'mdt-flex mdt-flex-col-reverse sm:mdt-flex-row sm:mdt-justify-end sm:mdt-space-x-2',
-          drawer && ['mdt-shrink-0 mdt-border-t mdt-border-border mdt-py-4', INSET_CLASS[inset]],
+          drawer && [
+            'mdt-shrink-0 mdt-border-t mdt-border-neutral-20 mdt-py-4',
+            INSET_CLASS[inset],
+          ],
           className
         )}
         {...props}
@@ -578,6 +758,7 @@ export {
   SheetFooter,
   SheetTitle,
   SheetDescription,
+  SheetFrameContext,
   sheetVariants,
   SHEET_SIZES,
 };

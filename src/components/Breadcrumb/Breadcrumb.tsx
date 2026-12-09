@@ -1,33 +1,35 @@
 import { cva } from 'class-variance-authority';
 import type { ReactNode } from 'react';
 import { cn } from '@/utils';
+import { Button } from '../Button';
 import { Icon } from '../Icon';
 import type { BreadcrumbItem, BreadcrumbProps, BreadcrumbVariant } from './Breadcrumb.types';
 
 /**
- * The row - the console's `ui/Breadcrumb.jsx` and `ui/DrawerCrumb.jsx`, read
- * off the running console 2026-09-22; the drawer form re-read 2026-10-28.
+ * The row - the console's `ui/Breadcrumb.jsx`, `ui/DrawerCrumb.jsx` and the
+ * fleets' `Trail.tsx`, read off the running console (the page form 2026-09-22,
+ * the drawer form again 2026-11-12).
  *
  * `page` is the header band's 12/500 on a line-height of 1, six apart, in the
  * faint ink (#8FA0BD - the console's muted foreground). `drawer` is the title
- * slot it stands in: 14 on a 20 line like every drawer title (Pranjal
- * 2026-10-26: "even the breadcrumb should be the same", then "make the
- * sidedrawer heading to be 14px"), the same faint ink for everything that is
- * not the step, and its boxes 7 apart - with the 14 chevron's own inset that
- * makes every visible gap 12 (the console's global.css, measured on the fleets'
- * trail).
+ * slot it stands in: the drawer title's 14 on its 20 line, the back button ten
+ * from the nick and the nick ten from the trail, and the same faint ink for
+ * everything that is not the step.
  */
 export const breadcrumbVariants = cva('mdt-flex mdt-items-center', {
   variants: {
     variant: {
       page: 'mdt-gap-1.5 mdt-text-xs mdt-font-medium mdt-leading-none mdt-text-faint',
-      drawer: 'mdt-gap-[7px] mdt-text-sm mdt-leading-5 mdt-text-faint',
+      drawer: 'mdt-gap-2.5 mdt-text-sm mdt-leading-5 mdt-text-faint',
     },
   },
   defaultVariants: { variant: 'page' },
 });
 
-/** The list and each item share the row's gap: six on the page, seven in the drawer (twelve to the eye). */
+/**
+ * The gap inside the trail: the page's six, and seven in the drawer - a
+ * chevron 14 with seven either side, as the console's drawer crumb is set.
+ */
 const TRAIL: Record<BreadcrumbVariant, string> = {
   page: 'mdt-gap-1.5',
   drawer: 'mdt-gap-[7px]',
@@ -59,75 +61,39 @@ const CURRENT: Record<BreadcrumbVariant, string> = {
 };
 
 /**
- * A clickable place.
- *
- * On the page nothing is drawn that a plain span would not draw - the pointer
- * is the only hover cue, as the console has it - but the keyboard gets a ring,
- * because the console's span cannot be reached by keyboard and this one can.
- *
- * In the drawer it is the way back (the console's `.drawer-crumb__link`): the
- * crumb's own type and faint ink at rest; under the pointer the foreground and
- * an underline 3 below the text in neutral-60; on keyboard focus a 2 outline in
- * the ring colour, 2 out; corners 4.
+ * A clickable place. On the page nothing is drawn that a plain span would not
+ * draw - the pointer is the only hover cue, as the console has it - but the
+ * keyboard gets a ring, because the console's span cannot be reached by
+ * keyboard and this one can. The drawer adds its own hover (`DRAWER_LINK`).
  */
-const LINK: Record<BreadcrumbVariant, string> = {
-  page: [
-    'mdt-cursor-pointer mdt-rounded-sm',
-    'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
-    'focus-visible:mdt-ring-offset-2 focus-visible:mdt-ring-offset-background',
-  ].join(' '),
-  drawer: [
-    'mdt-cursor-pointer mdt-rounded-sm',
-    'hover:mdt-text-foreground hover:mdt-underline hover:mdt-decoration-neutral-60 hover:mdt-underline-offset-[3px]',
-    'focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:mdt-outline-offset-2 focus-visible:mdt-outline-ring',
-  ].join(' '),
-};
+const LINK = [
+  'mdt-cursor-pointer mdt-rounded-sm',
+  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
+  'focus-visible:mdt-ring-offset-2 focus-visible:mdt-ring-offset-background',
+].join(' ');
+
+/**
+ * An earlier step of a drawer's trail that can be gone back to: the row's faint
+ * ink at rest, then the foreground and an underline under the pointer - dashed,
+ * as every line that shows on hover is - three below the words in neutral-60.
+ * The button is bare (no box, no padding) so the words sit where a plain step's
+ * would; the keyboard gets the link's ring.
+ */
+const DRAWER_LINK = [
+  'mdt-m-0 mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-inherit',
+  'hover:mdt-text-foreground hover:mdt-underline hover:mdt-decoration-neutral-60',
+  'hover:mdt-decoration-dashed hover:mdt-underline-offset-[3px]',
+].join(' ');
 
 /** Whether there is a real address to follow. */
 const linkable = (href: string | undefined): href is string => href !== undefined && href !== '';
 
 /**
- * A drawer step's name as the way back: the given name, else "Back to <its
- * label>" when the label is a word, else nothing - the button is then named by
- * what it shows.
+ * The back button's name when none is given: "Back to <parent>" when the
+ * parent is a word, and plain "Back" when it is something drawn.
  */
-const wayBackName = (item: BreadcrumbItem, given: string | undefined): string | undefined => {
-  if (given !== undefined && given !== '') return given;
-  return typeof item.label === 'string' && item.label !== '' ? `Back to ${item.label}` : undefined;
-};
-
-/** What following a place does, and what it is called - empty when it cannot be followed. */
-interface Follow {
-  href?: string | undefined;
-  onSelect?: (() => void) | undefined;
-  name?: string | undefined;
-}
-
-interface FollowContext {
-  variant: BreadcrumbVariant;
-  last: number;
-  onBack: (() => void) | undefined;
-  backLabel: string | undefined;
-}
-
-/**
- * How one place can be followed. On the page: its own `href` or `onSelect`.
- * In the drawer: only an ancestor (the step is where you are), by its own
- * `href` or `onSelect`, and the step before the last by `onBack` when it was
- * given nothing of its own; each named as the way back.
- */
-const followOf = (item: BreadcrumbItem, index: number, context: FollowContext): Follow => {
-  const { variant, last, onBack, backLabel } = context;
-  if (variant === 'page') return { href: item.href, onSelect: item.onSelect };
-  if (index === last) return {};
-  const parent = index === last - 1;
-  const own = linkable(item.href) || item.onSelect !== undefined;
-  return {
-    href: item.href,
-    onSelect: own || !parent ? item.onSelect : onBack,
-    name: wayBackName(item, parent ? backLabel : undefined),
-  };
-};
+const defaultBackLabel = (parent: BreadcrumbItem | undefined): string =>
+  typeof parent?.label === 'string' && parent.label !== '' ? `Back to ${parent.label}` : 'Back';
 
 /**
  * Breadcrumb - says where you are, and offers the way back.
@@ -138,12 +104,11 @@ const followOf = (item: BreadcrumbItem, index: number, context: FollowContext): 
  *
  * Two forms. The `page` form sits in the header band after the panel icon and
  * lets the ancestors be followed. The `drawer` form replaces a drawer's title
- * while a page is open inside it - the earlier steps in the faint ink, a
- * chevron, the step - and is a real breadcrumb with **no back button**
- * (Pranjal, 2026-10-26: "Where first or other options will be clickable so no
- * need for back button. Update it in all the sidedrawers"): every step before
- * the last that is given somewhere to go is a way back, underlined under the
- * pointer and named "Back to <step>".
+ * while a page is open inside it - a back button, a nick, the parent in the
+ * faint ink, a chevron, the step - so the way back is visible before anyone
+ * commits. The back button goes one step up; **every earlier step given an
+ * `onSelect` or an `href` is a way back too**, and the last step never is -
+ * you are already there.
  *
  * Every name stays on one line and is never shortened - the console's crumb is
  * `white-space: nowrap` throughout.
@@ -157,7 +122,8 @@ const followOf = (item: BreadcrumbItem, index: number, context: FollowContext): 
  * @example
  * <Breadcrumb
  *   variant="drawer"
- *   items={[{ label: 'Needs attention', onSelect: showList }, { label: 'Crashing modules' }]}
+ *   items={[{ label: 'User management', onSelect: closeEdit }, { label: 'Edit details' }]}
+ *   onBack={closeEdit}
  * />
  */
 export const Breadcrumb = ({
@@ -171,35 +137,28 @@ export const Breadcrumb = ({
 }: BreadcrumbProps) => {
   const last = items.length - 1;
   const inDrawer = variant === 'drawer';
-  const context: FollowContext = { variant, last, onBack, backLabel };
+  const back = backLabel ?? defaultBackLabel(items[0]);
 
-  const renderLabel = (item: BreadcrumbItem, index: number): ReactNode => {
-    const tone = index === last ? CURRENT[variant] : ANCESTOR[variant];
-    const base = cn('mdt-shrink-0 mdt-whitespace-nowrap', tone);
-    const follow = followOf(item, index, context);
-    const named = follow.name === undefined ? {} : { 'aria-label': follow.name };
+  const renderLabel = (item: BreadcrumbItem, isLast: boolean): ReactNode => {
+    const tone = isLast ? CURRENT[variant] : ANCESTOR[variant];
+    const shared = {
+      'data-slot': 'breadcrumb-label',
+      className: cn('mdt-shrink-0 mdt-whitespace-nowrap', tone),
+    };
 
-    if (linkable(follow.href)) {
+    // In a drawer the step you are on is never a way back - you are already there.
+    const follows = !(inDrawer && isLast);
+    const link = cn(shared.className, LINK, inDrawer && DRAWER_LINK);
+    if (follows && linkable(item.href)) {
       return (
-        <a
-          href={follow.href}
-          data-slot="breadcrumb-label"
-          className={cn(base, LINK[variant])}
-          {...named}
-        >
+        <a href={item.href} {...shared} className={link}>
           {item.label}
         </a>
       );
     }
-    if (follow.onSelect !== undefined) {
+    if (follows && item.onSelect !== undefined) {
       return (
-        <button
-          type="button"
-          onClick={follow.onSelect}
-          data-slot="breadcrumb-label"
-          className={cn(base, LINK[variant])}
-          {...named}
-        >
+        <button type="button" onClick={item.onSelect} {...shared} className={link}>
           {item.label}
         </button>
       );
@@ -207,7 +166,7 @@ export const Breadcrumb = ({
     // The console's page crumb sets `cursor: default` on a place you cannot
     // follow; its drawer crumb sets nothing.
     return (
-      <span data-slot="breadcrumb-label" className={cn(base, !inDrawer && 'mdt-cursor-default')}>
+      <span {...shared} className={cn(shared.className, !inDrawer && 'mdt-cursor-default')}>
         {item.label}
       </span>
     );
@@ -221,29 +180,52 @@ export const Breadcrumb = ({
       className={cn(breadcrumbVariants({ variant }), className)}
       {...props}
     >
+      {inDrawer && onBack !== undefined ? (
+        <>
+          <Button
+            variant="ghost"
+            iconOnly
+            size="sm"
+            leftIcon={<Icon name="chevron-left" aria-hidden />}
+            onClick={onBack}
+            ariaLabel={back}
+            title={back}
+            data-slot="breadcrumb-back"
+          />
+          {/* the nick: 1 x 16 in neutral-30, the console's `t.border` */}
+          <span
+            aria-hidden="true"
+            data-slot="breadcrumb-nick"
+            className="mdt-h-4 mdt-w-px mdt-shrink-0 mdt-bg-neutral-30"
+          />
+        </>
+      ) : null}
       <ol
         data-slot="breadcrumb-trail"
         className={cn('mdt-m-0 mdt-flex mdt-list-none mdt-items-center mdt-p-0', TRAIL[variant])}
       >
-        {items.map((item, index) => (
-          <li
-            key={item.id ?? index}
-            data-slot="breadcrumb-item"
-            className={cn('mdt-flex mdt-shrink-0 mdt-items-center', TRAIL[variant])}
-            {...(index === last ? { 'aria-current': 'page' as const } : {})}
-          >
-            {index > 0 ? (
-              <Icon
-                name="chevron-right"
-                size={SEPARATOR[variant]}
-                aria-hidden
-                data-slot="breadcrumb-separator"
-                className="mdt-shrink-0"
-              />
-            ) : null}
-            {renderLabel(item, index)}
-          </li>
-        ))}
+        {items.map((item, index) => {
+          const isLast = index === last;
+          return (
+            <li
+              key={item.id ?? index}
+              data-slot="breadcrumb-item"
+              className={cn('mdt-flex mdt-shrink-0 mdt-items-center', TRAIL[variant])}
+              {...(isLast ? { 'aria-current': 'page' as const } : {})}
+            >
+              {index > 0 ? (
+                <Icon
+                  name="chevron-right"
+                  size={SEPARATOR[variant]}
+                  aria-hidden
+                  data-slot="breadcrumb-separator"
+                  className="mdt-shrink-0"
+                />
+              ) : null}
+              {renderLabel(item, isLast)}
+            </li>
+          );
+        })}
       </ol>
     </nav>
   );

@@ -54,6 +54,8 @@ const FADE = '220ms ease'; // opacities
 const CARD_PAD = 16; // a card's side padding on the shade
 const RAIL_BUDGET = 26; // the rail's height budget inside the 44 bar
 const QUIET = 400; // after Escape, focus settling back inside does not reopen the fan
+const TURN = 400; // a turn's crossfade (rotate)
+const TURN_SETTLE = 60; // and the slack before the notice that left is hidden behind the bar again
 
 /** Left out, a notice's priority comes from its tone - the severity order. */
 const TONE_PRIORITY: Record<BannerTone, number> = {
@@ -73,9 +75,17 @@ const priorityOf = (item: BannerStackItem): number =>
 const POPPER = '[data-radix-popper-content-wrapper], [role=dialog]';
 const isElement = (el: unknown): el is Element =>
   typeof Element !== 'undefined' && el instanceof Element;
-const grown = (el: unknown): boolean => isElement(el) && el.closest(POPPER) !== null;
+/* A STACK INSIDE A DRAWER (the console, Nikhil 2026-10-21 - the collector and zone drawers carry this stack): the
+ * drawer is itself a [role=dialog] holding the stack, so it is the stack's frame, not something grown from a notice -
+ * only a popper or dialog that does NOT contain the stack counts as grown. On a page nothing holds the stack, so this
+ * reads exactly as before. */
+const grown = (el: unknown, root: HTMLElement | null): boolean => {
+  if (!isElement(el)) return false;
+  const popper = el.closest(POPPER);
+  return popper !== null && !(root !== null && popper.contains(root));
+};
 const within = (root: HTMLElement | null, el: unknown): boolean =>
-  isElement(el) && (root?.contains(el) === true || grown(el));
+  isElement(el) && (root?.contains(el) === true || grown(el, root));
 
 /** The rail's ticks always fit the bar: a 26 budget, 3 apart (2 past five), each 2-8 tall, the front one 3 taller. */
 const railOf = (n: number): { gap: number; h: number; hOn: number } => {
@@ -115,6 +125,7 @@ export const BannerStack = ({
   items,
   label = 'Notices',
   stackedAnnouncement = defaultAnnouncement,
+  rotate = 0,
   className,
   style: styleProp,
   onPointerEnter: onPointerEnterProp,
@@ -139,6 +150,14 @@ export const BannerStack = ({
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [held, setHeld] = useState(true); // transitions held: first paint, a resize, a theme switch
+  /* TAKING TURNS (Nikhil, 2026-10-30, the collector drawer: "when we have multiple banners then it should rotate after
+   * every 10 sec"): `turn` is the notice in front, an index into the sorted set; `leaving` the one it replaced, kept
+   * whole under the new front until the crossfade has run. The strips keep their DOM order - a turn re-orders nothing a
+   * reader announces - and the fan lists them from the one in front. */
+  const [turn, setTurn] = useState(0);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const turnRef = useRef(turn);
+  turnRef.current = turn;
   const openRef = useRef(open);
   openRef.current = open;
   const pinnedRef = useRef(pinned);
@@ -189,8 +208,39 @@ export const BannerStack = ({
     if (!removal) {
       collapse();
       hold();
+      setTurn(0);
+      setLeaving(null);
     }
   }, [ids]); // eslint-disable-line react-hooks/exhaustive-deps -- keyed on the set of ids, as the console
+
+  /* the turns (rotate): every `rotate` ms while folded and left alone, the next notice to the front */
+  useEffect(() => {
+    if (!stacked || rotate <= 0 || open) return undefined;
+    const id = setInterval(() => {
+      /* (a pinned fan is an open one, so `open` above already stops the turns while it is pinned) */
+      const w = wrap.current;
+      const busy =
+        document.hidden ||
+        popoverOpen() ||
+        (w !== null && (w.matches(':hover') || w.contains(document.activeElement)));
+      if (busy) return;
+      const from = turnRef.current % n;
+      setLeaving(from);
+      setTurn((from + 1) % n);
+    }, rotate);
+    return () => {
+      clearInterval(id);
+    };
+  }, [stacked, rotate, open, n, ids]); // restarts with the set
+  useEffect(() => {
+    if (leaving === null) return undefined;
+    const id = setTimeout(() => {
+      setLeaving(null);
+    }, TURN + TURN_SETTLE);
+    return () => {
+      clearTimeout(id);
+    };
+  }, [leaving, turn]);
 
   /* the heights follow the notices (their text wraps with the width), the window and the theme */
   useEffect(() => {
@@ -236,10 +286,28 @@ export const BannerStack = ({
       quietUntil.current = Date.now() + QUIET;
       collapse();
     };
+    /* in a drawer, the Escape that folds an open fan is the fan's alone: it is taken before the drawer's own Escape
+     * (the dialog listens on the document's capture) and goes no further, so the drawer stays; the next Escape closes
+     * it. A popper or dialog grown from a notice keeps its own Escape. On a page the listener stays as it was. */
+    const framed = wrap.current?.closest('[role=dialog]') !== null && wrap.current !== null;
+    const onKeyFramed = (e: KeyboardEvent): void => {
+      if (
+        e.key !== 'Escape' ||
+        !(openRef.current || pinnedRef.current) ||
+        grown(e.target, wrap.current)
+      ) {
+        return;
+      }
+      quietUntil.current = Date.now() + QUIET;
+      collapse();
+      e.stopPropagation();
+    };
     document.addEventListener('pointerdown', onDown, true);
-    document.addEventListener('keydown', onKey);
+    if (framed) window.addEventListener('keydown', onKeyFramed, true);
+    else document.addEventListener('keydown', onKey);
     return () => {
       document.removeEventListener('pointerdown', onDown, true);
+      window.removeEventListener('keydown', onKeyFramed, true);
       document.removeEventListener('keydown', onKey);
     };
   }, [stacked, collapse]);
@@ -254,7 +322,7 @@ export const BannerStack = ({
 
   const onPointerEnter = (e: PointerEvent<HTMLDivElement>): void => {
     onPointerEnterProp?.(e);
-    if (!stacked || e.pointerType === 'touch' || grown(e.target)) return;
+    if (!stacked || e.pointerType === 'touch' || grown(e.target, wrap.current)) return;
     cancel();
     setOpen(true);
   };
@@ -271,7 +339,7 @@ export const BannerStack = ({
   /* touch: a tap opens and pins - except a tap on one of the front notice's own controls while collapsed, which acts */
   const onPointerDown = (e: PointerEvent<HTMLDivElement>): void => {
     onPointerDownProp?.(e);
-    if (!stacked || e.pointerType !== 'touch' || grown(e.target)) return;
+    if (!stacked || e.pointerType !== 'touch' || grown(e.target, wrap.current)) return;
     const t = e.target;
     if (
       !openRef.current &&
@@ -288,9 +356,9 @@ export const BannerStack = ({
    * back by a closing dialog or popover, or set by a click, does not */
   const onFocus = (e: FocusEvent<HTMLDivElement>): void => {
     onFocusProp?.(e);
-    if (!stacked || grown(e.target) || Date.now() < quietUntil.current) return;
+    if (!stacked || grown(e.target, wrap.current) || Date.now() < quietUntil.current) return;
     const from = e.relatedTarget;
-    if (from === null || grown(from)) return;
+    if (from === null || grown(from, wrap.current)) return;
     cancel();
     setOpen(true);
   };
@@ -305,32 +373,39 @@ export const BannerStack = ({
 
   const ready = stacked && heights.length === n && heights.every((h) => h > 0);
   const fanned = ready && open;
-  const footprint = heights[0] ?? 0; // the front bar alone
-  const offsets: number[] = [];
+  /* the notice in front (rotate turns it; the worst otherwise) and, mid-turn, the one it replaced */
+  const front = stacked ? turn % n : 0;
+  const out = stacked && !fanned && leaving !== null && leaving % n !== front ? leaving % n : null;
+  const footprint = heights[front] ?? 0; // the front bar alone
+  /* the fan's offsets, from the notice in front */
+  const offsets: number[] = new Array<number>(n).fill(0);
   let y = 0;
-  for (let i = 0; i < n; i++) {
-    offsets.push(y);
+  for (let r = 0; r < n; r++) {
+    const i = (front + r) % n;
+    offsets[i] = y;
     y += (heights[i] ?? 0) + GAP;
   }
   const spread = y - GAP;
   const { gap, h, hOn } = railOf(n);
 
-  const rail: ReactNode = stacked ? (
-    <span
-      className="mdt-bstack__rail"
-      aria-hidden="true"
-      data-slot="banner-stack-rail"
-      style={{ gap: `${String(gap)}px` }}
-    >
-      {sorted.map((t, k) => (
-        <i
-          key={t.id}
-          className={cn('mdt-bstack__tick', k === 0 && 'is-front')}
-          style={{ height: k === 0 ? hOn : h }}
-        />
-      ))}
-    </span>
-  ) : null;
+  /* the rail in the bar's row: the lit tick is the notice in front */
+  const railAt = (lit: number): ReactNode =>
+    stacked ? (
+      <span
+        className="mdt-bstack__rail"
+        aria-hidden="true"
+        data-slot="banner-stack-rail"
+        style={{ gap: `${String(gap)}px` }}
+      >
+        {sorted.map((t, k) => (
+          <i
+            key={t.id}
+            className={cn('mdt-bstack__tick', k === lit && 'is-front')}
+            style={{ height: k === lit ? hOn : h }}
+          />
+        ))}
+      </span>
+    ) : null;
 
   const vars = stacked
     ? ({
@@ -341,6 +416,7 @@ export const BannerStack = ({
         '--bs-motion': MOTION,
         '--bs-morph': MORPH,
         '--bs-fade': FADE,
+        '--bs-turn': `${String(TURN)}ms ease`,
       } as CSSProperties)
     : undefined;
 
@@ -356,6 +432,7 @@ export const BannerStack = ({
         stacked ? 'mdt-bstack--stacked' : 'mdt-bstack--one',
         fanned && 'is-open',
         held && 'mdt-bstack--held',
+        out !== null && 'mdt-bstack--turning',
         className
       )}
       style={{ ...vars, ...styleProp }}
@@ -386,18 +463,21 @@ export const BannerStack = ({
         const { id, priority: _priority, tone = 'neutral', actionPlacement, ...banner } = item;
         void _priority;
         /* collapsed, every notice but the front waits hidden right behind the bar, already at its card inset, and
-         * rises out from under it into its place on the shade */
-        const behind = !fanned && i > 0;
-        const inset = i === 0 && !fanned ? 0 : SIDE_INSET;
+         * rises out from under it into its place on the shade; mid-turn the one leaving stays the bar under the new */
+        const r = (i - front + n) % n; // its place in the fan, from the front
+        const bar = r === 0 || i === out;
+        const behind = !fanned && !bar;
+        const inset = bar && !fanned ? 0 : SIDE_INSET;
+        const layer = r === 0 ? 2 + n : i === out ? 1 + n : 1 + n - r;
         const style = stacked
           ? ({
               transform: `translateY(${String(fanned ? (offsets[i] ?? 0) : 0)}px)`,
               marginLeft: inset,
               marginRight: inset,
-              zIndex: 1 + n - i,
+              zIndex: layer,
               opacity: behind ? 0 : 1,
-              pointerEvents: behind ? 'none' : undefined,
-              '--bs-delay': `${String(fanned ? i * EXPAND_STAGGER : (n - 1 - i) * COLLAPSE_STAGGER)}ms`,
+              pointerEvents: behind || i === out ? 'none' : undefined,
+              '--bs-delay': `${String(fanned ? r * EXPAND_STAGGER : (n - 1 - r) * COLLAPSE_STAGGER)}ms`,
             } as CSSProperties)
           : undefined;
         return (
@@ -405,17 +485,17 @@ export const BannerStack = ({
             key={id}
             data-id={id}
             data-slot="banner-stack-card"
-            {...(i === 0 ? { 'data-bstack-front': '' } : {})}
+            {...(bar ? { 'data-bstack-front': '' } : {})}
             ref={(el) => {
               if (el) cards.current.set(id, el);
               else cards.current.delete(id);
             }}
-            className={cn('mdt-bstack__card', i === 0 && 'mdt-bstack__card--front')}
+            className={cn('mdt-bstack__card', bar && 'mdt-bstack__card--front')}
             style={style}
           >
             {/* the strip: the banner's own wash across the gutter, the hairline in its tone, the rail ahead of it */}
             <div className="mdt-bstack__strip" data-tone={tone}>
-              {i === 0 ? rail : null}
+              {bar ? railAt(i) : null}
               <Banner
                 {...banner}
                 tone={tone}
