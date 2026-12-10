@@ -280,4 +280,36 @@ describe('colorLab', () => {
       vi.unstubAllGlobals();
     });
   });
+
+  describe('hexIn with declaredIn', () => {
+    const rule = (decls: Record<string, string>): CSSStyleRule =>
+      ({
+        style: {
+          getPropertyValue: (n: string) => decls[n] ?? '',
+        },
+      }) as unknown as CSSStyleRule;
+
+    it('reads a token declared in the passed rules, ignoring the fallback', () => {
+      const light = [rule({ '--mdt-x': '0 0% 100%' })];
+      const dark = [rule({ '--mdt-x': '0 0% 0%' })];
+      expect(hexIn(dark, '--mdt-x', light)).toBe('#000000');
+    });
+
+    it('falls back to the declaration but resolves the hop in the asked-for rules', () => {
+      // --mdt-quiet is declared only in :root, as an alias; dark redefines only the target.
+      const light = [
+        rule({ '--mdt-quiet': 'var(--mdt-neutral-40)', '--mdt-neutral-40': '0 0% 100%' }),
+      ];
+      const dark = [rule({ '--mdt-neutral-40': '0 0% 0%' })];
+      expect(hexIn(dark, '--mdt-quiet', light)).toBe('#000000');
+    });
+
+    it('still returns empty when neither set declares it', () => {
+      expect(hexIn([rule({})], '--mdt-nope', [rule({})])).toBe('');
+    });
+
+    it('returns empty for a token missing from the only set it is given', () => {
+      expect(hexIn([rule({})], '--mdt-nope')).toBe('');
+    });
+  });
 });

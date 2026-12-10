@@ -67,7 +67,7 @@
   background: hsl(var(--mdt-chart-bar));
 }
 .mdt-chart-col__b[data-tone='quiet'] {
-  background: hsl(var(--mdt-neutral-40));
+  background: hsl(var(--mdt-chart-quiet));
 }
 .mdt-chart-col:not(:disabled):hover .mdt-chart-col__b {
   opacity: 0.8;
@@ -195,7 +195,7 @@
   background: hsl(var(--mdt-chart-crit));
 }
 .mdt-chart-bar__b[data-tone='quiet'] {
-  background: hsl(var(--mdt-neutral-40));
+  background: hsl(var(--mdt-chart-quiet));
 }
 .mdt-chart-bars--track {
   gap: 6px;
@@ -615,7 +615,7 @@ button.mdt-chart-histo__bin:focus-visible {
   background: hsl(var(--mdt-chart-warn));
 }
 .mdt-chart-stack-key[data-tone='quiet'] {
-  background: hsl(var(--mdt-neutral-50));
+  background: hsl(var(--mdt-chart-neutral));
 }
 .mdt-chart-stack-key[data-tone='good'] {
   background: hsl(var(--mdt-chart-good));
@@ -800,7 +800,7 @@ button.mdt-chart-histo__bin:focus-visible {
   color: hsl(var(--mdt-foreground));
 }
 .mdt-chart-stack-seg[data-tone='quiet'] {
-  background-color: hsl(var(--mdt-neutral-50));
+  background-color: hsl(var(--mdt-chart-neutral));
   color: hsl(var(--mdt-foreground));
 }
 .mdt-chart-stack-seg[data-tone='good'] {

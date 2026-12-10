@@ -2,13 +2,14 @@
   "note": "The colour gate's ratchet (2026-09-24). Every file may only go DOWN from here; a rise or a new file holds the commit. The token file and the content files are not counted. Run node scripts/colour-gate.cjs --report to see today, --record to agree a fall.",
   "tokenFiles": ["src/styles/globals.css"],
   "content": ["src/components/Table/sampleUsers.ts"],
-  "recorded": "2026-12-08",
+  "recorded": "2026-12-10",
   "reasons": {
     "2026-09-28": "Baseline re-recorded against main: the branch's baseline was taken after the dark migration removed the private dark: rules, which are still here, so it refused every commit. The ratchet starts from today and the migration will read as a fall.",
-    "2026-12-08": "colorLab.test.tsx asserts hex values because it tests the hex converter and the contrast maths themselves - #14804A is the documented value of --mdt-chart-good, used as a fixture, not as styling. Same shape as Badge.test.tsx's 13. Nothing in that file renders a colour."
+    "2026-12-08": "colorLab.test.tsx asserts hex values because it tests the hex converter and the contrast maths themselves - #14804A is the documented value of --mdt-chart-good, used as a fixture, not as styling. Same shape as Badge.test.tsx's 13. Nothing in that file renders a colour.",
+    "2026-12-10": "colorLab.test.tsx gains two hex fixtures for the new hexIn declaredIn tests - a colour converter's assertions are hex literals by nature, which is why that file already carries 42"
   },
   "totals": {
-    "literal": 77,
+    "literal": 79,
     "dark": 116,
     "white": 7
   },
@@ -134,7 +135,7 @@
       "white": 0
     },
     "src/docs/foundation/colorLab.test.tsx": {
-      "literal": 42,
+      "literal": 44,
       "dark": 0,
       "white": 0
     }
