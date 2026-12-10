@@ -429,10 +429,20 @@
     --mdt-chart-calm-7: 58.46 93.6% 24.51%; /* #797604 olive */
     --mdt-chart-calm-8: 242.61 33.99% 60.2%; /* #7A77BC iris */
 
-    /* The Calm theme's two magnitude scales — clay and teal, the two of its eight that stay readable across a whole
-       ramp. They ride the SAME lightness and chroma curve as the Default theme's two (the mean of its blue and rust
-       curves), so every scale in the library behaves identically and differs only in hue. Two scales, as in Default:
-       the third slot is a Lively-theme question and is not answered here. */
+    /* The Calm theme's two magnitude scales. Clay and teal are picked for SEPARATION, not for ramp quality: made
+       into scales, all 28 pairs of Calm's eight were measured at the two steps where hue still does any work, and
+       clay+teal is 19.0 — effectively the best available (olive+iris is 19.1). Fifteen of those 28 pairs fall below
+       ΔE 15 and could never ship together; clay+mauve is 3.4. That is also the answer to "why not a scale for all
+       eight": a scale spends its lightness on magnitude, so hue is the only thing left to tell two of them apart,
+       and at the light end every scale converges on near-white whatever its hue.
+
+       Teal pays a small price for being picked. It is the one hue of the eight that cannot hold the curve's top
+       chroma — it tracks exactly for steps 1-4 and falls 0.023 short at step 5, where #00A7A4 sits on the sRGB
+       gamut edge. Every other hue holds the curve to within 0.001.
+
+       Both ride the SAME lightness and chroma curve as the Default theme's two (the mean of its blue and rust), so
+       every scale in the library behaves identically and differs only in hue. Two scales, as in Default: the third
+       slot is a Lively-theme question and is not answered here. */
     --mdt-chart-calm-seq-a-1: 349.09 73.33% 97.06%; /* #FDF2F4 */
     --mdt-chart-calm-seq-a-2: 350.77 72.22% 92.94%; /* #FAE0E4 */
     --mdt-chart-calm-seq-a-3: 348.98 69.01% 86.08%; /* #F4C3CC */

@@ -372,6 +372,22 @@ set from ΔE 14.2 to 9.9. Lifted together the set holds at ΔE 14.0 and CVD 9.2,
 on the card and 3.19:1 on a raised surface — **more headroom than the Default theme's own 3.74 and
 3.10** — with nothing on the gamut edge.
 
+**Why two scales and not eight, one per series colour.** Two reasons, and the second is the hard
+one. Nothing asks for eight: a series colour answers "which one" and a chart can have eight of
+those, but a scale answers "how much" and a chart has one measure, occasionally two. And eight
+could not be told apart anyway — all eight Calm hues were built into scales on this curve and
+measured at the two steps where hue still does any work, and **15 of the 28 pairs fall under ΔE
+15**: clay against mauve is **3.4**, fern against olive 4.5, steel against iris 6.3. The Default
+theme has the same count, where magenta against plum is **ΔE 0.3**. The cause is structural — a
+scale spends its lightness on magnitude, so hue is all that is left to separate two of them, and at
+the light end every scale converges on near-white whatever its hue.
+
+**Clay and teal are picked for separation, not for ramp quality.** Clay+teal measures 19.0, which is
+effectively the best pair Calm has (olive+iris is 19.1). Teal pays for it: it is the one hue of the
+eight that cannot hold the curve's top chroma, tracking exactly for steps 1–4 and falling 0.023
+short at step 5, where `#00A7A4` sits on the sRGB gamut edge. Every other hue holds the curve to
+within 0.001.
+
 **Both scales ride the Default theme's own curve** — the mean of its blue and rust lightness and
 chroma curves, at the clay and teal hues — so every scale in the library behaves identically and
 differs only in hue. Clay against teal separates by ΔE 24.8 at the top step and 2.4 at the

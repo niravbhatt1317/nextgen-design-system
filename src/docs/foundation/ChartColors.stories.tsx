@@ -580,7 +580,7 @@ export const TheCalmTheme: Story = {
       </Note>
       <Group
         heading="Calm scale A — magnitude, clay"
-        lead="Clay and teal are the two of Calm's eight that stay readable across a whole ramp. Both scales ride the mean of the Default theme's blue and rust curves, so every scale in the library behaves identically and differs only in hue."
+        lead="Clay and teal are picked for separation, not for ramp quality. Made into scales, all 28 pairs of Calm's eight were measured at the two steps where hue still does any work: clay+teal is ΔE 19.0, effectively the best available (olive+iris is 19.1), while clay+mauve is 3.4 and fifteen of the 28 fall under 15. Both ride the mean of the Default theme's blue and rust curves, so every scale in the library behaves identically and differs only in hue."
         marks={CALM_SEQ_A}
         measure="fill"
       />
@@ -590,6 +590,29 @@ export const TheCalmTheme: Story = {
         marks={CALM_SEQ_B}
         measure="fill"
       />
+      <Note>
+        <b>Why two scales and not eight, one per series colour.</b> Two separate reasons, and the
+        second is the hard one.
+        <br />
+        <b>1 · Nothing asks for eight.</b> A series colour answers “which one”, and a chart can
+        genuinely have eight of those. A scale answers “how much”, and a chart has one measure,
+        occasionally two. Eight scales would be answering a question nobody asks.
+        <br />
+        <b>2 · Eight could not be told apart anyway.</b> All eight of Calm&apos;s hues were built
+        into scales on this same curve and measured against each other at the two steps where hue
+        still does any work. <b>Fifteen of the 28 pairs fall under ΔE 15</b> — clay against mauve is{' '}
+        <b>3.4</b>, fern against olive 4.5, steel against iris 6.3. In the Default theme it is the
+        same count, and magenta against plum is <b>ΔE 0.3</b>. The cause is structural: a scale
+        spends its lightness on magnitude, so hue is the only thing left to separate two of them,
+        and at the light end every scale converges on near-white whatever its hue. Clay+teal at 19.0
+        is effectively the best pair Calm has (olive+iris is 19.1).
+        <br />
+        <b>One cost worth knowing.</b> Teal is the single hue of the eight that cannot hold the
+        curve&apos;s top chroma. It tracks exactly for steps 1–4 and falls 0.023 short at step 5,
+        where <code style={mono}>#00A7A4</code> sits on the sRGB gamut edge; every other hue holds
+        the curve to within 0.001. It is picked anyway, because separation is what a second scale is
+        for.
+      </Note>
       <Note>
         <b>Dark is a constant lift, but not the same constant.</b> Calm&apos;s dark set is the light
         set lifted by <b>+0.138</b> in OKLab lightness, against Default&apos;s +0.08. The constant
