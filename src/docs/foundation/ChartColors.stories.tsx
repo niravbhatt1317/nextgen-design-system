@@ -242,7 +242,11 @@ const th: CSSProperties = {
   letterSpacing: '0.02em',
   textTransform: 'uppercase',
   color: 'hsl(var(--mdt-muted-foreground))',
-  whiteSpace: 'nowrap',
+  /* Deliberately NOT nowrap. A heading like "Text on it, light" sets a hard floor on its column,
+     and six of those floors pushed the table past the docs column — which is 810px at a 1200px
+     viewport, not the full width — so every table grew its own horizontal scrollbar. The token
+     cell keeps its nowrap, because a token name is for copying and must not break mid-name. */
+  hyphens: 'none',
 };
 
 const td: CSSProperties = {
