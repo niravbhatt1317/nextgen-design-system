@@ -214,11 +214,17 @@ run). Seven steps, measured:
 
 That is **14 values**. Ruled, not built.
 
-**2 · Two of the three chart themes do not exist.** Default ships. **Calm** (16 series values + 20
-scale values) is blocked on nothing but sequence. **Lively** (16 + 30) is blocked on a capability:
-three of its values are legal as large fills carrying a legend, a label and a table view, and
-illegal as a 2px line or an 8px marker. The chart layer has no way to express "this slot is
-fill-only", so shipping those tokens first would ship a trap.
+**2 · One of the three chart themes does not exist.** Default and **Calm** ship — Calm as 18 token
+names carrying 36 values, picked with `data-chart-theme="calm"` on any ancestor of a chart. **No
+chart component changed to gain a theme**, so the mechanism is available to Lively for free.
+
+**Lively** (8 series + 15 scale values) is still blocked, and on a capability rather than a
+decision: three of its values are legal as large fills carrying a legend, a label and a table view,
+and illegal as a 2px line or an 8px marker. The chart layer has no way to express "this slot is
+fill-only", so shipping those tokens first would ship a trap. **Lively also wants a third magnitude
+scale**, which the slot names do not have — Default and Calm both cap at `seq-a` and `seq-b`, and a
+`seq-c` that no other theme fills would resolve to nothing wherever it is not set. That is the
+second half of the same capability.
 
 **3 · No theme has more than two magnitude scales, and that is a measurement, not a shortfall.** A
 sequential scale spends lightness on magnitude, so hue is the only thing left to separate two of

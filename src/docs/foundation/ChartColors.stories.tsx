@@ -137,6 +137,29 @@ const SEQ_B: Mark[] = [1, 2, 3, 4, 5].map((n) => ({
   charts: [] as ChartName[],
 }));
 
+/** The Calm theme's eight, in token order. The names are the hues, not the slots. */
+const CALM_NAMES = ['clay', 'fern', 'sand', 'steel', 'teal', 'mauve', 'olive', 'iris'] as const;
+
+/**
+ * The Calm theme: the same eight slots, held inside a narrow chroma band so that no one
+ * series shouts over its neighbours. Picked under a theme attribute, not by a prop.
+ */
+const CALM: Mark[] = CALM_NAMES.map((hue, i) => ({
+  token: `chart-calm-${String(i + 1)}`,
+  job: `series ${String(i + 1)} — ${hue}`,
+  charts: [] as ChartName[],
+}));
+
+/** Calm's two magnitude scales: clay, then teal, on the Default theme's own curve. */
+const calmScale = (slot: 'a' | 'b', hue: string): Mark[] =>
+  [1, 2, 3, 4, 5].map((n) => ({
+    token: `chart-calm-seq-${slot}-${String(n)}`,
+    job: n === 1 ? `the lightest ${hue} — nearly nothing` : `level ${String(n)} of five`,
+    charts: [] as ChartName[],
+  }));
+const CALM_SEQ_A = calmScale('a', 'clay');
+const CALM_SEQ_B = calmScale('b', 'teal');
+
 /**
  * The general tokens the charts borrow. None of these carries a value — they are
  * the furniture: where the axis sits, what is empty, what you are hovering.
@@ -385,7 +408,10 @@ const meta = {
           'Two sets, ruled two months apart. The **status, magnitude and scale** tokens landed',
           '2026-10-28, from the ten Pranjal picked for the console’s Health charts on 2026-10-15.',
           'The **series palette** — eight colours for identity, two greys, and a second magnitude',
-          'scale — was ruled by Nirav on 2026-12-10 as the first of three chart themes.',
+          'scale — was ruled by Nirav on 2026-12-10 as the first of three chart themes, and the',
+          '**Calm theme** the same day as the second. A theme is picked with a `data-chart-theme`',
+          'attribute on any ancestor; the Default theme needs no attribute, which is what makes it',
+          'the default. Lively, the third, is not here yet.',
           '',
           'See [Palette](?path=/docs/foundation-colors-palette--docs) for the twelve families every',
           'other colour in the system comes from.',
@@ -494,6 +520,120 @@ export const TheSeries: Story = {
         — holding the lift constant is what keeps the two themes reading as one family — except 6
         and 7, hand-picked because the plain lift put dark teal and dark cyan at a colour-blind ΔE
         of 4.3.
+      </Note>
+    </div>
+  ),
+};
+
+/**
+ * The switch, painted live. The top row reads `--mdt-chart-categorical-1..8` with no
+ * attribute set; the bottom row is the identical markup inside one
+ * `data-chart-theme="calm"` wrapper. If the two rows ever match, the switch is broken.
+ */
+const SwitchProof = (): ReactNode => {
+  const row = (label: string, theme?: 'calm') => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+      <span style={{ ...mono, fontSize: 12, width: 190, flexShrink: 0 }}>{label}</span>
+      <div
+        {...(theme === undefined ? {} : { 'data-chart-theme': theme })}
+        style={{ display: 'flex', gap: 4, flex: 1 }}
+      >
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+          <div
+            key={n}
+            style={{
+              flex: 1,
+              height: 34,
+              borderRadius: 4,
+              background: `hsl(var(--mdt-chart-categorical-${String(n)}))`,
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <section style={{ marginBottom: 34 }}>
+      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>The switch, painted live</h2>
+      <p
+        style={{
+          margin: '0 0 12px',
+          fontSize: 13,
+          maxWidth: '72ch',
+          lineHeight: 1.6,
+          color: 'hsl(var(--mdt-muted-foreground))',
+        }}
+      >
+        Both rows are the same eight <code style={mono}>div</code>s reading the same eight slot
+        names. The only difference is one attribute on the wrapper. No component below knows a theme
+        exists.
+      </p>
+      {row('no attribute', undefined)}
+      {row('data-chart-theme="calm"', 'calm')}
+    </section>
+  );
+};
+
+/**
+ * The Calm chart theme: the same eight slots and two scales as Default, at a narrow
+ * chroma band. Second of the three themes. Every hex read live, light and dark.
+ */
+export const TheCalmTheme: Story = {
+  render: () => (
+    <div style={page}>
+      <Title lead="The same eight slots, held to a narrow chroma band so nothing shouts. Ruled 2026-12-10; second of three chart themes.">
+        The Calm theme
+      </Title>
+      <Note>
+        <b>A theme is an attribute, not a prop.</b> Put{' '}
+        <code style={mono}>data-chart-theme=&quot;calm&quot;</code> on any ancestor of a chart and
+        every <code style={mono}>--mdt-chart-categorical-*</code> and{' '}
+        <code style={mono}>--mdt-chart-seq-*</code> slot inside it points at Calm&apos;s own values
+        instead. <b>No chart component changes to gain a theme</b>, and nothing has to match
+        &ldquo;dark AND calm&rdquo; — the Calm tokens carry their own dark values, so one rule
+        serves both. The Default theme needs no attribute, which is what makes it the default.
+      </Note>
+      <SwitchProof />
+      <Group
+        heading="Calm series — identity, inside a narrow chroma band"
+        lead="Chroma is held between 0.095 and 0.118 in OKLch across all eight. That band is the theme. It is also what it costs: with chroma near-constant, separation comes from lightness and hue alone, and the worst of the 28 pairs measures ΔE 14.1 rather than Default's 15.1. Colour-blind separation is better than Default's, at 9.0 against 7.1, and every value clears 3:1 on its own surface in both themes. The two contrast columns are measured against --mdt-card, which is white in light and #07101F in dark; on a raised card (--mdt-surface-raised, #172336) every dark figure is about 0.8 lower and the lowest becomes 3.19:1."
+        marks={CALM}
+        measure="mark"
+      />
+      <Note>
+        <b>ΔE 14.1 is under the 15 floor, and that was chosen rather than missed.</b> A six-colour
+        Calm set does clear 15; it was offered on 2026-12-10 and declined, because a theme that
+        cannot carry eight series is not the same theme. The floor exists because a pair below it is
+        hard to tell apart in full colour, so <b>Calm charts owe a legend and direct labels</b> —
+        the same debt every chart in this library already carries.
+      </Note>
+      <Group
+        heading="Calm scale A — magnitude, clay"
+        lead="Clay and teal are the two of Calm's eight that stay readable across a whole ramp. Both scales ride the mean of the Default theme's blue and rust curves, so every scale in the library behaves identically and differs only in hue."
+        marks={CALM_SEQ_A}
+        measure="fill"
+      />
+      <Group
+        heading="Calm scale B — magnitude, teal"
+        lead="Two scales, as in Default. Clay against teal separates by ΔE 24.8 at the top step and 2.4 at the lightest — the same shape as Default's own two (25.9 and 2.3), because two ramps that both start near-white must meet there. A scale is read against its own neighbours, not against the other scale's first step."
+        marks={CALM_SEQ_B}
+        measure="fill"
+      />
+      <Note>
+        <b>Dark is a constant lift, but not the same constant.</b> Calm&apos;s dark set is the light
+        set lifted by <b>+0.138</b> in OKLab lightness, against Default&apos;s +0.08. The constant
+        is a property of where a theme&apos;s light band sits, not a universal: Calm&apos;s bottoms
+        at L 0.419 against Default&apos;s 0.449.
+        <br />
+        <b>The two dark surfaces disagree, and that is what settled it.</b>{' '}
+        <code style={mono}>--mdt-card</code> is <code style={mono}>#07101F</code>;{' '}
+        <code style={mono}>--mdt-surface-raised</code>, a card on a card, is{' '}
+        <code style={mono}>#172336</code>. Charts appear on both. At +0.08 Calm clears the 3:1 mark
+        floor on the card by 0.02 at mauve and <b>fails on a raised surface</b>, where fern, steel
+        and mauve measure 2.74, 2.90 and 2.50:1. Lifting only those three was measured and rejected
+        — it pulls mauve into clay and takes the set from ΔE 14.2 to 9.9. Lifted together: ΔE 14.0,
+        CVD 9.2, and 3.85:1 on the card against 3.19:1 on a raised surface — more headroom than the
+        Default theme&apos;s own 3.74 and 3.10 — with nothing sitting on the gamut edge.
       </Note>
     </div>
   ),
