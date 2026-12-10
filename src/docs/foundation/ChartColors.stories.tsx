@@ -15,30 +15,25 @@ import type { CSSProperties, ReactNode } from 'react';
 /* ────────────────────────────────────────────────────────────────
  * Foundation / Colors / Charts
  *
- * The ten colours the charts paint their marks with, and the general tokens
- * they borrow for everything else. Every hex on this page — light AND dark,
- * side by side — is read live out of the running stylesheet, the same way the
- * Palette page reads its ladders. The mapping of token to chart is not typed
- * from memory either: it was taken off `src/components/Chart/chart.css` by
- * walking its rules, which is why the `quiet` tone below is on the page at all.
+ * The colours the charts paint their marks with, and the general tokens they
+ * borrow for everything else. Every hex on this page — light AND dark, side by
+ * side — is read live out of the running stylesheet, the same way the Palette
+ * page reads its ladders. Nothing on this page states a colour from memory.
+ *
+ * There used to be a token-by-chart grid here as well, 7 charts against 21
+ * tokens, and it was removed on 2026-12-10. It claimed to be a measurement of
+ * `chart.css` but was hand-typed from one walk of it, so it decayed in silence —
+ * and it had already decayed: `chart-quiet` and `chart-neutral` were painting
+ * four rules in `chart.css` while the grid showed no chart using them. A table
+ * that is wrong is worse than no table, and the question it answered is one
+ * grep. If that mapping is ever wanted back, it has to be generated from
+ * `chart.css` the way `component-catalog.json` is generated from the CVA
+ * definitions — not retyped.
  * ──────────────────────────────────────────────────────────────── */
-
-const CHARTS = [
-  'Bar list',
-  'Columns',
-  'Heat table',
-  'Histogram',
-  'Stacked bars',
-  'Status blocks',
-  'Trend line',
-] as const;
-
-type ChartName = (typeof CHARTS)[number];
 
 interface Mark {
   token: string;
   job: string;
-  charts: ChartName[];
 }
 
 /** A mark's state. Reserved: never reach for one of these as "series four". */
@@ -46,34 +41,28 @@ const STATUS: Mark[] = [
   {
     token: 'chart-good',
     job: 'the mark is healthy',
-    charts: ['Bar list', 'Stacked bars', 'Status blocks', 'Trend line'],
   },
   {
     token: 'chart-warn',
     job: 'the mark needs attention',
-    charts: ['Stacked bars', 'Status blocks'],
   },
   {
     token: 'chart-crit',
     job: 'the mark is in trouble',
-    charts: ['Bar list', 'Columns', 'Histogram', 'Stacked bars', 'Status blocks'],
   },
 ];
 
 /** A measurement that carries no verdict — how much, not how bad. */
 const MAGNITUDE: Mark[] = [
-  { token: 'chart-info', job: 'a neutral line', charts: ['Trend line'] },
-  { token: 'chart-bar', job: 'a count bar', charts: ['Bar list', 'Columns', 'Histogram'] },
+  { token: 'chart-info', job: 'a neutral line' },
+  { token: 'chart-bar', job: 'a count bar' },
 ];
 
 /** One hue, light to dark: the only ramp in the chart palette. */
 const SCALE: Mark[] = [1, 2, 3, 4, 5].map((n) => ({
   token: `chart-s${String(n)}`,
   job: n === 1 ? 'the lightest cell — nearly nothing' : `level ${String(n)} of five`,
-  charts: ['Heat table'] as ChartName[],
 }));
-
-const DATA_MARKS = [...STATUS, ...MAGNITUDE, ...SCALE];
 
 /**
  * The series palette: identity, never a verdict. Assigned in token order and never
@@ -85,34 +74,28 @@ const SERIES: Mark[] = [
   {
     token: 'chart-categorical-1',
     job: 'series one — indigo-60, a step we already ship',
-    charts: [],
   },
   {
     token: 'chart-categorical-2',
     job: 'series two — magenta-50, a step we already ship',
-    charts: [],
   },
   {
     token: 'chart-categorical-3',
     job: 'series three — lime-60, a step we already ship',
-    charts: [],
   },
-  { token: 'chart-categorical-4', job: 'series four — rust, new', charts: [] },
-  { token: 'chart-categorical-5', job: 'series five — violet, new', charts: [] },
+  { token: 'chart-categorical-4', job: 'series four — rust, new' },
+  { token: 'chart-categorical-5', job: 'series five — violet, new' },
   {
     token: 'chart-categorical-6',
     job: 'series six — teal, new, only past five series',
-    charts: [],
   },
   {
     token: 'chart-categorical-7',
     job: 'series seven — cyan, new, only past five series',
-    charts: [],
   },
   {
     token: 'chart-categorical-8',
     job: 'series eight — plum, new, only past five series',
-    charts: [],
   },
 ];
 
@@ -121,12 +104,10 @@ const GREYS: Mark[] = [
   {
     token: 'chart-quiet',
     job: 'a de-emphasised mark on the card — a column, a bar',
-    charts: ['Bar list', 'Columns'],
   },
   {
     token: 'chart-neutral',
     job: 'the same intent against other marks — a stacked segment, a legend key',
-    charts: ['Stacked bars'],
   },
 ];
 
@@ -134,7 +115,6 @@ const GREYS: Mark[] = [
 const SEQ_B: Mark[] = [1, 2, 3, 4, 5].map((n) => ({
   token: `chart-seq-b-${String(n)}`,
   job: n === 1 ? 'the lightest step — nearly nothing' : `level ${String(n)} of five`,
-  charts: [] as ChartName[],
 }));
 
 /** The Calm theme's eight, in token order. The names are the hues, not the slots. */
@@ -147,7 +127,6 @@ const CALM_NAMES = ['clay', 'fern', 'sand', 'steel', 'teal', 'mauve', 'olive', '
 const CALM: Mark[] = CALM_NAMES.map((hue, i) => ({
   token: `chart-calm-${String(i + 1)}`,
   job: `series ${String(i + 1)} — ${hue}`,
-  charts: [] as ChartName[],
 }));
 
 /** Calm's two magnitude scales: clay, then teal, on the Default theme's own curve. */
@@ -155,7 +134,6 @@ const calmScale = (slot: 'a' | 'b', hue: string): Mark[] =>
   [1, 2, 3, 4, 5].map((n) => ({
     token: `chart-calm-seq-${slot}-${String(n)}`,
     job: n === 1 ? `the lightest ${hue} — nearly nothing` : `level ${String(n)} of five`,
-    charts: [] as ChartName[],
   }));
 const CALM_SEQ_A = calmScale('a', 'clay');
 const CALM_SEQ_B = calmScale('b', 'teal');
@@ -164,72 +142,61 @@ const CALM_SEQ_B = calmScale('b', 'teal');
  * The general tokens the charts borrow. None of these carries a value — they are
  * the furniture: where the axis sits, what is empty, what you are hovering.
  */
-const CHROME: { token: string; job: string; where: string; charts: ChartName[] }[] = [
+const CHROME: { token: string; job: string; where: string }[] = [
   {
     token: 'border',
     job: 'the axis rule and every gridline',
     where: 'border-bottom, stroke',
-    charts: ['Columns', 'Histogram', 'Stacked bars', 'Trend line'],
   },
   {
     token: 'muted',
     job: 'a cell with no data at all',
     where: "background on [data-level='0']",
-    charts: ['Heat table'],
   },
   {
     token: 'muted-foreground',
     job: 'axis numbers, captions, the footnote under a chart',
     where: 'color',
-    charts: ['Columns', 'Heat table', 'Histogram', 'Stacked bars', 'Status blocks', 'Trend line'],
   },
   {
     token: 'foreground',
     job: 'a figure beside a mark, and the focus outline',
     where: 'color, outline',
-    charts: ['Bar list', 'Columns', 'Heat table', 'Histogram', 'Stacked bars', 'Status blocks'],
   },
   {
     token: 'background',
     job: 'the 2px ring that keeps a dot off the line behind it',
     where: 'box-shadow, color',
-    charts: ['Stacked bars', 'Trend line'],
   },
   {
     token: 'accent',
     job: 'the row or bin under the pointer',
     where: 'background on :hover',
-    charts: ['Bar list', 'Histogram'],
   },
   {
     token: 'secondary',
     job: 'the row under the pointer',
     where: 'background on :hover',
-    charts: ['Stacked bars'],
   },
   {
     token: 'ring',
     job: 'the focus ring on a cell, a row, a legend button',
     where: 'outline on :focus-visible',
-    charts: ['Heat table', 'Stacked bars'],
   },
   {
     token: 'neutral-20',
     job: 'the empty part of a bar track, and a legend button hovered',
     where: 'background',
-    charts: ['Bar list', 'Stacked bars'],
   },
   {
     token: 'neutral-30',
     job: 'the edge of a legend button hovered',
     where: 'border-color',
-    charts: ['Stacked bars'],
   },
   {
     token: 'neutral-90',
     job: 'the second line of a row name, and the side figures',
     where: 'color',
-    charts: ['Stacked bars'],
   },
 ];
 
@@ -638,103 +605,6 @@ export const TheCalmTheme: Story = {
         — it pulls mauve into clay and takes the set from ΔE 14.2 to 9.9. Lifted together: ΔE 14.0,
         CVD 9.2, and 3.85:1 on the card against 3.19:1 on a raised surface — more headroom than the
         Default theme&apos;s own 3.74 and 3.10 — with nothing sitting on the gamut edge.
-      </Note>
-    </div>
-  ),
-};
-
-/**
- * Which chart paints with which. Taken off `chart.css` by walking its rules, so this
- * grid is a measurement of the stylesheet rather than a description of it.
- */
-export const WhichChartUsesWhich: Story = {
-  render: () => (
-    <div style={page}>
-      <Title lead="Data rows first — the colour is the information. Chrome rows after — the colour is the furniture. Seven charts, and no chart uses more than five of the ten.">
-        Which chart uses which
-      </Title>
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 820 }}>
-          <thead>
-            <tr>
-              <th style={th}>Token</th>
-              {CHARTS.map((name) => (
-                <th key={name} style={{ ...th, textAlign: 'center' }}>
-                  {name}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td
-                colSpan={CHARTS.length + 1}
-                style={{ ...td, ...th, borderBottom: 'none', paddingTop: 16 }}
-              >
-                Data — the colour is the value
-              </td>
-            </tr>
-            {DATA_MARKS.map((mark) => (
-              <tr key={mark.token}>
-                <td style={{ ...td, ...mono, whiteSpace: 'nowrap' }}>{`--mdt-${mark.token}`}</td>
-                {CHARTS.map((name) => (
-                  <td key={name} style={{ ...td, textAlign: 'center' }}>
-                    {mark.charts.includes(name) ? (
-                      <span
-                        aria-label={`${mark.token} is used by ${name}`}
-                        style={{
-                          display: 'inline-block',
-                          width: 9,
-                          height: 9,
-                          borderRadius: 999,
-                          background: `hsl(var(--mdt-${mark.token}))`,
-                          boxShadow: '0 0 0 1px hsl(var(--mdt-border))',
-                        }}
-                      />
-                    ) : (
-                      <span style={{ color: 'hsl(var(--mdt-neutral-40))' }} aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            <tr>
-              <td
-                colSpan={CHARTS.length + 1}
-                style={{ ...td, ...th, borderBottom: 'none', paddingTop: 20 }}
-              >
-                Chrome — the colour is the furniture
-              </td>
-            </tr>
-            {CHROME.map((row) => (
-              <tr key={row.token}>
-                <td style={{ ...td, ...mono, whiteSpace: 'nowrap' }}>{`--mdt-${row.token}`}</td>
-                {CHARTS.map((name) => (
-                  <td key={name} style={{ ...td, textAlign: 'center' }}>
-                    <span
-                      style={{
-                        color: row.charts.includes(name)
-                          ? 'hsl(var(--mdt-foreground))'
-                          : 'hsl(var(--mdt-neutral-40))',
-                      }}
-                    >
-                      {row.charts.includes(name) ? '•' : '·'}
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <Note>
-        <b>Read the two halves differently.</b> A data row answers &ldquo;what does this colour
-        say&rdquo;. A chrome row answers &ldquo;what is this part of the chart made of&rdquo; — an
-        axis rule, an empty track, a hover ground — and would mean nothing as a series colour. The
-        heat table is the only chart that uses the five-step scale, and the trend line the only one
-        that uses <code style={mono}>--mdt-chart-info</code>.
       </Note>
     </div>
   ),
