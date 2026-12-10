@@ -138,7 +138,7 @@ describe('SheetBody', () => {
         'mdt-top-0',
         'mdt-bg-background',
         'mdt-border-b',
-        'mdt-border-neutral-20',
+        'mdt-border-divider',
         'has-[[data-hairline="true"]]:mdt-border-neutral-30',
         'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-px'
       );

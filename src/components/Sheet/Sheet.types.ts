@@ -182,6 +182,15 @@ export interface SheetBodyProps extends ComponentPropsWithoutRef<'div'> {
    * strip stays where it is. Nothing else moves.
    */
   tab?: string | undefined;
+
+  /**
+   * Whether the `SheetSection`s in the body are split by a hairline (`--mdt-divider`, 22 above
+   * and below). On by default - the profile drawer, whose content reads as separate blocks.
+   * `false` for an object drawer, whose content is presented without them: the sections stand
+   * 32 apart with nothing drawn (Nirav, 2026-12-10).
+   * @default true
+   */
+  dividers?: boolean | undefined;
 }
 
 /**

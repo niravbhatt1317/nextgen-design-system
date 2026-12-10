@@ -330,7 +330,7 @@ const TableOld2 = forwardRef<HTMLDivElement, TableOld2Props>(function TableOld2(
         data-divider={divider}
         data-docked={morph >= 1}
         className={cn(
-          'tbl-old2 mdt-relative mdt-flex mdt-flex-col mdt-border mdt-border-solid mdt-border-neutral-20 mdt-bg-background dark:mdt-border-neutral-120',
+          'tbl-old2 mdt-relative mdt-flex mdt-flex-col mdt-border mdt-border-solid mdt-border-divider mdt-bg-background dark:mdt-border-neutral-120',
           'mdt-font-sans mdt-text-neutral-130 dark:mdt-text-neutral-10',
           className
         )}

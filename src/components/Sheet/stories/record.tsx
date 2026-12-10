@@ -534,7 +534,7 @@ const ModuleRow = ({
     <li
       data-slot="module-row"
       className={cn(
-        'mdt-grid mdt-min-h-14 mdt-items-center mdt-gap-x-4 mdt-gap-y-1.5 mdt-rounded-xl mdt-border mdt-border-neutral-20 mdt-bg-background mdt-px-4 mdt-py-3',
+        'mdt-grid mdt-min-h-14 mdt-items-center mdt-gap-x-4 mdt-gap-y-1.5 mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-px-4 mdt-py-3',
         folded
           ? 'mdt-grid-cols-[minmax(0,1fr)_148px]'
           : 'mdt-grid-cols-[minmax(0,1fr)_120px_168px_128px]'

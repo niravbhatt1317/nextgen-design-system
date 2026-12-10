@@ -658,7 +658,7 @@ describe('Sheet', () => {
         'mdt-items-center',
         'mdt-min-h-[60px]',
         'mdt-border-b',
-        'mdt-border-neutral-20'
+        'mdt-border-divider'
       );
       const order = Array.from(header.querySelectorAll('h2, button')).map((el) => el.textContent);
       expect(order).toEqual(['Edit team', 'More actions', 'Close']);
@@ -708,7 +708,7 @@ describe('Sheet', () => {
       expect(screen.getByTestId('footer')).toHaveClass(
         'mdt-shrink-0',
         'mdt-border-t',
-        'mdt-border-neutral-20',
+        'mdt-border-divider',
         'mdt-py-4'
       );
     });
@@ -785,7 +785,7 @@ describe('Sheet', () => {
       expect(band).toHaveAttribute('data-border', 'on');
       expect(band).toHaveClass(
         'mdt-border-b',
-        'mdt-border-neutral-20',
+        'mdt-border-divider',
         'has-[[data-slot="stepper"][data-layout="underline"]]:mdt-border-b-0',
         'has-[[data-hairline="true"]]:mdt-border-neutral-30',
         'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-px'

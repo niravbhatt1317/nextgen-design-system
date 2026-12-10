@@ -33,6 +33,7 @@ const config: Config = {
     extend: {
       colors: {
         border: 'hsl(var(--mdt-border) / <alpha-value>)',
+        divider: 'hsl(var(--mdt-divider) / <alpha-value>)',
         input: 'hsl(var(--mdt-input) / <alpha-value>)',
         ring: 'hsl(var(--mdt-ring) / <alpha-value>)',
         background: 'hsl(var(--mdt-background) / <alpha-value>)',

@@ -112,7 +112,7 @@ const KpiBlank = (): ReactNode => {
         <div
           key={String(label)}
           className={cn(
-            'mdt-border-neutral-20 mdt-px-4 mdt-py-3.5',
+            'mdt-border-divider mdt-px-4 mdt-py-3.5',
             folded ? i % 2 === 1 && 'mdt-border-l' : i > 0 && 'mdt-border-l',
             folded && i > 1 && 'mdt-border-t'
           )}

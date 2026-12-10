@@ -115,6 +115,13 @@ const meta: Meta<DrawerConfig> = {
       control: 'boolean',
       description: 'Counts on the tabs (the tabbed bodies only).',
     },
+    dividers: {
+      name: 'section hairline',
+      control: 'boolean',
+      description:
+        'The hairline between sections (`SheetBody dividers`): on for a profile drawer, off for an object drawer, ' +
+        'whose sections stand 32 apart with nothing drawn (Nirav, 2026-12-10). The content bodies only.',
+    },
   },
   args: {
     size: 560,
@@ -123,6 +130,7 @@ const meta: Meta<DrawerConfig> = {
     banners: 0,
     body: 'tabs',
     tabCounts: false,
+    dividers: true,
   },
 };
 export default meta;

@@ -246,7 +246,7 @@ const MatrixCell = ({ type, state }: { type: TabsType; state: MatrixState }) => 
 
 const HEAD =
   'mdt-bg-neutral-10 mdt-px-4 mdt-py-3 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-90';
-const CELL = 'mdt-flex mdt-items-end mdt-border-t mdt-border-neutral-20 mdt-px-4 mdt-py-5';
+const CELL = 'mdt-flex mdt-items-end mdt-border-t mdt-border-divider mdt-px-4 mdt-py-5';
 
 /**
  * Two types × six states (K-Tabs-15). In every cell the second tab carries the
@@ -265,7 +265,7 @@ export const States: Story = {
   render: () => (
     <div className="mdt-p-8">
       <div
-        className="mdt-grid mdt-w-max mdt-overflow-hidden mdt-rounded-xl mdt-border mdt-border-neutral-20 mdt-bg-background"
+        className="mdt-grid mdt-w-max mdt-overflow-hidden mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background"
         style={{ gridTemplateColumns: '150px repeat(4, 236px) 300px 390px' }}
       >
         <div className={HEAD}>Type</div>
@@ -314,7 +314,7 @@ export const InADrawerBand: Story = {
     },
   },
   render: () => (
-    <div className="mdt-w-[720px] mdt-rounded-xl mdt-border mdt-border-neutral-20 mdt-bg-background">
+    <div className="mdt-w-[720px] mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background">
       <Tabs defaultValue="about">
         <div className="mdt-px-5">
           <TabsList className="mdt-h-12">
@@ -364,7 +364,7 @@ export const InAPageBand: Story = {
         <div className="mdt-px-6 mdt-py-4">
           {['users', 'teams', 'roles', 'grants'].map((value) => (
             <TabsContent key={value} value={value} className="mdt-mt-0">
-              <div className="mdt-rounded-xl mdt-border mdt-border-neutral-20 mdt-bg-background mdt-p-4">
+              <div className="mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-p-4">
                 <Text>
                   The {value} table starts here, on the same 24 as the strip; 16 above it so the
                   active line and the table’s top edge never read as one line.
@@ -432,7 +432,7 @@ export const LabelsOnTheContentEdge: Story = {
     },
   },
   render: () => (
-    <div className="mdt-w-[640px] mdt-rounded-xl mdt-border mdt-border-neutral-20 mdt-bg-background mdt-px-5 mdt-py-5">
+    <div className="mdt-w-[640px] mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-px-5 mdt-py-5">
       <div className="mdt-relative mdt-flex mdt-flex-col mdt-gap-6">
         <span
           aria-hidden="true"

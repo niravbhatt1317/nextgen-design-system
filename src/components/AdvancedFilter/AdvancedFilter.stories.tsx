@@ -243,7 +243,7 @@ function Demo({
             {['Name', 'Role', 'Team', 'Source', 'Organization', 'Tags'].map((h) => (
               <th
                 key={h}
-                className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2 mdt-font-semibold"
+                className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2 mdt-font-semibold"
               >
                 {h}
               </th>
@@ -253,22 +253,22 @@ function Demo({
         <tbody>
           {shown.map((p) => (
             <tr key={p.email}>
-              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-foreground">
+              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-foreground">
                 {p.name}
               </td>
-              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
                 {p.role}
               </td>
-              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
                 {p.team}
               </td>
-              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
                 {p.source}
               </td>
-              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
                 {p.org}
               </td>
-              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
                 {tagsOf(p).join(', ') || '-'}
               </td>
             </tr>

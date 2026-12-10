@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1552,
+  "capabilityCount": 1556,
   "counts": {
-    "story": 1039,
-    "component": 402,
-    "utility": 69,
+    "story": 1041,
+    "component": 403,
+    "utility": 70,
     "hook": 42
   },
   "capabilities": [
@@ -7757,6 +7757,26 @@
       "propDocs": ""
     },
     {
+      "name": "MatchAll",
+      "kind": "story",
+      "file": "src/components/AdvancedFilter/AdvancedFilter.stories.tsx",
+      "area": "AdvancedFilter",
+      "summary": "Story: New Components/AdvancedFilter / MatchAll",
+      "doc": "New Components/AdvancedFilter MatchAll",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "MatchAny",
+      "kind": "story",
+      "file": "src/components/AdvancedFilter/AdvancedFilter.stories.tsx",
+      "area": "AdvancedFilter",
+      "summary": "Story: New Components/AdvancedFilter / MatchAny",
+      "doc": "New Components/AdvancedFilter MatchAny",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "matchesAccept",
       "kind": "utility",
       "file": "src/components/Upload/Upload.validate.ts",
@@ -10621,9 +10641,9 @@
       "file": "src/components/Sheet/Sheet.tsx",
       "area": "Sheet",
       "summary": "SheetBody - the drawer frame's content: everything between the header (and band) and the footer, and the only part that scrolls.",
-      "doc": "SheetBody - the drawer frame's content: everything between the header (and band) and the footer, and the only part that scrolls. 20 above and below, the frame's inset at the sides. THE HEADER SECTION THAT SCROLLS AWAY (the fleet drawers, Nikhil's side drawer spec of 2026-11-03): give it a `lead` - the banners and the identity band - and `tabs`, and the body becomes the one scroller the console's record drawers have: the lead scrolls off, the tab strip sticks to the top on the page's paper, the content is always tall enough for the strip to pin, and a tab switch brings a body scrolled past the strip back to it (`tab`). Inside a SheetNavigation the body also remembers where each page was scrolled to, so back returns there. Without `lead` or `tabs` it is the body as it always was. <SheetBody lead={ <> <BannerStack rotate={10000} items={notices} /> <SheetBand hairline={false}><SheetIdentity … /></SheetBand> </> } tabs={<Tabs value={tab} onValueChange={setTab}>…</Tabs>} tab={tab} > {content} </SheetBody>",
-      "props": ["children", "lead", "tabs", "tab"],
-      "propDocs": "What leads the body and scrolls away with it, edge to edge: the drawer's banners (a `BannerStack`) and its header section (a `SheetBand` holding the `SheetIdentity` and its `SheetFigures`). Nothing here is padded - the band brings the inset, the stack bleeds. A `BannerStack` placed here takes the frame's inset as its gutter. The tab strip. It sticks to the top of the scroller once the lead has scrolled past it, on the page's paper with the frame's inset; a strip that carries its own hairline draws the only line. The content under it is always tall enough for the strip to pin, so the scroll position means the same on every tab, and the scrollbar is hidden. The value of the tab showing. When it changes, a body scrolled past the strip comes back to it, so the new tab starts right under the pinned strip (the fleet rule); a body above the strip stays where it is. Nothing else moves."
+      "doc": "SheetBody - the drawer frame's content: everything between the header (and band) and the footer, and the only part that scrolls. 20 above and below, the frame's inset at the sides. THE HEADER SECTION THAT SCROLLS AWAY (the fleet drawers, Nikhil's side drawer spec of 2026-11-03): give it a `lead` - the banners and the identity band - and `tabs`, and the body becomes the one scroller the console's record drawers have: the lead scrolls off, the tab strip sticks to the top on the page's paper, the content is always tall enough for the strip to pin, and a tab switch brings a body scrolled past the strip back to it (`tab`). Inside a SheetNavigation the body also remembers where each page was scrolled to, so back returns there. Without `lead` or `tabs` it is the body as it always was. THE HAIRLINE BETWEEN SECTIONS (Nirav, 2026-12-10): a profile drawer splits its `SheetSection`s with a hairline, the default; an object drawer presents its content without one - `dividers={false}`, and the sections stand 32 apart with nothing drawn. <SheetBody lead={ <> <BannerStack rotate={10000} items={notices} /> <SheetBand hairline={false}><SheetIdentity … /></SheetBand> </> } tabs={<Tabs value={tab} onVa",
+      "props": ["children", "lead", "tabs", "tab", "dividers"],
+      "propDocs": "What leads the body and scrolls away with it, edge to edge: the drawer's banners (a `BannerStack`) and its header section (a `SheetBand` holding the `SheetIdentity` and its `SheetFigures`). Nothing here is padded - the band brings the inset, the stack bleeds. A `BannerStack` placed here takes the frame's inset as its gutter. The tab strip. It sticks to the top of the scroller once the lead has scrolled past it, on the page's paper with the frame's inset; a strip that carries its own hairline draws the only line. The content under it is always tall enough for the strip to pin, so the scroll position means the same on every tab, and the scrollbar is hidden. The value of the tab showing. When it changes, a body scrolled past the strip comes back to it, so the new tab starts right under the pinned strip (the fleet rule); a body above the strip stays where it is. Nothing else moves. Whether the `SheetSection`s in the body are split by a hairline (`--mdt-divider`, 22 above and below). On by default - the profile drawer, whose content reads as separate blocks. `false` for an object drawer, whose content is presented without them: the sections stand 32 apart with nothing drawn (Nirav, 2026"
     },
     {
       "name": "SheetClose",
@@ -10663,6 +10683,16 @@
       "area": "Sheet",
       "summary": "SheetDescription - secondary text below the title.",
       "doc": "SheetDescription - secondary text below the title.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "SheetDividersContext",
+      "kind": "component",
+      "file": "src/components/Sheet/Sheet.tsx",
+      "area": "Sheet",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -10792,7 +10822,7 @@
       "file": "src/components/Sheet/SheetParts.tsx",
       "area": "Sheet",
       "summary": "SheetSection - a titled section of a drawer's body: a 14/600 heading with an action at its right end, an optional hint, then the content.",
-      "doc": "SheetSection - a titled section of a drawer's body: a 14/600 heading with an action at its right end, an optional hint, then the content. Sections that follow one another are split by a hairline in neutral-20 with 22 above and below it - the Users drawer's divider - never by a card inside a drawer. The heading row 24 high at least, the heading 14/600 in the title ink on its 1.5 line, 12 to the action; the hint 12 on a 1.5 line in the quiet ink, 4 under the heading; the content 16 under them. The hairline is Nikhil's ruling of 2026-12-09 (\"keep my hairline\"), settling the open question between the fleets' 32 with no line (his step 309, 2026-10-13) and the Users drawer. <SheetSection title=\"Health\" hint=\"The last 24 hours.\"> <SheetField label=\"Uptime\">99.2%</SheetField> </SheetSection>",
+      "doc": "SheetSection - a titled section of a drawer's body: a 14/600 heading with an action at its right end, an optional hint, then the content. Sections that follow one another are split by a hairline (`--mdt-divider`) with 22 above and below it - the Users drawer's divider - never by a card inside a drawer. In a body with `dividers={false}` (an object drawer) they stand 32 apart instead, with nothing drawn. The heading row 24 high at least, the heading 14/600 in the title ink on its 1.5 line, 12 to the action; the hint 12 on a 1.5 line in the quiet ink, 4 under the heading; the content 16 under them. The hairline is Nikhil's ruling of 2026-12-09 (\"keep my hairline\"), settling the open question between the fleets' 32 with no line (his step 309, 2026-10-13) and the Users drawer. Nirav, 2026-12-10, keeps both: the line in a profile drawer, none in an object drawer, because each presents its content that way. <SheetSection title=\"Health\" hint=\"The last 24 hours.\"> <SheetField label=\"Uptime\">99.2%</SheetField> </SheetSection>",
       "props": ["title", "hint", "action", "children"],
       "propDocs": "The heading, 14/600. One quiet line under the heading. A control at the right end of the heading row: Add, Edit."
     },
@@ -10844,6 +10874,16 @@
       "area": "Sheet",
       "summary": "SheetTrigger - element that opens the sheet.",
       "doc": "SheetTrigger - element that opens the sheet.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "showsMatch",
+      "kind": "utility",
+      "file": "src/components/AdvancedFilter/AdvancedFilter.tsx",
+      "area": "AdvancedFilter",
+      "summary": "Does this row show the All / Any field? A key with a list of options, is / is not, two or more picked.",
+      "doc": "Does this row show the All / Any field? A key with a list of options, is / is not, two or more picked.",
       "props": [],
       "propDocs": ""
     },

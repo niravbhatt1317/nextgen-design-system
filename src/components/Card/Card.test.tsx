@@ -32,7 +32,7 @@ describe('Card', () => {
     it('is filled by default, and filled always keeps its border', () => {
       render(<Card />);
       // White on white measures 1.00 - without the border there is no card.
-      expect(getCard()).toHaveClass('mdt-border-neutral-20');
+      expect(getCard()).toHaveClass('mdt-border-divider');
     });
 
     it('gives secondary a fill and no border, because the fill carries it', () => {

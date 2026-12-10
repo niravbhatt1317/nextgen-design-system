@@ -22,7 +22,7 @@ import type { TargetBuilderProps, TargetEntry } from './TargetBuilder.types';
  * live from the first refused press). The kinds and their checks are the caller's - the console's network set is in
  * the stories. */
 
-const ROW_LINE = 'mdt-border-b mdt-border-neutral-20';
+const ROW_LINE = 'mdt-border-b mdt-border-divider';
 
 /**
  * TargetBuilder - a list of targets built one at a time: pick a type, type the value, Add. The added targets sit
@@ -162,7 +162,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
 
       {entries.length > 0 && (
         /* four columns - badge, value, pencil, bin - each row a subgrid, so the values start on one line */
-        <ul className="mdt-m-0 mdt-mb-2.5 mdt-grid mdt-list-none mdt-grid-cols-[max-content_minmax(0,1fr)_auto_auto] mdt-overflow-hidden mdt-rounded-lg mdt-border mdt-border-neutral-20 mdt-p-0">
+        <ul className="mdt-m-0 mdt-mb-2.5 mdt-grid mdt-list-none mdt-grid-cols-[max-content_minmax(0,1fr)_auto_auto] mdt-overflow-hidden mdt-rounded-lg mdt-border mdt-border-divider mdt-p-0">
           {entries.map((entry, i) => {
             const k = kindOf(entry.kind);
             const last = i === entries.length - 1;

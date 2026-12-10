@@ -1062,7 +1062,7 @@ export function AdvancedFilter<Row = unknown>({
           </Button>
         </div>
       </div>
-      <div className="mdt-mt-4 mdt-flex mdt-items-center mdt-justify-between mdt-border-t mdt-border-neutral-20 mdt-pt-3">
+      <div className="mdt-mt-4 mdt-flex mdt-items-center mdt-justify-between mdt-border-t mdt-border-divider mdt-pt-3">
         <Button variant="outline" onClick={clearAll}>
           Clear all
         </Button>

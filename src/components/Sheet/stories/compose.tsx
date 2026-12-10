@@ -50,6 +50,8 @@ export interface DrawerConfig {
   body: BodyKind;
   /** Counts on the tabs. */
   tabCounts?: boolean;
+  /** The hairline between sections: on for a profile drawer, off for an object drawer. */
+  dividers?: boolean;
 }
 
 export const HEADERS: Record<HeaderKind, string> = {
@@ -316,6 +318,7 @@ const RootPage = ({ cfg, st, set }: Inside) => {
             />
           }
           tab={st.tab}
+          dividers={cfg.dividers ?? true}
         >
           <TabContent tab={st.tab} kpis={cfg.body === 'tabsKpis'} onOpenItem={openItem} />
         </SheetBody>
@@ -334,7 +337,7 @@ const RootPage = ({ cfg, st, set }: Inside) => {
       return <DecisionBody name={st.name} stage={stage} lead={lead} onCancel={stage.close} />;
     default:
       return (
-        <SheetBody lead={lead}>
+        <SheetBody lead={lead} dividers={cfg.dividers ?? true}>
           <ContentBody onOpenItem={openItem} />
         </SheetBody>
       );

@@ -2,7 +2,7 @@ import { forwardRef, useContext } from 'react';
 import { cn } from '../../utils/cn';
 import { metaLine } from '../_internal/MetaLine/metaLine';
 import { InfoTip } from '../InfoTip';
-import { SheetFrameContext } from './Sheet';
+import { SheetDividersContext, SheetFrameContext } from './Sheet';
 import type {
   SheetFieldProps,
   SheetFieldsProps,
@@ -97,17 +97,26 @@ const SheetIdentity = forwardRef<HTMLDivElement, SheetIdentityProps>(
 );
 SheetIdentity.displayName = 'SheetIdentity';
 
+/* between two sections: the hairline, 22 above and below it (a profile drawer); or 32 and nothing drawn (an object drawer) */
+const SECTION_HAIRLINE =
+  '[&+&]:mdt-mt-[22px] [&+&]:mdt-border-t [&+&]:mdt-border-divider [&+&]:mdt-pt-[22px]';
+const SECTION_APART = '[&+&]:mdt-mt-8';
+
 /**
  * SheetSection - a titled section of a drawer's body: a 14/600 heading with an
  * action at its right end, an optional hint, then the content. Sections that
- * follow one another are split by a hairline in neutral-20 with 22 above and
- * below it - the Users drawer's divider - never by a card inside a drawer.
+ * follow one another are split by a hairline (`--mdt-divider`) with 22 above and
+ * below it - the Users drawer's divider - never by a card inside a drawer. In a
+ * body with `dividers={false}` (an object drawer) they stand 32 apart instead,
+ * with nothing drawn.
  *
  * The heading row 24 high at least, the heading 14/600 in the title ink on its
  * 1.5 line, 12 to the action; the hint 12 on a 1.5 line in the quiet ink, 4
  * under the heading; the content 16 under them. The hairline is Nikhil's ruling
  * of 2026-12-09 ("keep my hairline"), settling the open question between the
  * fleets' 32 with no line (his step 309, 2026-10-13) and the Users drawer.
+ * Nirav, 2026-12-10, keeps both: the line in a profile drawer, none in an
+ * object drawer, because each presents its content that way.
  *
  * @example
  * <SheetSection title="Health" hint="The last 24 hours.">
@@ -115,37 +124,42 @@ SheetIdentity.displayName = 'SheetIdentity';
  * </SheetSection>
  */
 const SheetSection = forwardRef<HTMLElement, SheetSectionProps>(
-  ({ title, hint, action, children, className, ...props }, ref) => (
-    <section
-      ref={ref}
-      data-slot="sheet-section"
-      className={cn(
-        'mdt-flex mdt-flex-col',
-        // the hairline between sections, 22 above and below it
-        '[&+&]:mdt-mt-[22px] [&+&]:mdt-border-t [&+&]:mdt-border-neutral-20 [&+&]:mdt-pt-[22px]',
-        className
-      )}
-      {...props}
-    >
-      <div
-        data-slot="sheet-section-head"
-        className="mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-gap-3"
+  ({ title, hint, action, children, className, ...props }, ref) => {
+    const dividers = useContext(SheetDividersContext);
+    return (
+      <section
+        ref={ref}
+        data-slot="sheet-section"
+        className={cn(
+          'mdt-flex mdt-flex-col',
+          dividers ? SECTION_HAIRLINE : SECTION_APART,
+          className
+        )}
+        {...props}
       >
-        <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-normal mdt-text-neutral-150">
-          {title}
-        </h3>
-        {action}
-      </div>
-      {hint !== undefined && (
-        <p className="mdt-mt-1 mdt-text-xs mdt-leading-normal mdt-text-neutral-70">{hint}</p>
-      )}
-      {children !== undefined && (
-        <div data-slot="sheet-section-content" className="mdt-mt-4 mdt-flex mdt-flex-col mdt-gap-3">
-          {children}
+        <div
+          data-slot="sheet-section-head"
+          className="mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-gap-3"
+        >
+          <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-normal mdt-text-neutral-150">
+            {title}
+          </h3>
+          {action}
         </div>
-      )}
-    </section>
-  )
+        {hint !== undefined && (
+          <p className="mdt-mt-1 mdt-text-xs mdt-leading-normal mdt-text-neutral-70">{hint}</p>
+        )}
+        {children !== undefined && (
+          <div
+            data-slot="sheet-section-content"
+            className="mdt-mt-4 mdt-flex mdt-flex-col mdt-gap-3"
+          >
+            {children}
+          </div>
+        )}
+      </section>
+    );
+  }
 );
 SheetSection.displayName = 'SheetSection';
 

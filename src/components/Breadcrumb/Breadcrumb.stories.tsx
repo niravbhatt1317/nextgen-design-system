@@ -191,7 +191,7 @@ export const InAHeaderBand: Story = {
 export const InADrawerHead: Story = {
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
   render: () => (
-    <div className="mdt-flex mdt-min-h-[60px] mdt-w-[720px] mdt-max-w-full mdt-items-center mdt-justify-between mdt-gap-3 mdt-border-b mdt-border-neutral-20 mdt-bg-card mdt-px-5 mdt-py-1.5">
+    <div className="mdt-flex mdt-min-h-[60px] mdt-w-[720px] mdt-max-w-full mdt-items-center mdt-justify-between mdt-gap-3 mdt-border-b mdt-border-divider mdt-bg-card mdt-px-5 mdt-py-1.5">
       <Breadcrumb variant="drawer" items={DRAWER} onBack={() => undefined} />
       <Button
         variant="ghost"

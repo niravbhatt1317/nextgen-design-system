@@ -203,7 +203,7 @@ const asLength = (width: number | string): string =>
  * and fleet drawers, measured 2026-11-10): every hairline a drawer draws - under the header, under the band, over the
  * footer, between two sections - is neutral-20, the console's `--mdt-border`. Written out rather than `border-border`:
  * the library's own border token is two steps darker, and the console repoints it. */
-const HAIRLINE_B = 'mdt-border-b mdt-border-neutral-20';
+const HAIRLINE_B = 'mdt-border-b mdt-border-divider';
 
 /* THE LINE UNDER A TAB STRIP RUNS EDGE TO EDGE (the agent and collector drawers, measured 2026-11-10): the band or
  * the pinned strip draws it in the tabs' own neutral-30 across the whole drawer, and the strip - whose underline
@@ -239,6 +239,10 @@ interface SheetFrame {
 
 /* the content tells its header, band, body and footer which frame they sit in */
 const SheetFrameContext = createContext<SheetFrame>({ layout: 'stack', inset: 24 });
+
+/* whether the body's sections are split by a hairline: on for a profile drawer, off for an object drawer (Nirav,
+ * 2026-12-10) - the body says it once, every SheetSection in it follows */
+const SheetDividersContext = createContext<boolean>(true);
 
 /* a slot renders only when it was given something to hold (`{cond && <X />}` hands in false) */
 const hasContent = (node: ReactNode): boolean =>
@@ -509,6 +513,10 @@ const assignRef = <T,>(forwarded: ForwardedRef<T>, own: { current: T | null }, e
  * SheetNavigation the body also remembers where each page was scrolled to, so back returns there.
  * Without `lead` or `tabs` it is the body as it always was.
  *
+ * THE HAIRLINE BETWEEN SECTIONS (Nirav, 2026-12-10): a profile drawer splits its `SheetSection`s
+ * with a hairline, the default; an object drawer presents its content without one -
+ * `dividers={false}`, and the sections stand 32 apart with nothing drawn.
+ *
  * @example
  * <SheetBody
  *   lead={
@@ -524,7 +532,7 @@ const assignRef = <T,>(forwarded: ForwardedRef<T>, own: { current: T | null }, e
  * </SheetBody>
  */
 const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(
-  ({ className, children, lead, tabs, tab, onScroll, ...props }, ref) => {
+  ({ className, children, lead, tabs, tab, dividers = true, onScroll, ...props }, ref) => {
     const { inset } = useContext(SheetFrameContext);
     const memory = useSheetPageScroll();
     const own = useRef<HTMLDivElement | null>(null);
@@ -589,7 +597,7 @@ const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(
           onScroll={scrolled}
           {...props}
         >
-          {children}
+          <SheetDividersContext.Provider value={dividers}>{children}</SheetDividersContext.Provider>
         </div>
       );
     }
@@ -642,7 +650,7 @@ const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(
           className={cn('mdt-py-5', INSET_CLASS[inset])}
           style={hasTabs ? { minHeight: floor } : undefined}
         >
-          {children}
+          <SheetDividersContext.Provider value={dividers}>{children}</SheetDividersContext.Provider>
         </div>
       </div>
     );
@@ -672,10 +680,7 @@ const SheetFooter = forwardRef<HTMLDivElement, SheetFooterProps>(
           hasStart
             ? 'mdt-flex mdt-flex-row mdt-items-center mdt-gap-2'
             : 'mdt-flex mdt-flex-col-reverse sm:mdt-flex-row sm:mdt-justify-end sm:mdt-space-x-2',
-          drawer && [
-            'mdt-shrink-0 mdt-border-t mdt-border-neutral-20 mdt-py-4',
-            INSET_CLASS[inset],
-          ],
+          drawer && ['mdt-shrink-0 mdt-border-t mdt-border-divider mdt-py-4', INSET_CLASS[inset]],
           className
         )}
         {...props}
@@ -759,6 +764,7 @@ export {
   SheetTitle,
   SheetDescription,
   SheetFrameContext,
+  SheetDividersContext,
   sheetVariants,
   SHEET_SIZES,
 };

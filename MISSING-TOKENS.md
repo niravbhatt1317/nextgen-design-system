@@ -116,8 +116,13 @@ spreads by copying whichever neighbour was written first. Fourteen files repeat 
 changing "the colour of a card edge" is fourteen edits rather than one.
 
 Ruled deferred by Nirav on 2026-11-05 ("we will make it better later") — see `DECISIONS.md`,
-_Two edge colours, and we live with it for now_. Until a name exists, **a new component follows
-the part it sits beside** rather than picking a side.
+_Two edge colours, and we live with it for now_.
+
+**Resolved 2026-12-10: `--mdt-divider`** (Nirav: "use the border token if we have border token as
+neutral-20, or introduce one if border token value is diff"). `--mdt-border` is neutral-40, so a new
+name: `--mdt-divider`, neutral-20 in both themes. All fourteen components and the drawer's
+hairlines read it now, on `nikhil/side-drawer-spec` (#206). The 21 on `--mdt-border` stay there -
+an outline, not a hairline.
 
 ---
 

@@ -221,7 +221,7 @@ describe('IconTile brand tone', () => {
     );
     const plate = screen.getByTestId('plate');
     expect(plate.className).toContain('--mdt-fixed-fill');
-    expect(plate).toHaveClass('mdt-border-neutral-20');
+    expect(plate).toHaveClass('mdt-border-divider');
     expect(plate).toHaveClass('mdt-h-12', 'mdt-w-12', 'mdt-rounded-[10px]', '[&_img]:mdt-size-8');
     expect(plate.querySelector('img')).toHaveAttribute('alt', '');
   });

@@ -57,12 +57,14 @@ there rather than copies of their own.
   own words. `SheetNavigationTitle` passes `onBack`, so **every SheetNavigation drawer shows the ‹** on a page
   after the first, and focus lands on it after a push. `onBack` no longer stands in for the step before the last.
   Under the pointer an earlier step's underline is dashed (it was solid), as every line that shows on hover is.
-- **`SheetSection`s are split by a hairline again** (Nikhil, 2026-12-09: "keep my hairline"): neutral-20, 22 above
-  and 22 below it, the Users drawer's divider - it was 32 apart with nothing drawn (#189). This settles the open
-  question in DECISIONS.md. The heading, hint and content measures are #189's, unchanged.
+- **`SheetSection`s are split by a hairline again** (Nikhil, 2026-12-09: "keep my hairline"): `--mdt-divider`, 22
+  above and 22 below it, the Users drawer's divider - it was 32 apart with nothing drawn (#189). This is the profile
+  drawer's look, and the default. **An object drawer turns it off** with the new `SheetBody dividers={false}`, and
+  its sections stand 32 apart with nothing drawn, as before (Nirav, 2026-12-10). The heading, hint and content
+  measures are #189's, unchanged.
 - Every other hairline a drawer draws - under `SheetHeader`, under `SheetBand`, under the pinned tab strip, over
-  `SheetFooter` - is neutral-20 (the console's `--mdt-border`), written out; it read the library's border token,
-  two steps darker.
+  `SheetFooter` - reads the new `--mdt-divider` (neutral-20, the console's `--mdt-border`); it read the library's
+  border token, two steps darker.
 - The line under a tab strip - in `SheetBand` or `SheetBody`'s pinned strip - runs edge to edge in the tabs' own
   neutral-30, the strip pulled 1 down so its own line sits on it (the fleet drawers'); it was the strip's inset
   line alone.
@@ -82,7 +84,7 @@ there rather than copies of their own.
 
 **New public names:** `SheetFigures`, `SheetTitleMenu`, `SheetSwitcher`, `useSheetPageScroll`; the types
 `SheetFigure`, `SheetFiguresProps`, `SheetTitleMenuOption`, `SheetTitleMenuProps`, `SheetSwitcherItem`,
-`SheetSwitcherProps`; `SheetBodyProps.lead/tabs/tab`, `SheetContentProps.container`, `SheetSwitcherProps.count`,
+`SheetSwitcherProps`; `SheetBodyProps.lead/tabs/tab/dividers`, `SheetContentProps.container`, `SheetSwitcherProps.count`,
 `BannerStackOwnProps.rotate`. No new tokens.
 
 Reused: Sheet (the drawer frame), SheetIdentity, SheetSection, SheetField, SheetFields, SheetNavigation,
