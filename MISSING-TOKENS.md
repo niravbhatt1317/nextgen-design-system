@@ -218,13 +218,23 @@ That is **14 values**. Ruled, not built.
 names carrying 36 values, picked with `data-chart-theme="calm"` on any ancestor of a chart. **No
 chart component changed to gain a theme**, so the mechanism is available to Lively for free.
 
-**Lively** (8 series + 15 scale values) is still blocked, and on a capability rather than a
-decision: three of its values are legal as large fills carrying a legend, a label and a table view,
-and illegal as a 2px line or an 8px marker. The chart layer has no way to express "this slot is
-fill-only", so shipping those tokens first would ship a trap. **Lively also wants a third magnitude
-scale**, which the slot names do not have — Default and Calm both cap at `seq-a` and `seq-b`, and a
-`seq-c` that no other theme fills would resolve to nothing wherever it is not set. That is the
-second half of the same capability.
+**Lively** is parked, with its eight series colours final and measured —
+**[`docs/parked/chart-theme-lively.md`](docs/parked/chart-theme-lively.md)** carries the values,
+the measurements and the steps, so resuming it is implementation and not research.
+
+It is blocked on a capability rather than a decision. Some of its values are legal as large fills
+carrying a legend, a label and a table view, and illegal as a 2px line or an 8px marker, and the
+chart layer has no way to express "this slot is fill-only" — so shipping those tokens first would
+ship a trap. **Measured 2026-12-10, that split is worse than first recorded:** it is five of
+sixteen values, not three, and **which five depends on the theme** — chartreuse fails in both,
+coral and ice only in light, violet only in dark. So fill-only is a property of a token _in a
+theme_, which is a harder thing for the chart layer to express than a flag on a token. Only four of
+the eight hues clear 3:1 in both themes, so shipping the passing subset is not a fallback either.
+
+**Lively does not want a third magnitude scale.** An earlier version of this entry scoped it at "8
+series + 15 scale values" and called the missing `seq-c` the second half of the blocker. That was a
+want written down as a requirement, and item 3 below contradicts it: two scales is the measured cap
+for every theme. Lively is **18 token names carrying 36 values, exactly the shape of Calm**.
 
 **3 · No theme has more than two magnitude scales, and that is a measurement, not a shortfall.** A
 sequential scale spends lightness on magnitude, so hue is the only thing left to separate two of

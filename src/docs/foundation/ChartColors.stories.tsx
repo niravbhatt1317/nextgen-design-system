@@ -823,10 +823,12 @@ export const Gaps: Story = {
       </h2>
       <p style={gapText}>
         <b>Default</b> and <b>Calm</b> both ship. <b>Lively</b>, meant for pages people read rather
-        than operate, does not. Three of its colours work as large filled areas but are too faint
-        for a thin line or a small dot, and nothing in the chart layer can currently express
-        &ldquo;this one is for fills only&rdquo;. Shipping it before that exists would hand you a
-        trap. It also wants a third scale, and there are only two scale slots today.
+        than operate, does not. Five of its sixteen colours work as large filled areas but are too
+        faint for a thin line or a small dot &mdash; and which five changes between light and dark,
+        which is the awkward part. Nothing in the chart layer can currently express &ldquo;this one
+        is for fills only&rdquo;, so shipping it before that exists would hand you a trap. The
+        colours themselves are finished and written down, so picking it up later is building rather
+        than deciding.
       </p>
       <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
         3 — the amber is under contrast on light

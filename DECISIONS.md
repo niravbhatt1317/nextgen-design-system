@@ -115,6 +115,36 @@ eight together keeps the light palette's tonal order — the thing that makes th
 one family — and holds at ΔE 14.0 and CVD 9.2, measuring 3.85:1 on the card and 3.19:1 on a raised
 surface, more headroom than the Default theme's own 3.74 and 3.10.
 
+### Lively is parked, not cancelled — and its blocker is bigger than first written
+
+**Nirav**, 2026-12-10, asked whether to add the third theme now, and on the measurement ruled to
+park it where it can be picked up cheaply. The values are final; the spec lives at
+[`docs/parked/chart-theme-lively.md`](docs/parked/chart-theme-lively.md).
+
+Two corrections to the entry above, both from re-measuring rather than re-reading:
+
+**It is five values, not three, and the split is per theme.** The original ruling said "three of
+its values are legal as large fills and illegal as thin marks". Measured against white in light and
+`--mdt-surface-raised` in dark, it is five of sixteen — chartreuse fails in both themes, coral and
+ice only in light, violet only in dark. That makes fill-only a property of **a token in a theme**,
+not of a token, which is a harder capability than the one scoped. Only four of the eight hues clear
+3:1 in both themes, so shipping the passing subset is not a fallback.
+
+**Lively does not need a third magnitude scale.** `MISSING-TOKENS.md` had called the missing
+`seq-c` the second half of the blocker, contradicting its own next item — two scales is the
+measured cap for every theme. Half the recorded blocker was never real. Lively is 18 token names
+carrying 36 values, the same shape as Calm.
+
+**What is not wrong with it: the colours.** Lively separates better than either theme that shipped
+— worst normal-vision pair 22.3 in light and 17.3 in dark, against Calm's 14.1, which we knowingly
+accepted below the 15 floor. The failure is entirely in how the values meet the surface, and it is
+not nudgeable: chartreuse measures 1.48:1 on white and ice 1.50:1, and that near-fluorescent
+quality is the theme. Darken the five until they pass and you have re-derived Default.
+
+**Nothing is asking for it.** At the time of parking the console's rulebook had zero open chart
+items, and Default and Calm were both still unmerged — so no consumer had used the
+`data-chart-theme` mechanism even once.
+
 ---
 
 ## 2026-11-05
