@@ -6,10 +6,10 @@
   "reasons": {
     "2026-09-28": "Baseline re-recorded against main: the branch's baseline was taken after the dark migration removed the private dark: rules, which are still here, so it refused every commit. The ratchet starts from today and the migration will read as a fall.",
     "2026-12-08": "colorLab.test.tsx asserts hex values because it tests the hex converter and the contrast maths themselves - #14804A is the documented value of --mdt-chart-good, used as a fixture, not as styling. Same shape as Badge.test.tsx's 13. Nothing in that file renders a colour.",
-    "2026-12-10": "colorLab.test.tsx gains two hex fixtures for the new hexIn declaredIn tests - a colour converter's assertions are hex literals by nature, which is why that file already carries 42"
+    "2026-12-10": "ChartColors.stories.tsx quotes --mdt-card (#07101F) and --mdt-surface-raised (#172336) in prose, to say which dark surface the page's contrast columns are measured against. Documentation of two token values, not a colour used to paint — every swatch on the page still reads its hex live from the stylesheet."
   },
   "totals": {
-    "literal": 79,
+    "literal": 81,
     "dark": 116,
     "white": 7
   },
@@ -127,6 +127,11 @@
     "src/components/TableOld2/tableOld2.css": {
       "literal": 0,
       "dark": 2,
+      "white": 0
+    },
+    "src/docs/foundation/ChartColors.stories.tsx": {
+      "literal": 2,
+      "dark": 0,
       "white": 0
     },
     "src/docs/foundation/Colors.stories.tsx": {
