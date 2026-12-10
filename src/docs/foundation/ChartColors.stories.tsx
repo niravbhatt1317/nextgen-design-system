@@ -10,6 +10,7 @@ import {
   page,
   rootRules,
 } from './colorLab';
+import { DataTypes, Questions as QuestionsBlock } from './chartGuide';
 import type { CSSProperties, ReactNode } from 'react';
 
 /* ────────────────────────────────────────────────────────────────
@@ -25,6 +26,12 @@ import type { CSSProperties, ReactNode } from 'react';
  * on this page once and made it unreadable (Nirav, 2026-12-10: "why are we
  * showcasing this much info ... make the entire charts page clean"). If you are
  * tempted to add a measurement here, put it in the record and link to it.
+ *
+ * The line is MEASUREMENTS, not reasoning. `Types of data` and `Questions` carry
+ * the why — why not the brand colours, what order, what to do past eight — in
+ * plain words, added 2026-12-10 after Nirav asked for the Uber Base treatment.
+ * Both live in `chartGuide.tsx`, because this file is near the 1000-line blocker.
+ * Explain freely there; just never with a number that belongs in the record.
  *
  * Every hex is read live out of the running stylesheet, light and dark side by
  * side, the same way the Palette page reads its ladders. Nothing on this page
@@ -569,6 +576,18 @@ export const Overview: Story = {
 };
 
 /**
+ * What kind of thing are you colouring? The step before picking a colour at all —
+ * four kinds of data, and which palette each one wants.
+ */
+export const TypesOfData: Story = {
+  render: () => (
+    <div style={page}>
+      <DataTypes />
+    </div>
+  ),
+};
+
+/**
  * The eight identity colours. The ones you reach for when a chart shows several
  * unrelated things and the colour only has to say which is which.
  */
@@ -795,6 +814,18 @@ export const Furniture: Story = {
         <code style={mono}>muted</code> and <code style={mono}>muted-foreground</code>. They are
         still tokens, so no rule is broken, but it is worth tidying before the charts grow.
       </Note>
+    </div>
+  ),
+};
+
+/**
+ * Why these colours and not the brand's, what order to use them in, and the rest of
+ * what people actually ask. The reasoning in words — the numbers stay in the record.
+ */
+export const Questions: Story = {
+  render: () => (
+    <div style={page}>
+      <QuestionsBlock />
     </div>
   ),
 };
