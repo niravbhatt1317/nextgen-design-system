@@ -16,6 +16,62 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-10
+
+### Charts get three themes, and Default ships first
+
+**Nirav**, 2026-12-10: _"i want to introduce 3 themes for the charts specifically. the default will
+be default, then calm and then lively."_ Each theme carries eight series colours and its own
+magnitude scales, light and dark. Status stays outside all three and is never themed — an alert is
+the same colour whichever theme a dashboard wears.
+
+**Default ships first** because it breaks no existing rule. Calm is next. Lively is last and is
+blocked on a capability, not a decision: three of its values are legal as large fills and illegal as
+thin marks, and the chart layer has to be able to enforce that split before the tokens exist, or the
+tokens are a trap for whoever uses them.
+
+### The series palette: eight, five of them new
+
+The question had been open since the charts landed — nothing in the palette answered "colour six
+lines that are only different from each other". Four things were settled on the way to the answer,
+and each one reversed something I had asserted earlier:
+
+**A series palette may use one family twice, and judging it on all pairs was wrong at first and
+right in the end.** Atlassian's eight come from five hue families and are assigned in order, so they
+design to _neighbours_. That is correct for a line chart and wrong for a donut and a legend, where
+every colour sits beside every other. Nirav caught this by eye —
+_"sometime this both colors look similar, categorical.02 and categorical.04"_ — on the pair that
+measured ΔE 11.5, the worst in the set. **All pairs is the bar.** The final eight hold ΔE 15.1.
+
+**Teal and cyan separate by lightness, not hue.** They were the two greyest steps in the Category
+set, 44° apart, which is why they collided. Rebuilt as a dark pine and a light cyan, the pair goes
+from ΔE 11.5 to 21.3 with both still clearing 3:1.
+
+**The primary five are the five that separate, not one per Category family.** Dropping that symmetry
+took the first five from ΔE 11.5 / colour-blind 7.3 to 16.8 / 10.2.
+
+**Dark is not the ramps' dark.** The Category dark generation collapses eleven steps onto four
+near-white pastels ΔE 2.1 apart. Dark is the light set lifted a constant +0.08 in OKLab lightness,
+with slots 6 and 7 hand-picked.
+
+### The quiet tone is two tokens, because it is two jobs
+
+**Nirav**, earlier in the same thread: _"what if i needed for the quiet colors? bcz both serves diff
+use cases."_ A de-emphasised column sits on the card and only has to recede from it. A de-emphasised
+stacked segment sits against its neighbours, where the lighter grey disappears instead of reading as
+a choice. So `--mdt-chart-quiet` (neutral-40) and `--mdt-chart-neutral` (neutral-50). Same two steps
+the charts were already painting; the role is what is named now, and nothing moved a pixel.
+
+### Two magnitude scales per theme, not five
+
+Generating a scale for every family was costed and rejected. At the two steps where hue still does
+any work, a plum scale is **ΔE 0.1** from a magenta one and a violet scale is 3.2 from indigo — a
+sequential scale spends lightness on magnitude, so hue is all that is left to tell two apart, and
+most of our families collapse onto each other. Default gets blue (shipped) plus rust, which separate
+by 18.3; a third would drop the worst pair to 13.3.
+
+---
+
 ## 2026-11-05
 
 ### The card footer's note stays neutral-60, below AA

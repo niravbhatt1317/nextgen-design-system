@@ -193,6 +193,41 @@ text failure in one place rather than eleven.
 
 ---
 
+## Colour — the chart layer, after the 2026-12-10 ruling
+
+Three gaps, all of them ruled and none of them guesswork. The series palette that used to sit here
+is **closed**: `--mdt-chart-categorical-1…8` ships with the Default theme, and `--mdt-chart-quiet`
+and `--mdt-chart-neutral` close the two greys the charts were painting from raw ramp steps.
+
+**1 · There is no divergent scale.** Nothing answers "above or below a baseline" — faster and slower
+than target, over and under budget, a change that can go either way. A sequential scale cannot: one
+hue, one direction. This needs two poles and a neutral midpoint.
+
+The pair is already picked. **Magenta ↔ cyan is the only one that holds in both themes** — red ↔
+blue breaks in dark, where the lightness stops climbing (0.71, 0.66, 0.75 instead of a monotone
+run). Seven steps, measured:
+
+|       |                                                                       |
+| ----- | --------------------------------------------------------------------- |
+| light | `#8E1A64` `#E354A7` `#F9C7E0` `#ECF1F9` `#C6EAF6` `#2BB5E3` `#0D7CA0` |
+| dark  | `#F9C7E0` `#EA85BD` `#482F51` `#1D2A3E` `#1C4660` `#6CC7E5` `#9BD9EE` |
+
+That is **14 values**. Ruled, not built.
+
+**2 · Two of the three chart themes do not exist.** Default ships. **Calm** (16 series values + 20
+scale values) is blocked on nothing but sequence. **Lively** (16 + 30) is blocked on a capability:
+three of its values are legal as large fills carrying a legend, a label and a table view, and
+illegal as a 2px line or an 8px marker. The chart layer has no way to express "this slot is
+fill-only", so shipping those tokens first would ship a trap.
+
+**3 · No theme has more than two magnitude scales, and that is a measurement, not a shortfall.** A
+sequential scale spends lightness on magnitude, so hue is the only thing left to separate two of
+them — and most of our families collapse onto each other there. A plum scale is **ΔE 0.1** from a
+magenta one; violet is 3.2 from indigo; indigo is 2.8 from the blue we already ship. Default caps at
+two (blue + rust, ΔE 18.3) because a third drops the worst pair to 13.3.
+
+---
+
 ## 1 · Elevation / shadow — ✅ DONE
 
 Six tokens, `--mdt-shadow-none` through `--mdt-shadow-xl`. Defined in `globals.css`, wired into

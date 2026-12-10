@@ -264,6 +264,63 @@ map in `scripts/theme-dark.cjs`, generated into the dark block like every other 
 
 ---
 
+## The series palette — the Default chart theme (added 2026-12-10)
+
+**Twenty-five more names, and the design owner ruled them.** Nirav, 2026-12-10, after reading how
+Atlassian, Dynatrace and Uber build theirs: three chart _themes_ — **Default** (this one), **Calm**
+and **Lively** — each with eight series colours and its own magnitude scales. Default ships first
+because it breaks no existing rule.
+
+**The ten above answer "how good" and "how much". These eight answer "which one."** They carry no
+verdict and never will.
+
+| Token                         | Light                 | Dark                  | Job                                    |
+| ----------------------------- | --------------------- | --------------------- | -------------------------------------- |
+| `--mdt-chart-categorical-1`   | `#4F5BC4` indigo-60   | `#6474DF`             | series one                             |
+| `--mdt-chart-categorical-2`   | `#E354A7` magenta-50  | `#FF6FC0`             | series two                             |
+| `--mdt-chart-categorical-3`   | `#659D25` lime-60     | `#7DB643`             | series three                           |
+| `--mdt-chart-categorical-4`   | `#A14301` rust        | `#BC5B27`             | series four                            |
+| `--mdt-chart-categorical-5`   | `#A275FD` violet      | `#B699FF`             | series five                            |
+| `--mdt-chart-categorical-6`   | `#006453` teal        | `#287B69`             | series six — only past five series     |
+| `--mdt-chart-categorical-7`   | `#0A95CB` cyan        | `#4EACCC`             | series seven — only past five series   |
+| `--mdt-chart-categorical-8`   | `#A23679` plum        | `#BD4F91`             | series eight — only past five series   |
+| `--mdt-chart-quiet`           | `#CAD3E2` neutral-40  | `#485975`             | a de-emphasised mark on the card       |
+| `--mdt-chart-neutral`         | `#8FA0BD` neutral-50  | `#6A7FA0`             | the same, against other marks          |
+| `--mdt-chart-seq-a-1` … `a-5` | `#F1F6FE` → `#5F91E4` | `#0F1D33` → `#2F62AA` | magnitude, blue — aliases of `s1`…`s5` |
+| `--mdt-chart-seq-b-1` … `b-5` | `#FDF3EF` → `#D47444` | `#2F1508` → `#9B4616` | magnitude, rust                        |
+
+**Three of the eight are steps we already ship** (`indigo-60`, `magenta-50`, `lime-60`), named here
+so a chart never reaches for a raw ramp step. **Five are new values**, placed where the Category
+families leave the wheel empty — the warm side is all status ramps, so it never goes quiet. The two
+greys are **aliases, not new colours**: the charts were already painting those two steps directly.
+
+**Two rules, and they are the whole of it.**
+
+1. **Assign in order, never cycle.** The first series is `categorical-1`, the second
+   `categorical-2`. A ninth is never a generated hue — it folds into "Other", or the chart becomes
+   small multiples. Colour follows the entity, never its rank: a filter that removes a series must
+   not repaint the survivors.
+2. **Never mix these with status.** A chart that shows `chart-crit` beside `categorical-4` teaches
+   people that colour means two different things, and the reserved set stops meaning anything.
+
+**Measured, not asserted.** All 28 pairs separate by ΔE 15.1 or better in OKLab, in both themes
+(colour-blind ΔE 7.1, inside the band that is legal with labels). Every value clears 3:1 against its
+own surface; the lowest is 3.23:1.
+
+**The dark values are not the ramps' dark steps**, and that is the one surprising thing here. The
+Category generation collapses eleven steps onto four near-white pastels sitting ΔE 2.1 apart, which
+cannot carry eight series — that gap is why `MISSING-TOKENS.md` had an entry for it. Dark is the
+light set lifted by a constant `+0.08` in OKLab lightness, which keeps the light palette's own tonal
+order and so keeps the two themes reading as one family. Slots 6 and 7 are hand-picked instead: the
+plain lift put dark teal and dark cyan at a colour-blind ΔE of 4.3.
+
+**Why two magnitude scales and not three.** At the two steps where hue still does any work, blue +
+rust separate by ΔE 18.3; adding a third drops the worst pair to 13.3. `seq-a` is the blue ramp
+`s1`…`s5` under a second name so both scales are addressed the same way; the old names stay because
+`check:api` never lets a published name leave.
+
+---
+
 ## Sizes
 
 | Token               | Tailwind      | Value   | Meaning                                                                                                                                     |
@@ -630,6 +687,7 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 | Fixed (theme-invariant)    | 7       |
 | Destructive fill           | 4       |
 | Chart palette              | 10      |
+| Chart series palette       | 25      |
 | **Subtotal**               | **125** |
 
 | Scales and other | Count  |

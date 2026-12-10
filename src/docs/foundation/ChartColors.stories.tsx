@@ -76,6 +76,68 @@ const SCALE: Mark[] = [1, 2, 3, 4, 5].map((n) => ({
 const DATA_MARKS = [...STATUS, ...MAGNITUDE, ...SCALE];
 
 /**
+ * The series palette: identity, never a verdict. Assigned in token order and never
+ * cycled — `categorical-1` is the first series in a chart, `categorical-8` the eighth.
+ * No chart in this library paints with them yet; they are the vocabulary a chart that
+ * shows several unrelated things is supposed to reach for instead of inventing one.
+ */
+const SERIES: Mark[] = [
+  {
+    token: 'chart-categorical-1',
+    job: 'series one — indigo-60, a step we already ship',
+    charts: [],
+  },
+  {
+    token: 'chart-categorical-2',
+    job: 'series two — magenta-50, a step we already ship',
+    charts: [],
+  },
+  {
+    token: 'chart-categorical-3',
+    job: 'series three — lime-60, a step we already ship',
+    charts: [],
+  },
+  { token: 'chart-categorical-4', job: 'series four — rust, new', charts: [] },
+  { token: 'chart-categorical-5', job: 'series five — violet, new', charts: [] },
+  {
+    token: 'chart-categorical-6',
+    job: 'series six — teal, new, only past five series',
+    charts: [],
+  },
+  {
+    token: 'chart-categorical-7',
+    job: 'series seven — cyan, new, only past five series',
+    charts: [],
+  },
+  {
+    token: 'chart-categorical-8',
+    job: 'series eight — plum, new, only past five series',
+    charts: [],
+  },
+];
+
+/** The two grey jobs. Both say "no story here"; they differ in what the mark sits against. */
+const GREYS: Mark[] = [
+  {
+    token: 'chart-quiet',
+    job: 'a de-emphasised mark on the card — a column, a bar',
+    charts: ['Bar list', 'Columns'],
+  },
+  {
+    token: 'chart-neutral',
+    job: 'the same intent against other marks — a stacked segment, a legend key',
+    charts: ['Stacked bars'],
+  },
+];
+
+/** The second magnitude scale: the blue ramp's curve, at the rust hue. */
+const SEQ_B: Mark[] = [1, 2, 3, 4, 5].map((n) => ({
+  token: `chart-seq-b-${String(n)}`,
+  job: n === 1 ? 'the lightest step — nearly nothing' : `level ${String(n)} of five`,
+  charts: [] as ChartName[],
+}));
+
+/**
  * The general tokens the charts borrow. None of these carries a value — they are
  * the furniture: where the axis sits, what is empty, what you are hovering.
  */
@@ -148,20 +210,6 @@ const CHROME: { token: string; job: string; where: string; charts: ChartName[] }
   },
 ];
 
-/** Mark colours with no `--mdt-chart-*` name of their own. Read off the stylesheet, not assumed. */
-const UNNAMED: { token: string; job: string; where: string }[] = [
-  {
-    token: 'neutral-40',
-    job: 'a column or bar asking for the quiet tone — a published choice, from a raw ramp step',
-    where: "[data-tone='quiet'] on .mdt-chart-col__b and .mdt-chart-bar__b",
-  },
-  {
-    token: 'neutral-50',
-    job: 'the same tone again, one step darker, on a stacked segment and its legend key',
-    where: "[data-tone='quiet'] on .mdt-chart-stack-seg and .mdt-chart-stack-key",
-  },
-];
-
 const th: CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
@@ -187,20 +235,27 @@ const td: CSSProperties = {
  * against the text and wants 4.5:1 — measuring a pale cell against the card would report
  * a failure that is not one.
  */
-type Measure = 'mark' | 'fill';
+type Measure = 'mark' | 'fill' | 'quiet';
 
-const FLOOR: Record<Measure, number> = { mark: 3, fill: 4.5 };
+/**
+ * `quiet` has no floor on purpose. A de-emphasis grey is faint BECAUSE that is the job — it is
+ * the mark you are being asked not to look at. Holding it to the 3:1 a mark wants would report a
+ * failure that is a design decision, which is how a real one gets lost in the noise. The charts
+ * that use it print the figure as text beside it, so colour is never the only carrier.
+ */
+const FLOOR: Record<Measure, number> = { mark: 3, fill: 4.5, quiet: 0 };
 
 const HEADS: Record<Measure, [string, string]> = {
   mark: ['On light card', 'On dark card'],
   fill: ['Text on it, light', 'Text on it, dark'],
+  quiet: ['On light card', 'On dark card'],
 };
 
 /** The ratio a group cares about, for one theme's rules. */
 const ratioFor = (measure: Measure, rules: CSSStyleRule[], hex: string): number =>
-  measure === 'mark'
-    ? contrast(hex, hexIn(rules, '--mdt-card'))
-    : contrast(hexIn(rules, '--mdt-foreground'), hex);
+  measure === 'fill'
+    ? contrast(hexIn(rules, '--mdt-foreground'), hex)
+    : contrast(hex, hexIn(rules, '--mdt-card'));
 
 /** A ratio, with the figure the eye should distrust called out rather than hidden. */
 const Ratio = ({ value, floor }: { value: number; floor: number }): ReactNode => {
@@ -233,7 +288,7 @@ const Pair = ({
 }): ReactNode => {
   const name = `--mdt-${mark.token}`;
   const lightHex = hexIn(light, name);
-  const darkHex = hexIn(dark, name);
+  const darkHex = hexIn(dark, name, light);
   return (
     <tr>
       <td style={{ ...td, ...mono, whiteSpace: 'nowrap' }}>{name}</td>
@@ -321,15 +376,19 @@ const meta = {
     docs: {
       description: {
         component: [
-          'The ten `--mdt-chart-*` colours, which are the only tokens in the system that paint a',
-          'data mark — and the general tokens the charts borrow for everything that is not data.',
+          'Every `--mdt-chart-*` colour — the only tokens in the system that paint a data mark —',
+          'and the general tokens the charts borrow for everything that is not data.',
           '',
           '**Light and dark are side by side on every row**, both read live from the stylesheet, so',
           'a pair cannot go stale and dark is never a guess. Click any swatch to copy its hex.',
           '',
-          'Added 2026-10-28, from the ten Pranjal picked for the console’s Health charts on',
-          '2026-10-15. They are a flat set, not a ramp — see [Palette](?path=/docs/foundation-colors-palette--docs)',
-          'for the twelve families every other colour in the system comes from.',
+          'Two sets, ruled two months apart. The **status, magnitude and scale** tokens landed',
+          '2026-10-28, from the ten Pranjal picked for the console’s Health charts on 2026-10-15.',
+          'The **series palette** — eight colours for identity, two greys, and a second magnitude',
+          'scale — was ruled by Nirav on 2026-12-10 as the first of three chart themes.',
+          '',
+          'See [Palette](?path=/docs/foundation-colors-palette--docs) for the twelve families every',
+          'other colour in the system comes from.',
         ].join('\n'),
       },
     },
@@ -347,7 +406,7 @@ type Story = StoryObj<typeof meta>;
 export const TheMarks: Story = {
   render: () => (
     <div style={page}>
-      <Title lead="Ten tokens, each with a light value and a dark one. Every hex is read from the running stylesheet; click a swatch to copy it.">
+      <Title lead="The ten that answer “how good” and “how much”. The eight that answer “which one” are on the Series page. Every hex is read from the running stylesheet; click a swatch to copy it.">
         Chart colours
       </Title>
       <Group
@@ -363,8 +422,8 @@ export const TheMarks: Story = {
         measure="mark"
       />
       <Group
-        heading="Scale — one hue, five steps"
-        lead="The only ramp in the chart palette, and the one place a chart colour means a quantity rather than a state. Lighter is less."
+        heading="Scale A — one hue, five steps"
+        lead="A ramp, and the one place a chart colour means a quantity rather than a state. Lighter is less. Addressable as chart-seq-a-1…5 as well, which is how Scale B is addressed; the s1…s5 names stay because a published name never leaves."
         marks={SCALE}
         measure="fill"
       />
@@ -373,6 +432,68 @@ export const TheMarks: Story = {
         sits well under 3:1, so a chart that uses it carries a legend or a one-line note — colour
         alone would not be readable. That was known when the ten landed and is recorded in{' '}
         <code style={mono}>TOKENS.md</code>.
+      </Note>
+    </div>
+  ),
+};
+
+/**
+ * The Default chart theme: eight colours for identity, two greys for de-emphasis, and a
+ * second magnitude scale beside the blue one. Every hex is read live, light and dark.
+ */
+export const TheSeries: Story = {
+  render: () => (
+    <div style={page}>
+      <Title lead="Eight colours that answer “which one”, and nothing else. Ruled 2026-12-10; the first of three chart themes.">
+        The series palette
+      </Title>
+      <Note>
+        <b>Two rules, and they are the whole of it.</b>
+        <br />
+        <b>1 · Assign in order, never cycle.</b> The first series in a chart is{' '}
+        <code style={mono}>categorical-1</code>, the second <code style={mono}>categorical-2</code>.
+        A ninth series is never a generated hue — it folds into “Other”, or the chart becomes small
+        multiples. Colour follows the entity, never its rank, so a filter that removes a series must
+        not repaint the ones that survive.
+        <br />
+        <b>2 · Never mix these with status.</b> <code style={mono}>chart-good</code>,{' '}
+        <code style={mono}>warn</code> and <code style={mono}>crit</code> answer “how bad”. These
+        answer “which one”. A chart that shows both in the same plot teaches people that a colour
+        means two different things, and the reserved set stops meaning anything.
+      </Note>
+      <Group
+        heading="Series — identity, no verdict"
+        lead="All 28 pairs measure ΔE 15.1 or better in OKLab, in both themes, and every value clears 3:1 against its own surface. Past five series separation falls off — 6, 7 and 8 are for the charts that genuinely need them, and they still carry a legend."
+        marks={SERIES}
+        measure="mark"
+      />
+      <Group
+        heading="Grey — no story to tell"
+        lead="Not one token, because it is not one job. A column on a card only has to recede from the card. A stacked segment sits against its neighbours, where the lighter grey would disappear instead of reading as a deliberate choice. Both point at ramp steps the charts were already naming directly."
+        marks={GREYS}
+        measure="quiet"
+      />
+      <Note>
+        <b>The faintness is the point, so these two carry no floor.</b>{' '}
+        <code style={mono}>chart-quiet</code> measures about 1.5:1 against the light card — well
+        under what a mark wants — and that is the design, not a defect: it is the mark you are being
+        asked not to look at. Every chart that uses it prints the figure as text beside it (
+        <code style={mono}>mdt-chart-col__n</code>, <code style={mono}>mdt-chart-bar__v</code>), so
+        colour is never the only thing carrying the value.
+      </Note>
+      <Group
+        heading="Scale B — magnitude, second hue"
+        lead="Generated on the exact lightness and chroma curve of the blue scale above, at the rust hue, so the two behave identically and differ only in hue. Two is this theme's cap: a third drops the worst pair from ΔE 18.3 to 13.3 at the two steps where hue still does any work."
+        marks={SEQ_B}
+        measure="fill"
+      />
+      <Note>
+        <b>Where the dark values come from.</b> Not from the Category ramps. Their dark generation
+        collapses eleven steps onto four near-white pastels that sit ΔE 2.1 apart, which cannot
+        carry eight series. Dark here is the light set lifted by a constant +0.08 in OKLab lightness
+        — holding the lift constant is what keeps the two themes reading as one family — except 6
+        and 7, hand-picked because the plain lift put dark teal and dark cyan at a colour-blind ΔE
+        of 4.3.
       </Note>
     </div>
   ),
@@ -542,76 +663,28 @@ export const TheFurniture: Story = {
 export const WhatIsMissing: Story = {
   render: () => (
     <div style={page}>
-      <Title lead="Three gaps, all of them live. None of these is a colour to invent — each one is a decision for the design owner, logged where decisions are logged.">
+      <Title lead="Two of the three gaps this page carried were closed by the 2026-12-10 ruling. What is left, and what the ruling opened, is below — none of it is a colour to invent.">
         What is missing
       </Title>
 
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
-        1 — the <code style={mono}>quiet</code> tone has no token
-      </h2>
-      <p
-        style={{
-          margin: '0 0 14px',
-          fontSize: 13,
-          maxWidth: '72ch',
-          lineHeight: 1.65,
-          color: 'hsl(var(--mdt-muted-foreground))',
-        }}
-      >
-        <code style={mono}>quiet</code> is a published tone, not an internal detail:{' '}
-        <code style={mono}>ChartCountTone</code> is{' '}
-        <code style={mono}>&apos;bar&apos; | &apos;crit&apos; | &apos;quiet&apos;</code>, and{' '}
-        <code style={mono}>StackedBarsTone</code> carries it beside <code style={mono}>good</code>{' '}
-        and <code style={mono}>warn</code>. A consumer can ask for it by name. It is the one mark
-        colour with no <code style={mono}>--mdt-chart-*</code> token, so it reaches straight into
-        the neutral ramp — at two different steps, depending on the chart:
-      </p>
-      <div style={{ overflowX: 'auto', marginBottom: 26 }}>
-        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 700 }}>
-          <thead>
-            <tr>
-              {['Token', 'Light', 'Dark', 'Where it is painted'].map((h) => (
-                <th key={h} style={th}>
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {UNNAMED.map((row) => {
-              const light = rootRules();
-              const dark = darkRules();
-              const name = `--mdt-${row.token}`;
-              return (
-                <tr key={row.token}>
-                  <td style={{ ...td, ...mono, whiteSpace: 'nowrap' }}>{name}</td>
-                  <td style={td}>
-                    <div style={{ width: 54 }}>
-                      <CopySwatch hex={hexIn(light, name)} token={`${name} (light)`} height={22} />
-                    </div>
-                  </td>
-                  <td style={td}>
-                    <div style={{ width: 54 }}>
-                      <CopySwatch hex={hexIn(dark, name)} token={`${name} (dark)`} height={22} />
-                    </div>
-                  </td>
-                  <td style={{ ...td, fontSize: 12.5 }}>
-                    <div>{row.job}</div>
-                    <div
-                      style={{ ...mono, fontSize: 11, color: 'hsl(var(--mdt-muted-foreground))' }}
-                    >
-                      {row.where}
-                    </div>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <Note>
+        <b>Closed 2026-12-10.</b>
+        <br />
+        <b>The quiet tone had no token.</b> It reached straight into the neutral ramp, at two
+        different steps depending on the chart. It now has two:{' '}
+        <code style={mono}>chart-quiet</code> for a mark on the card and{' '}
+        <code style={mono}>chart-neutral</code> for a mark against other marks. Same two ramp steps,
+        so nothing moved a pixel — the role is what is named now.
+        <br />
+        <b>There was no series palette.</b> There is one:{' '}
+        <code style={mono}>chart-categorical-1…8</code> on the{' '}
+        <a href="?path=/docs/foundation-colors-charts--the-series">Series</a> page, with its own
+        dark values rather than the Category ramps&rsquo;, because those collapse onto four
+        near-white pastels in dark.
+      </Note>
 
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
-        2 — the amber is under 3:1 against the light card
+      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '26px 0 4px' }}>
+        1 — the amber is under 3:1 against the light card
       </h2>
       <p
         style={{
@@ -628,7 +701,26 @@ export const WhatIsMissing: Story = {
       </p>
 
       <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
-        3 — there is no series palette
+        2 — there is no divergent scale
+      </h2>
+      <p
+        style={{
+          margin: '0 0 22px',
+          fontSize: 13,
+          maxWidth: '72ch',
+          lineHeight: 1.65,
+          color: 'hsl(var(--mdt-muted-foreground))',
+        }}
+      >
+        Nothing here answers &ldquo;above or below a baseline&rdquo; — faster and slower than
+        target, over and under budget, a change that can go either way. A sequential scale cannot do
+        it: it has one hue and one direction. That needs two poles and a neutral midpoint, and the
+        only pair that holds in both themes is magenta ↔ cyan; red ↔ blue breaks in dark, where the
+        lightness stops climbing. Ruled but not built.
+      </p>
+
+      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+        3 — two of the three chart themes are not built
       </h2>
       <p
         style={{
@@ -639,21 +731,16 @@ export const WhatIsMissing: Story = {
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >
-        Nothing here answers &ldquo;colour six lines that are only different from each other&rdquo;.
-        The status colours cannot do it — they carry verdicts. The five-step scale cannot — it is
-        one hue. So a chart with six modules on it has nothing on-system to reach for, which is the
-        gap that matters most as the chart layer grows.
+        The 2026-12-10 ruling set three: <b>Default</b> (this one), <b>Calm</b> for dense
+        operational dashboards, and <b>Lively</b> for surfaces people read rather than operate. Only
+        Default exists. A chart asking for either of the others today has nothing to reach for.
       </p>
       <Note>
-        <b>
-          The five <code style={mono}>Category</code> families are the candidates
-        </b>{' '}
-        — indigo, teal, magenta, cyan and lime, declared on the{' '}
-        <a href="?path=/docs/foundation-colors-palette--docs">Palette</a> page as carrying no
-        meaning on purpose. They are not on this page yet because a series palette needs a dark step
-        that works as a mark, and no Category family has one today. That gap is written down in{' '}
-        <code style={mono}>MISSING-TOKENS.md</code> and is the design owner&rsquo;s call. Until it
-        is ruled, there is nothing here to use — and inventing one is not an option.
+        <b>Lively is blocked on a capability, not on a decision.</b> Three of its sixteen values sit
+        under 3:1 on their own surface, which is legal for a large fill carrying a legend, a label
+        and a table view, and illegal for a 2px line or an 8px marker. Something has to enforce that
+        split before the tokens ship, or the tokens are a trap. Calm is blocked on nothing but
+        sequence, and is the next one.
       </Note>
     </div>
   ),
