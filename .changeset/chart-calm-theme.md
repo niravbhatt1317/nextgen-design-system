@@ -29,5 +29,12 @@ Dark is the light set lifted by a constant **+0.138** in OKLab lightness — not
 on `--mdt-card` (`#07101F`) by 0.02 at mauve and fails it on `--mdt-surface-raised` (`#172336`),
 where fern, steel and mauve measure 2.74, 2.90 and 2.50:1 — and charts sit on both surfaces.
 
-Documented on **Foundation → Colors → Charts → The Calm Theme**, which paints the switch live: two
-rows of identical markup, one attribute apart.
+Documented on **Foundation → Colors → Charts → Themes**, which paints the switch live: two rows of
+identical markup, one attribute apart.
+
+**The Charts page was rewritten at the same time.** It had become a record of how the colours were
+derived rather than a guide to using them. It is now seven short pages — Overview, Series, Scales,
+Status, Themes, Furniture, Gaps — opening with a table of which kind of colour answers which kind
+of question, and the three rules in plain words. The measurements moved to `TOKENS.md` and
+`DECISIONS.md`; none were lost. **Story IDs changed**, so links into this page need updating:
+`--the-marks` is now `--overview`.

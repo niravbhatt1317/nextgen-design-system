@@ -244,7 +244,7 @@ const meta = {
           'Reach for a token, never a hex code: `hsl(var(--mdt-blue-60))`.',
           '',
           'The ten colours the charts paint their marks with are an applied set rather than a ramp,',
-          'and live on their own page: [Charts](?path=/docs/foundation-colors-charts--the-marks).',
+          'and live on their own page: [Charts](?path=/docs/foundation-colors-charts--overview).',
         ].join('\n'),
       },
     },
