@@ -1,0 +1,19 @@
+/* Sheet figures - the library KPI card on the quiet fill. In the 480 drawer four figures go two by two: the card
+ * wraps, each segment takes half, the hairline between segments stays only between the two of a row, and the
+ * second row carries a hairline over it 16 in from each side (the collector drawer's own rule, collectorDrawer.css).
+ * Drawn as a background, not a pseudo-element: the card's clickable segment keeps its ::after for the hover fill. */
+.sheet-figures[data-layout='two-by-two'] > .kpi-card {
+  flex-wrap: wrap;
+}
+.sheet-figures[data-layout='two-by-two'] > .kpi-card > .kpi-seg {
+  flex: 1 1 40% !important;
+}
+.sheet-figures[data-layout='two-by-two'] > .kpi-card > .kpi-seg:nth-child(odd)::before {
+  display: none;
+}
+.sheet-figures[data-layout='two-by-two'] > .kpi-card > .kpi-seg:nth-child(n + 3) {
+  background-image: linear-gradient(hsl(var(--mdt-neutral-30)), hsl(var(--mdt-neutral-30)));
+  background-repeat: no-repeat;
+  background-size: calc(100% - 32px) 1px;
+  background-position: 16px 0;
+}

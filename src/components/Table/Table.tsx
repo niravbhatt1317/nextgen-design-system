@@ -331,7 +331,7 @@ const Table = forwardRef<HTMLDivElement, TableProps>(function Table(
         data-divider={divider}
         data-docked={morph >= 1}
         className={cn(
-          'tbl mdt-relative mdt-flex mdt-flex-col mdt-border mdt-border-solid mdt-border-neutral-20 mdt-bg-card',
+          'tbl mdt-relative mdt-flex mdt-flex-col mdt-border mdt-border-solid mdt-border-divider mdt-bg-card',
           'mdt-font-sans mdt-text-neutral-130',
           className
         )}

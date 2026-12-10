@@ -27,14 +27,14 @@ export const actionCardVariants = cva(
   {
     variants: {
       variant: {
-        default: 'mdt-border-neutral-20 mdt-bg-background',
+        default: 'mdt-border-divider mdt-bg-background',
         add: 'mdt-border-dashed mdt-border-azure-60/45 mdt-bg-transparent',
         /* the field is 32 tall, so the card gives back 8 down to stay the height of its neighbours */
-        edit: 'mdt-border-neutral-20 mdt-bg-background mdt-py-2.5',
+        edit: 'mdt-border-divider mdt-bg-background mdt-py-2.5',
         /* the Browse popup's endpoint card (console CredentialForm.jsx PathBrowserModal, Ronak 2026-10-09): the quiet
          * ground, an 8 corner, 12 across and 10 down, 12 to the control */
         compact:
-          'mdt-gap-3 mdt-rounded-lg mdt-border-neutral-20 mdt-bg-neutral-10 mdt-px-3 mdt-py-2.5',
+          'mdt-gap-3 mdt-rounded-lg mdt-border-divider mdt-bg-neutral-10 mdt-px-3 mdt-py-2.5',
       },
       interactive: {
         true: 'hover:mdt-bg-secondary',

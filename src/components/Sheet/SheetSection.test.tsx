@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import { SheetBody } from './Sheet';
 import { SheetSection } from './SheetParts';
 
 /* SheetSection's measures, ported from the console's drawer section 2026-10-28 (the fleets' SectionHead / Note /
@@ -54,12 +55,35 @@ describe('SheetSection - the console drawer section', () => {
     );
   });
 
-  it('stands a following section 32 below with nothing drawn between them', () => {
+  it('splits a following section off by the divider hairline, 22 above and below it (the profile drawer, the default)', () => {
     render(<SheetSection title="Health" />);
     const el = section();
+    expect(el?.className).toContain('[&+&]:mdt-mt-[22px]');
+    expect(el?.className).toContain('[&+&]:mdt-border-t');
+    expect(el?.className).toContain('[&+&]:mdt-border-divider');
+    expect(el?.className).toContain('[&+&]:mdt-pt-[22px]');
+    expect(el?.className).not.toContain('[&+&]:mdt-mt-8');
+  });
+
+  it('keeps the hairline in a body that leaves dividers on', () => {
+    render(
+      <SheetBody>
+        <SheetSection title="Health" />
+      </SheetBody>
+    );
+    expect(section()?.className).toContain('[&+&]:mdt-border-divider');
+  });
+
+  it('stands sections 32 apart with nothing drawn in a body with dividers off (the object drawer)', () => {
+    render(
+      <SheetBody dividers={false}>
+        <SheetSection title="Health" />
+      </SheetBody>
+    );
+    const el = section();
     expect(el?.className).toContain('[&+&]:mdt-mt-8');
-    expect(el?.className).not.toContain('mdt-border-t');
-    expect(el?.className).not.toContain('mdt-pt-5');
+    expect(el?.className).not.toContain('[&+&]:mdt-border-t');
+    expect(el?.className).not.toContain('[&+&]:mdt-pt-[22px]');
   });
 
   it('draws no hint and no content box when given none', () => {

@@ -80,7 +80,7 @@ describe('TableOld2', () => {
   it('is a named region holding a named grid with the console geometry', () => {
     render(<Grid />);
     const card = screen.getByRole('region', { name: 'People' });
-    expect(card).toHaveClass('tbl-old2', 'mdt-border-neutral-20');
+    expect(card).toHaveClass('tbl-old2', 'mdt-border-divider');
     expect(card.style.getPropertyValue('--tbl-old2-morph')).toBe('0');
     const th = screen.getByRole('columnheader', { name: /Name/ });
     expect(th).toHaveClass('mdt-h-10', 'mdt-text-[11px]', 'mdt-text-neutral-90', 'mdt-sticky');

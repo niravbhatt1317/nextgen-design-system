@@ -5,7 +5,7 @@
  * when chosen. Shared by `SelectableCard` and `PickCard`, which wear one card.
  */
 export const SELECTABLE_CARD_EDGE = {
-  rest: 'mdt-border-neutral-20 mdt-shadow-[inset_0_0_0_0.5px_hsl(var(--mdt-neutral-20))]',
+  rest: 'mdt-border-divider mdt-shadow-[inset_0_0_0_0.5px_hsl(var(--mdt-divider))]',
   hover: 'hover:mdt-border-input hover:mdt-shadow-[inset_0_0_0_0.5px_hsl(var(--mdt-input))]',
   chosen: 'mdt-border-foreground mdt-shadow-[inset_0_0_0_0.5px_hsl(var(--mdt-foreground))]',
 } as const;

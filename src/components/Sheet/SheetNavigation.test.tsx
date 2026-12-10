@@ -143,12 +143,16 @@ describe('SheetNavigation', () => {
     );
   });
 
-  it('draws no back button: the earlier step in the trail is the way back', async () => {
+  it('draws the back button and a nick before the trail; the ‹ goes one page up', async () => {
     render(<Drawer />);
     await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
     const nav = screen.getByRole('navigation', { name: 'User management › Edit details' });
-    expect(nav.querySelector('[data-slot="breadcrumb-back"]')).toBeNull();
-    expect(step('User management')).toHaveAttribute('data-slot', 'breadcrumb-label');
+    expect(nav.querySelector('[data-slot="breadcrumb-nick"]')).not.toBeNull();
+    // the earlier step is a way back too, named by its words
+    expect(screen.getByRole('button', { name: 'User management' })).toHaveAttribute(
+      'data-slot',
+      'breadcrumb-label'
+    );
     await userEvent.click(step('User management'));
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
     // the pressed step went with its page: the focus lands on the title
@@ -163,11 +167,11 @@ describe('SheetNavigation', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Deeper' }));
     expect(screen.getByText('Roles page')).toBeInTheDocument();
     expect(step('Edit details')).toHaveFocus();
-    await userEvent.click(step('User management'));
+    await userEvent.click(screen.getByRole('button', { name: 'User management' }));
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
   });
 
-  it('goes one page back from the third page by the step before the last', async () => {
+  it('goes one page back from the third page by the back button', async () => {
     render(<Drawer />);
     await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
     await userEvent.click(screen.getByRole('button', { name: 'Deeper' }));
@@ -176,6 +180,62 @@ describe('SheetNavigation', () => {
     expect(step('User management')).toHaveFocus();
     await userEvent.click(screen.getByRole('button', { name: 'Home' }));
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+  });
+
+  it('makes every earlier step of the trail a way back, straight to its page', async () => {
+    const onPageChange = vi.fn();
+    render(<Drawer onPageChange={onPageChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Deeper' }));
+    // User management › Edit details › Roles: two steps to go back to, the last is plain text
+    expect(screen.getByRole('button', { name: 'Edit details' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Roles' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'User management' }));
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'User management' })).toBeInTheDocument();
+    expect(onPageChange).toHaveBeenLastCalledWith({ id: 'view', title: 'User management' }, [
+      { id: 'view', title: 'User management' },
+    ]);
+  });
+
+  it('asks the page showing before a step of the trail leaves it', async () => {
+    render(<Drawer dirty />);
+    await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    await userEvent.click(screen.getByRole('button', { name: 'User management' }));
+    expect(screen.getByRole('button', { name: 'Yes, discard' })).toBeInTheDocument();
+    expect(screen.getByText('Editing at depth 1')).toBeInTheDocument();
+  });
+
+  it('does nothing on backTo a depth that is not above the page showing', async () => {
+    const onPageChange = vi.fn();
+    const Probe = () => {
+      const { backTo, depth } = useSheetNavigation();
+      return (
+        <>
+          <button type="button" onClick={() => backTo(depth)}>
+            Same
+          </button>
+          <button type="button" onClick={() => backTo(depth + 3)}>
+            Deeper than here
+          </button>
+          <button type="button" onClick={() => backTo(-1)}>
+            Before the first
+          </button>
+          <button type="button" onClick={() => backTo(0.5)}>
+            Between
+          </button>
+        </>
+      );
+    };
+    render(
+      <SheetNavigation root={{ id: 'a', title: 'A' }} onPageChange={onPageChange}>
+        <Probe />
+      </SheetNavigation>
+    );
+    for (const name of ['Same', 'Deeper than here', 'Before the first', 'Between']) {
+      await userEvent.click(screen.getByRole('button', { name }));
+    }
+    expect(onPageChange).not.toHaveBeenCalled();
   });
 
   it('lets a page hold back while its draft is dirty, and force leaves anyway', async () => {
@@ -192,7 +252,7 @@ describe('SheetNavigation', () => {
     render(<Drawer deeperDirty />);
     await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
     await userEvent.click(screen.getByRole('button', { name: 'Deeper' }));
-    await userEvent.click(step('User management'));
+    await userEvent.click(screen.getByRole('button', { name: 'User management' }));
     expect(screen.getByText('Roles page')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Yes, leave roles' }));
     // straight to the first page, not one step back
@@ -270,8 +330,10 @@ describe('SheetNavigation', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Go' }));
     expect(screen.getByText('Icon step')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
+    // the page before is not words, so the back button is plainly "Back"; it takes the focus
+    expect(screen.getByRole('button', { name: 'Back' })).toHaveFocus();
     // a step drawn as something other than words is named by what it shows
-    expect(screen.getByRole('button', { name: 'Rich' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Rich' })).toBeInTheDocument();
   });
 
   it('refuses to run outside a SheetNavigation', () => {

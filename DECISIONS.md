@@ -42,9 +42,15 @@ against 21**. Card moved camps in that change, and the comment that named the pr
 dedicated divider token would say this better" — was deleted with it.
 
 Deferred, with the direction known: the answer is a semantic name for the hairline, not a
-primitive repeated in fourteen files. Until it is made, **a new component follows the part it
-sits beside** rather than picking a side on its own. The question is logged in
-`MISSING-TOKENS.md` under "Colour — the hairline has no semantic name".
+primitive repeated in fourteen files. The question is logged in `MISSING-TOKENS.md` under
+"Colour — the hairline has no semantic name".
+
+**Made, Nirav, 2026-12-10**, reviewing #206: "use the border token if we have border token as
+neutral-20, or introduce one if border token value is diff". It is different (`--mdt-border` is
+neutral-40), so the hairline is **`--mdt-divider`** (`mdt-border-divider`), pointing at neutral-20
+in both themes - no new colour. The fourteen components and the drawer's hairlines moved onto it in
+the same change. A line that separates reads `divider`; an edge that outlines a control reads
+`border`.
 
 ---
 
@@ -94,13 +100,32 @@ are the same thing at the same level and should read at the same size"): dialog 
 in the library and in the console alike, so the two no longer match. Whether dialog titles follow
 to 14 is the design owner's call, not settled here.
 
-### A drawer's sections stand 32 apart, with no line between them
+**The back button comes back - Nikhil, 2026-12-09** ("keep the ‹ back arrow", choosing between his Side
+Drawer spec and this ruling when the spec merged onto 2.4.0): the drawer trail reads «‹ | Needs attention ›
+Crashing modules». The ‹ goes one page up; every earlier step is still a way back, as ruled above; the
+headings and the 14 stay. Pull request `nikhil/side-drawer-spec`, for the design owner's review.
+**Accepted by Nirav, 2026-12-10:** "yes we need back button i accept Nikhil's 1st drawer rulings".
+
+### A profile drawer splits its sections by a hairline; an object drawer does not
 
 **Nikhil**, in the console's fleet drawers on 2026-10-13 (step 309: "remove the dividers, and follow the
 text herirchy following the design system / storybook"), moved into `SheetSection` on 2026-10-28: a
 heading row 24 high, the hint 4 under it, the content 16 under them, sections 32 apart and nothing drawn
-between. **Open:** the console's IAM Users drawer still splits its sections with a hairline 22 above and
-below. The two modules disagree, and which one every drawer follows is the design owner's call.
+between. **Open** until 2026-12-09: the console's IAM Users drawer still split its sections with a hairline
+22 above and below, and the two modules disagreed.
+
+**Settled by Nikhil, 2026-12-09** ("keep my hairline", when his Side Drawer spec merged onto 2.4.0): sections
+are split by a neutral-20 hairline with 22 above and 22 below it - the Users drawer's divider, which most of
+the console's drawers draw. The heading row, the hint and the 16 to the content stay as above. Pull request
+`nikhil/side-drawer-spec`, for the design owner's review.
+
+**Nirav, 2026-12-10**, reviewing it: "the hairline between drawer sections, its is exception in some cases.
+so we have to go with that flow as well. I think we dont add taht hairline in the Object Drawer, bcz the
+conetn is presented in that way. but we need that hairline in the Profile Drawer bcz the content is in that
+way." Both stand: **the hairline is the default** (the profile drawer), in `--mdt-divider`, 22 above and
+below; **an object drawer turns it off** with `SheetBody dividers={false}`, and its sections stand 32 apart
+with nothing drawn - the fleets' 2026-10-13 measure. The body says it once; every `SheetSection` in it
+follows.
 
 ---
 

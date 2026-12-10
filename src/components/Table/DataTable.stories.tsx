@@ -513,7 +513,7 @@ export const SelectedOnALongPage: Story = {
         /* the band the card docks under: the frame publishes its line, as the console's page frame does */
         style={{ scrollbarWidth: 'none', '--mdt-thead-top': '60px' } as React.CSSProperties}
       >
-        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-h-[60px] mdt-items-center mdt-border-b mdt-border-solid mdt-border-neutral-20 mdt-bg-background mdt-px-6 mdt-text-sm mdt-text-muted-foreground">
+        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-h-[60px] mdt-items-center mdt-border-b mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-6 mdt-text-sm mdt-text-muted-foreground">
           Access · Users
         </div>
         <div className="mdt-px-6 mdt-pb-6 mdt-pt-6">
@@ -525,7 +525,7 @@ export const SelectedOnALongPage: Story = {
             {counts.map(([k, v]) => (
               <div
                 key={k}
-                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-neutral-20 mdt-bg-card mdt-p-5"
+                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-card mdt-p-5"
               >
                 <div className="mdt-text-xs mdt-text-muted-foreground">{k}</div>
                 <div className="mdt-mt-1 mdt-text-2xl mdt-font-semibold mdt-tabular-nums">{v}</div>

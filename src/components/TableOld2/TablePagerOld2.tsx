@@ -49,7 +49,7 @@ function TablePagerOld2({
   const disabled = total === 0;
 
   return (
-    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-neutral-20 mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
+    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
       <span className="tbl-old2-count">
         {message ?? `${fmt(from)}–${fmt(to)} of ${fmt(total)} ${noun}`}
       </span>
@@ -157,7 +157,7 @@ function TableLoadMoreOld2({
   onMore,
 }: TableLoadMoreOld2Props) {
   return (
-    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-3 mdt-border-t mdt-border-solid mdt-border-neutral-20 mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
+    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-3 mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
       <span>
         Showing {fmt(Math.min(shown, total))} of {fmt(total)} {noun}
       </span>

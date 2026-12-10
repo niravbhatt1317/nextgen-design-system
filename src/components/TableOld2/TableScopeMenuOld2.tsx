@@ -99,7 +99,7 @@ function TableScopeMenuOld2({
             </button>
           ))}
         </div>
-        <div className="mdt-mt-2.5 mdt-flex mdt-justify-end mdt-gap-2 mdt-border-t mdt-border-solid mdt-border-neutral-20 mdt-pt-2.5 dark:mdt-border-neutral-120">
+        <div className="mdt-mt-2.5 mdt-flex mdt-justify-end mdt-gap-2 mdt-border-t mdt-border-solid mdt-border-divider mdt-pt-2.5 dark:mdt-border-neutral-120">
           <button
             type="button"
             className="mdt-h-8 mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-px-3 mdt-text-[13px] mdt-font-semibold mdt-text-neutral-90 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-40 dark:hover:mdt-bg-neutral-130"

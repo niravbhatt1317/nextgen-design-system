@@ -110,6 +110,13 @@ export interface SheetContentProps extends ComponentPropsWithoutRef<
    * @default true
    */
   overlay?: boolean;
+
+  /**
+   * Where the panel is portalled. Left out, the document body. Give a transformed element and the
+   * panel - fixed to its containing block - sits inside it: a product shell with its own root, or
+   * a gallery showing a drawer inside a mock page.
+   */
+  container?: HTMLElement | null | undefined;
 }
 
 /**
@@ -152,6 +159,134 @@ export interface SheetBandProps extends ComponentPropsWithoutRef<'div'> {
  */
 export interface SheetBodyProps extends ComponentPropsWithoutRef<'div'> {
   children?: ReactNode;
+
+  /**
+   * What leads the body and scrolls away with it, edge to edge: the drawer's banners (a
+   * `BannerStack`) and its header section (a `SheetBand` holding the `SheetIdentity` and its
+   * `SheetFigures`). Nothing here is padded - the band brings the inset, the stack bleeds. A
+   * `BannerStack` placed here takes the frame's inset as its gutter.
+   */
+  lead?: ReactNode;
+
+  /**
+   * The tab strip. It sticks to the top of the scroller once the lead has scrolled past it, on
+   * the page's paper with the frame's inset; a strip that carries its own hairline draws the only
+   * line. The content under it is always tall enough for the strip to pin, so the scroll
+   * position means the same on every tab, and the scrollbar is hidden.
+   */
+  tabs?: ReactNode;
+
+  /**
+   * The value of the tab showing. When it changes, a body scrolled past the strip comes back to
+   * it, so the new tab starts right under the pinned strip (the fleet rule); a body above the
+   * strip stays where it is. Nothing else moves.
+   */
+  tab?: string | undefined;
+
+  /**
+   * Whether the `SheetSection`s in the body are split by a hairline (`--mdt-divider`, 22 above
+   * and below). On by default - the profile drawer, whose content reads as separate blocks.
+   * `false` for an object drawer, whose content is presented without them: the sections stand
+   * 32 apart with nothing drawn (Nirav, 2026-12-10).
+   * @default true
+   */
+  dividers?: boolean | undefined;
+}
+
+/**
+ * One figure on the identity's ground: a label over a value.
+ */
+export interface SheetFigure {
+  /** The figure's name: "Modules", "Points a minute". One line, cut with an ellipsis. */
+  label: string;
+  /** The figure itself: "4", "86", "91 %". One line in the reading ink, or in the ink of what it means. */
+  value: ReactNode;
+  /** A figure that needs looking at keeps its tone on the number - the fleet drawers' card (`warning` the amber badge ink, `danger` the red). @default 'neutral' */
+  tone?: 'neutral' | 'warning' | 'danger' | undefined;
+  /** Given, the figure is the KPI card's clickable segment - its own hover cue - opening where the number comes from. */
+  onOpen?: (() => void) | undefined;
+}
+
+/**
+ * Props for SheetFigures - a record's standing numbers on the identity's own ground.
+ */
+export interface SheetFiguresProps extends ComponentPropsWithoutRef<'div'> {
+  /** Two to four figures. Four go two by two in the 480 drawer. */
+  figures: readonly SheetFigure[];
+  /** The group's accessible name. @default 'Key figures' */
+  label?: string | undefined;
+}
+
+/**
+ * One choice in a SheetTitleMenu.
+ */
+export interface SheetTitleMenuOption {
+  /** The value handed back by `onValueChange`. Unique in the menu. */
+  value: string;
+  /** The words in the title and in the menu. */
+  label: string;
+  /** A glyph before the label in the menu, 16. */
+  icon?: ReactNode | undefined;
+  /** Options with the same `group`, in the order given, sit together between hairlines. */
+  group?: string | undefined;
+}
+
+/**
+ * Props for SheetTitleMenu - a drawer title that is a choice («Text ▾»).
+ */
+export interface SheetTitleMenuProps {
+  /** The current option's value. */
+  value: string;
+  /** Called with the option picked - from the menu, or by ↑ ↓ on the closed title. */
+  onValueChange: (value: string) => void;
+  /** The choices, in order. */
+  options: readonly SheetTitleMenuOption[];
+  /** What is being chosen: "Field type". Names the title for a screen reader and heads the menu. */
+  label: string;
+  /** A search box at the top of the menu. @default true when there are more than seven options */
+  searchable?: boolean | undefined;
+  /** @default 'Search' */
+  searchPlaceholder?: string | undefined;
+  /** What the menu says when the search matches nothing. @default 'Nothing matches' */
+  emptyMessage?: string | undefined;
+  /** Draws each group's name over it. Left out, groups are split by hairlines only. @default false */
+  headings?: boolean | undefined;
+  /**
+   * The choice can no longer change - an attribute's type once it is created. The title reads
+   * as plain text, as any other drawer title.
+   */
+  locked?: boolean | undefined;
+  className?: string | undefined;
+}
+
+/**
+ * One of the siblings a SheetSwitcher steps through.
+ */
+export interface SheetSwitcherItem {
+  /** The value handed back by `onValueChange`. Unique in the set. */
+  value: string;
+  /** The words in the title and in the list. */
+  label: string;
+}
+
+/**
+ * Props for SheetSwitcher - the ⇅ title of a page with siblings.
+ */
+export interface SheetSwitcherProps {
+  /** The siblings, in order. */
+  items: readonly SheetSwitcherItem[];
+  /** The current one's value. */
+  value: string;
+  /** Called with the sibling picked - from the list, or by ↑ ↓ on the closed title. */
+  onValueChange: (value: string) => void;
+  /** What the siblings are: "Module", "Host". Names the control and heads the list. */
+  label: string;
+  /**
+   * The small «2/4» after the name. Default true; `false` drops it - the list's heading and the
+   * accessible name still say where.
+   */
+  count?: boolean | undefined;
+  className?: string | undefined;
 }
 
 /**
