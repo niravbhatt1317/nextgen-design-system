@@ -21,7 +21,18 @@ export interface FilterKey<Row = unknown> {
   options?: string[] | (() => string[]) | undefined;
   /** How to read the value off a row when it is not `row[id]` (a date to parse, a code to name). */
   get?: ((row: Row) => unknown) | undefined;
+  /**
+   * For a `pick` key: a row holds SEVERAL of its values at once (tags, teams), so the row's value - or what `get`
+   * returns - is the list. Such a key can ask for *all* of the picked values; a key whose rows hold one value cannot.
+   */
+  many?: boolean | undefined;
 }
+
+/**
+ * How several picked values are read: the row must answer **all** of them, or **any** one. The panel offers the choice
+ * in a field of its own, beside the value, once a `pick` row has two or more values picked.
+ */
+export type FilterMatch = 'all' | 'any';
 
 /** How the rows of one list combine. */
 export type FilterJoin = 'and' | 'or';
@@ -32,6 +43,8 @@ export interface FilterRow {
   op: string | null;
   /** A string for text and dates, a string[] for a pick key, a number of days as a string for "within the last". */
   value: unknown;
+  /** All or any of the picked values. Unset means the default for the key and the operator - see `defaultMatch`. */
+  match?: FilterMatch | undefined;
 }
 
 /** A group: rows of its own, combined by its own join, sitting in the outer list like a row. One level deep. */

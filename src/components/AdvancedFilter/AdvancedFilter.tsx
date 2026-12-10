@@ -1,7 +1,15 @@
 'use client';
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions -- the panel takes Enter from anywhere inside it */
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { cn } from '@/utils';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
@@ -20,6 +28,7 @@ import type {
   FilterJoin,
   FilterKey,
   FilterKeyType,
+  FilterMatch,
   FilterRow,
   FilterValue,
 } from './AdvancedFilter.types';
@@ -36,9 +45,16 @@ import type {
  * - The first row says **Where**; the second holds the one **And / Or** switch
  *   and every row after it follows. A page's quick filters are never keys in
  *   here.
- * - A key with a list of options always takes **many values**: *is* means any
- *   of them, *is not* none of them. Its menu opens with the library's Select
- *   all.
+ * - A key with a list of options always takes **many values**. Its menu opens
+ *   with the library's Select all.
+ * - **All / Any** (Pranjal, 2026-12-09): once two or more values are picked,
+ *   the row grows one more field beside the value saying how they are read -
+ *   the row must answer **All** of them, or **Any** one. Every key with a list
+ *   of options gets it. A key marked `many` (its rows hold several values at
+ *   once: tags, teams) starts on All for *is*; everything else starts on Any,
+ *   which is what several values always meant. The field goes when fewer than
+ *   two values are left, and comes back on its default. The panel is one
+ *   column wider while any row shows it.
  * - A key is used **once**: a key another row holds is left out of a new row's
  *   key list. Add filter goes quiet when every key is in use, and until the row
  *   above it is complete.
@@ -152,6 +168,64 @@ const dayStart = (d: Date): number =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 const text = (v: unknown): string => str(v).toLowerCase();
 
+const listOf = (v: unknown): unknown[] =>
+  Array.isArray(v) ? (v as unknown[]) : isNil(v) || v === '' ? [] : [v];
+
+/**
+ * The match a row has while nobody has chosen one. **All** for *is* on a key whose rows hold several values (tags):
+ * that is the question being asked of them. **Any** everywhere else: a row that holds one value can never be all of
+ * two, and *is not* keeps the meaning it always had - none of them.
+ */
+export const defaultMatch = <Row,>(
+  def: FilterKey<Row> | undefined,
+  op: string | null
+): FilterMatch => (def?.many && op === 'is' ? 'all' : 'any');
+
+/** Does this row show the All / Any field? A key with a list of options, is / is not, two or more picked. */
+export const showsMatch = <Row,>(r: FilterRow, keys: FilterKey<Row>[]): boolean => {
+  const def = keys.find((k) => k.id === r.key);
+  return def?.type === 'pick' && (r.op === 'is' || r.op === 'isnot') && listOf(r.value).length > 1;
+};
+
+const MATCH_LINES: Record<'many' | 'one', Record<'is' | 'isnot', Record<FilterMatch, string>>> = {
+  many: {
+    is: { all: 'Has every one of them', any: 'Has at least one of them' },
+    isnot: { all: 'Is missing at least one of them', any: 'Has none of them' },
+  },
+  one: {
+    is: { all: 'Matches every one of them', any: 'Matches at least one of them' },
+    isnot: { all: 'Differs from at least one of them', any: 'Matches none of them' },
+  },
+};
+const matchOptions = <Row,>(def: FilterKey<Row> | undefined, op: string | null) => {
+  const lines = MATCH_LINES[def?.many ? 'many' : 'one'][op === 'isnot' ? 'isnot' : 'is'];
+  return [
+    { value: 'all', label: 'All', description: lines.all },
+    { value: 'any', label: 'Any', description: lines.any },
+  ];
+};
+
+/* a key whose rows hold SEVERAL values at once: read the row's list, and answer all or any of the picked ones */
+const matchList = (raw: unknown, r: FilterRow, all: boolean): boolean => {
+  const have = listOf(raw).map(text);
+  if (r.op === 'empty') return have.length === 0;
+  if (r.op === 'notempty') return have.length > 0;
+  if (r.op !== 'is' && r.op !== 'isnot') return true;
+  const picked = listOf(r.value).map(text);
+  const hit =
+    picked.length > 0 &&
+    (all ? picked.every((p) => have.includes(p)) : picked.some((p) => have.includes(p)));
+  return r.op === 'is' ? hit : !hit;
+};
+
+/* a row that holds ONE value, against the picked ones: any of them, unless the row asks for all - and one value is
+ * all of them only when they are the same value */
+const hitsOne = (low: string, v: unknown, all: boolean): boolean => {
+  if (!Array.isArray(v)) return low === text(v);
+  const picked = (v as unknown[]).map(text);
+  return all && picked.length > 1 ? picked.every((p) => p === low) : picked.includes(low);
+};
+
 /** Does one row of a list pass one condition? */
 export function matchRow<Row>(
   row: Row,
@@ -163,6 +237,8 @@ export function matchRow<Row>(
   if (!def || !r.op) return true;
   const raw: unknown = def.get ? def.get(row) : (row as unknown as Record<string, unknown>)[def.id];
   const v = r.value;
+  const all = (r.match ?? defaultMatch(def, r.op)) === 'all';
+  if (def.type === 'pick' && def.many) return matchList(raw, r, all);
   const s = str(raw);
   const empty = isNil(raw) || s === '';
   if (r.op === 'empty') return empty;
@@ -186,13 +262,13 @@ export function matchRow<Row>(
     return true;
   }
   const low = s.toLowerCase();
-  /* a key with a list of options holds MANY picked values: is = any of them, is not = none of them */
+  /* a key with a list of options holds MANY picked values: any of them, unless the row asks for all */
   const many = Array.isArray(v) ? (v as unknown[]).map(text) : null;
   switch (r.op) {
     case 'is':
-      return many ? many.includes(low) : low === text(v);
+      return hitsOne(low, v, all);
     case 'isnot':
-      return many ? !many.includes(low) : low !== text(v);
+      return !hitsOne(low, v, all);
     case 'contains':
       return low.includes(text(v));
     case 'starts':
@@ -235,6 +311,14 @@ const OUTER =
 /* a row inside a group, 12 in from a panel that starts at the key column: the widest key and value still read whole */
 const INNER =
   'mdt-grid mdt-grid-cols-[64px_146px_106px_156px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+/* with the All / Any field in the panel: the same rows with one more column, 84, between the value and the action;
+ * a row without the field lets its value (its fourth child) run across both */
+const MATCH_W = 84;
+const OUTER_WIDE =
+  'mdt-grid mdt-grid-cols-[64px_160px_140px_206px_84px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+const INNER_WIDE =
+  'mdt-grid mdt-grid-cols-[64px_146px_106px_156px_84px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+const SPAN_VALUE = '[&>*:nth-child(4)]:mdt-col-span-2';
 /* a group in the outer list: the join outside, the panel from the key column on */
 const GWRAP = 'mdt-grid mdt-grid-cols-[64px_1fr] mdt-items-start mdt-gap-2';
 /* THE PANEL NEVER RUNS OFF THE PAGE (Pranjal, 2026-09-27: "provide a scroll with max length, right now it was going
@@ -365,6 +449,33 @@ const pickedId = (v: unknown): string | null => {
   return str(v);
 };
 
+/* the All / Any field: one more control beside the value, there only while two or more values are picked */
+function MatchField<Row>({
+  r,
+  def,
+  onPatch,
+}: {
+  r: FilterRow;
+  def: FilterKey<Row> | undefined;
+  onPatch: (patch: Partial<FilterRow>) => void;
+}) {
+  return (
+    <Select
+      mode="single"
+      size="sm"
+      className={cn(SELECT_FIX, 'motion-safe:mdt-animate-in motion-safe:mdt-fade-in-0')}
+      aria-label="Match all or any of the picked values"
+      data-filter-match=""
+      options={matchOptions(def, r.op)}
+      value={r.match ?? defaultMatch(def, r.op)}
+      onChange={(v) => {
+        const id = pickedId(v);
+        if (id === 'all' || id === 'any') onPatch({ match: id });
+      }}
+    />
+  );
+}
+
 interface ControlsProps<Row> {
   r: FilterRow;
   keys: FilterKey<Row>[];
@@ -409,7 +520,7 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
         value={r.key}
         onChange={(v) => {
           const id = pickedId(v);
-          if (id !== r.key) onPatch({ key: id, op: null, value: null });
+          if (id !== r.key) onPatch({ key: id, op: null, value: null, match: undefined });
         }}
       />
       {def ? (
@@ -425,7 +536,7 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
             let value: unknown = r.value;
             if (id && NO_VALUE.has(id)) value = null;
             else if (def.type === 'pick' && !Array.isArray(value)) value = value ? [value] : [];
-            onPatch({ op: id, value });
+            onPatch(value === null ? { op: id, value, match: undefined } : { op: id, value });
           }}
         />
       ) : (
@@ -454,13 +565,15 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
           options={optionList.map((o) => ({ value: o, label: o }))}
           value={many}
           onChange={(v) => {
-            onPatch({ value: Array.isArray(v) ? v : v === null ? [] : [v] });
+            const next = Array.isArray(v) ? v : v === null ? [] : [v];
+            onPatch(next.length < 2 ? { value: next, match: undefined } : { value: next });
           }}
           showPills
           maxPills={1}
           overflowLabel={(n) => '+' + String(n)}
           onRemovePill={(val) => {
-            onPatch({ value: many.filter((x) => x !== val) });
+            const next = many.filter((x) => x !== val);
+            onPatch(next.length < 2 ? { value: next, match: undefined } : { value: next });
           }}
           selectAll
         />
@@ -487,6 +600,7 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
           }}
         />
       )}
+      {showsMatch(r, keys) && <MatchField r={r} def={def} onPatch={onPatch} />}
     </>
   );
 }
@@ -622,6 +736,20 @@ export function AdvancedFilter<Row = unknown>({
   const panel = useRef<HTMLDivElement>(null);
   /* the cap: measured when the panel opens, and again when the window resizes or anything scrolls (the page scrolls
    * under the panel; a scroll inside the panel measures the same number and changes nothing) */
+  /* the panel never leaves the window (2026-12-09): hung on its door's left edge, it slides left by whatever would
+   * pass the window's right edge - a door that sits far to the right, or the extra column the All / Any field brings -
+   * and never past the window's own left edge. Read after every render (the width changes with the rows) and again
+   * when the window resizes. */
+  const [shift, setShift] = useState(0);
+  const placeX = useCallback(() => {
+    const el = panel.current;
+    const host = el?.parentElement;
+    if (!el || !host) return;
+    const left = host.getBoundingClientRect().left;
+    const over = left + el.offsetWidth + PANEL_GAP - document.documentElement.clientWidth;
+    const room = Math.max(0, Math.floor(left - PANEL_GAP));
+    setShift(over > 0 ? -Math.min(Math.ceil(over), room) || 0 : 0);
+  }, []);
   const [maxHeight, setMaxHeight] = useState<number | undefined>(undefined);
   useEffect(() => {
     if (!open) return undefined;
@@ -630,6 +758,7 @@ export function AdvancedFilter<Row = unknown>({
       if (!el) return;
       const room = window.innerHeight - el.getBoundingClientRect().top - PANEL_GAP;
       setMaxHeight(Math.max(PANEL_MIN, Math.floor(room)));
+      placeX();
     };
     measure();
     window.addEventListener('resize', measure);
@@ -638,7 +767,7 @@ export function AdvancedFilter<Row = unknown>({
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
     };
-  }, [open]);
+  }, [open, placeX]);
   /* the scrollbar's gutter: a classic scrollbar (Windows) takes its width from the rows and would squeeze the grid, so
    * while the body scrolls the panel widens by exactly that width; overlay scrollbars measure 0. Read after every
    * render: adding or removing a row changes whether the body scrolls. */
@@ -652,6 +781,7 @@ export function AdvancedFilter<Row = unknown>({
     const body = panel.current?.querySelector<HTMLElement>('[data-scroll]');
     const g = body ? body.offsetWidth - body.clientWidth : 0;
     if (g !== gutter) setGutter(g);
+    placeX();
   });
   useEffect(() => {
     if (!open) return undefined;
@@ -707,7 +837,10 @@ export function AdvancedFilter<Row = unknown>({
 
   /* `width` carries a default of 656, so it is always a number here - the undefined and
    * string branches this used to have could not be reached. */
-  const panelWidth = gutter > 0 ? width + gutter : width;
+  /* a row with the All / Any field makes the panel one column wider: the value field keeps its place and its size
+   * (its open menu does not move under the pointer), and the new field arrives beside it */
+  const wide = allRows.some((r) => showsMatch(r, keys));
+  const panelWidth = (wide ? width + MATCH_W + 8 : width) + gutter;
 
   const renderRow = (
     r: FilterRow,
@@ -718,7 +851,24 @@ export function AdvancedFilter<Row = unknown>({
     onPatch: (patch: Partial<FilterRow>) => void,
     tail: ReactNode
   ) => (
-    <div key={index} className={level === 'outer' ? OUTER : INNER} data-row="" data-level={level}>
+    <div
+      key={index}
+      className={cn(
+        wide ? (level === 'outer' ? OUTER_WIDE : INNER_WIDE) : level === 'outer' ? OUTER : INNER,
+        wide && !showsMatch(r, keys) && SPAN_VALUE
+      )}
+      data-row=""
+      data-level={level}
+      data-match={
+        showsMatch(r, keys)
+          ? (r.match ??
+            defaultMatch(
+              keys.find((k) => k.id === r.key),
+              r.op
+            ))
+          : undefined
+      }
+    >
       <Prefix index={index} join={join} onToggle={onToggle} />
       <Controls r={r} keys={keys} keyOptions={keyOptionsFor(r)} onPatch={onPatch} />
       {tail}
@@ -745,7 +895,7 @@ export function AdvancedFilter<Row = unknown>({
        * at is 50 (`mdt-z-50` on every popper content; Radix lifts it onto the wrapper) - not the 1020 of
        * `--mdt-z-dropdown`, which nothing draws at. At 1019 the panel painted OVER its own open menus wherever no
        * ancestor made a stacking context (the story did; the console's toolbar band happened to). Measured 2026-09-22. */
-      style={{ width: panelWidth, zIndex: 49, maxHeight }}
+      style={{ width: panelWidth, left: shift, zIndex: 49, maxHeight }}
       onKeyDown={(e) => {
         const target = e.target as Element;
         if (e.key === 'Enter' && !target.closest('[role=listbox], [role=menu]')) {

@@ -3,21 +3,11 @@ import { useMemo, useState } from 'react';
 import { AdvancedFilter, applyAdvanced, countConditions, EMPTY_FILTER } from './AdvancedFilter';
 import type { FilterKey, FilterValue } from './AdvancedFilter.types';
 import { Icon } from '@/components/Icon';
+import { ToolbarButton } from '@/components/Toolbar';
 
-/* The door is the console's own More filters button (ToolbarControls.jsx MoreFiltersButton, a `.tool-square`), drawn at
- * its rendered numbers on 2026-09-22: 32 high, white, a 1px neutral-30 edge, corners 8, 0 12 0 10 in, 6 to the 14 funnel,
- * 13/500 neutral-90, neutral-10 under the pointer, the 2px #0262DE ring on keyboard focus. Not the library Button: that
- * one is 12/16 in, a 16 glyph and goes neutral-40 / neutral-130 under the pointer, which the console's door never does. */
-const DOOR = [
-  'mdt-inline-flex mdt-h-8 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-gap-1.5 mdt-rounded-[8px]',
-  'mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-2.5 mdt-pr-3',
-  'mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-neutral-10',
-  'focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:mdt-outline-offset-2 focus-visible:mdt-outline-[#0262DE]',
-].join(' ');
-/* the applied count is the console's CountBadge (compat/om/atoms.jsx) in its active dress: an 18 pill, 0 5 in, 11/600
- * white on neutral-90 */
-const COUNT =
-  'mdt-inline-flex mdt-h-[18px] mdt-min-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-[9px] mdt-bg-neutral-90 mdt-px-[5px] mdt-text-[11px] mdt-font-semibold mdt-leading-none mdt-text-primary-foreground';
+/* The door is the library's own ToolbarButton, drawn exactly as the table draws its More filters door (DataTable): the
+ * funnel, the words, the applied count. Until 2026-12-09 this story drew a look-alike by hand from the console's old
+ * `.tool-square`; the console has been on ToolbarButton since 2026-09-26, so the look-alike had drifted from it. */
 
 /**
  * The "More filters" panel: rows of key · operator · value that stack, and
@@ -33,7 +23,7 @@ const meta: Meta<typeof AdvancedFilter> = {
     docs: {
       description: {
         component:
-          'Key · operator · value rows that stack; the one And / Or switch on the second row; a key with options takes many values; a key is used once; a row can become a group with its own And / Or. Apply, or Enter, hands the page a filter to run through applyAdvanced().',
+          'Key · operator · value rows that stack; the one And / Or switch on the second row; a key with options takes many values, and once two or more are picked an All / Any field arrives beside them; a key is used once; a row can become a group with its own And / Or. Apply, or Enter, hands the page a filter to run through applyAdvanced().',
       },
     },
   },
@@ -180,6 +170,12 @@ const PEOPLE: Person[] = [
   },
 ];
 const uniq = (pick: (p: Person) => string): string[] => [...new Set(PEOPLE.map(pick))].sort();
+/* a person carries several tags at once: the one key here whose rows hold a list */
+const TAG_LIST = ['Contractor', 'Finance', 'On-call', 'Remote'];
+const tagsOf = (p: Person): string[] => {
+  const n = PEOPLE.indexOf(p) + 1;
+  return TAG_LIST.filter((_, bit) => (n >> bit) & 1);
+};
 const KEYS: FilterKey<Person>[] = [
   { id: 'name', label: 'Name', type: 'text' },
   { id: 'email', label: 'Email', type: 'text' },
@@ -195,6 +191,7 @@ const KEYS: FilterKey<Person>[] = [
     get: (p) => (p.vip ? 'Yes' : 'No'),
   },
   { id: 'lastLogin', label: 'Last login', type: 'date' },
+  { id: 'tags', label: 'Tags', type: 'pick', options: TAG_LIST, many: true, get: tagsOf },
 ];
 
 /* the door, the panel under it, and the list that follows */
@@ -214,17 +211,17 @@ function Demo({
       <div className="mdt-flex mdt-items-center mdt-gap-2.5">
         {/* the door and the panel share one relative wrapper: the panel hangs 40 under the door's top, on its left edge */}
         <span className="mdt-relative mdt-inline-flex">
-          <button
-            type="button"
-            className={DOOR}
+          <ToolbarButton
+            icon={<Icon name="funnel" />}
+            count={count || undefined}
+            activeLabel="applied"
+            aria-expanded={open}
             onClick={() => {
               setOpen((v) => !v);
             }}
           >
-            <Icon name="filter" size={14} aria-hidden />
             More filters
-            {count > 0 && <span className={COUNT}>{count}</span>}
-          </button>
+          </ToolbarButton>
           <AdvancedFilter<Person>
             open={open}
             onClose={() => {
@@ -243,7 +240,7 @@ function Demo({
       <table className="mdt-w-full mdt-border-collapse mdt-text-[13px]">
         <thead>
           <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-90">
-            {['Name', 'Role', 'Team', 'Source', 'Organization'].map((h) => (
+            {['Name', 'Role', 'Team', 'Source', 'Organization', 'Tags'].map((h) => (
               <th
                 key={h}
                 className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2 mdt-font-semibold"
@@ -271,11 +268,14 @@ function Demo({
               <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
                 {p.org}
               </td>
+              <td className="mdt-border-b mdt-border-neutral-20 mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+                {tagsOf(p).join(', ') || '-'}
+              </td>
             </tr>
           ))}
           {shown.length === 0 && (
             <tr>
-              <td colSpan={5} className="mdt-px-3 mdt-py-6 mdt-text-center mdt-text-neutral-90">
+              <td colSpan={6} className="mdt-px-3 mdt-py-6 mdt-text-center mdt-text-neutral-90">
                 Nobody matches these filters.
               </td>
             </tr>
@@ -311,6 +311,37 @@ export const WorkedExample: Story = {
               { key: 'org', op: 'is', value: ['Beta Innovations'] },
             ],
           },
+        ],
+      }}
+    />
+  ),
+};
+
+/** All / Any on a key whose rows hold several values (Pranjal, 2026-12-09). Two tags are picked, so the field stands
+ * beside them and starts on **All**: only the people who carry both tags stay. Switch it to Any and Apply to see
+ * everyone who carries either. The panel is one column wider while the field is there. */
+export const MatchAll: Story = {
+  render: () => (
+    <Demo
+      initial={{
+        join: 'and',
+        rows: [{ key: 'tags', op: 'is', value: ['Contractor', 'Finance'] }],
+      }}
+    />
+  ),
+};
+
+/** The same field on a key whose rows hold ONE value. Every key with a list of options gets it; here it starts on
+ * **Any**, because nobody is in two teams at once - All could only ever return nothing. The second row has one value
+ * picked, so it has no field and its value runs across both columns. */
+export const MatchAny: Story = {
+  render: () => (
+    <Demo
+      initial={{
+        join: 'and',
+        rows: [
+          { key: 'team', op: 'is', value: ['UX Designer', 'Developer - Full Stack'] },
+          { key: 'source', op: 'is', value: ['LDAP'] },
         ],
       }}
     />
