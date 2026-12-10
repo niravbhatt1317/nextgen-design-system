@@ -7,6 +7,8 @@ export {
   liveItems,
   countConditions,
   matchRow,
+  defaultMatch,
+  showsMatch,
   applyAdvanced,
 } from './AdvancedFilter';
 export type {
@@ -15,6 +17,7 @@ export type {
   FilterKeyType,
   FilterJoin,
   FilterRow,
+  FilterMatch,
   FilterGroup,
   FilterItem,
   FilterValue,
