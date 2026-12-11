@@ -1,26 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { EChartsOption } from 'echarts';
-import type { ReactNode } from 'react';
 import { EChart } from './EChart';
 import type { ChartPalette } from './chartTheme';
+import { CARD, InCard, NOT_DOM, Pair, Variant, foot, head } from './likenessParts';
 import { BarList } from '../Chart/BarList';
 import { ColumnChart } from '../Chart/ColumnChart';
 import { StatusBlocks } from '../Chart/StatusBlocks';
 import { TrendLine } from '../Chart/TrendLine';
-import { Histogram } from '../Chart/Histogram';
-import { HeatTable } from '../Chart/HeatTable';
-import { StackedBars } from '../Chart/StackedBars';
 import { formatCount, shareOf } from '../Chart/chartFormat';
 
 /* ────────────────────────────────────────────────────────────────
- * Every hand-rolled chart, drawn twice: once by the CSS that ships, once by the
+ * The hand-rolled charts, drawn twice: once by the CSS that ships, once by the
  * engine. Same data, same card width, one above the other, so the comparison is
  * something you look at rather than something you are told.
  *
- * Numbers are MEASURED out of `chart.css`, never copied off a screenshot — the
- * 132px column box, the 36px status block, the 150px trend, the 120px histogram,
- * the radii and the exact tokens. Where the engine cannot reach a number the CSS
- * reaches, the story says so underneath rather than quietly settling for close.
+ * Numbers are MEASURED out of `chart.css`, never copied off a screenshot. Every
+ * variant each chart ships is here, not just its default — getting that wrong is
+ * how the columns likeness came to be missing its dashed marker.
  *
  * This is a question being answered — "can the engine wear our design?" — not a
  * migration. What each one loses is under it.
@@ -33,10 +29,11 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Each chart this library already has, rebuilt on ECharts and shown directly under the',
-          'original. The paint matches in every case. What does not carry over is listed under',
-          'each pair — and it is the same four things nearly every time, because they all come',
-          'from the same place: the hand-rolled charts are **DOM**, and the engine draws **one SVG**.',
+          'Bar list, columns, status blocks and the trend line, each rebuilt on ECharts and shown',
+          'directly under the original, with every variant the component ships. The paint matches',
+          'in every case. What does not carry over is listed under each pair — and it is the same',
+          'thing nearly every time, because it has one cause: the hand-rolled charts are **DOM**,',
+          'and the engine draws **one SVG**.',
         ].join('\n'),
       },
     },
@@ -45,54 +42,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-const CARD = 436;
-
-/** The two charts, one above the other, with what the move costs underneath. */
-const Pair = ({
-  original,
-  engine,
-  loses,
-  width = CARD,
-}: {
-  original: ReactNode;
-  engine: ReactNode;
-  loses: ReactNode;
-  width?: number;
-}): ReactNode => (
-  <div style={{ width, display: 'grid', gap: 26 }}>
-    <section>
-      <h3 style={head}>The hand-rolled chart</h3>
-      {original}
-    </section>
-    <section>
-      <h3 style={head}>The same chart, drawn by the engine</h3>
-      {engine}
-    </section>
-    <section style={foot}>
-      <b style={{ color: 'hsl(var(--mdt-foreground))' }}>What the move costs</b>
-      <div style={{ marginTop: 6 }}>{loses}</div>
-    </section>
-  </div>
-);
-
-const head = { font: '600 13px/1.4 inherit', margin: '0 0 8px' } as const;
-const foot = {
-  font: '13px/1.6 inherit',
-  color: 'hsl(var(--mdt-muted-foreground))',
-  borderTop: '1px solid hsl(var(--mdt-border))',
-  paddingTop: 12,
-} as const;
-
-/* Every one of these loses the same thing, so it is said once and referred to. */
-const NOT_DOM = (
-  <>
-    Each mark stops being a focusable element with its own <code>ChartTip</code> hover, because the
-    engine draws one <code>&lt;svg&gt;</code> instead of a tree of buttons. Labels become SVG text:
-    not selectable, and truncated by <code>axisLabel.overflow</code> rather than{' '}
-    <code>text-overflow</code>.
-  </>
-);
 
 /* ── 1 · Bar list ────────────────────────────────────────────────────────────
    chart.css: 8px bar, radius 0/4/4/0 (the data end only), 13px/20px label, a
@@ -193,9 +142,13 @@ export const BarListLikeness: Story = {
 };
 
 /* ── 2 · Columns ─────────────────────────────────────────────────────────────
-   chart.css: a 132px box with 20px of head-room for the counts, 8px gaps,
-   columns radius 4/4/0/0, a 1px bottom rule, the count 12/16 at weight 500
-   (muted at zero) 4px above, the x labels 12/16 muted 6px below. */
+   The default story is `fill` WITH a `marker`, which is the shape the console
+   actually draws — not the plain 132px one. chart.css --fill: the plot is at
+   least 170 tall with 26 of head-room, 12px gaps, each column at most 64 wide
+   and rounded 6/6/0/0 with a 2px floor, the count 14/20 at weight 600 (zero
+   drops to 500 and the muted ink), and the marker a 1px dashed rule in
+   `muted-foreground` sitting BEFORE its column with an 11/16 word 6px to its
+   right. The plain variant is 132 tall with 8px gaps and 4px radii. */
 const SILENT = [
   { label: 'Under 1h', n: 0, crit: false },
   { label: '1–6h', n: 4, crit: false },
@@ -203,72 +156,217 @@ const SILENT = [
   { label: '1–2 days', n: 18, crit: true },
   { label: 'Over 2 days', n: 0, crit: true },
 ];
+const FULL = [
+  { label: 'Under 60%', n: 9, crit: false },
+  { label: '60 to 85%', n: 1, crit: false },
+  { label: '85% and over', n: 2, crit: true },
+];
 
-const columnsOption = (p: ChartPalette): EChartsOption => ({
-  /* 20px of head-room, exactly what padding-top buys the counts in the CSS */
-  grid: { left: 0, right: 0, top: 20, bottom: 22 },
-  xAxis: {
-    type: 'category',
-    data: SILENT.map((c) => c.label),
-    axisTick: { show: false },
-    axisLine: { lineStyle: { color: p.line } },
-    axisLabel: { color: p.mutedText, fontSize: 12, margin: 6, interval: 0 },
-  },
-  yAxis: { type: 'value', show: false, max: Math.max(...SILENT.map((c) => c.n)) },
-  series: [
-    {
-      type: 'bar',
-      /* the CSS gives each column 1fr of a 436px row with 8px gaps */
-      barCategoryGap: '12%',
-      itemStyle: { borderRadius: [4, 4, 0, 0] },
-      label: {
-        show: true,
-        position: 'top',
-        distance: 4,
-        fontSize: 12,
-        fontWeight: 500,
-        color: p.text,
+/** Shared by both column variants; `fill` carries the bigger type, radii and gaps. */
+const columnsOption =
+  (
+    cols: { label: string; n: number; crit: boolean }[],
+    opts: { fill: boolean; markAt?: number; markLabel?: string; allTone?: 'bar' | 'crit' }
+  ) =>
+  (p: ChartPalette): EChartsOption => ({
+    grid: { left: 0, right: 0, top: opts.fill ? 26 : 20, bottom: 24 },
+    xAxis: [
+      {
+        type: 'category',
+        data: cols.map((c) => c.label),
+        axisTick: { show: false },
+        axisLine: { lineStyle: { color: p.line } },
+        axisLabel: { color: p.mutedText, fontSize: 12, margin: 6, interval: 0 },
       },
-      data: SILENT.map((c) => ({
-        value: c.n,
-        itemStyle: { color: c.crit ? p.crit : p.quiet },
-        /* a zero count reads in the muted ink, as the CSS does with [data-zero] */
-        label: { color: c.n === 0 ? p.mutedText : p.text },
-      })),
-    },
-  ],
-});
+      {
+        /* The marker's own axis. A category axis cannot put a line BETWEEN two columns — asked
+           for index 2.5 ECharts snaps to the nearest category and draws straight through the bar
+           (measured: x 277 against a boundary at 237). A value axis spanning 0..n maps the
+           boundary before column `at` to exactly `at`. */
+        type: 'value',
+        min: 0,
+        max: cols.length,
+        show: false,
+        axisPointer: { show: false },
+      },
+    ],
+    yAxis: { type: 'value', show: false, max: Math.max(...cols.map((c) => c.n)) },
+    series: [
+      {
+        type: 'bar',
+        barCategoryGap: opts.fill ? '28%' : '12%',
+        ...(opts.fill ? { barMaxWidth: 64 } : {}),
+        barMinHeight: 2,
+        itemStyle: { borderRadius: opts.fill ? [6, 6, 0, 0] : [4, 4, 0, 0] },
+        label: {
+          show: true,
+          position: 'top',
+          distance: 4,
+          fontSize: opts.fill ? 14 : 12,
+          fontWeight: 600,
+          color: p.text,
+        },
+        data: cols.map((c) => ({
+          value: c.n,
+          itemStyle: {
+            color:
+              opts.allTone === undefined
+                ? c.crit
+                  ? p.crit
+                  : p.quiet
+                : opts.allTone === 'crit'
+                  ? p.crit
+                  : p.bar,
+          },
+          /* a zero count drops to weight 500 in the muted ink, as [data-zero] does */
+          label: { color: c.n === 0 ? p.mutedText : p.text, fontWeight: c.n === 0 ? 500 : 600 },
+        })),
+      },
+      ...(opts.markAt === undefined
+        ? []
+        : [
+            {
+              /* an empty series that exists only to carry the marker, on the value axis, declared
+                 after the bars so the rule draws over them rather than under */
+              type: 'line' as const,
+              xAxisIndex: 1,
+              data: [],
+              markLine: {
+                silent: true,
+                symbol: 'none',
+                data: [{ xAxis: opts.markAt }],
+                lineStyle: { color: p.mutedText, type: 'dashed' as const, width: 1 },
+                label: {
+                  formatter: opts.markLabel ?? '',
+                  color: p.mutedText,
+                  fontSize: 11,
+                  position: 'end' as const,
+                  /* the CSS puts the word 6px to the RIGHT of the rule (`left: 6px`) */
+                  align: 'left' as const,
+                  padding: [0, 0, 0, 10],
+                },
+              },
+            },
+          ]),
+    ],
+  });
 
-/** One column per group, its count above it and its name under. */
+/** One column per group, its count above it. The default fills its card and carries a marker. */
 export const ColumnsLikeness: Story = {
   name: '2 · Columns',
   render: () => (
     <Pair
       original={
-        <ColumnChart
-          cols={SILENT.map((c) => ({
-            label: c.label,
-            n: c.n,
-            tone: c.crit ? 'crit' : 'quiet',
-            tip: `${c.label} silent · ${String(c.n)} agents`,
-          }))}
-        />
+        <InCard title="Silent for how long">
+          <ColumnChart
+            fill
+            marker={{ at: 3, label: '1 day' }}
+            cols={SILENT.map((c) => ({
+              label: c.label,
+              n: c.n,
+              tone: c.crit ? 'crit' : 'quiet',
+              tip: `${c.label} silent · ${String(c.n)} agents`,
+            }))}
+          />
+        </InCard>
       }
       engine={
-        <EChart
-          spoken="Agents by how long they have been silent: 0, 4, 10, 18 and 0"
-          height={132 + 22}
-          option={columnsOption}
-        />
+        <InCard title="Silent for how long">
+          <EChart
+            spoken="Agents by how long they have been silent: 0, 4, 10, 18 and 0, with a day marked"
+            height={210}
+            option={columnsOption(SILENT, { fill: true, markAt: 3, markLabel: '1 day' })}
+          />
+        </InCard>
       }
       loses={
         <>
-          {NOT_DOM} A zero column is <code>disabled</code> in the CSS version, so it cannot be
-          clicked or focused at all; the engine has no notion of a disabled mark, only of one that
-          happens to have no height.
+          {NOT_DOM} A zero column is <code>disabled</code> in the CSS version so it cannot be
+          clicked or focused at all; the engine has no disabled mark, only one with no height.
+          <br />
+          <br />
+          The marker took a second axis to get right. A <code>markLine</code> on a category axis
+          cannot sit <i>between</i> two columns — asked for index 2.5 it snaps to the nearest
+          category and draws straight through the bar (measured: x 277, where the boundary is 237).
+          It needs an invisible <code>value</code> axis spanning 0…n alongside the category one, and
+          a series of its own declared after the bars so the rule draws over them.
         </>
       }
     />
+  ),
+};
+
+/** The other three column variants: `fill` with three columns, and plain in both tones. */
+export const ColumnsVariants: Story = {
+  name: '2b · Columns — every variant',
+  render: () => (
+    <div style={{ display: 'grid', gap: 30, width: 560 }}>
+      <Variant
+        title="Collectors — fill, three columns, &ldquo;At capacity&rdquo; marked"
+        original={
+          <InCard title="How full they are">
+            <ColumnChart
+              fill
+              marker={{ at: 2, label: 'At capacity' }}
+              cols={FULL.map((c) => ({
+                label: c.label,
+                n: c.n,
+                tone: c.crit ? 'crit' : 'quiet',
+                tip: `${c.label} · ${String(c.n)} collectors`,
+              }))}
+            />
+          </InCard>
+        }
+        engine={
+          <InCard title="How full they are">
+            <EChart
+              spoken="Collectors by how full they are: 9, 1 and 2, with at-capacity marked"
+              height={210}
+              option={columnsOption(FULL, { fill: true, markAt: 2, markLabel: 'At capacity' })}
+            />
+          </InCard>
+        }
+      />
+      <Variant
+        title="Plain — 132 tall, no marker, every column the chart blue"
+        original={
+          <ColumnChart
+            cols={SILENT.map((c) => ({
+              label: c.label,
+              n: c.n,
+              tip: `${c.label} silent · ${String(c.n)} agents`,
+            }))}
+          />
+        }
+        engine={
+          <EChart
+            spoken="Agents by how long they have been silent, plain"
+            height={132 + 24}
+            option={columnsOption(SILENT, { fill: false, allTone: 'bar' })}
+          />
+        }
+      />
+      <Variant
+        title={'Plain, tone="crit" — every column red'}
+        original={
+          <ColumnChart
+            tone="crit"
+            cols={SILENT.map((c) => ({
+              label: c.label,
+              n: c.n,
+              tip: `${c.label} silent · ${String(c.n)} agents`,
+            }))}
+          />
+        }
+        engine={
+          <EChart
+            spoken="Agents by how long they have been silent, all in the danger red"
+            height={132 + 24}
+            option={columnsOption(SILENT, { fill: false, allTone: 'crit' })}
+          />
+        }
+      />
+    </div>
   ),
 };
 
@@ -333,79 +431,101 @@ export const StatusBlocksLikeness: Story = {
 };
 
 /* ── 4 · Trend line ──────────────────────────────────────────────────────────
-   chart.css: a 150px plot with a 40px gutter for the side scale, the line 2px
-   in `chart-info` (or `chart-good`), its wash the same colour at 0.12, three
-   grid rules in `border`, the scale 12/16 muted at lo / mid / hi. */
-const READINGS = Array.from({ length: 25 }, (_, i) => ({
+   The default is the GOOD green on a 0–60 scale across a 720px card, not the
+   blue — the blue is the `Info` variant. chart.css: a 150px plot with a 40px
+   gutter, the line 2px, its wash the same colour at 0.12, three rules in
+   `border`, the scale 12/16 muted at lo / mid / hi. */
+const ROLLOUT = Array.from({ length: 48 }, (_, i) => ({
   t: i,
-  v: 97.4 + Math.sin(i * 0.7) * 1.1 + (i === 13 ? -1.9 : 0),
+  v: Math.min(57, Math.round(2 + i * 1.25 + Math.sin(i / 3) * 2)),
 }));
-const TREND_LO = 94;
-const TREND_HI = 100;
+const SENDING = Array.from({ length: 48 }, (_, i) => ({
+  t: i,
+  v: 98.6 + Math.sin(i / 4) * 0.5 - (i > 28 && i < 34 ? 2.4 : 0),
+}));
 const AREA_FADE = 0.12;
+const hourOf = (t: number) => `${String(t)}:00`;
 
-const trendOption = (p: ChartPalette): EChartsOption => ({
-  grid: { left: 40, right: 0, top: 8, bottom: 22 },
-  xAxis: {
-    type: 'category',
-    data: READINGS.map((r) => String(r.t)),
-    boundaryGap: false,
-    axisTick: { show: false },
-    axisLine: { show: false },
-    /* the original prints three words under the line, not a tick per reading */
-    axisLabel: {
-      color: p.mutedText,
-      fontSize: 12,
-      interval: (i: number) => i === 0 || i === 12 || i === READINGS.length - 1,
-      formatter: (_v: string, i: number) => (i === 0 ? '16:30' : i === 12 ? '04:30' : 'Now'),
-    },
-  },
-  yAxis: {
-    type: 'value',
-    min: TREND_LO,
-    max: TREND_HI,
-    /* an explicit interval, not splitNumber: left to choose, ECharts picks "nice" numbers and
-       printed 94/96/99/100 where the original prints exactly lo, the middle and hi */
-    interval: (TREND_HI - TREND_LO) / 2,
-    axisLine: { show: false },
-    axisLabel: { color: p.mutedText, fontSize: 12, formatter: (v: number) => `${String(v)}%` },
-    splitLine: { lineStyle: { color: p.line } },
-  },
-  series: [
-    {
-      type: 'line',
-      smooth: false,
-      symbol: 'circle',
-      symbolSize: 10,
-      showSymbol: false,
-      lineStyle: { width: 2, color: p.info },
-      itemStyle: { color: p.info, borderColor: p.ground, borderWidth: 2 },
-      areaStyle: { color: p.info, opacity: AREA_FADE },
-      data: READINGS.map((r) => r.v),
-    },
-  ],
-  tooltip: { trigger: 'axis', axisPointer: { type: 'line' } },
-});
+const trendOption =
+  (
+    points: { t: number; v: number }[],
+    lo: number,
+    hi: number,
+    tone: 'good' | 'info',
+    axis: [string, string, string],
+    unit = '%'
+  ) =>
+  (p: ChartPalette): EChartsOption => {
+    const ink = tone === 'good' ? p.good : p.info;
+    const mid = Math.floor((points.length - 1) / 2);
+    return {
+      grid: { left: 40, right: 0, top: 8, bottom: 22 },
+      xAxis: {
+        type: 'category',
+        data: points.map((r) => String(r.t)),
+        boundaryGap: false,
+        axisTick: { show: false },
+        axisLine: { show: false },
+        /* three words under the line, not a tick per reading */
+        axisLabel: {
+          color: p.mutedText,
+          fontSize: 12,
+          interval: (i: number) => i === 0 || i === mid || i === points.length - 1,
+          formatter: (_v: string, i: number) => (i === 0 ? axis[0] : i === mid ? axis[1] : axis[2]),
+        },
+      },
+      yAxis: {
+        type: 'value',
+        min: lo,
+        max: hi,
+        /* an explicit interval, not splitNumber: left to choose, ECharts picks "nice" numbers and
+           printed 94/96/99/100 where the original prints exactly lo, the middle and hi */
+        interval: (hi - lo) / 2,
+        axisLine: { show: false },
+        axisLabel: {
+          color: p.mutedText,
+          fontSize: 12,
+          formatter: (v: number) => `${String(v)}${unit}`,
+        },
+        splitLine: { lineStyle: { color: p.line } },
+      },
+      series: [
+        {
+          type: 'line',
+          symbol: 'circle',
+          symbolSize: 10,
+          showSymbol: false,
+          lineStyle: { width: 2, color: ink },
+          itemStyle: { color: ink, borderColor: p.ground, borderWidth: 2 },
+          areaStyle: { color: ink, opacity: AREA_FADE },
+          data: points.map((r) => r.v),
+        },
+      ],
+      tooltip: { trigger: 'axis', axisPointer: { type: 'line' } },
+    };
+  };
 
 /** A reading over time: a line, a pale wash under it and a three-step side scale. */
 export const TrendLineLikeness: Story = {
   name: '4 · Trend line',
   render: () => (
     <Pair
+      width={720}
       original={
         <TrendLine
-          points={READINGS}
-          lo={TREND_LO}
-          hi={TREND_HI}
-          axis={['16:30', '04:30', 'Now']}
-          tip={(pt) => `${String(pt.t)}:00 · ${pt.v.toFixed(1)}%`}
+          points={ROLLOUT}
+          lo={0}
+          hi={60}
+          tone="good"
+          axis={['17:00', '05:00', 'Now']}
+          tip={(pt, i) => `${i === 47 ? 'Now' : hourOf(pt.t)} · ${pt.v.toFixed(1)}%`}
         />
       }
       engine={
         <EChart
-          spoken="Agents on the current version over 12 hours, between 94 and 100 percent"
-          height={150 + 30}
-          option={trendOption}
+          spoken="Agents on the current version over twelve hours, rising from 2 to 57 percent"
+          height={180}
+          option={trendOption(ROLLOUT, 0, 60, 'good', ['17:00', '05:00', 'Now'])}
         />
       }
       loses={
@@ -420,347 +540,185 @@ export const TrendLineLikeness: Story = {
   ),
 };
 
-/* ── 5 · Histogram ───────────────────────────────────────────────────────────
-   chart.css: a 120px plot, 40px gutter, 2px between bins, bars radius 4/4/0/0
-   with a 3px floor, red past the budget, the budget a dashed `chart-crit` rule
-   with its word 20px above the plot. */
-const BUDGET = 1;
-const READINGS_PCT = [
-  0.1, 0.2, 0.2, 0.3, 0.3, 0.3, 0.4, 0.4, 0.5, 0.5, 0.5, 0.6, 0.6, 0.7, 0.8, 0.9, 1.1, 1.2, 1.4,
-];
-const STEP = BUDGET / 10;
-/* 15, not 14: the largest reading is 1.4, which lands in bin 14, and 14 bins stop at 13 */
-const BIN_COUNT = 15;
-/* Bin by INDEX, not by comparing against a running edge. `0.1 * 3` is 0.30000000000000004, so
-   `0.3 >= from` was false for the three 0.3 readings and they fell a bin to the left — the chart
-   looked plausible and was wrong. The epsilon pulls a value sitting exactly on an edge up. */
-const binOf = (v: number) => Math.floor(v / STEP + 1e-9);
-const BINS = Array.from({ length: BIN_COUNT }, (_, i) => ({
-  from: i * STEP,
-  label: (i * STEP).toFixed(1),
-  n: READINGS_PCT.filter((v) => binOf(v) === i).length,
-  over: i >= 10,
-}));
+/** The other tone: the neutral blue, on a zoomed scale. */
+export const TrendLineVariants: Story = {
+  name: '4b · Trend line — every variant',
+  render: () => (
+    <div style={{ width: 720 }}>
+      <Variant
+        title={'Info — the neutral blue on a 95–100 scale'}
+        original={
+          <TrendLine
+            points={SENDING}
+            lo={95}
+            hi={100}
+            tone="info"
+            axis={['17:00', '05:00', 'Now']}
+            tip={(pt) => `${String(pt.t)}:00 · ${pt.v.toFixed(1)}%`}
+          />
+        }
+        engine={
+          <EChart
+            spoken="Agents sending data over twelve hours, between 95 and 100 percent"
+            height={180}
+            option={trendOption(SENDING, 95, 100, 'info', ['17:00', '05:00', 'Now'])}
+          />
+        }
+      />
+    </div>
+  ),
+};
 
-const histogramOption = (p: ChartPalette): EChartsOption => ({
-  grid: { left: 40, right: 8, top: 20, bottom: 22 },
-  xAxis: {
-    type: 'category',
-    data: BINS.map((b) => b.label),
-    axisTick: { show: false },
-    axisLine: { lineStyle: { color: p.line } },
-    /* the original prints the two ends only, not a tick per bin */
-    axisLabel: {
-      color: p.mutedText,
-      fontSize: 12,
-      interval: (i: number) => i === 0 || i === BIN_COUNT - 1,
-      formatter: (_v: string, i: number) =>
-        i === 0 ? '0' : `${Math.max(...READINGS_PCT).toFixed(1)} %`,
+/* ── Every remaining variant ─────────────────────────────────────────────────
+   The originals ship more than one shape each. These are the ones that render
+   differently, not the data-only changes: `track` on a bar list, its empty
+   state, a dense block row, a second histogram unit, a heat table with a row
+   note, and the stacked chart without its side column. */
+
+/** `track`: a pale full-width track under every bar, 12px bars with round ends, grey and red. */
+const SILENT_BARS = [
+  { label: 'Under 1h', n: 0, crit: false },
+  { label: '1–6h', n: 4, crit: false },
+  { label: '6–24h', n: 10, crit: false },
+  { label: '1–2 days', n: 18, crit: true },
+  { label: 'Over 2 days', n: 0, crit: true },
+];
+const SILENT_TOTAL = SILENT_BARS.reduce((s, r) => s + r.n, 0);
+
+const trackBarsOption = (p: ChartPalette): EChartsOption => ({
+  grid: { left: 163, right: 106, top: 0, bottom: 0 },
+  xAxis: { type: 'value', max: Math.max(...SILENT_BARS.map((r) => r.n)), show: false },
+  yAxis: [
+    {
+      type: 'category',
+      inverse: true,
+      data: SILENT_BARS.map((r) => r.label),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: { color: p.text, fontSize: 13, align: 'left', margin: 155 },
     },
-  },
-  yAxis: {
-    type: 'value',
-    /* a count of hosts: never 2.5 of one */
-    minInterval: 1,
-    axisLabel: { color: p.mutedText, fontSize: 12 },
-    splitLine: { lineStyle: { color: p.line } },
-  },
+    {
+      type: 'category',
+      inverse: true,
+      position: 'right',
+      data: SILENT_BARS.map((r) => r.label),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: p.text,
+        fontSize: 13,
+        align: 'right',
+        margin: 98,
+        formatter: (_v: string, i: number) => {
+          const row = SILENT_BARS[i];
+          if (row === undefined) return '';
+          return `${formatCount(row.n)} {s|${String(shareOf(row.n, SILENT_TOTAL))}%}`;
+        },
+        rich: { s: { color: p.mutedText, fontSize: 12, padding: [0, 0, 0, 6] } },
+      },
+    },
+  ],
   series: [
     {
       type: 'bar',
-      barCategoryGap: '8%',
-      itemStyle: { borderRadius: [4, 4, 0, 0] },
-      data: BINS.map((b) => ({ value: b.n, itemStyle: { color: b.over ? p.crit : p.bar } })),
-      markLine: {
-        silent: true,
-        symbol: 'none',
-        /* the budget sits on a bin EDGE, which is why the bins are a tenth of it wide */
-        data: [{ xAxis: 9.5 }],
-        lineStyle: { color: p.crit, type: 'dashed', width: 1 },
-        label: {
-          formatter: `Budget ${String(BUDGET)} %`,
-          color: p.crit,
-          fontSize: 12,
-          fontWeight: 500,
-          position: 'end',
-        },
-      },
+      barWidth: 12,
+      /* `track` is exactly what showBackground is for: a pale full-width rail under every bar */
+      showBackground: true,
+      /* neutral-20, a step paler than the quiet bar that sits on it — same colour for both
+         and the bar vanishes into its own rail */
+      backgroundStyle: { color: p.track, borderRadius: 4 },
+      itemStyle: { borderRadius: 4 },
+      data: SILENT_BARS.map((r) => ({
+        value: r.n,
+        itemStyle: { color: r.crit ? p.crit : p.quiet },
+      })),
     },
   ],
 });
 
-/** How a group spreads for one reading against its budget, everything past it red. */
-export const HistogramLikeness: Story = {
-  name: '5 · Histogram',
+/** Everything the bar list can be beyond its default. */
+export const BarListVariants: Story = {
+  name: '1b · Bar list — every variant',
   render: () => (
-    <Pair
-      width={520}
-      original={<Histogram vals={READINGS_PCT} budget={BUDGET} unit="%" />}
-      engine={
-        <EChart
-          spoken="Hosts by CPU use against a 1% budget: most under half a percent, three over"
-          height={120 + 42}
-          option={histogramOption}
-        />
-      }
-      loses={
-        <>
-          {NOT_DOM} The budget rule is the awkward one: the CSS puts it at an exact percentage of
-          the plot, while a <code>markLine</code> can only sit on a category index — so{' '}
-          <b>the bins have to stay a tenth of the budget wide</b> for the line to land on an edge
-          rather than through a bar. The original enforces that in code; here it is a number in the
-          option that nothing checks.
-        </>
-      }
-    />
+    <div style={{ display: 'grid', gap: 30, width: CARD }}>
+      <Variant
+        title="With a track — 12px bars with round ends, on a pale rail"
+        original={
+          <BarList
+            track
+            rows={SILENT_BARS.map((r) => ({
+              label: r.label,
+              n: r.n,
+              tone: r.crit ? 'crit' : 'quiet',
+              tip: `${r.label} silent · ${formatCount(r.n)} agents`,
+            }))}
+          />
+        }
+        engine={
+          <EChart
+            spoken="Agents by how long they have been silent, on a track"
+            height={SILENT_BARS.length * 34}
+            option={trackBarsOption}
+          />
+        }
+      />
+      <section>
+        <h3 style={head}>Empty — the original says so; the engine cannot</h3>
+        <BarList rows={[]} />
+        <p style={{ ...foot, marginTop: 12 }}>
+          No rows reads <b>&ldquo;Nothing in this scope.&rdquo;</b> An ECharts option with no data
+          draws an empty plot — axes and all — and has no notion of a sentence to show instead. The
+          caller would have to branch before reaching the chart, which is the component&apos;s job
+          and not the engine&apos;s.
+        </p>
+      </section>
+    </div>
   ),
 };
 
-/* ── 6 · Heat table ──────────────────────────────────────────────────────────
-   chart.css shades each cell at one of six LEVELS, not on a continuous ramp:
-   level 0 is `muted` (no data at all) and 1–5 are `chart-s1…s5`, which are the
-   same five values as `chart-seq-a-1…5`. The share is printed IN the cell, and
-   turns from the quiet grey to the full ink on the two darkest shades. */
-const HEAT_COLS = ['Silent', 'With a problem', 'Crashing module', 'Over budget', 'Behind 7.4.0'];
-const WHOLE_RATE = [32, 50, 125, 24, 1048].map((k) => k / 2134);
-const HEAT_ROWS = [
-  { label: 'Retail stores', n: 1075, counts: [16, 27, 66, 15, 528] },
-  { label: 'Retail core', n: 1059, counts: [16, 23, 59, 9, 520] },
-];
-/* the component's own rule: a cell is darker the worse its rate is against the whole's */
-const levelOf = (n: number, of: number, whole: number): number => {
-  if (n === 0) return 0;
-  const ratio = n / of / (whole || 1);
-  if (ratio < 0.5) return 1;
-  if (ratio < 0.9) return 2;
-  if (ratio < 1.2) return 3;
-  if (ratio < 2) return 4;
-  return 5;
-};
+/** The dense block row: 90 periods, gaps closed to 2. */
+const DENSE = Array.from({ length: 90 }, (_, i) => ({
+  label: `Day ${String(i + 1)}`,
+  value: [22, 23, 70, 71].includes(i) ? 96.1 + (i % 2) : 99.2,
+}));
 
-const heatOption = (p: ChartPalette): EChartsOption => {
-  /* level 0 is `muted` — no data at all — then the five steps of scale A, which is what
-     chart-s1..s5 alias to. Six fixed steps, so a PIECEWISE visualMap is the honest mapping:
-     ECharts refuses a heatmap without one, and a continuous range would invent shades we
-     do not have. The level rides in dimension 2 and the count in dimension 3. */
-  const shade = [p.quiet, ...p.scaleA];
-  const cells = HEAT_ROWS.flatMap((r, y) =>
-    r.counts.map((n, x) => [x, y, levelOf(n, r.n, WHOLE_RATE[x] ?? 0), n])
-  );
-  return {
-    grid: { left: 110, right: 8, top: 56, bottom: 0 },
-    visualMap: {
-      type: 'piecewise',
-      show: false,
-      dimension: 2,
-      pieces: shade.map((color, i) => ({ value: i, color })),
+const denseOption = (p: ChartPalette): EChartsOption => ({
+  grid: { left: 0, right: 0, top: 0, bottom: 0 },
+  xAxis: { type: 'category', data: DENSE.map((b) => b.label), show: false },
+  yAxis: { type: 'value', show: false, max: 1 },
+  series: [
+    {
+      type: 'bar',
+      /* past 60 blocks the CSS closes the gap from 4 to 2 */
+      barCategoryGap: '18%',
+      itemStyle: { borderRadius: 2 },
+      data: DENSE.map((b) => ({ value: 1, itemStyle: { color: toneOf(b.value, p) } })),
     },
-    xAxis: {
-      type: 'category',
-      data: HEAT_COLS,
-      position: 'top',
-      axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: { color: p.mutedText, fontSize: 11, interval: 0, width: 72, overflow: 'break' },
-    },
-    yAxis: {
-      type: 'category',
-      inverse: true,
-      data: HEAT_ROWS.map((r) => r.label),
-      axisTick: { show: false },
-      axisLine: { show: false },
-      axisLabel: { color: p.text, fontSize: 13, align: 'left', margin: 102 },
-    },
-    series: [
-      {
-        type: 'heatmap',
-        data: cells,
-        label: {
-          show: true,
-          /* the count over its share, like the table cell. The share goes quiet except on the two
-             darkest shades, where the CSS switches it to the full ink to keep its contrast. */
-          formatter: ({ value }) => {
-            const [, y, level, n] = value as number[];
-            const of = HEAT_ROWS[y ?? 0]?.n ?? 1;
-            return `{n|${String(n)}}\n{${(level ?? 0) >= 4 ? 'dark' : 'pale'}|${String(shareOf(n ?? 0, of))}%}`;
-          },
-          rich: {
-            n: { fontSize: 12, color: p.text, lineHeight: 15 },
-            pale: { fontSize: 11, color: p.mutedText, lineHeight: 14 },
-            dark: { fontSize: 11, color: p.text, lineHeight: 14 },
-          },
-        },
-        itemStyle: { borderColor: p.ground, borderWidth: 2, borderRadius: 4 },
-      },
-    ],
-  };
-};
-
-/** Groups by problem, each cell shaded against the whole's rate. */
-export const HeatTableLikeness: Story = {
-  name: '6 · Heat table',
-  render: () => (
-    <Pair
-      width={560}
-      original={
-        <HeatTable
-          head="Zone"
-          countLabel="Agents"
-          cols={HEAT_COLS}
-          rows={HEAT_ROWS.map((r) => ({
-            label: r.label,
-            n: r.n,
-            cells: r.counts.map((n, i) => ({
-              n,
-              of: r.n,
-              fleetRate: WHOLE_RATE[i] ?? 0,
-              tip: `${r.label} · ${HEAT_COLS[i] ?? ''} · ${formatCount(n)} agents`,
-              onPick: () => undefined,
-            })),
-          }))}
-        />
-      }
-      engine={
-        <EChart
-          spoken="Two zones by five problems, each cell shaded against the whole fleet's rate"
-          height={150}
-          option={heatOption}
-        />
-      }
-      loses={
-        <>
-          {NOT_DOM} This is the weakest of the six, and the reason is structural:{' '}
-          <b>
-            the original is a <code>&lt;table&gt;</code>
-          </b>{' '}
-          — real headers, a count column, a row a screen reader can walk. A heat map series is a
-          grid of coloured squares with no semantics at all. It also shades in six fixed steps,
-          where ECharts&apos; heat map wants a continuous range, so the levels have to be computed
-          per cell as they are here.
-        </>
-      }
-    />
-  ),
-};
-
-/* ── 7 · Stacked bars ────────────────────────────────────────────────────────
-   chart.css: a 54px row holding a 22px bar, a 150px name column, a 16px gap,
-   2px of the page between segments (`background-clip: content-box` with a 2px
-   left pad), the last segment rounded 0/4/4/0, the count printed on a segment
-   at 12px weight 600. The four tones are crit / warn / neutral / good. */
-const STATES = [
-  { key: 'crashing', label: 'Crashing', tone: 'crit' as const },
-  { key: 'degraded', label: 'Degraded', tone: 'warn' as const },
-  { key: 'silent', label: 'Silent', tone: 'quiet' as const },
-  { key: 'healthy', label: 'Healthy', tone: 'good' as const },
-];
-const MODULES = [
-  { name: 'Metrics', crashing: 40, degraded: 63, silent: 32, healthy: 1979 },
-  { name: 'Logs', crashing: 30, degraded: 61, silent: 32, healthy: 1992 },
-  { name: 'Patch', crashing: 19, degraded: 24, silent: 20, healthy: 1103 },
-  { name: 'Inventory', crashing: 16, degraded: 30, silent: 20, healthy: 1123 },
-];
-/* a segment narrower than this cannot hold a four-digit count at 12px */
-const LABEL_FITS = 0.08;
-const toneColour = (tone: string, p: ChartPalette) =>
-  tone === 'crit' ? p.crit : tone === 'warn' ? p.warn : tone === 'quiet' ? p.neutral : p.good;
-
-const stackedOption = (p: ChartPalette): EChartsOption => ({
-  grid: { left: 150, right: 8, top: 30, bottom: 0 },
-  legend: { top: 0, right: 0, itemGap: 16 },
-  xAxis: { type: 'value', show: false },
-  yAxis: {
-    type: 'category',
-    inverse: true,
-    data: MODULES.map((m) => m.name),
-    axisLine: { show: false },
-    axisTick: { show: false },
-    /* the name over "on 2,114 agents", as the row does */
-    axisLabel: {
-      align: 'left',
-      margin: 142,
-      lineHeight: 16,
-      formatter: (name: string, i: number) => {
-        const m = MODULES[i];
-        const total = m ? m.crashing + m.degraded + m.silent + m.healthy : 0;
-        return `{n|${name}}\n{t|on ${formatCount(total)} agents}`;
-      },
-      rich: {
-        n: { fontSize: 13, color: p.text, lineHeight: 18 },
-        t: { fontSize: 12, color: p.mutedText, lineHeight: 15 },
-      },
-    },
-  },
-  series: STATES.map((st) => ({
-    name: st.label,
-    type: 'bar' as const,
-    stack: 'all',
-    barWidth: 22,
-    /* the 2px of page between segments. The CSS gets it from background-clip; a border in the
-       ground's colour is the engine's nearest equivalent, and it insets the top and bottom too. */
-    itemStyle: { color: toneColour(st.tone, p), borderColor: p.ground, borderWidth: 2 },
-    label: {
-      show: true,
-      position: 'inside',
-      fontSize: 12,
-      fontWeight: 600,
-      color: p.ground,
-      formatter: ({ value }: { value: unknown }) => formatCount(value as number),
-    },
-    /* The CSS segment hides its own number: `overflow: hidden` on a 3px sliver simply clips it.
-       The engine has no such thing — `labelLayout: { hideOverlap: true }` was not enough, because
-       a clipped label still draws inside its own segment — so the share is tested per datum. */
-    labelLayout: { hideOverlap: true },
-    data: MODULES.map((m) => {
-      const v = m[st.key as keyof typeof m] as number;
-      const total = m.crashing + m.degraded + m.silent + m.healthy;
-      return { value: v, label: { show: v / total >= LABEL_FITS } };
-    }),
-  })),
+  ],
 });
 
-/** One stacked bar per row on a shared axis, with a legend that hides and shows colours. */
-export const StackedBarsLikeness: Story = {
-  name: '7 · Stacked bars',
+/** Past 60 blocks the gaps close. */
+export const StatusBlocksVariants: Story = {
+  name: '3b · Status blocks — every variant',
   render: () => (
-    <Pair
-      width={560}
-      original={
-        <StackedBars
-          title="Module health"
-          series={STATES}
-          unit={{ one: 'agent', many: 'agents' }}
-          rows={MODULES.map((m) => ({
-            id: m.name,
-            name: m.name,
-            total: m.crashing + m.degraded + m.silent + m.healthy,
-            values: {
-              crashing: m.crashing,
-              degraded: m.degraded,
-              silent: m.silent,
-              healthy: m.healthy,
-            },
-          }))}
-          onPick={() => undefined}
-        />
-      }
-      engine={
-        <EChart
-          spoken="Four modules split into crashing, degraded, silent and healthy agents"
-          height={MODULES.length * 54 + 30}
-          option={stackedOption}
-        />
-      }
-      loses={
-        <>
-          {NOT_DOM} Two specific things. The 2px of page between segments comes from{' '}
-          <code>background-clip: content-box</code>, which only pads the left — the engine&apos;s
-          nearest equivalent is a border, and that insets the top and bottom as well, so the bar
-          reads slightly thinner. And the original&apos;s legend is a row of <b>switches</b> that
-          strike through a hidden colour and tell a screen reader they are pressed; the
-          engine&apos;s legend only fades.
-        </>
-      }
-    />
+    <div style={{ width: 720 }}>
+      <Variant
+        title="Dense — 90 days, the gaps closed to 2"
+        original={
+          <StatusBlocks
+            blocks={DENSE}
+            axis={['90 days ago', '45 days ago', 'Now']}
+            label="Agents sending data, the last 90 days"
+          />
+        }
+        engine={
+          <EChart
+            spoken="Agents sending data over 90 days, with two short dips"
+            height={36}
+            option={denseOption}
+          />
+        }
+      />
+    </div>
   ),
 };

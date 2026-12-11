@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1499,
+  "capabilityCount": 1511,
   "counts": {
-    "story": 1017,
-    "component": 371,
-    "utility": 71,
+    "story": 1024,
+    "component": 374,
+    "utility": 73,
     "hook": 40
   },
   "capabilities": [
@@ -690,6 +690,16 @@
       "area": "EChart likeness",
       "summary": "Story: New Components/Chart/EChart likeness / BarListLikeness",
       "doc": "New Components/Chart/EChart likeness BarListLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "BarListVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / BarListVariants",
+      "doc": "New Components/Chart/EChart likeness BarListVariants",
       "props": [],
       "propDocs": ""
     },
@@ -1586,6 +1596,16 @@
       "area": "EChart likeness",
       "summary": "Story: New Components/Chart/EChart likeness / ColumnsLikeness",
       "doc": "New Components/Chart/EChart likeness ColumnsLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ColumnsVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / ColumnsVariants",
+      "doc": "New Components/Chart/EChart likeness ColumnsVariants",
       "props": [],
       "propDocs": ""
     },
@@ -4869,6 +4889,16 @@
       "propDocs": ""
     },
     {
+      "name": "foot",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Footers",
       "kind": "story",
       "file": "src/components/Table/Table.stories.tsx",
@@ -5459,6 +5489,16 @@
       "propDocs": ""
     },
     {
+      "name": "head",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Header",
       "kind": "story",
       "file": "src/components/Flex/Flex.stories.tsx",
@@ -5521,10 +5561,20 @@
     {
       "name": "HeatTableLikeness",
       "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "EChart likeness",
-      "summary": "Story: New Components/Chart/EChart likeness / HeatTableLikeness",
-      "doc": "New Components/Chart/EChart likeness HeatTableLikeness",
+      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
+      "area": "EChart likeness, 5 to 7",
+      "summary": "Story: New Components/Chart/EChart likeness, 5 to 7 / HeatTableLikeness",
+      "doc": "New Components/Chart/EChart likeness, 5 to 7 HeatTableLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HeatTableVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
+      "area": "EChart likeness, 5 to 7",
+      "summary": "Story: New Components/Chart/EChart likeness, 5 to 7 / HeatTableVariants",
+      "doc": "New Components/Chart/EChart likeness, 5 to 7 HeatTableVariants",
       "props": [],
       "propDocs": ""
     },
@@ -5561,10 +5611,20 @@
     {
       "name": "HistogramLikeness",
       "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "EChart likeness",
-      "summary": "Story: New Components/Chart/EChart likeness / HistogramLikeness",
-      "doc": "New Components/Chart/EChart likeness HistogramLikeness",
+      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
+      "area": "EChart likeness, 5 to 7",
+      "summary": "Story: New Components/Chart/EChart likeness, 5 to 7 / HistogramLikeness",
+      "doc": "New Components/Chart/EChart likeness, 5 to 7 HistogramLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HistogramVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
+      "area": "EChart likeness, 5 to 7",
+      "summary": "Story: New Components/Chart/EChart likeness, 5 to 7 / HistogramVariants",
+      "doc": "New Components/Chart/EChart likeness, 5 to 7 HistogramVariants",
       "props": [],
       "propDocs": ""
     },
@@ -6016,6 +6076,16 @@
       "area": "Icon",
       "summary": "Story: New Components/Icon / InButtons",
       "doc": "New Components/Icon InButtons",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "InCard",
+      "kind": "component",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The console's Overview card — the wrapper the originals' stories use.",
+      "doc": "The console's Overview card — the wrapper the originals' stories use.",
       "props": [],
       "propDocs": ""
     },
@@ -8519,6 +8589,16 @@
       "area": "Pagination",
       "summary": "PaginationPrevious - previous page button.",
       "doc": "PaginationPrevious - previous page button.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Pair",
+      "kind": "component",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The two charts, one above the other, with what the move costs underneath.",
+      "doc": "The two charts, one above the other, with what the move costs underneath.",
       "props": [],
       "propDocs": ""
     },
@@ -11119,10 +11199,20 @@
     {
       "name": "StackedBarsLikeness",
       "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "EChart likeness",
-      "summary": "Story: New Components/Chart/EChart likeness / StackedBarsLikeness",
-      "doc": "New Components/Chart/EChart likeness StackedBarsLikeness",
+      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
+      "area": "EChart likeness, 5 to 7",
+      "summary": "Story: New Components/Chart/EChart likeness, 5 to 7 / StackedBarsLikeness",
+      "doc": "New Components/Chart/EChart likeness, 5 to 7 StackedBarsLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StackedBarsVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
+      "area": "EChart likeness, 5 to 7",
+      "summary": "Story: New Components/Chart/EChart likeness, 5 to 7 / StackedBarsVariants",
+      "doc": "New Components/Chart/EChart likeness, 5 to 7 StackedBarsVariants",
       "props": [],
       "propDocs": ""
     },
@@ -11243,6 +11333,16 @@
       "area": "EChart likeness",
       "summary": "Story: New Components/Chart/EChart likeness / StatusBlocksLikeness",
       "doc": "New Components/Chart/EChart likeness StatusBlocksLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StatusBlocksVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / StatusBlocksVariants",
+      "doc": "New Components/Chart/EChart likeness StatusBlocksVariants",
       "props": [],
       "propDocs": ""
     },
@@ -13514,6 +13614,16 @@
       "propDocs": ""
     },
     {
+      "name": "TrendLineVariants",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / TrendLineVariants",
+      "doc": "New Components/Chart/EChart likeness TrendLineVariants",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TriggerVariants",
       "kind": "story",
       "file": "src/components/Select/Select.stories.tsx",
@@ -14130,6 +14240,16 @@
       "area": "Upload",
       "summary": "Check a selection before any of it becomes a row.",
       "doc": "Check a selection before any of it becomes a row. **Every message names the number.** \"That file is 24 MB, the limit is 10 MB\" tells you what to do next; \"Invalid file\" does not. Room is counted first, then each file is judged on its own. A selection is never all-or-nothing: three good files and one that is too big means three files go in and one message comes back, rather than a form that refuses everything because of one mistake.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Variant",
+      "kind": "component",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "One named variant: the original and the engine's version of it, one above the other.",
+      "doc": "One named variant: the original and the engine's version of it, one above the other.",
       "props": [],
       "propDocs": ""
     },

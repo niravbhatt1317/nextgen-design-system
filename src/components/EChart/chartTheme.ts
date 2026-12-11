@@ -88,6 +88,9 @@ export interface ChartPalette {
   neutral: string;
   /** The neutral blue a trend line and its wash wear (`--mdt-chart-info`). */
   info: string;
+  /** The pale rail a bar sits on where a chart shows one (`--mdt-neutral-20`). A step paler than
+      `quiet`, so a quiet bar still reads against it. */
+  track: string;
   /** The axis rule and every gridline. */
   line: string;
   /** Axis numbers and captions. */
@@ -116,6 +119,7 @@ export const readPalette = (el: Element): ChartPalette => ({
   quiet: tokenColor(el, 'chart-quiet'),
   neutral: tokenColor(el, 'chart-neutral'),
   info: tokenColor(el, 'chart-info'),
+  track: tokenColor(el, 'neutral-20'),
   line: tokenColor(el, 'border'),
   mutedText: tokenColor(el, 'muted-foreground'),
   text: tokenColor(el, 'foreground'),

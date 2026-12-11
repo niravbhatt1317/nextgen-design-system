@@ -66,7 +66,7 @@ const paintTokens = (): HTMLStyleElement => {
     .join('');
   style.textContent = `:root{${series}${scales}
     --mdt-chart-good: 150 73% 29%; --mdt-chart-warn: 42 76% 49%; --mdt-chart-crit: 354 64% 47%;
-    --mdt-chart-info: 214 68% 50%; --mdt-chart-bar: 217 71% 63%; --mdt-chart-quiet: 0 0% 85%; --mdt-chart-neutral: 0 0% 60%;
+    --mdt-neutral-20: 0 0% 92%; --mdt-chart-info: 214 68% 50%; --mdt-chart-bar: 217 71% 63%; --mdt-chart-quiet: 0 0% 85%; --mdt-chart-neutral: 0 0% 60%;
     --mdt-border: 0 0% 80%; --mdt-muted-foreground: 0 0% 40%; --mdt-foreground: 0 0% 10%;
     --mdt-background: 0 0% 100%; --mdt-popover: 0 0% 100%; --mdt-popover-foreground: 0 0% 10%;}`;
   document.head.appendChild(style);
