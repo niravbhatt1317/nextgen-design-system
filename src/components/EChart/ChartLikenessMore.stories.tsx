@@ -18,7 +18,7 @@ import { formatCount, shareOf } from '../Chart/chartFormat';
  * ──────────────────────────────────────────────────────────────── */
 
 const meta = {
-  title: 'New Components/Chart/EChart likeness, 5 to 7',
+  title: 'New Components/Chart/Drawn with ECharts, 5 to 7',
   parameters: {
     layout: 'padded',
     docs: {

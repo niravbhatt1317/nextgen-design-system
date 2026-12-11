@@ -58,11 +58,11 @@ export const Pair = ({
 }): ReactNode => (
   <div style={{ width, display: 'grid', gap: 26 }}>
     <section>
-      <h3 style={head}>The hand-rolled chart</h3>
+      <h3 style={head}>Ours today — hand-rolled in CSS</h3>
       {original}
     </section>
     <section>
-      <h3 style={head}>The same chart, drawn by the engine</h3>
+      <h3 style={head}>The same chart drawn with ECharts</h3>
       {engine}
     </section>
     <section style={foot}>
