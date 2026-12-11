@@ -1,0 +1,557 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import type { EChartsOption } from 'echarts';
+import { EChart } from './EChart';
+import type { ChartPalette } from './chartTheme';
+import { InCard, NOT_DOM, Pair, Variant, foot } from './likenessParts';
+import { Histogram } from '../Chart/Histogram';
+import { HeatTable } from '../Chart/HeatTable';
+import { StackedBars } from '../Chart/StackedBars';
+import { formatCount, shareOf } from '../Chart/chartFormat';
+
+/* ────────────────────────────────────────────────────────────────
+ * The second half of the likeness pages: the three charts that are least like a
+ * plot — a histogram with a budget rule, a heat TABLE, and stacked bars with a
+ * column of text beside them.
+ *
+ * Same rules as the first page. Numbers measured out of `chart.css`; what the
+ * move costs sits under each pair.
+ * ──────────────────────────────────────────────────────────────── */
+
+const meta = {
+  title: 'New Components/Chart/EChart likeness, 5 to 7',
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component: [
+          'The histogram, the heat table and the stacked bars. These are the three where the',
+          'answer is least comfortable — the heat table because it is a real `<table>`, and the',
+          'stacked bars because their default carries a column of text that no chart option can',
+          'produce.',
+        ].join('\n'),
+      },
+    },
+  },
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/* ── 5 · Histogram ───────────────────────────────────────────────────────────
+   The default is CPU against a 5% budget in a card, on the console's real 2,134
+   readings — not a toy 1% one. chart.css: a 120px plot, a 40px gutter, 2px
+   between bins, bars radius 4/4/0/0 with a 3px floor, red past the budget, the
+   budget a dashed `chart-crit` rule with its word 20px above the plot.
+
+   Every bar is a TENTH of the budget wide, which is the component's own rule and
+   the reason the rule lands on a bin edge instead of through a bar. */
+const fromBins = (counts: number[], w: number) =>
+  counts.flatMap((c, i) => Array.from({ length: c }, () => (i + 0.5) * w));
+const CPU = fromBins(
+  [43, 406, 392, 390, 405, 429, 45, 0, 0, 4, 1, 0, 1, 1, 1, 4, 0, 0, 2, 3, 2, 1, 0, 1, 1, 2],
+  0.5
+);
+const MEMORY = fromBins([0, 0, 187, 502, 475, 500, 446, 0, 1, 1, 1, 2, 3, 1, 1, 1, 6, 1, 4, 2], 35);
+
+/** Bin by INDEX. `0.1 * 3` is 0.30000000000000004, so comparing against a running edge put the
+    three 0.3 readings a bin to the left — plausible-looking and wrong. */
+const binsOf = (vals: number[], budget: number) => {
+  const step = budget / 10;
+  const last = Math.max(...vals);
+  const count = Math.floor(last / step + 1e-9) + 1;
+  return Array.from({ length: count }, (_, i) => ({
+    label: (i * step).toFixed(step < 1 ? 1 : 0),
+    n: vals.filter((v) => Math.floor(v / step + 1e-9) === i).length,
+    over: i >= 10,
+  }));
+};
+
+const histogramOption =
+  (vals: number[], budget: number, unit: string, fmt: (n: number) => string) =>
+  (p: ChartPalette): EChartsOption => {
+    const bins = binsOf(vals, budget);
+    /* the scale ends on the last BIN EDGE, not on the largest reading — which is why the original
+       prints "13 %" for a top reading of 12.75 */
+    const edge = (bins.length * budget) / 10;
+    return {
+      grid: { left: 44, right: 8, top: 20, bottom: 22 },
+      xAxis: [
+        {
+          type: 'category',
+          data: bins.map((b) => b.label),
+          axisTick: { show: false },
+          axisLine: { lineStyle: { color: p.line } },
+          /* the original prints the two ends only, not a tick per bin */
+          axisLabel: {
+            color: p.mutedText,
+            fontSize: 12,
+            interval: (i: number) => i === 0 || i === bins.length - 1,
+            formatter: (_v: string, i: number) => (i === 0 ? '0' : `${fmt(edge)} ${unit}`),
+          },
+        },
+        {
+          /* the budget rule's own axis: a category axis snaps a markLine to the nearest bar */
+          type: 'value',
+          min: 0,
+          max: bins.length,
+          show: false,
+          axisPointer: { show: false },
+        },
+      ],
+      yAxis: {
+        type: 'value',
+        minInterval: 1,
+        /* three rules, as the original draws — not six */
+        splitNumber: 2,
+        axisLabel: { color: p.mutedText, fontSize: 12, formatter: (v: number) => fmt(v) },
+        splitLine: { lineStyle: { color: p.line } },
+      },
+      series: [
+        {
+          type: 'bar',
+          barCategoryGap: '8%',
+          itemStyle: { borderRadius: [4, 4, 0, 0] },
+          data: bins.map((b) => ({ value: b.n, itemStyle: { color: b.over ? p.crit : p.bar } })),
+        },
+        {
+          /* the budget rule on its own value axis — see the columns page for why a category axis
+             cannot put a line between two bars */
+          type: 'line' as const,
+          xAxisIndex: 1,
+          data: [],
+          markLine: {
+            silent: true,
+            symbol: 'none',
+            data: [{ xAxis: 10 }],
+            lineStyle: { color: p.crit, type: 'dashed' as const, width: 1 },
+            label: {
+              formatter: `Budget ${fmt(budget)} ${unit}`,
+              color: p.crit,
+              fontSize: 12,
+              fontWeight: 500,
+              position: 'end' as const,
+              align: 'left' as const,
+              padding: [0, 0, 0, 10],
+            },
+          },
+        },
+      ],
+    };
+  };
+
+/** How a group spreads for one reading against its budget, everything past it red. */
+export const HistogramLikeness: Story = {
+  name: '5 · Histogram',
+  render: () => (
+    <Pair
+      original={
+        <InCard title="CPU">
+          <Histogram vals={CPU} budget={5} unit="%" onPick={() => undefined} />
+        </InCard>
+      }
+      engine={
+        <InCard title="CPU">
+          <EChart
+            spoken="2,134 hosts by CPU use against a 5% budget, most under 3%"
+            height={162}
+            option={histogramOption(CPU, 5, '%', (n) => String(Math.round(n * 10) / 10))}
+          />
+        </InCard>
+      }
+      loses={
+        <>
+          {NOT_DOM} With <code>onPick</code> every bin is a button handing back which readings fall
+          in it and its range (&ldquo;0.5–1 %&rdquo;); the engine gives a click event with a
+          category index and the caller works the rest out again. The budget rule needs the same
+          second value axis the columns marker does.
+        </>
+      }
+    />
+  ),
+};
+
+/** The other unit: memory against 350 MB, whole numbers on the axis. */
+export const HistogramVariants: Story = {
+  name: '5b · Histogram — every variant',
+  render: () => (
+    <div style={{ width: 436 }}>
+      <InCard title="Memory">
+        <Histogram vals={MEMORY} budget={350} unit="MB" format={(n) => formatCount(n)} />
+      </InCard>
+      <div style={{ height: 14 }} />
+      <InCard title="Memory">
+        <EChart
+          spoken="Hosts by memory use against a 350 MB budget"
+          height={162}
+          option={histogramOption(MEMORY, 350, 'MB', (n) => formatCount(n))}
+        />
+      </InCard>
+    </div>
+  ),
+};
+
+/* ── 6 · Heat table ──────────────────────────────────────────────────────────
+   chart.css shades each cell at one of six LEVELS, not on a continuous ramp:
+   level 0 is `muted` (no data at all) and 1–5 are `chart-s1…s5`, which are the
+   same five values as `chart-seq-a-1…5`. The share is printed IN the cell, and
+   turns from the quiet grey to the full ink on the two darkest shades. */
+const HEAT_COLS = ['Silent', 'With a problem', 'Crashing module', 'Over budget', 'Behind 7.4.0'];
+const WHOLE_RATE = [32, 50, 125, 24, 1048].map((k) => k / 2134);
+const HEAT_ROWS = [
+  { label: 'Retail stores', n: 1075, counts: [16, 27, 66, 15, 528] },
+  { label: 'Retail core', n: 1059, counts: [16, 23, 59, 9, 520] },
+];
+/* the component's own rule: a cell is darker the worse its rate is against the whole's */
+const levelOf = (n: number, of: number, whole: number): number => {
+  if (n === 0) return 0;
+  const ratio = n / of / (whole || 1);
+  if (ratio < 0.5) return 1;
+  if (ratio < 0.9) return 2;
+  if (ratio < 1.2) return 3;
+  if (ratio < 2) return 4;
+  return 5;
+};
+
+const heatOptionFor =
+  (rows: { label: string; n: number; counts: number[] }[], cols: string[], whole: number[]) =>
+  (p: ChartPalette): EChartsOption => {
+    /* level 0 is `muted` — no data at all — then the five steps of scale A, which is what
+     chart-s1..s5 alias to. Six fixed steps, so a PIECEWISE visualMap is the honest mapping:
+     ECharts refuses a heatmap without one, and a continuous range would invent shades we
+     do not have. The level rides in dimension 2 and the count in dimension 3. */
+    const shade = [p.quiet, ...p.scaleA];
+    const cells = rows.flatMap((r, y) =>
+      r.counts.map((n, x) => [x, y, levelOf(n, r.n, whole[x] ?? 0), n])
+    );
+    return {
+      grid: { left: 110, right: 8, top: 56, bottom: 0 },
+      visualMap: {
+        type: 'piecewise',
+        show: false,
+        dimension: 2,
+        pieces: shade.map((color, i) => ({ value: i, color })),
+      },
+      xAxis: {
+        type: 'category',
+        data: cols,
+        position: 'top',
+        axisTick: { show: false },
+        axisLine: { show: false },
+        axisLabel: { color: p.mutedText, fontSize: 11, interval: 0, width: 72, overflow: 'break' },
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        data: rows.map((r) => r.label),
+        axisTick: { show: false },
+        axisLine: { show: false },
+        axisLabel: { color: p.text, fontSize: 13, align: 'left', margin: 102 },
+      },
+      series: [
+        {
+          type: 'heatmap',
+          data: cells,
+          label: {
+            show: true,
+            /* the count over its share, like the table cell. The share goes quiet except on the two
+             darkest shades, where the CSS switches it to the full ink to keep its contrast. */
+            formatter: ({ value }) => {
+              const [, y, level, n] = value as number[];
+              const of = rows[y ?? 0]?.n ?? 1;
+              return `{n|${String(n)}}\n{${(level ?? 0) >= 4 ? 'dark' : 'pale'}|${String(shareOf(n ?? 0, of))}%}`;
+            },
+            rich: {
+              n: { fontSize: 12, color: p.text, lineHeight: 15 },
+              pale: { fontSize: 11, color: p.mutedText, lineHeight: 14 },
+              dark: { fontSize: 11, color: p.text, lineHeight: 14 },
+            },
+          },
+          itemStyle: { borderColor: p.ground, borderWidth: 2, borderRadius: 4 },
+        },
+      ],
+    };
+  };
+
+/** Groups by problem, each cell shaded against the whole's rate. */
+export const HeatTableLikeness: Story = {
+  name: '6 · Heat table',
+  render: () => (
+    <Pair
+      width={560}
+      original={
+        <HeatTable
+          head="Zone"
+          countLabel="Agents"
+          cols={HEAT_COLS}
+          rows={HEAT_ROWS.map((r) => ({
+            label: r.label,
+            n: r.n,
+            cells: r.counts.map((n, i) => ({
+              n,
+              of: r.n,
+              fleetRate: WHOLE_RATE[i] ?? 0,
+              tip: `${r.label} · ${HEAT_COLS[i] ?? ''} · ${formatCount(n)} agents`,
+              onPick: () => undefined,
+            })),
+          }))}
+        />
+      }
+      engine={
+        <EChart
+          spoken="Two zones by five problems, each cell shaded against the whole fleet's rate"
+          height={150}
+          option={heatOptionFor(HEAT_ROWS, HEAT_COLS, WHOLE_RATE)}
+        />
+      }
+      loses={
+        <>
+          {NOT_DOM} This is the weakest of the six, and the reason is structural:{' '}
+          <b>
+            the original is a <code>&lt;table&gt;</code>
+          </b>{' '}
+          — real headers, a count column, a row a screen reader can walk. A heat map series is a
+          grid of coloured squares with no semantics at all. It also shades in six fixed steps,
+          where ECharts&apos; heat map wants a continuous range, so the levels have to be computed
+          per cell as they are here.
+        </>
+      }
+    />
+  ),
+};
+
+/* ── 7 · Stacked bars ────────────────────────────────────────────────────────
+   chart.css: a 54px row holding a 22px bar, a 150px name column, a 16px gap,
+   2px of the page between segments (`background-clip: content-box` with a 2px
+   left pad), the last segment rounded 0/4/4/0, the count printed on a segment
+   at 12px weight 600. The four tones are crit / warn / neutral / good. */
+const STATES = [
+  { key: 'crashing', label: 'Crashing', tone: 'crit' as const },
+  { key: 'degraded', label: 'Degraded', tone: 'warn' as const },
+  { key: 'silent', label: 'Silent', tone: 'quiet' as const },
+  { key: 'healthy', label: 'Healthy', tone: 'good' as const },
+];
+const MODULES = [
+  { name: 'Metrics', crashing: 40, degraded: 63, silent: 32, healthy: 1979 },
+  { name: 'Logs', crashing: 30, degraded: 61, silent: 32, healthy: 1992 },
+  { name: 'Patch', crashing: 19, degraded: 24, silent: 20, healthy: 1103 },
+  { name: 'Inventory', crashing: 16, degraded: 30, silent: 20, healthy: 1123 },
+];
+/* a segment narrower than this cannot hold a four-digit count at 12px */
+const LABEL_FITS = 0.08;
+const RESTARTS: Record<string, number> = { Metrics: 184, Logs: 136, Patch: 71, Inventory: 60 };
+const toneColour = (tone: string, p: ChartPalette) =>
+  tone === 'crit' ? p.crit : tone === 'warn' ? p.warn : tone === 'quiet' ? p.neutral : p.good;
+
+const stackedOption = (p: ChartPalette): EChartsOption => ({
+  grid: { left: 150, right: 8, top: 30, bottom: 0 },
+  legend: { top: 0, right: 0, itemGap: 16 },
+  xAxis: { type: 'value', show: false },
+  yAxis: {
+    type: 'category',
+    inverse: true,
+    data: MODULES.map((m) => m.name),
+    axisLine: { show: false },
+    axisTick: { show: false },
+    /* the name over "on 2,114 agents", as the row does */
+    axisLabel: {
+      align: 'left',
+      margin: 142,
+      lineHeight: 16,
+      formatter: (name: string, i: number) => {
+        const m = MODULES[i];
+        const total = m ? m.crashing + m.degraded + m.silent + m.healthy : 0;
+        return `{n|${name}}\n{t|on ${formatCount(total)} agents}`;
+      },
+      rich: {
+        n: { fontSize: 13, color: p.text, lineHeight: 18 },
+        t: { fontSize: 12, color: p.mutedText, lineHeight: 15 },
+      },
+    },
+  },
+  series: STATES.map((st) => ({
+    name: st.label,
+    type: 'bar' as const,
+    stack: 'all',
+    barWidth: 22,
+    /* the 2px of page between segments. The CSS gets it from background-clip; a border in the
+       ground's colour is the engine's nearest equivalent, and it insets the top and bottom too. */
+    itemStyle: { color: toneColour(st.tone, p), borderColor: p.ground, borderWidth: 2 },
+    label: {
+      show: true,
+      position: 'inside',
+      fontSize: 12,
+      fontWeight: 600,
+      color: p.ground,
+      formatter: ({ value }: { value: unknown }) => formatCount(value as number),
+    },
+    /* The CSS segment hides its own number: `overflow: hidden` on a 3px sliver simply clips it.
+       The engine has no such thing — `labelLayout: { hideOverlap: true }` was not enough, because
+       a clipped label still draws inside its own segment — so the share is tested per datum. */
+    labelLayout: { hideOverlap: true },
+    data: MODULES.map((m) => {
+      const v = m[st.key as keyof typeof m] as number;
+      const total = m.crashing + m.degraded + m.silent + m.healthy;
+      return { value: v, label: { show: v / total >= LABEL_FITS } };
+    }),
+  })),
+});
+
+/** One stacked bar per row on a shared axis, with a legend that hides and shows colours. */
+export const StackedBarsLikeness: Story = {
+  name: '7 · Stacked bars',
+  render: () => (
+    <Pair
+      width={560}
+      original={
+        <StackedBars
+          title="Module health"
+          series={STATES}
+          unit={{ one: 'agent', many: 'agents' }}
+          rows={MODULES.map((m) => ({
+            id: m.name,
+            name: m.name,
+            total: m.crashing + m.degraded + m.silent + m.healthy,
+            values: {
+              crashing: m.crashing,
+              degraded: m.degraded,
+              silent: m.silent,
+              healthy: m.healthy,
+            },
+          }))}
+          side={(r) => ({
+            lead: `${String(r.values.crashing ?? 0)} crashing · ${String(
+              shareOf(r.values.crashing ?? 0, r.total)
+            )}%`,
+            alert: (r.values.crashing ?? 0) > 0,
+            rest: ` · ${String(RESTARTS[r.name] ?? 0)} restarts`,
+          })}
+          sideLabel="Crashing and restarts per module"
+          onPick={() => undefined}
+        />
+      }
+      engine={
+        <EChart
+          spoken="Four modules split into crashing, degraded, silent and healthy agents"
+          height={MODULES.length * 54 + 30}
+          option={stackedOption}
+        />
+      }
+      loses={
+        <>
+          {NOT_DOM} Two specific things. The 2px of page between segments comes from{' '}
+          <code>background-clip: content-box</code>, which only pads the left — the engine&apos;s
+          nearest equivalent is a border, and that insets the top and bottom as well, so the bar
+          reads slightly thinner. And the original&apos;s legend is a row of <b>switches</b> that
+          strike through a hidden colour and tell a screen reader they are pressed; the
+          engine&apos;s legend only fades.
+          <br />
+          <br />
+          And the default carries a <b>side column</b> — each row named again with &ldquo;40
+          crashing · 1.9% · 184 restarts&rdquo;, the lead red with a dot when there is any. That is
+          a second grid of text beside the plot, and nothing in a chart option can produce it; it
+          stays DOM whatever draws the bars. The <code>ChartOnly</code> variant is the one the
+          engine actually matches.
+        </>
+      }
+    />
+  ),
+};
+
+/* ── The remaining variants ──────────────────────────────────────────────────
+   A heat table of collectors, where most cells are none or all, and the stacked
+   chart WITHOUT its side column — which is the shape the engine actually
+   matches, and the honest one to judge it on. */
+const CF_COLS = [
+  'Not reporting',
+  'Module fault',
+  'At capacity',
+  'Unverified build',
+  'Behind 4.9.0',
+];
+const CF_WHOLE = [1, 1, 2, 2, 14].map((k) => k / 14);
+const CF_ZONES = [
+  { label: 'zone-fra-eu-1', n: 2, counts: [1, 1, 0, 0, 2] },
+  { label: 'zone-iad-east-1', n: 2, counts: [0, 0, 0, 0, 2] },
+  { label: 'zone-sfo-west', n: 2, counts: [0, 0, 1, 0, 2] },
+  { label: 'No zone', n: 1, counts: [0, 0, 0, 0, 1] },
+];
+
+/** Collectors by network zone: a handful each, so most cells are none or all. */
+export const HeatTableVariants: Story = {
+  name: '6b · Heat table — every variant',
+  render: () => (
+    <div style={{ width: 560 }}>
+      <Variant
+        title="Collectors by network zone — most cells none or all"
+        original={
+          <HeatTable
+            head="Network zone"
+            countLabel="Collectors"
+            cols={CF_COLS}
+            rows={CF_ZONES.map((r) => ({
+              label: r.label,
+              n: r.n,
+              cells: r.counts.map((n, i) => ({
+                n,
+                of: r.n,
+                fleetRate: CF_WHOLE[i] ?? 0,
+                tip: `${r.label} · ${CF_COLS[i] ?? ''} · ${formatCount(n)} collectors`,
+                onPick: () => undefined,
+              })),
+            }))}
+          />
+        }
+        engine={
+          <EChart
+            spoken="Four network zones by five problems"
+            height={190}
+            option={heatOptionFor(CF_ZONES, CF_COLS, CF_WHOLE)}
+          />
+        }
+      />
+    </div>
+  ),
+};
+
+/** The stacked chart with no side column — the shape the engine actually matches. */
+export const StackedBarsVariants: Story = {
+  name: '7b · Stacked bars — every variant',
+  render: () => (
+    <div style={{ width: 560 }}>
+      <Variant
+        title="Chart only — no side column, so the chart takes the card's width"
+        original={
+          <StackedBars
+            title="Module health"
+            series={STATES}
+            unit={{ one: 'agent', many: 'agents' }}
+            rows={MODULES.map((m) => ({
+              id: m.name,
+              name: m.name,
+              total: m.crashing + m.degraded + m.silent + m.healthy,
+              values: {
+                crashing: m.crashing,
+                degraded: m.degraded,
+                silent: m.silent,
+                healthy: m.healthy,
+              },
+            }))}
+            onPick={() => undefined}
+          />
+        }
+        engine={
+          <EChart
+            spoken="Four modules split into crashing, degraded, silent and healthy agents"
+            height={MODULES.length * 54 + 30}
+            option={stackedOption}
+          />
+        }
+      />
+      <p style={{ ...foot, marginTop: 14 }}>
+        <b style={{ color: 'hsl(var(--mdt-foreground))' }}>This is the fair comparison.</b> The
+        default carries a side column of text beside the plot, and no chart option can produce one —
+        so judging the engine on the default judges it on something it was never going to do.
+      </p>
+    </div>
+  ),
+};

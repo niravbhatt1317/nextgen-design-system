@@ -212,12 +212,26 @@
 .mdt-chart-bars--track .mdt-chart-bar__b[data-zero] {
   min-width: 0;
 }
+/* The value cell is TWO columns, not one right-aligned phrase. The count is right-aligned and the
+   share left-aligned in a column of its own fixed width, so both line up down the list; with the
+   pair right-aligned as a whole, a short share pushed its count left and the counts wandered. */
+.mdt-chart-bars {
+  /* wide enough for "100.0%" at 12px; a list of longer shares can widen it */
+  --mdt-chart-share-col: 44px;
+}
 .mdt-chart-bar__v {
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
   font-variant-numeric: tabular-nums;
 }
+.mdt-chart-bar__n {
+  text-align: right;
+}
 .mdt-chart-bar__v .mdt-chart-note {
+  min-width: var(--mdt-chart-share-col);
   margin-left: 6px;
+  text-align: left;
 }
 
 /* ── StatusBlocks ── */

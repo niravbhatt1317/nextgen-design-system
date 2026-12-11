@@ -1315,6 +1315,36 @@ export { OverflowTip } from './OverflowTip';
 // Slider - one number between two limits: the value on the handle, a ruler, the saved value and a reset, typeable.
 export { Slider } from './Slider';
 export type { SliderProps } from './Slider';
+// EChart - a chart drawn by ECharts wearing the design system's colours, with the token-to-theme bridge it reads
+// through. The first thing in the library that actually paints with the eight series colours.
+export {
+  EChart,
+  LineChart,
+  BarChart,
+  echarts,
+  buildTheme,
+  readPalette,
+  readTheme,
+  scaleColors,
+  seriesColors,
+  statusColors,
+  tokenColor,
+  tokenValue,
+  SCALE_STEPS,
+  SERIES_COUNT,
+  HEADROOM,
+  withHeadroom,
+} from './EChart';
+export type {
+  EChartProps,
+  ChartPalette,
+  EChartsTheme,
+  ChartPoint,
+  ChartSeries,
+  SeriesChartProps,
+  LineChartProps,
+  BarChartProps,
+} from './EChart';
 // Chart - the console Health's hand-drawn charts, each with the one-line hover (ChartTip): columns, a bar list, a
 // status history, a trend line, a histogram against a budget, a heat table and the stacked bars of Module health.
 export {

@@ -49,7 +49,11 @@ export default defineConfig(({ command }) => {
           fileName: (format) => `index.${format === 'es' ? 'js' : 'cjs'}`,
         },
         rollupOptions: {
-          external: ['react', 'react-dom', 'react/jsx-runtime'],
+          /* echarts is a real dependency, so npm installs it for every consumer — but it must not
+             be COPIED in here. preserveModules turns a bundled dependency into one dist file per
+             module, which put ~1000 echarts files in the package and would hand anyone who also
+             uses echarts a second copy of it. External keeps the import and resolves to theirs. */
+          external: ['react', 'react-dom', 'react/jsx-runtime', /^echarts(\/|$)/],
           output: {
             preserveModules: true,
             preserveModulesRoot: 'src',
