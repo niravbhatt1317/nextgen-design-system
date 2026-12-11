@@ -2,7 +2,7 @@ import { render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { TrendLine } from './TrendLine';
+import { TrendLineOld } from './TrendLineOld';
 import type { TrendPoint } from './Chart.types';
 
 const bubble = () => document.querySelector<HTMLElement>('.tt');
@@ -14,10 +14,10 @@ const PTS: TrendPoint[] = [
 ];
 const AXIS: [string, string, string] = ['16:30', '04:30', 'Now'];
 
-describe('TrendLine', () => {
+describe('TrendLineOld', () => {
   it('draws the line and its wash on 1000 × 150, the three-step scale and the axis', () => {
     const { container } = render(
-      <TrendLine points={PTS} lo={0} hi={40} tip={() => ''} axis={AXIS} />
+      <TrendLineOld points={PTS} lo={0} hi={40} tip={() => ''} axis={AXIS} />
     );
     const svg = container.querySelector('svg');
     expect(svg).toHaveAttribute('viewBox', '0 0 1000 150');
@@ -41,7 +41,15 @@ describe('TrendLine', () => {
 
   it('takes the good green and another unit', () => {
     const { container } = render(
-      <TrendLine points={PTS} lo={0} hi={1.5} tone="good" unit=" ms" tip={() => ''} axis={AXIS} />
+      <TrendLineOld
+        points={PTS}
+        lo={0}
+        hi={1.5}
+        tone="good"
+        unit=" ms"
+        tip={() => ''}
+        axis={AXIS}
+      />
     );
     expect(container.querySelector('svg')).toHaveAttribute('data-tone', 'good');
     expect(container.querySelector('.mdt-chart-trend__dot')).toHaveAttribute('data-tone', 'good');
@@ -52,7 +60,7 @@ describe('TrendLine', () => {
     const tip = vi.fn((p: TrendPoint, i: number) => `#${String(i)} · ${String(p.v)}%`);
     const ref = createRef<HTMLDivElement>();
     const { container } = render(
-      <TrendLine ref={ref} points={PTS} lo={0} hi={40} tip={tip} axis={AXIS} className="mine" />
+      <TrendLineOld ref={ref} points={PTS} lo={0} hi={40} tip={tip} axis={AXIS} className="mine" />
     );
     expect(ref.current).toHaveClass('mdt-chart-trend-wrap', 'mine');
     const hits = container.querySelectorAll<HTMLElement>('.mdt-chart-trend__hit');
@@ -68,7 +76,7 @@ describe('TrendLine', () => {
 
   it('one point, or a flat scale, draws without dividing by zero', () => {
     const { container } = render(
-      <TrendLine points={[{ t: 1, v: 5 }]} lo={5} hi={5} tip={() => ''} axis={AXIS} />
+      <TrendLineOld points={[{ t: 1, v: 5 }]} lo={5} hi={5} tip={() => ''} axis={AXIS} />
     );
     expect(container.querySelector('.mdt-chart-line')).toHaveAttribute('d', 'M0.0 150.0');
   });

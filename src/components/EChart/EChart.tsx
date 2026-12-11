@@ -71,6 +71,7 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       spoken,
       replaceMerge = false,
       headroom = HEADROOM,
+      onReady,
       className,
       ...rest
     },
@@ -97,6 +98,8 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     replace.current = replaceMerge;
     const air = useRef(headroom);
     air.current = headroom;
+    const ready = useRef(onReady);
+    ready.current = onReady;
 
     /* the palette the live instance was built from, so an option FUNCTION can be re-run against
        the same colours when only the option changed */
@@ -129,6 +132,8 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       const next = echarts.init(el, buildTheme(palette), { renderer: 'svg' });
       push(next);
       chart.current = next;
+      /* after the option, so whatever binds here sees a chart that already has its data */
+      ready.current?.(next);
     }, [push]);
 
     useEffect(() => {

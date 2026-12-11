@@ -10,7 +10,7 @@ const W = 1000;
 const H = 150;
 
 /**
- * TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every
+ * TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every
  * point.
  *
  * Ported from the console Health's `TrendLine` (Fleet state's "On the current version" over the chosen range). The
@@ -19,11 +19,11 @@ const H = 150;
  *
  * @example
  * ```tsx
- * <TrendLine points={pts} lo={0} hi={60} tone="good" axis={['16:30', '04:30', 'Now']}
+ * <TrendLineOld points={pts} lo={0} hi={60} tone="good" axis={['16:30', '04:30', 'Now']}
  *   tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} />
  * ```
  */
-export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
+export const TrendLineOld = forwardRef<HTMLDivElement, TrendLineProps>(
   ({ points, lo, hi, tone = 'info', tip, axis, unit = '%', className }, ref) => {
     const span = Math.max(1, points.length - 1);
     const x = (i: number) => (i / span) * W;
@@ -99,4 +99,4 @@ export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
     );
   }
 );
-TrendLine.displayName = 'TrendLine';
+TrendLineOld.displayName = 'TrendLineOld';

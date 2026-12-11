@@ -1,6 +1,9 @@
 import type { ComponentPropsWithoutRef } from 'react';
 import type { EChartsOption } from 'echarts';
 import type { ChartPalette } from './chartTheme';
+import type { ECharts as EChartsInstance } from 'echarts/core';
+
+export type { EChartsInstance };
 
 export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   /**
@@ -43,6 +46,18 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    * @default 0.15
    */
   headroom?: number | undefined;
+  /**
+   * Handed the live ECharts instance once it exists.
+   *
+   * Needed wherever the page has to drive the chart rather than only describe it: a legend of your
+   * own calling `dispatchAction({ type: 'legendToggleSelect' })`, a click handler bound with `on`,
+   * an export. Without it the only handle is the host element, which can do none of those.
+   *
+   * **Called again on every rebuild.** A theme change disposes the instance and makes a new one —
+   * ECharts has no `setTheme` — so anything bound here is bound to an instance that will be thrown
+   * away. Re-bind each time rather than keeping the first one.
+   */
+  onReady?: ((chart: EChartsInstance) => void) | undefined;
   /**
    * Replace the whole option on update instead of merging into it. Needed when a new option
    * has FEWER series than the last, since a merge leaves the extra ones on screen.

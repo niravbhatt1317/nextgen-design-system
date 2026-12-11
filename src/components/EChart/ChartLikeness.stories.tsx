@@ -6,7 +6,7 @@ import { CARD, InCard, NOT_DOM, Pair, Variant, foot, head } from './likenessPart
 import { BarList } from '../Chart/BarList';
 import { ColumnChart } from '../Chart/ColumnChart';
 import { StatusBlocks } from '../Chart/StatusBlocks';
-import { TrendLine } from '../Chart/TrendLine';
+import { TrendLineOld } from '../Chart/TrendLineOld';
 import { formatCount, shareOf } from '../Chart/chartFormat';
 
 /* ────────────────────────────────────────────────────────────────
@@ -557,7 +557,7 @@ export const TrendLineLikeness: Story = {
     <Pair
       width={720}
       original={
-        <TrendLine
+        <TrendLineOld
           points={ROLLOUT}
           lo={0}
           hi={60}
@@ -593,7 +593,7 @@ export const TrendLineVariants: Story = {
       <Variant
         title={'Info — the neutral blue on a 95–100 scale'}
         original={
-          <TrendLine
+          <TrendLineOld
             points={SENDING}
             lo={95}
             hi={100}

@@ -1,10 +1,10 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1525,
+  "capabilityCount": 1529,
   "counts": {
-    "story": 1035,
-    "component": 376,
+    "story": 1038,
+    "component": 377,
     "utility": 74,
     "hook": 40
   },
@@ -2959,10 +2959,10 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/TrendLine.stories.tsx",
-      "area": "Trend line",
-      "summary": "Story: New Components/Chart/Trend line / Default",
-      "doc": "New Components/Chart/Trend line Default",
+      "file": "src/components/Chart/TrendLineOld.stories.tsx",
+      "area": "Trend line Old",
+      "summary": "Story: Deprecated/Trend line Old / Default",
+      "doc": "Deprecated/Trend line Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -3073,6 +3073,16 @@
       "area": "Series charts",
       "summary": "Story: New Components/Chart/Series charts / Default",
       "doc": "New Components/Chart/Series charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / Default",
+      "doc": "New Components/Chart/Trend line Default",
       "props": [],
       "propDocs": ""
     },
@@ -4485,7 +4495,7 @@
       "area": "EChart",
       "summary": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes.",
       "doc": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes. Takes a plain ECharts option and supplies everything the design system owns: the eight series colours in token order, the recessive grid and axes, the tooltip surface, and the mark specs. It watches `data-theme` and `data-chart-theme`, so a chart repaints when the page switches theme without the caller passing anything. **The parent must have a width.** Height is yours to set; width always comes from the box this sits in, so a shrink-to-fit parent — an inline-block, a centring wrapper, a flex item left at `auto` — resolves to zero and the chart draws nothing, silently. Give the parent a width, or let it be an ordinary block. ```tsx <EChart spoken=\"Response time for three services over twelve hours\" option={{ xAxis: { type: 'time' }, yAxis: { type: 'value' }, series }} /> ```",
-      "props": ["option", "height", "spoken", "headroom", "replaceMerge"],
+      "props": ["option", "height", "spoken", "headroom", "onReady", "replaceMerge"],
       "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. **Pass a function to reach the tokens.** The theme covers series colours and furniture, but some options need a colour spelled out in the option itself — a rich-text label, a per-item `itemStyle`, a bar's background track. Those cannot read a CSS variable, so a plain object would have to hard-code a hex and would then be wrong in the other theme. A function is handed the resolved palette and re-run whenever the palette changes. ```tsx option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })} ``` The chart's height in pixels. Width always comes from the parent, because a chart that cannot be made narrower is a chart that breaks the page it is on. What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is nothing without it, and the chart cannot work out its own sentence. The air left above the largest reading, as a fraction of it — so the tallest mark does not touch the top of the plot, and a count or a marker's word above it has somewhere to sit. It appl"
     },
     {
@@ -5781,10 +5791,10 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/TrendLine.stories.tsx",
-      "area": "Trend line",
-      "summary": "Story: New Components/Chart/Trend line / Hover",
-      "doc": "New Components/Chart/Trend line Hover",
+      "file": "src/components/Chart/TrendLineOld.stories.tsx",
+      "area": "Trend line Old",
+      "summary": "Story: Deprecated/Trend line Old / Hover",
+      "doc": "Deprecated/Trend line Old Hover",
       "props": [],
       "propDocs": ""
     },
@@ -6202,7 +6212,17 @@
     {
       "name": "Info",
       "kind": "story",
-      "file": "src/components/Chart/TrendLine.stories.tsx",
+      "file": "src/components/Chart/TrendLineOld.stories.tsx",
+      "area": "Trend line Old",
+      "summary": "Story: Deprecated/Trend line Old / Info",
+      "doc": "Deprecated/Trend line Old Info",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Info",
+      "kind": "story",
+      "file": "src/components/EChart/TrendLine.stories.tsx",
       "area": "Trend line",
       "summary": "Story: New Components/Chart/Trend line / Info",
       "doc": "New Components/Chart/Trend line Info",
@@ -8339,6 +8359,16 @@
       "area": "Card",
       "summary": "Story: New Components/Card / OrgCard",
       "doc": "New Components/Card OrgCard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "OtherUnit",
+      "kind": "story",
+      "file": "src/components/EChart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / OtherUnit",
+      "doc": "New Components/Chart/Trend line OtherUnit",
       "props": [],
       "propDocs": ""
     },
@@ -13696,12 +13726,12 @@
     {
       "name": "TrendLine",
       "kind": "component",
-      "file": "src/components/Chart/TrendLine.tsx",
-      "area": "Chart",
+      "file": "src/components/EChart/TrendLine.tsx",
+      "area": "EChart",
       "summary": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point.",
-      "doc": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLine points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
-      "props": ["points", "lo", "hi", "tone", "tip", "axis", "unit", "className"],
-      "propDocs": "The readings, oldest first. The bottom of the scale. The top of the scale. The line and its wash: the good green or the neutral blue. @default 'info' Each point's one-line hover: \"14:00 · 98.2%\". The three labels under the line: the start, the middle and the end (\"Now\"). After each number on the side scale. @default '%'"
+      "doc": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Drawn by ECharts rather than by hand, and deliberately **prop-for-prop identical** to the CSS version it replaces (now `TrendLineOld`), so a page upgrades by taking the new version rather than by being rewritten. What changes under it: the hover is the engine's crosshair, which reads every series at the hovered time instead of one point at a time — the reason this chart was worth moving at all. What is lost: each point was a focusable element, so its hover opened from the keyboard; the engine draws one `<svg>` and nothing inside it takes focus. ```tsx <TrendLine points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "TrendLineLikeness",
@@ -13710,6 +13740,16 @@
       "area": "Drawn with ECharts, 1 to 4",
       "summary": "Story: New Components/Chart/Drawn with ECharts, 1 to 4 / TrendLineLikeness",
       "doc": "New Components/Chart/Drawn with ECharts, 1 to 4 TrendLineLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TrendLineOld",
+      "kind": "component",
+      "file": "src/components/Chart/TrendLineOld.tsx",
+      "area": "Chart",
+      "summary": "TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point.",
+      "doc": "TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLineOld points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
       "props": [],
       "propDocs": ""
     },

@@ -2,7 +2,7 @@ export { ChartTip } from './ChartTip';
 export { ColumnChart } from './ColumnChart';
 export { BarList } from './BarList';
 export { StatusBlocks } from './StatusBlocks';
-export { TrendLine } from './TrendLine';
+export { TrendLineOld } from './TrendLineOld';
 export { Histogram } from './Histogram';
 export { HeatTable } from './HeatTable';
 export { StackedBars } from './StackedBars';

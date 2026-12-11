@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { TrendLine } from './TrendLine';
+import { TrendLineOld } from './TrendLineOld';
 import type { TrendPoint } from './Chart.types';
 
 const HALF_HOUR = 30 * 60e3;
@@ -21,9 +21,9 @@ const SENDING: TrendPoint[] = ROLLOUT.map((p, i) => ({
   v: [30, 31, 32].includes(i) ? 96.4 + (i - 30) * 0.4 : 98.9 + ((i * 7) % 5) / 10,
 }));
 
-const meta: Meta<typeof TrendLine> = {
-  title: 'New Components/Chart/Trend line',
-  component: TrendLine,
+const meta: Meta<typeof TrendLineOld> = {
+  title: 'Deprecated/Trend line Old',
+  component: TrendLineOld,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
