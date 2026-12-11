@@ -31,7 +31,7 @@ vi.mock('echarts/components', () => ({
   TooltipComponent: {},
   VisualMapComponent: {},
 }));
-vi.mock('echarts/renderers', () => ({ SVGRenderer: {} }));
+vi.mock('echarts/renderers', () => ({ SVGRenderer: {}, CanvasRenderer: {} }));
 
 interface Option {
   series: {

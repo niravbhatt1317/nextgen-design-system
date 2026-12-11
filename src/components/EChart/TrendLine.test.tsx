@@ -27,7 +27,7 @@ vi.mock('echarts/components', () => ({
   TooltipComponent: {},
   VisualMapComponent: {},
 }));
-vi.mock('echarts/renderers', () => ({ SVGRenderer: {} }));
+vi.mock('echarts/renderers', () => ({ SVGRenderer: {}, CanvasRenderer: {} }));
 
 const POINTS: TrendPoint[] = [
   { t: 0, v: 10 },

@@ -196,3 +196,59 @@ export const Live: Story = {
   args: { spoken: 'see render', series: [] },
   render: () => <LiveFeed />,
 };
+
+/* ── How much data is "any amount" ───────────────────────────────────────────
+   The component decides how to draw what it is given. Under 2,000 readings it
+   stays SVG and animates; over that it paints one canvas and stops animating;
+   over 5,000 it draws in frames so the tab stays answerable while it fills.
+   A line is also thinned with `lttb`, which keeps the peaks and troughs and
+   drops only the points that would land on a pixel already drawn. */
+/* Shaped like real monitoring data rather than pure noise: a slow daily swell, a few spikes, and
+   a little jitter on top. Pure noise at this density draws as a solid block, which proves the
+   chart can take the points but shows nothing about whether it kept the SHAPE — which is the
+   whole question when a line is thinned. */
+const noisy = (n: number, seed: number) => {
+  const spikes = new Set(Array.from({ length: 6 }, (_, k) => Math.floor((n / 7) * (k + 1)) + seed));
+  return Array.from({ length: n }, (_, i) => {
+    const swell = 380 + Math.sin((i / n) * Math.PI * 4 + seed / 100) * 160;
+    const drift = Math.sin(i / 900) * 40;
+    const jitter = ((i * 7919) % 11) - 5;
+    const spike = spikes.has(i) ? 420 : 0;
+    return { x: i, y: Math.round(Math.max(20, swell + drift + jitter + spike)) };
+  });
+};
+
+/** 2,000 readings — the last size that still draws as separate shapes. */
+export const TwoThousand: Story = {
+  args: {
+    spoken: 'Two thousand readings',
+    unit: 'ms',
+    height: 300,
+    series: [{ name: 'Ingest latency', points: noisy(2000, 0) }],
+  },
+};
+
+/** 50,000 readings across five services — a quarter of a million points. */
+export const Huge: Story = {
+  args: {
+    spoken: 'Fifty thousand readings each for five services',
+    unit: 'ms',
+    height: 340,
+    zoom: true,
+    series: Array.from({ length: 5 }, (_, i) => ({
+      name: `Service ${String(i + 1)}`,
+      points: noisy(50_000, i * 300),
+    })),
+  },
+};
+
+/** A quarter of a million readings on one line, with a brush to pull into any part of it. */
+export const QuarterMillion: Story = {
+  args: {
+    spoken: 'Two hundred and fifty thousand readings',
+    unit: 'ms',
+    height: 340,
+    zoom: true,
+    series: [{ name: 'Ingest latency', points: noisy(250_000, 0) }],
+  },
+};

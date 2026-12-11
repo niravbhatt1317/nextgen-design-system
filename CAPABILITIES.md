@@ -18,7 +18,7 @@ bury the handful of hooks that are the whole point of this file. They are still
 searchable, which is what matters: `npm run find -- selectable rows` finds the
 story that already exists. They are in `capability-catalog.json` in full.
 
-1529 capabilities: 377 components, 40 hooks, 74 utilities, 1038 stories
+1534 capabilities: 377 components, 40 hooks, 76 utilities, 1041 stories
 
 ## Components
 
@@ -494,6 +494,8 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `parseDuration`            | DurationInput  | "5 days 4 hours 45 minutes" (day / hour / hr / minute / min, singular or plural, any order) to minutes.                                                                                                                                                                                        |
 | `parseTime`                | DatePicker     | "2026-10-13T14:30" -> "14:30"; no time, or an impossible one -> null.                                                                                                                                                                                                                          |
 | `phonePlaceholder`         | PhoneInput     | The national format the number field hints with for a country.                                                                                                                                                                                                                                 |
+| `planFor`                  | EChart         | Decide how to draw a chart of `points` readings.                                                                                                                                                                                                                                               |
+| `pointsIn`                 | EChart         | Count the readings a chart is being asked to draw.                                                                                                                                                                                                                                             |
 | `popoverOld2Surface`       | PopoverOld2    | The overlay surface as one class list: ground, ink, hairline edge, radius, the elevated shadow.                                                                                                                                                                                                |
 | `popoverSurface`           | Popover        | The overlay surface as one class list: ground, ink, hairline edge, radius, the elevated shadow.                                                                                                                                                                                                |
 | `promoStore`               | Toast          | _undocumented_                                                                                                                                                                                                                                                                                 |

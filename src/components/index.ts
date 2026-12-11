@@ -1335,6 +1335,10 @@ export {
   SERIES_COUNT,
   HEADROOM,
   withHeadroom,
+  LARGE,
+  PROGRESSIVE_FROM,
+  planFor,
+  pointsIn,
 } from './EChart';
 export type {
   EChartProps,
@@ -1345,6 +1349,7 @@ export type {
   SeriesChartProps,
   LineChartProps,
   BarChartProps,
+  LoadPlan,
 } from './EChart';
 // Chart - the console Health's hand-drawn charts, each with the one-line hover (ChartTip): columns, a bar list, a
 // status history, a trend line, a histogram against a budget, a heat table and the stacked bars of Module health.

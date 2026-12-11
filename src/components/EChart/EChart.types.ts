@@ -47,6 +47,23 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    */
   headroom?: number | undefined;
   /**
+   * How the chart is painted.
+   *
+   * `svg` draws one DOM node per mark. It stays crisp at any zoom and in print, and it can be
+   * inspected and measured — the value-column alignment bug on this branch was found by reading
+   * `text-anchor` off the rendered labels, which a bitmap cannot tell you.
+   *
+   * `canvas` is what ECharts itself defaults to: one element whatever the data. It is far faster
+   * once a chart holds thousands of marks, where SVG's node-per-mark starts to cost, and it is
+   * what `getDataURL` wants for a PNG. It gives up inspection, and it goes soft if the page is
+   * scaled after it draws.
+   *
+   * Neither inherits the page's font: ECharts measures text itself whichever one runs.
+   *
+   * @default 'svg'
+   */
+  renderer?: 'svg' | 'canvas' | undefined;
+  /**
    * Handed the live ECharts instance once it exists.
    *
    * Needed wherever the page has to drive the chart rather than only describe it: a legend of your

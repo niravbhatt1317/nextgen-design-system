@@ -9,7 +9,7 @@ import {
   TooltipComponent,
   VisualMapComponent,
 } from 'echarts/components';
-import { SVGRenderer } from 'echarts/renderers';
+import { CanvasRenderer, SVGRenderer } from 'echarts/renderers';
 import { cn } from '@/utils';
 import { buildTheme, readPalette } from './chartTheme';
 import { HEADROOM, withHeadroom } from './chartScale';
@@ -31,13 +31,12 @@ echarts.use([
   DataZoomComponent,
   MarkLineComponent,
   VisualMapComponent,
-  /* SVG, not canvas — ECharts defaults to canvas and this is a deliberate swap. It stays crisp at
-     any zoom and in a screenshot, and it can be inspected and measured: the alignment bug was
-     found by reading `text-anchor` off the rendered labels, which a bitmap cannot tell you.
-     The cost is a DOM node per mark, so a chart with thousands of points wants canvas instead —
-     that is this one word. (It does NOT let the page's font be inherited: ECharts measures text
-     itself whichever renderer is used, which is why the theme has to name a real stack.) */
+  /* Both, so `renderer` can be a prop rather than an edit. SVG is the default here (see the prop's
+     own note for why); canvas is what ECharts itself defaults to and what a chart with thousands
+     of marks wants. Neither lets the page's font be inherited — ECharts measures text itself
+     whichever one runs, which is why the theme has to name a real stack. */
   SVGRenderer,
+  CanvasRenderer,
 ]);
 
 const DEFAULT_HEIGHT = 260;
@@ -72,6 +71,7 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       replaceMerge = false,
       headroom = HEADROOM,
       onReady,
+      renderer = 'svg',
       className,
       ...rest
     },
@@ -100,6 +100,8 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     air.current = headroom;
     const ready = useRef(onReady);
     ready.current = onReady;
+    const paint = useRef(renderer);
+    paint.current = renderer;
 
     /* the palette the live instance was built from, so an option FUNCTION can be re-run against
        the same colours when only the option changed */
@@ -124,17 +126,17 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       const el = host.current;
       if (el === null) return;
       const palette = readPalette(el);
-      const sig = JSON.stringify(palette);
+      const sig = `${renderer}|${JSON.stringify(palette)}`;
       if (chart.current !== null && sig === painted.current) return;
       painted.current = sig;
       colours.current = palette;
       chart.current?.dispose();
-      const next = echarts.init(el, buildTheme(palette), { renderer: 'svg' });
+      const next = echarts.init(el, buildTheme(palette), { renderer: paint.current });
       push(next);
       chart.current = next;
       /* after the option, so whatever binds here sees a chart that already has its data */
       ready.current?.(next);
-    }, [push]);
+    }, [push, renderer]);
 
     useEffect(() => {
       mount();

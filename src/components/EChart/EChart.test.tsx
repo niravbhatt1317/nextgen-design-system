@@ -46,7 +46,7 @@ vi.mock('echarts/components', () => ({
   TooltipComponent: {},
   VisualMapComponent: {},
 }));
-vi.mock('echarts/renderers', () => ({ SVGRenderer: {} }));
+vi.mock('echarts/renderers', () => ({ SVGRenderer: {}, CanvasRenderer: {} }));
 
 const OPTION: EChartsOption = { series: [{ type: 'line', data: [1, 2, 3] }] };
 
@@ -315,19 +315,34 @@ describe('EChart', () => {
        custom property only on an element a rule matches directly — it does not inherit them down
        the tree — so the host div reads every token as empty whatever the page defines. That is a
        jsdom limit, not a bug: the browser check in the stories is what proves the real colours. */
-    it('initialises with the SVG renderer and a theme of the right shape', () => {
+    it('initialises with a theme of the right shape', () => {
       render(<EChart option={OPTION} spoken="x" />);
       expect(init).toHaveBeenCalledTimes(1);
-      const [el, theme, opts] = init.mock.calls[0] as [
-        Element,
-        Record<string, unknown>,
-        Record<string, unknown>,
-      ];
-      expect(opts).toMatchObject({ renderer: 'svg' });
+      const [el, theme] = init.mock.calls[0] as [Element, Record<string, unknown>];
       expect(el).toBe(screen.getByRole('img'));
       expect(theme).toEqual(readTheme(el));
       expect(theme.color).toHaveLength(SERIES_COUNT);
       expect(theme.backgroundColor).toBe('transparent');
+    });
+
+    it('paints with SVG by default', () => {
+      render(<EChart option={OPTION} spoken="x" />);
+      const [, , opts] = init.mock.calls[0] as [unknown, unknown, { renderer: string }];
+      expect(opts.renderer).toBe('svg');
+    });
+
+    /* One word, not an edit: a chart holding thousands of marks wants canvas. */
+    it('paints with canvas when asked', () => {
+      render(<EChart option={OPTION} spoken="x" renderer="canvas" />);
+      const [, , opts] = init.mock.calls[0] as [unknown, unknown, { renderer: string }];
+      expect(opts.renderer).toBe('canvas');
+    });
+
+    it('rebuilds when the renderer changes, since it is fixed at init', () => {
+      const { rerender } = render(<EChart option={OPTION} spoken="x" />);
+      expect(init).toHaveBeenCalledTimes(1);
+      rerender(<EChart option={OPTION} spoken="x" renderer="canvas" />);
+      expect(init).toHaveBeenCalledTimes(2);
     });
 
     it('pushes the option it was given', () => {

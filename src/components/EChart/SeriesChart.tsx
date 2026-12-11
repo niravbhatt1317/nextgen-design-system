@@ -12,6 +12,7 @@ import type { EChartsOption } from 'echarts';
 import { cn } from '@/utils';
 import { EChart } from './EChart';
 import { SERIES_COUNT } from './chartTheme';
+import { planFor, pointsIn } from './chartLoad';
 import type { ChartPalette } from './chartTheme';
 import type {
   BarChartProps,
@@ -136,13 +137,17 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>((props, ref)
   warnOnce(series);
   const categories =
     xType === 'category' ? (series[0]?.points.map((pt) => String(pt.x)) ?? []) : undefined;
+  /* the component decides how to draw this much data; the caller can still override `renderer` */
+  const plan = planFor(pointsIn(series), true);
   return (
     <EChart
       ref={ref}
+      renderer={plan.renderer}
       {...rest}
       option={(p: ChartPalette): EChartsOption =>
         ({
           ...frame(props, zoom === true ? ZOOM_ROOM : 0),
+          animation: plan.animation,
           xAxis:
             xType === 'time'
               ? {
@@ -190,21 +195,25 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
   if (isEmpty(series)) return <Empty text={empty} className={props.className} ref={ref} />;
   warnOnce(series);
   const categories = series[0]?.points.map((pt) => String(pt.x)) ?? [];
+  const plan = planFor(pointsIn(series), false);
   return (
     <EChart
       ref={ref}
+      renderer={plan.renderer}
       {...rest}
       option={(p: ChartPalette): EChartsOption => {
         const names = nameAxis(p, categories);
         const values = valueAxis(p, unit);
         return {
           ...frame(props, 0),
+          animation: plan.animation,
           tooltip: { trigger: 'item', valueFormatter: (v: number | null) => reading(v, unit) },
           xAxis: horizontal === true ? values : names,
           yAxis: horizontal === true ? names : values,
           series: series.map((s, i) => ({
             name: s.name,
             type: 'bar' as const,
+            ...plan.series,
             ...(stacked === true ? { stack: 'all' } : {}),
             barMinHeight: 2,
             itemStyle: {
