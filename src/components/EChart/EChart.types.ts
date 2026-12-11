@@ -25,7 +25,7 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    *
    * @default 260
    */
-  height?: number;
+  height?: number | undefined;
   /**
    * What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is
    * nothing without it, and the chart cannot work out its own sentence.
@@ -42,12 +42,12 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    *
    * @default 0.15
    */
-  headroom?: number;
+  headroom?: number | undefined;
   /**
    * Replace the whole option on update instead of merging into it. Needed when a new option
    * has FEWER series than the last, since a merge leaves the extra ones on screen.
    *
    * @default false
    */
-  replaceMerge?: boolean;
+  replaceMerge?: boolean | undefined;
 }

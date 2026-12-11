@@ -1319,6 +1319,8 @@ export type { SliderProps } from './Slider';
 // through. The first thing in the library that actually paints with the eight series colours.
 export {
   EChart,
+  LineChart,
+  BarChart,
   echarts,
   buildTheme,
   readPalette,
@@ -1333,7 +1335,16 @@ export {
   HEADROOM,
   withHeadroom,
 } from './EChart';
-export type { EChartProps, ChartPalette, EChartsTheme } from './EChart';
+export type {
+  EChartProps,
+  ChartPalette,
+  EChartsTheme,
+  ChartPoint,
+  ChartSeries,
+  SeriesChartProps,
+  LineChartProps,
+  BarChartProps,
+} from './EChart';
 // Chart - the console Health's hand-drawn charts, each with the one-line hover (ChartTip): columns, a bar list, a
 // status history, a trend line, a histogram against a budget, a heat table and the stacked bars of Module health.
 export {

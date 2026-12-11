@@ -219,19 +219,33 @@ describe('headroom', () => {
 
   it('lifts an unset max off the data extent ECharts reports', () => {
     const out = withHeadroom({ yAxis: { type: 'value' } }, 0.15);
-    expect(top(out.yAxis)).toBeCloseTo(20.7);
+    expect(top(out.yAxis)).toBe(21);
+  });
+
+  /* Naming a max switches off ECharts' own rounding, and the raw product is not a number anyone
+     wants on an axis: 390 x 1.15 is 448.49999999999994, which is what the axis printed. */
+  it.each([
+    [390, 450],
+    [18, 21],
+    [1, 1.2],
+    [0.3, 0.35],
+    [2134, 2500],
+  ])('rounds the top of %i up to something printable: %f', (data, want) => {
+    const out = withHeadroom({ yAxis: { type: 'value' } }, 0.15);
+    const max = (out.yAxis as { max: (e: { max: number }) => number }).max;
+    expect(max({ max: data })).toBe(want);
   });
 
   /* A horizontal bar measures along x, so a bar list needs the same buffer at its right edge. */
   it('lifts the x axis too', () => {
     const out = withHeadroom({ xAxis: { type: 'value' } }, 0.2);
-    expect(top(out.xAxis)).toBeCloseTo(21.6);
+    expect(top(out.xAxis)).toBe(22);
   });
 
   it('lifts every axis of an array', () => {
     const out = withHeadroom({ yAxis: [{ type: 'value' }, { type: 'category' }] }, 0.5);
     const axes = out.yAxis as unknown[];
-    expect(top(axes[0])).toBeCloseTo(27);
+    expect(top(axes[0])).toBe(27);
     expect(axes[1]).toEqual({ type: 'category' });
   });
 
@@ -354,7 +368,8 @@ describe('EChart', () => {
     it('leaves head-room above the largest reading by default', () => {
       render(<EChart option={{ yAxis: { type: 'value' }, series: [] }} spoken="x" />);
       const sent = setOption.mock.calls[0][0] as { yAxis: { max: (e: { max: number }) => number } };
-      expect(sent.yAxis.max({ max: 18 })).toBeCloseTo(18 * (1 + HEADROOM));
+      expect(sent.yAxis.max({ max: 18 })).toBe(21);
+      expect(HEADROOM).toBe(0.15);
     });
 
     it('lets a chart whose marks are meant to be flush opt out', () => {

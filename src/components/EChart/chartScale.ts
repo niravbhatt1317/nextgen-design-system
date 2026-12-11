@@ -36,7 +36,25 @@ interface Extent {
 /** Nothing to scale against: an axis of all zeros still needs a top, or the plot has no height. */
 const EMPTY_TOP = 1;
 
-const topOf = (max: number, by: number): number => (max > 0 ? max * (1 + by) : EMPTY_TOP);
+/** A tenth of the leading magnitude: the step a readable axis top lands on. */
+const stepFor = (v: number): number => 10 ** Math.floor(Math.log10(v)) / 10;
+
+/**
+ * The buffered top, rounded up to a number worth printing.
+ *
+ * Naming a `max` ourselves switches off ECharts' own nice-number rounding, and the raw product is
+ * rarely a number anyone wants on an axis: 390 × 1.15 is 448.49999999999994, and that is exactly
+ * what the axis printed. Rounding up to a tenth of the leading magnitude gives 450 — still a
+ * buffer, and legible.
+ */
+const topOf = (max: number, by: number): number => {
+  if (max <= 0) return EMPTY_TOP;
+  const raw = max * (1 + by);
+  const step = stepFor(raw);
+  /* toFixed, not bare arithmetic: ceil(0.345 / 0.01) * 0.01 is 0.35000000000000003 */
+  const places = Math.max(0, -Math.floor(Math.log10(step)));
+  return Number((Math.ceil(raw / step) * step).toFixed(places));
+};
 
 const lift = (axis: ValueAxisish, by: number): ValueAxisish => {
   if (axis.type !== 'value') return axis;

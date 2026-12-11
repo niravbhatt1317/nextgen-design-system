@@ -1,10 +1,10 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1512,
+  "capabilityCount": 1525,
   "counts": {
-    "story": 1024,
-    "component": 374,
+    "story": 1035,
+    "component": 376,
     "utility": 74,
     "hook": 40
   },
@@ -484,6 +484,16 @@
       "propDocs": ""
     },
     {
+      "name": "Area",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Area",
+      "doc": "New Components/Chart/Series charts Area",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AsATrigger",
       "kind": "story",
       "file": "src/components/Toolbar/ToolbarButton.stories.tsx",
@@ -674,6 +684,16 @@
       "propDocs": ""
     },
     {
+      "name": "BarChart",
+      "kind": "component",
+      "file": "src/components/EChart/SeriesChart.tsx",
+      "area": "EChart",
+      "summary": "BarChart - a count or an amount per group, several series side by side or stacked.",
+      "doc": "BarChart - a count or an amount per group, several series side by side or stacked. ```tsx <BarChart spoken=\"Open tickets by service, this week and last\" series={[{ name: 'This week', points: byService }]} /> ```",
+      "props": ["stacked", "horizontal"],
+      "propDocs": "Stack the series into one bar per category instead of standing them side by side. Bars run left to right, with the names down the side."
+    },
+    {
       "name": "BarList",
       "kind": "component",
       "file": "src/components/Chart/BarList.tsx",
@@ -700,6 +720,16 @@
       "area": "EChart likeness",
       "summary": "Story: New Components/Chart/EChart likeness / BarListVariants",
       "doc": "New Components/Chart/EChart likeness BarListVariants",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Bars",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Bars",
+      "doc": "New Components/Chart/Series charts Bars",
       "props": [],
       "propDocs": ""
     },
@@ -3039,6 +3069,16 @@
     {
       "name": "Default",
       "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Default",
+      "doc": "New Components/Chart/Series charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
       "file": "src/components/EmptyState/EmptyState.stories.tsx",
       "area": "EmptyState",
       "summary": "Story: New Components/EmptyState / Default",
@@ -4561,6 +4601,16 @@
     {
       "name": "Empty",
       "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Empty",
+      "doc": "New Components/Chart/Series charts Empty",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Empty",
+      "kind": "story",
       "file": "src/components/InlineTags/InlineTags.stories.tsx",
       "area": "InlineTags",
       "summary": "Story: New Components/InlineTags / Empty",
@@ -5645,6 +5695,16 @@
       "area": "Stack",
       "summary": "Story: Layout/Stack / Horizontal",
       "doc": "Layout/Stack Horizontal",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HorizontalBars",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / HorizontalBars",
+      "doc": "New Components/Chart/Series charts HorizontalBars",
       "props": [],
       "propDocs": ""
     },
@@ -7117,6 +7177,16 @@
       "propDocs": ""
     },
     {
+      "name": "LineChart",
+      "kind": "component",
+      "file": "src/components/EChart/SeriesChart.tsx",
+      "area": "EChart",
+      "summary": "LineChart - several readings over time on one pair of axes, with a crosshair that reads them all.",
+      "doc": "LineChart - several readings over time on one pair of axes, with a crosshair that reads them all. The shape nothing in this library could draw before: a real axis, several series at once, an optional zoom. Hand it series and it draws them; hand it new series and it updates in place. ```tsx <LineChart spoken=\"Response time for three services over twelve hours\" unit=\"ms\" series={[{ name: 'Ticketing', points: readings.map((r) => ({ x: r.at, y: r.ms })) }]} /> ```",
+      "props": ["area", "smooth", "xType", "zoom"],
+      "propDocs": "A pale wash under the line. @default false Round the corners of the line. @default false How the readings are spaced along the bottom. `time` spaces them by when they happened, so an hour with no reading leaves a gap; `category` spaces them evenly whatever their `x`. A brush under the chart for zooming into a range. @default false"
+    },
+    {
       "name": "LineClamp",
       "kind": "story",
       "file": "src/components/OverflowTip/OverflowTip.stories.tsx",
@@ -7193,6 +7263,16 @@
       "area": "Drawer",
       "summary": "Story: New Components/Drawer / ListToPageOpen",
       "doc": "New Components/Drawer ListToPageOpen",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Live",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Live",
+      "doc": "New Components/Chart/Series charts Live",
       "props": [],
       "propDocs": ""
     },
@@ -10676,6 +10756,16 @@
       "propDocs": ""
     },
     {
+      "name": "Single",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Single",
+      "doc": "New Components/Chart/Series charts Single",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "SizeLarge",
       "kind": "story",
       "file": "src/components/Combobox/Combobox.stories.tsx",
@@ -11195,6 +11285,16 @@
         "className"
       ],
       "propDocs": "The card's heading, at the left of its title row (the legend sits at the right): \"Module health\" with its ⓘ. The colours, in the order each bar draws them and the legend lists them. The bars, in the caller's order. What the counts count: { one: 'agent', many: 'agents' }. The axis is named with `many`. The column beside the chart: each row's name again and this line. Left out, the chart takes the card's width. The spoken name of the column beside: \"Crashing and restarts per module\". A row (`'all'`) or one colour of its bar (that series' key) was clicked. Rendered inside the card after its body: the caller's drawer."
+    },
+    {
+      "name": "StackedBars",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / StackedBars",
+      "doc": "New Components/Chart/Series charts StackedBars",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "StackedBarsLikeness",
@@ -14584,6 +14684,16 @@
       "propDocs": ""
     },
     {
+      "name": "WithAGap",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / WithAGap",
+      "doc": "New Components/Chart/Series charts WithAGap",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithAHeading",
       "kind": "story",
       "file": "src/components/DropdownMenu/DropdownMenu.stories.tsx",
@@ -14680,6 +14790,16 @@
       "area": "Select Old",
       "summary": "Story: Deprecated 2/Select Old / WithAvatars",
       "doc": "Deprecated 2/Select Old WithAvatars",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithAVerdict",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / WithAVerdict",
+      "doc": "New Components/Chart/Series charts WithAVerdict",
       "props": [],
       "propDocs": ""
     },
@@ -15870,6 +15990,16 @@
       "area": "Upload",
       "summary": "Story: New Components/Upload / YouOwnTheList",
       "doc": "New Components/Upload YouOwnTheList",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Zoomable",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Zoomable",
+      "doc": "New Components/Chart/Series charts Zoomable",
       "props": [],
       "propDocs": ""
     }
