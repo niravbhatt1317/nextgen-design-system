@@ -1,0 +1,18 @@
+import{j as a}from"./iframe-C9CjytR2.js";import{T as E}from"./TrendLine-DuIXZqo4.js";import"./preload-helper-Dp1pzeXC.js";import"./index-CcRgbaMz.js";import"./ChartTip-D0M1Wksp.js";import"./Tooltip-B5I68KOd.js";import"./index-wp_tAB6a.js";import"./index-NtonKOl4.js";import"./index-C-zWwK96.js";import"./index-DOrXohmE.js";import"./index-COghccIH.js";import"./index-k-V3A_3g.js";import"./index-DDwLI0KR.js";import"./index-D6Id1tub.js";import"./index-ByQpIsvU.js";import"./index-CX-CwUG5.js";import"./index-BGXHTf2h.js";import"./index-CTo30BVc.js";import"./index-Ch5CPepd.js";import"./index-OqMQj4Le.js";import"./chartFormat-BOSPnXVm.js";const{expect:S,userEvent:N,within:O}=__STORYBOOK_MODULE_TEST__,D=30*6e4,H=Date.UTC(2026,9,27,17,0),s=t=>String(t).padStart(2,"0"),C=t=>{const e=new Date(t);return`${s(e.getUTCHours())}:${s(e.getUTCMinutes())}`},_=Array.from({length:48},(t,e)=>({t:H+e*D,v:e===47?50.9:50+.9*e/47+(e*13%5-2)*.03})),L=_.map((t,e)=>({t:t.t,v:[30,31,32].includes(e)?96.4+(e-30)*.4:98.9+e*7%5/10})),X={title:"New Components/Chart/Trend line",component:E,tags:["autodocs"],parameters:{layout:"padded",docs:{description:{component:["A reading over time: the line, a pale wash under it, a three-step side scale and three labels under it. Each point is a full-height strip; under the pointer or keyboard focus it shows a hairline and a dot and opens its one-line hover. The line wears the neutral blue (`info`) or the good green.","",'**Ported from the console (Pranjal, 2026-10-28)**: Fleet state\'s "On the current version" (afm/screens/health/charts.tsx `TrendLine`). Fleet state is not on a page today, so there is no live console frame to measure it against. Dark comes from the theme toggle.'].join(`
+`)}}},args:{points:_,lo:0,hi:60,tone:"good",axis:["17:00","05:00","Now"],tip:(t,e)=>`${e===47?"Now":C(t.t)} · ${t.v.toFixed(1)}%`},decorators:[t=>a.jsx("div",{className:"mdt-w-[720px]",children:a.jsx(t,{})})]},o={},r={args:{points:L,lo:95,hi:100,tone:"info"}},n={play:async({canvasElement:t})=>{const e=t.querySelector(".mdt-chart-trend__hit:last-child");e&&await N.hover(e),await S(await O(document.body).findByRole("tooltip")).toHaveTextContent("Now · 50.9%")}};var i,c,p,d,m;o.parameters={...o.parameters,docs:{...(i=o.parameters)==null?void 0:i.docs,source:{originalSource:"{}",...(p=(c=o.parameters)==null?void 0:c.docs)==null?void 0:p.source},description:{story:"On the current version, in the good green.",...(m=(d=o.parameters)==null?void 0:d.docs)==null?void 0:m.description}}};var l,h,u,w,f;r.parameters={...r.parameters,docs:{...(l=r.parameters)==null?void 0:l.docs,source:{originalSource:`{
+  args: {
+    points: SENDING,
+    lo: 95,
+    hi: 100,
+    tone: 'info'
+  }
+}`,...(u=(h=r.parameters)==null?void 0:h.docs)==null?void 0:u.source},description:{story:"The neutral blue, on a zoomed scale.",...(f=(w=r.parameters)==null?void 0:w.docs)==null?void 0:f.description}}};var g,v,T,y,x;n.parameters={...n.parameters,docs:{...(g=n.parameters)==null?void 0:g.docs,source:{originalSource:`{
+  play: async ({
+    canvasElement
+  }) => {
+    const now = canvasElement.querySelector<HTMLElement>('.mdt-chart-trend__hit:last-child');
+    if (now) await userEvent.hover(now);
+    await expect(await within(document.body).findByRole('tooltip')).toHaveTextContent('Now · 50.9%');
+  }
+}`,...(T=(v=n.parameters)==null?void 0:v.docs)==null?void 0:T.source},description:{story:`The hover: the point's hairline and dot, and one line - "Now · 50.9%".`,...(x=(y=n.parameters)==null?void 0:y.docs)==null?void 0:x.description}}};const Z=["Default","Info","Hover"];export{o as Default,n as Hover,r as Info,Z as __namedExportsOrder,X as default};
+//# sourceMappingURL=TrendLine.stories-CLnQwJBO.js.map
