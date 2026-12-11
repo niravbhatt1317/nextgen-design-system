@@ -80,6 +80,14 @@ export interface ChartPalette {
   good: string;
   warn: string;
   crit: string;
+  /** The single-series blue the hand-rolled charts paint with (`--mdt-chart-bar`). Not one of the
+      eight: it is what a chart showing ONE thing wears, where identity is not in question. */
+  bar: string;
+  /** A de-emphasised mark, and the grey for a mark with no verdict. */
+  quiet: string;
+  neutral: string;
+  /** The neutral blue a trend line and its wash wear (`--mdt-chart-info`). */
+  info: string;
   /** The axis rule and every gridline. */
   line: string;
   /** Axis numbers and captions. */
@@ -104,6 +112,10 @@ export const readPalette = (el: Element): ChartPalette => ({
   scaleA: scaleColors(el, 'a'),
   scaleB: scaleColors(el, 'b'),
   ...statusColors(el),
+  bar: tokenColor(el, 'chart-bar'),
+  quiet: tokenColor(el, 'chart-quiet'),
+  neutral: tokenColor(el, 'chart-neutral'),
+  info: tokenColor(el, 'chart-info'),
   line: tokenColor(el, 'border'),
   mutedText: tokenColor(el, 'muted-foreground'),
   text: tokenColor(el, 'foreground'),

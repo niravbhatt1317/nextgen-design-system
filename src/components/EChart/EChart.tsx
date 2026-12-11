@@ -12,6 +12,7 @@ import {
 import { SVGRenderer } from 'echarts/renderers';
 import { cn } from '@/utils';
 import { buildTheme, readPalette } from './chartTheme';
+import type { ChartPalette } from './chartTheme';
 import type { EChartProps } from './EChart.types';
 
 /* The chart types and pieces registered for consumers. ECharts is modular on purpose — registering
@@ -79,9 +80,16 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     const replace = useRef(replaceMerge);
     replace.current = replaceMerge;
 
+    /* the palette the live instance was built from, so an option FUNCTION can be re-run against
+       the same colours when only the option changed */
+    const colours = useRef<ChartPalette | null>(null);
+
     const push = useCallback((c: echarts.ECharts) => {
-      if (replace.current) c.setOption(latest.current, { replaceMerge: 'series' });
-      else c.setOption(latest.current);
+      const o = latest.current;
+      const resolved =
+        typeof o === 'function' ? o(colours.current ?? readPalette(document.body)) : o;
+      if (replace.current) c.setOption(resolved, { replaceMerge: 'series' });
+      else c.setOption(resolved);
     }, []);
 
     /**
@@ -98,6 +106,7 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       const sig = JSON.stringify(palette);
       if (chart.current !== null && sig === painted.current) return;
       painted.current = sig;
+      colours.current = palette;
       chart.current?.dispose();
       const next = echarts.init(el, buildTheme(palette), { renderer: 'svg' });
       push(next);

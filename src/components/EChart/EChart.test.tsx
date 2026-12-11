@@ -66,6 +66,7 @@ const paintTokens = (): HTMLStyleElement => {
     .join('');
   style.textContent = `:root{${series}${scales}
     --mdt-chart-good: 150 73% 29%; --mdt-chart-warn: 42 76% 49%; --mdt-chart-crit: 354 64% 47%;
+    --mdt-chart-info: 214 68% 50%; --mdt-chart-bar: 217 71% 63%; --mdt-chart-quiet: 0 0% 85%; --mdt-chart-neutral: 0 0% 60%;
     --mdt-border: 0 0% 80%; --mdt-muted-foreground: 0 0% 40%; --mdt-foreground: 0 0% 10%;
     --mdt-background: 0 0% 100%; --mdt-popover: 0 0% 100%; --mdt-popover-foreground: 0 0% 10%;}`;
   document.head.appendChild(style);
@@ -90,6 +91,16 @@ describe('chartTheme', () => {
        does not understand the modern space-separated form. A heat map went black over this. */
     it('emits the legacy comma form that the engine can parse', () => {
       expect(tokenColor(document.documentElement, 'chart-good')).toContain(',');
+    });
+
+    /* Only a three-part triple becomes the comma form; anything else is handed over untouched,
+       because guessing at a shape we do not use would corrupt it silently. */
+    it('leaves a value that is not a three-part triple alone', () => {
+      const odd = document.createElement('style');
+      odd.textContent = ':root{--mdt-chart-odd: 1 2 3 4;}';
+      document.head.appendChild(odd);
+      expect(tokenColor(document.documentElement, 'chart-odd')).toBe('hsl(1 2 3 4)');
+      odd.remove();
     });
 
     it('returns an empty string for a token that does not exist', () => {
@@ -124,6 +135,8 @@ describe('chartTheme', () => {
       expect(p.mutedText).toBe('hsl(0, 0%, 40%)');
       expect(p.tipGround).toBe('hsl(0, 0%, 100%)');
       expect(p.series).toHaveLength(SERIES_COUNT);
+      /* the single-series blue is not one of the eight — a chart showing ONE thing wears it */
+      expect(p.bar).toBe('hsl(217, 71%, 63%)');
     });
   });
 
@@ -256,6 +269,31 @@ describe('EChart', () => {
     it('replaces the series instead of merging when asked', () => {
       render(<EChart option={OPTION} spoken="x" replaceMerge />);
       expect(setOption).toHaveBeenCalledWith(OPTION, { replaceMerge: 'series' });
+    });
+
+    it('accepts an option built from the palette, and resolves it', () => {
+      render(
+        <EChart
+          option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good }, data: [1] }] })}
+          spoken="x"
+        />
+      );
+      const sent = setOption.mock.calls[0][0] as {
+        series: { itemStyle: { color: string } }[];
+      };
+      expect(sent.series[0].itemStyle.color).toBe(readPalette(screen.getByRole('img')).good);
+    });
+
+    it('re-runs an option function against the palette when the option changes', () => {
+      const build = vi.fn((p: ChartPalette) => ({
+        series: [{ type: 'bar' as const, data: [p.bar] }],
+      }));
+      const { rerender } = render(<EChart option={build} spoken="x" />);
+      const next = vi.fn((p: ChartPalette) => ({
+        series: [{ type: 'bar' as const, data: [p.good] }],
+      }));
+      rerender(<EChart option={next} spoken="x" />);
+      expect(next).toHaveBeenCalled();
     });
 
     it('disposes the instance on unmount', () => {

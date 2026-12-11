@@ -7,10 +7,10 @@
     "2026-09-28": "Baseline re-recorded against main: the branch's baseline was taken after the dark migration removed the private dark: rules, which are still here, so it refused every commit. The ratchet starts from today and the migration will read as a fall.",
     "2026-12-08": "colorLab.test.tsx asserts hex values because it tests the hex converter and the contrast maths themselves - #14804A is the documented value of --mdt-chart-good, used as a fixture, not as styling. Same shape as Badge.test.tsx's 13. Nothing in that file renders a colour.",
     "2026-12-10": "ChartColors.stories.tsx quotes --mdt-card (#07101F) and --mdt-surface-raised (#172336) in prose, to say which dark surface the page's contrast columns are measured against. Documentation of two token values, not a colour used to paint — every swatch on the page still reads its hex live from the stylesheet.",
-    "2026-12-11": "EChart.test.tsx paints fake token values onto the document so getComputedStyle has something to read - jsdom resolves no tokens otherwise. They are fixtures, not colours anything renders."
+    "2026-12-11": "EChart.test.tsx fixtures grew with the palette: chart-info, chart-bar, chart-quiet and chart-neutral now have to be painted onto the test document too, because jsdom resolves no tokens of its own."
   },
   "totals": {
-    "literal": 89,
+    "literal": 91,
     "dark": 116,
     "white": 7
   },
@@ -41,7 +41,7 @@
       "white": 0
     },
     "src/components/EChart/EChart.test.tsx": {
-      "literal": 10,
+      "literal": 12,
       "dark": 0,
       "white": 0
     },

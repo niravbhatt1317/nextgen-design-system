@@ -1,9 +1,9 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1492,
+  "capabilityCount": 1499,
   "counts": {
-    "story": 1010,
+    "story": 1017,
     "component": 371,
     "utility": 71,
     "hook": 40
@@ -682,6 +682,16 @@
       "doc": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" ```tsx <BarList rows={[ { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' }, { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' }, ]} /> ```",
       "props": ["rows", "track", "className"],
       "propDocs": "A pale full-width track under every bar, and 12px bars with round ends. @default false"
+    },
+    {
+      "name": "BarListLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / BarListLikeness",
+      "doc": "New Components/Chart/EChart likeness BarListLikeness",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "BetaExample",
@@ -1566,6 +1576,16 @@
       "area": "Grid",
       "summary": "Story: Layout/Grid / Columns",
       "doc": "Layout/Grid Columns",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ColumnsLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / ColumnsLikeness",
+      "doc": "New Components/Chart/EChart likeness ColumnsLikeness",
       "props": [],
       "propDocs": ""
     },
@@ -4406,7 +4426,7 @@
       "summary": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes.",
       "doc": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes. Takes a plain ECharts option and supplies everything the design system owns: the eight series colours in token order, the recessive grid and axes, the tooltip surface, and the mark specs. It watches `data-theme` and `data-chart-theme`, so a chart repaints when the page switches theme without the caller passing anything. **The parent must have a width.** Height is yours to set; width always comes from the box this sits in, so a shrink-to-fit parent — an inline-block, a centring wrapper, a flex item left at `auto` — resolves to zero and the chart draws nothing, silently. Give the parent a width, or let it be an ordinary block. ```tsx <EChart spoken=\"Response time for three services over twelve hours\" option={{ xAxis: { type: 'time' }, yAxis: { type: 'value' }, series }} /> ```",
       "props": ["option", "height", "spoken", "replaceMerge"],
-      "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. The chart's height in pixels. Width always comes from the parent, because a chart that cannot be made narrower is a chart that breaks the page it is on. What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is nothing without it, and the chart cannot work out its own sentence. Replace the whole option on update instead of merging into it. Needed when a new option has FEWER series than the last, since a merge leaves the extra ones on screen."
+      "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. **Pass a function to reach the tokens.** The theme covers series colours and furniture, but some options need a colour spelled out in the option itself — a rich-text label, a per-item `itemStyle`, a bar's background track. Those cannot read a CSS variable, so a plain object would have to hard-code a hex and would then be wrong in the other theme. A function is handed the resolved palette and re-run whenever the palette changes. ```tsx option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })} ``` The chart's height in pixels. Width always comes from the parent, because a chart that cannot be made narrower is a chart that breaks the page it is on. What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is nothing without it, and the chart cannot work out its own sentence. Replace the whole option on update instead of merging into it. Needed when a new option has FEWER series than the last, since a merge leaves the extra ones on screen."
     },
     {
       "name": "echarts",
@@ -5499,6 +5519,16 @@
       "propDocs": "The first column's heading: what the rows are (\"Zone\", \"Platform\"). The count column's heading: \"Agents\", \"Collectors\". The problem columns' headings."
     },
     {
+      "name": "HeatTableLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / HeatTableLikeness",
+      "doc": "New Components/Chart/EChart likeness HeatTableLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Held",
       "kind": "story",
       "file": "src/components/Input/Input.stories.tsx",
@@ -5527,6 +5557,16 @@
       "doc": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit=\"%\" onPick={(members, range) => open(members, range)} /> ```",
       "props": ["vals", "budget", "unit", "noun", "format", "onPick", "className"],
       "propDocs": "One reading per member (a host), in the budget's unit. The budget. Every bar is a tenth of it wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; bars past it are red. The unit, after the numbers: \"%\", \"MB\", \"Mbps\". What one reading is, in the hovers: singular at 1. @default { one: 'host', many: 'hosts' } How a bar's edges are written. @default up to two decimals (\"0.5\", \"12\") Makes every bar with members a button handing back which `vals` fall in it (their indexes) and its range (\"0.5–1 %\")."
+    },
+    {
+      "name": "HistogramLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / HistogramLikeness",
+      "doc": "New Components/Chart/EChart likeness HistogramLikeness",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "Horizontal",
@@ -11077,6 +11117,16 @@
       "propDocs": "The card's heading, at the left of its title row (the legend sits at the right): \"Module health\" with its ⓘ. The colours, in the order each bar draws them and the legend lists them. The bars, in the caller's order. What the counts count: { one: 'agent', many: 'agents' }. The axis is named with `many`. The column beside the chart: each row's name again and this line. Left out, the chart takes the card's width. The spoken name of the column beside: \"Crashing and restarts per module\". A row (`'all'`) or one colour of its bar (that series' key) was clicked. Rendered inside the card after its body: the caller's drawer."
     },
     {
+      "name": "StackedBarsLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / StackedBarsLikeness",
+      "doc": "New Components/Chart/EChart likeness StackedBarsLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "StandsAside",
       "kind": "story",
       "file": "src/components/OverflowTip/OverflowTip.stories.tsx",
@@ -11185,6 +11235,16 @@
       "doc": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocks label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
       "props": ["blocks", "axis", "label", "what", "good", "warn", "control", "className"],
       "propDocs": "One block per period, oldest first. More than 60 and the gaps close to 2. The labels under the row, spread evenly: [\"24h ago\", \"12h ago\", \"Now\"]. The spoken name of the row: \"Agents sending data, the last 24 hours\". What the share counts, after the number in each hover: \"sending data\" reads \"Now · 98.2% sending data\". At or above this, a block is green. @default 98 At or above this (and under `good`), amber; under it, red. @default 96 A control on the legend's row, at its right (a range switch)."
+    },
+    {
+      "name": "StatusBlocksLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / StatusBlocksLikeness",
+      "doc": "New Components/Chart/EChart likeness StatusBlocksLikeness",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "statusColors",
@@ -13442,6 +13502,16 @@
       "doc": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLine points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
       "props": ["points", "lo", "hi", "tone", "tip", "axis", "unit", "className"],
       "propDocs": "The readings, oldest first. The bottom of the scale. The top of the scale. The line and its wash: the good green or the neutral blue. @default 'info' Each point's one-line hover: \"14:00 · 98.2%\". The three labels under the line: the start, the middle and the end (\"Now\"). After each number on the side scale. @default '%'"
+    },
+    {
+      "name": "TrendLineLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/ChartLikeness.stories.tsx",
+      "area": "EChart likeness",
+      "summary": "Story: New Components/Chart/EChart likeness / TrendLineLikeness",
+      "doc": "New Components/Chart/EChart likeness TrendLineLikeness",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "TriggerVariants",
