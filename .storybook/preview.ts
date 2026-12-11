@@ -64,9 +64,27 @@ export default {
       // the colour families, the page structure. A designer opening this for the
       // first time landed in Accordion, which tells them nothing about how
       // anything here is built.
+      //
+      // Foundation's own children are named in full, which they did not need to
+      // be until Colors became a folder of two pages (Palette, Charts) on
+      // 2026-12-08. Inside a group the sort is alphabetical, and that puts
+      // Charts above Palette - backwards, since the palette is what the chart
+      // colours are an application of. Naming the order fixes it. The cost: a
+      // NEW Foundation page that is not listed here lands after the ones that
+      // are, rather than in its alphabetical place. Add it to the list.
       storySort: {
         order: [
           'Foundation',
+          [
+            'Accessibility',
+            'Colors',
+            ['Palette', 'Charts'],
+            'Field',
+            'Page structure',
+            'Spacing',
+            'Table columns',
+            'Typography',
+          ],
           'Layout',
           'New Components',
           'Components',
