@@ -18,7 +18,7 @@ bury the handful of hooks that are the whole point of this file. They are still
 searchable, which is what matters: `npm run find -- selectable rows` finds the
 story that already exists. They are in `capability-catalog.json` in full.
 
-1511 capabilities: 374 components, 40 hooks, 73 utilities, 1024 stories
+1512 capabilities: 374 components, 40 hooks, 74 utilities, 1024 stories
 
 ## Components
 
@@ -521,3 +521,4 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `toneForNameOld2`          | AvatarOld2     | Picks a tone from a name, so one person is always one colour.                                                                                                                                                                                                                                  |
 | `validateSelection`        | Upload         | Check a selection before any of it becomes a row.                                                                                                                                                                                                                                              |
 | `weekday`                  | DatePicker     | The day of the week, 0 = Sunday.                                                                                                                                                                                                                                                               |
+| `withHeadroom`             | EChart         | Leave `by` worth of air above the largest reading on every value axis.                                                                                                                                                                                                                         |

@@ -58,6 +58,60 @@ const FLEET = [
 const FLEET_TOTAL = FLEET.reduce((s, r) => s + r.n, 0);
 const atFleet = (i: number) => FLEET[i] ?? { label: '', n: 0, current: false };
 const pct = (n: number) => `${String(shareOf(n, FLEET_TOTAL))}%`;
+/* Where the two value columns sit, measured from the plot's right edge: the counts END at the
+   first, the shares START at the second, leaving a 6px gutter between them. */
+const COUNT_END = 52;
+const SHARE_START = 58;
+
+/**
+ * The value cell, as two axes rather than one rich-text label.
+ *
+ * ECharts rich text takes an `align` on a fragment and does not honour it: every fragment is
+ * anchored at the centre of its declared `width` (measured — `text-anchor="middle"` on all of
+ * them), so a short share and a long one sat centred over each other instead of sharing a left
+ * edge. An axis label's own `align` IS honoured, so each column gets an axis of its own.
+ *
+ * @param rows - the rows, in order, each supplying the two strings
+ */
+const valueColumns = (
+  labels: string[],
+  countOf: (i: number) => string,
+  shareOf_: (i: number) => string,
+  p: ChartPalette
+) => [
+  {
+    type: 'category' as const,
+    inverse: true,
+    position: 'right' as const,
+    data: labels,
+    axisLine: { show: false },
+    axisTick: { show: false },
+    /* right-aligned, so the counts end on one edge */
+    axisLabel: {
+      color: p.text,
+      fontSize: 13,
+      align: 'right' as const,
+      margin: COUNT_END,
+      formatter: (_v: string, i: number) => countOf(i),
+    },
+  },
+  {
+    type: 'category' as const,
+    inverse: true,
+    position: 'right' as const,
+    data: labels,
+    axisLine: { show: false },
+    axisTick: { show: false },
+    /* left-aligned, so the shares start on one edge */
+    axisLabel: {
+      color: p.mutedText,
+      fontSize: 12,
+      align: 'left' as const,
+      margin: SHARE_START,
+      formatter: (_v: string, i: number) => shareOf_(i),
+    },
+  },
+];
 
 const barListOption = (p: ChartPalette): EChartsOption => ({
   grid: { left: 163, right: 106, top: 0, bottom: 0 },
@@ -78,24 +132,12 @@ const barListOption = (p: ChartPalette): EChartsOption => ({
         rich: { q: { color: p.mutedText, fontSize: 12 } },
       },
     },
-    {
-      /* the value column. A series label would sit at the end of its bar and stagger. */
-      type: 'category',
-      inverse: true,
-      position: 'right',
-      data: FLEET.map((r) => r.label),
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: {
-        color: p.text,
-        fontSize: 13,
-        align: 'right',
-        margin: 98,
-        formatter: (_v: string, i: number) =>
-          `${formatCount(atFleet(i).n)} {s|${pct(atFleet(i).n)}}`,
-        rich: { s: { color: p.mutedText, fontSize: 12, padding: [0, 0, 0, 6] } },
-      },
-    },
+    ...valueColumns(
+      FLEET.map((r) => r.label),
+      (i) => formatCount(atFleet(i).n),
+      (i) => pct(atFleet(i).n),
+      p
+    ),
   ],
   series: [
     {
@@ -190,7 +232,10 @@ const columnsOption =
         axisPointer: { show: false },
       },
     ],
-    yAxis: { type: 'value', show: false, max: Math.max(...cols.map((c) => c.n)) },
+    /* No `max`: pinning it to the largest reading made the tallest bar exactly as tall as the
+       plot, which pushed its count into the same strip of air as the marker's word and they
+       landed on each other. Left to the data, `headroom` keeps a buffer above it. */
+    yAxis: { type: 'value', show: false },
     series: [
       {
         type: 'bar',
@@ -597,26 +642,12 @@ const trackBarsOption = (p: ChartPalette): EChartsOption => ({
       axisTick: { show: false },
       axisLabel: { color: p.text, fontSize: 13, align: 'left', margin: 155 },
     },
-    {
-      type: 'category',
-      inverse: true,
-      position: 'right',
-      data: SILENT_BARS.map((r) => r.label),
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: {
-        color: p.text,
-        fontSize: 13,
-        align: 'right',
-        margin: 98,
-        formatter: (_v: string, i: number) => {
-          const row = SILENT_BARS[i];
-          if (row === undefined) return '';
-          return `${formatCount(row.n)} {s|${String(shareOf(row.n, SILENT_TOTAL))}%}`;
-        },
-        rich: { s: { color: p.mutedText, fontSize: 12, padding: [0, 0, 0, 6] } },
-      },
-    },
+    ...valueColumns(
+      SILENT_BARS.map((r) => r.label),
+      (i) => formatCount(SILENT_BARS[i]?.n ?? 0),
+      (i) => `${String(shareOf(SILENT_BARS[i]?.n ?? 0, SILENT_TOTAL))}%`,
+      p
+    ),
   ],
   series: [
     {

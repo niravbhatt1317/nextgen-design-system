@@ -32,6 +32,18 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    */
   spoken: string;
   /**
+   * The air left above the largest reading, as a fraction of it — so the tallest mark does not
+   * touch the top of the plot, and a count or a marker's word above it has somewhere to sit.
+   *
+   * It applies to every **value** axis, on x as well as y, so a bar list gets the same buffer at
+   * its right edge that a column chart gets at its top — but only where the axis left its top to
+   * the data. An axis that names its own `max` keeps it, because that is a scale someone chose:
+   * a trend line reading 0 to 60% means 60, not 69.
+   *
+   * @default 0.15
+   */
+  headroom?: number;
+  /**
    * Replace the whole option on update instead of merging into it. Needed when a new option
    * has FEWER series than the last, since a merge leaves the extra ones on screen.
    *

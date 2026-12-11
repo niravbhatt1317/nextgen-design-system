@@ -1330,6 +1330,8 @@ export {
   tokenValue,
   SCALE_STEPS,
   SERIES_COUNT,
+  HEADROOM,
+  withHeadroom,
 } from './EChart';
 export type { EChartProps, ChartPalette, EChartsTheme } from './EChart';
 // Chart - the console Health's hand-drawn charts, each with the one-line hover (ChartTip): columns, a bar list, a

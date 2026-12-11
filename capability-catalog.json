@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1511,
+  "capabilityCount": 1512,
   "counts": {
     "story": 1024,
     "component": 374,
-    "utility": 73,
+    "utility": 74,
     "hook": 40
   },
   "capabilities": [
@@ -679,7 +679,7 @@
       "file": "src/components/Chart/BarList.tsx",
       "area": "Chart",
       "summary": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it.",
-      "doc": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" ```tsx <BarList rows={[ { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' }, { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' }, ]} /> ```",
+      "doc": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" The count and the share are two COLUMNS, not one right-aligned phrase: the count right-aligned so the counts line up with each other, the share left-aligned so the shares do. Right-aligning the pair as a whole let a short share push its count left, so \"1,086\" and \"1\" ended up nowhere near each other (Nirav, 2026-12-11). ```tsx <BarList rows={[ { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' }, { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' }, ]} /> ```",
       "props": ["rows", "track", "className"],
       "propDocs": "A pale full-width track under every bar, and 12px bars with round ends. @default false"
     },
@@ -4445,8 +4445,8 @@
       "area": "EChart",
       "summary": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes.",
       "doc": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes. Takes a plain ECharts option and supplies everything the design system owns: the eight series colours in token order, the recessive grid and axes, the tooltip surface, and the mark specs. It watches `data-theme` and `data-chart-theme`, so a chart repaints when the page switches theme without the caller passing anything. **The parent must have a width.** Height is yours to set; width always comes from the box this sits in, so a shrink-to-fit parent — an inline-block, a centring wrapper, a flex item left at `auto` — resolves to zero and the chart draws nothing, silently. Give the parent a width, or let it be an ordinary block. ```tsx <EChart spoken=\"Response time for three services over twelve hours\" option={{ xAxis: { type: 'time' }, yAxis: { type: 'value' }, series }} /> ```",
-      "props": ["option", "height", "spoken", "replaceMerge"],
-      "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. **Pass a function to reach the tokens.** The theme covers series colours and furniture, but some options need a colour spelled out in the option itself — a rich-text label, a per-item `itemStyle`, a bar's background track. Those cannot read a CSS variable, so a plain object would have to hard-code a hex and would then be wrong in the other theme. A function is handed the resolved palette and re-run whenever the palette changes. ```tsx option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })} ``` The chart's height in pixels. Width always comes from the parent, because a chart that cannot be made narrower is a chart that breaks the page it is on. What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is nothing without it, and the chart cannot work out its own sentence. Replace the whole option on update instead of merging into it. Needed when a new option has FEWER series than the last, since a merge leaves the extra ones on screen."
+      "props": ["option", "height", "spoken", "headroom", "replaceMerge"],
+      "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. **Pass a function to reach the tokens.** The theme covers series colours and furniture, but some options need a colour spelled out in the option itself — a rich-text label, a per-item `itemStyle`, a bar's background track. Those cannot read a CSS variable, so a plain object would have to hard-code a hex and would then be wrong in the other theme. A function is handed the resolved palette and re-run whenever the palette changes. ```tsx option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })} ``` The chart's height in pixels. Width always comes from the parent, because a chart that cannot be made narrower is a chart that breaks the page it is on. What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is nothing without it, and the chart cannot work out its own sentence. The air left above the largest reading, as a fraction of it — so the tallest mark does not touch the top of the plot, and a count or a marker's word above it has somewhere to sit. It appl"
     },
     {
       "name": "echarts",
@@ -15120,6 +15120,16 @@
       "area": "Resizable",
       "summary": "Story: Components/Resizable / WithHandle",
       "doc": "Components/Resizable WithHandle",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "withHeadroom",
+      "kind": "utility",
+      "file": "src/components/EChart/chartScale.ts",
+      "area": "EChart",
+      "summary": "Leave `by` worth of air above the largest reading on every value axis.",
+      "doc": "Leave `by` worth of air above the largest reading on every value axis. Applies to **both** `xAxis` and `yAxis`, because a horizontal bar chart measures along x — a bar list wants the same buffer at its right edge that a column chart wants at its top. An axis that names its own `max` keeps it: that is a scale someone chose, not a data ceiling. So a chart that wants the buffer simply does not pin its top — which is also the fix for the case that prompted this, where the columns option pinned `max` to the largest reading and the tallest bar was therefore exactly as tall as the plot.",
       "props": [],
       "propDocs": ""
     },

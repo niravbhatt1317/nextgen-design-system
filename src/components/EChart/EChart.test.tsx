@@ -14,6 +14,7 @@ import {
 } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
 import type { EChartsOption } from 'echarts';
+import { HEADROOM, withHeadroom } from './chartScale';
 
 /* ECharts draws to a real box. jsdom gives every element a zero one and has no SVG measurement,
    so the engine itself is mocked: what is worth asserting here is that we init with a theme,
@@ -202,6 +203,60 @@ describe('chartTheme', () => {
   });
 });
 
+describe('headroom', () => {
+  const top = (axis: unknown): number => {
+    const max = (axis as { max: unknown }).max;
+    return typeof max === 'function'
+      ? (max as (e: { max: number }) => number)({ min: 0, max: 18 })
+      : (max as number);
+  };
+
+  /* A max someone wrote is a scale they chose: 0-60% means 60, not 69. */
+  it('leaves an axis that names its own max alone', () => {
+    const axis = { type: 'value', max: 60 };
+    expect(withHeadroom({ yAxis: axis }, 0.15).yAxis).toEqual(axis);
+  });
+
+  it('lifts an unset max off the data extent ECharts reports', () => {
+    const out = withHeadroom({ yAxis: { type: 'value' } }, 0.15);
+    expect(top(out.yAxis)).toBeCloseTo(20.7);
+  });
+
+  /* A horizontal bar measures along x, so a bar list needs the same buffer at its right edge. */
+  it('lifts the x axis too', () => {
+    const out = withHeadroom({ xAxis: { type: 'value' } }, 0.2);
+    expect(top(out.xAxis)).toBeCloseTo(21.6);
+  });
+
+  it('lifts every axis of an array', () => {
+    const out = withHeadroom({ yAxis: [{ type: 'value' }, { type: 'category' }] }, 0.5);
+    const axes = out.yAxis as unknown[];
+    expect(top(axes[0])).toBeCloseTo(27);
+    expect(axes[1]).toEqual({ type: 'category' });
+  });
+
+  it('leaves a category axis alone', () => {
+    const axis = { type: 'category', data: ['a'] };
+    expect(withHeadroom({ xAxis: axis }, 0.15).xAxis).toEqual(axis);
+  });
+
+  /* Someone else's maths is theirs; wrapping it would change a result they computed. */
+  it('gives an all-zero axis a top anyway, so the plot still has height', () => {
+    const out = withHeadroom({ yAxis: { type: 'value' } }, 0.15);
+    const max = (out.yAxis as { max: (e: { max: number }) => number }).max;
+    expect(max({ max: 0 })).toBe(1);
+  });
+
+  it('returns the option untouched at zero', () => {
+    const option: EChartsOption = { yAxis: { type: 'value' } };
+    expect(withHeadroom(option, 0)).toBe(option);
+  });
+
+  it('copes with an option that declares no axes', () => {
+    expect(withHeadroom({ series: [] }, 0.15)).toEqual({ series: [] });
+  });
+});
+
 describe('EChart', () => {
   let style: HTMLStyleElement;
   beforeEach(() => {
@@ -294,6 +349,18 @@ describe('EChart', () => {
       }));
       rerender(<EChart option={next} spoken="x" />);
       expect(next).toHaveBeenCalled();
+    });
+
+    it('leaves head-room above the largest reading by default', () => {
+      render(<EChart option={{ yAxis: { type: 'value' }, series: [] }} spoken="x" />);
+      const sent = setOption.mock.calls[0][0] as { yAxis: { max: (e: { max: number }) => number } };
+      expect(sent.yAxis.max({ max: 18 })).toBeCloseTo(18 * (1 + HEADROOM));
+    });
+
+    it('lets a chart whose marks are meant to be flush opt out', () => {
+      render(<EChart option={{ yAxis: { type: 'value' }, series: [] }} spoken="x" headroom={0} />);
+      const sent = setOption.mock.calls[0][0] as { yAxis: { max: unknown } };
+      expect(sent.yAxis.max).toBeUndefined();
     });
 
     it('disposes the instance on unmount', () => {

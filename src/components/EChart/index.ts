@@ -12,4 +12,5 @@ export {
   SERIES_COUNT,
 } from './chartTheme';
 export type { ChartPalette, EChartsTheme } from './chartTheme';
+export { HEADROOM, withHeadroom } from './chartScale';
 export type { EChartProps } from './EChart.types';

@@ -12,6 +12,7 @@ import {
 import { SVGRenderer } from 'echarts/renderers';
 import { cn } from '@/utils';
 import { buildTheme, readPalette } from './chartTheme';
+import { HEADROOM, withHeadroom } from './chartScale';
 import type { ChartPalette } from './chartTheme';
 import type { EChartProps } from './EChart.types';
 
@@ -30,8 +31,12 @@ echarts.use([
   DataZoomComponent,
   MarkLineComponent,
   VisualMapComponent,
-  /* SVG, not canvas: it scales without going soft, it is readable in the elements panel, and it is
-     the only renderer that can inherit the page's font rather than being told one. */
+  /* SVG, not canvas — ECharts defaults to canvas and this is a deliberate swap. It stays crisp at
+     any zoom and in a screenshot, and it can be inspected and measured: the alignment bug was
+     found by reading `text-anchor` off the rendered labels, which a bitmap cannot tell you.
+     The cost is a DOM node per mark, so a chart with thousands of points wants canvas instead —
+     that is this one word. (It does NOT let the page's font be inherited: ECharts measures text
+     itself whichever renderer is used, which is why the theme has to name a real stack.) */
   SVGRenderer,
 ]);
 
@@ -59,7 +64,18 @@ const DEFAULT_HEIGHT = 260;
  * ```
  */
 export const EChart = forwardRef<HTMLDivElement, EChartProps>(
-  ({ option, height = DEFAULT_HEIGHT, spoken, replaceMerge = false, className, ...rest }, ref) => {
+  (
+    {
+      option,
+      height = DEFAULT_HEIGHT,
+      spoken,
+      replaceMerge = false,
+      headroom = HEADROOM,
+      className,
+      ...rest
+    },
+    ref
+  ) => {
     const host = useRef<HTMLDivElement | null>(null);
     const chart = useRef<echarts.ECharts | null>(null);
     /* what the palette looked like when the live instance was built, so a mutation that changed
@@ -79,6 +95,8 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     latest.current = option;
     const replace = useRef(replaceMerge);
     replace.current = replaceMerge;
+    const air = useRef(headroom);
+    air.current = headroom;
 
     /* the palette the live instance was built from, so an option FUNCTION can be re-run against
        the same colours when only the option changed */
@@ -86,8 +104,8 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
 
     const push = useCallback((c: echarts.ECharts) => {
       const o = latest.current;
-      const resolved =
-        typeof o === 'function' ? o(colours.current ?? readPalette(document.body)) : o;
+      const built = typeof o === 'function' ? o(colours.current ?? readPalette(document.body)) : o;
+      const resolved = withHeadroom(built, air.current);
       if (replace.current) c.setOption(resolved, { replaceMerge: 'series' });
       else c.setOption(resolved);
     }, []);
@@ -132,7 +150,7 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
         return;
       }
       if (chart.current !== null) push(chart.current);
-    }, [option, replaceMerge, push]);
+    }, [option, replaceMerge, headroom, push]);
 
     /* The box can change width without the window resizing — a drawer opening, a column splitting. */
     useEffect(() => {

@@ -13,6 +13,10 @@ import './chart.css';
  * of "Silent for how long"). A row can be `current` (green, with a quiet "current") or carry a tone (red, grey). Every
  * row is a button with a one-line hover. No rows reads "Nothing in this scope."
  *
+ * The count and the share are two COLUMNS, not one right-aligned phrase: the count right-aligned so the counts line
+ * up with each other, the share left-aligned so the shares do. Right-aligning the pair as a whole let a short share
+ * push its count left, so "1,086" and "1" ended up nowhere near each other (Nirav, 2026-12-11).
+ *
  * @example
  * ```tsx
  * <BarList rows={[
@@ -51,7 +55,7 @@ export const BarList = forwardRef<HTMLDivElement, BarListProps>(
                 />
               </span>
               <span className="mdt-chart-bar__v">
-                {formatCount(r.n)}
+                <span className="mdt-chart-bar__n">{formatCount(r.n)}</span>
                 <span className="mdt-chart-note">{shareOf(r.n, total)}%</span>
               </span>
             </button>
