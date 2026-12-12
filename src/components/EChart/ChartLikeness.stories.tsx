@@ -8,6 +8,7 @@ import {
   NOT_DOM,
   Pair,
   Variant,
+  bandAxis,
   foot,
   head,
   hiddenTwin,
@@ -70,6 +71,8 @@ const atFleet = (i: number) => FLEET[i] ?? { label: '', n: 0, current: false };
 const pct = (n: number) => `${String(shareOf(n, FLEET_TOTAL))}%`;
 /* Where the two value columns sit, measured from the plot's right edge: the counts END at the
    first, the shares START at the second, leaving a 6px gutter between them. */
+/** Breathing room above a count that sits inside the hovered band. */
+const LABEL_AIR = 8;
 const BAR_MAX = Math.max(...FLEET.map((r) => r.n));
 const COUNT_END = 52;
 const SHARE_START = 58;
@@ -143,7 +146,7 @@ const barListOption = (p: ChartPalette): EChartsOption => ({
     },
   },
   grid: { left: 163, right: 106, top: 0, bottom: 0 },
-  xAxis: { type: 'value', max: BAR_MAX, show: false },
+  xAxis: [{ type: 'value', max: BAR_MAX, show: false }, bandAxis()],
   yAxis: [
     {
       type: 'category',
@@ -179,10 +182,10 @@ const barListOption = (p: ChartPalette): EChartsOption => ({
   ],
   series: [
     hoverBand({
-      top: BAR_MAX,
       count: FLEET.length,
       wash: p.hoverWash,
       axisIndex: 3,
+      valueAxisIndex: 1,
       horizontal: true,
       tip: (i) => {
         const r = FLEET[i];
@@ -262,7 +265,11 @@ const columnsOption =
     opts: { fill: boolean; markAt?: number; markLabel?: string; allTone?: 'bar' | 'crit' }
   ) =>
   (p: ChartPalette): EChartsOption => ({
-    grid: { left: 0, right: 0, top: opts.fill ? 26 : 20, bottom: 24 },
+    /* The head-room the CSS reserves for the counts (26 filling, 20 plain) plus LABEL_AIR. The
+       band now fills the plot, so it covers that head-room too — and a count sitting exactly on
+       the band's top edge has nothing above it (Nirav, 2026-12-11). The air is inside the band,
+       not above it, so the whole column still lights up. */
+    grid: { left: 0, right: 0, top: (opts.fill ? 26 : 20) + LABEL_AIR, bottom: 24 },
     xAxis: [
       {
         type: 'category',
@@ -287,13 +294,13 @@ const columnsOption =
     /* No `max`: pinning it to the largest reading made the tallest bar exactly as tall as the
        plot, which pushed its count into the same strip of air as the marker's word and they
        landed on each other. Left to the data, `headroom` keeps a buffer above it. */
-    yAxis: { type: 'value', show: false },
+    yAxis: [{ type: 'value', show: false }, bandAxis()],
     series: [
       hoverBand({
-        top: Math.max(...cols.map((c) => c.n), 1),
         count: cols.length,
         wash: p.hoverWash,
         axisIndex: 2,
+        valueAxisIndex: 1,
         horizontal: false,
         tip: (i) => {
           const c = cols[i];
@@ -385,7 +392,7 @@ export const ColumnsLikeness: Story = {
         <InCard title="Silent for how long">
           <EChart
             spoken="Agents by how long they have been silent: 0, 4, 10, 18 and 0, with a day marked"
-            height={210}
+            height={210 + LABEL_AIR}
             option={columnsOption(SILENT, { fill: true, markAt: 3, markLabel: '1 day' })}
           />
         </InCard>
@@ -432,7 +439,7 @@ export const ColumnsVariants: Story = {
           <InCard title="How full they are">
             <EChart
               spoken="Collectors by how full they are: 9, 1 and 2, with at-capacity marked"
-              height={210}
+              height={210 + LABEL_AIR}
               option={columnsOption(FULL, { fill: true, markAt: 2, markLabel: 'At capacity' })}
             />
           </InCard>
@@ -452,7 +459,7 @@ export const ColumnsVariants: Story = {
         engine={
           <EChart
             spoken="Agents by how long they have been silent, plain"
-            height={132 + 24}
+            height={132 + 24 + LABEL_AIR}
             option={columnsOption(SILENT, { fill: false, allTone: 'bar' })}
           />
         }
@@ -472,7 +479,7 @@ export const ColumnsVariants: Story = {
         engine={
           <EChart
             spoken="Agents by how long they have been silent, all in the danger red"
-            height={132 + 24}
+            height={132 + 24 + LABEL_AIR}
             option={columnsOption(SILENT, { fill: false, allTone: 'crit' })}
           />
         }
@@ -736,7 +743,7 @@ const TRACK_MAX = Math.max(...SILENT_BARS.map((r) => r.n));
 
 const trackBarsOption = (p: ChartPalette): EChartsOption => ({
   grid: { left: 163, right: 106, top: 0, bottom: 0 },
-  xAxis: { type: 'value', max: TRACK_MAX, show: false },
+  xAxis: [{ type: 'value', max: TRACK_MAX, show: false }, bandAxis()],
   yAxis: [
     {
       type: 'category',
@@ -759,10 +766,10 @@ const trackBarsOption = (p: ChartPalette): EChartsOption => ({
   ],
   series: [
     hoverBand({
-      top: TRACK_MAX,
       count: SILENT_BARS.length,
       /* no wash: `track` already lays a pale rail under every bar, and that rail IS the band */
       axisIndex: 3,
+      valueAxisIndex: 1,
       horizontal: true,
       tip: (i) => {
         const r = SILENT_BARS[i];

@@ -119,8 +119,6 @@ const fadedOut = (colour: string | undefined): string =>
  * Series on separate axes lay out independently, so each is centred in its own band.
  */
 export const hoverBand = (opts: {
-  /** One entry per category; the value is the full extent of the plot. */
-  top: number;
   count: number;
   /**
    * The wash painted behind the hovered band.
@@ -130,13 +128,24 @@ export const hoverBand = (opts: {
    * a second wash on top of it is one wash too many (Nirav, 2026-12-11).
    */
   wash?: string | undefined;
+  /** The hidden twin of the CATEGORY axis — see above. */
   axisIndex: number;
+  /**
+   * The hidden VALUE axis, which runs 0 to 1 so the band always fills the plot.
+   *
+   * Sharing the chart's own value axis made the band as tall as the DATA, so for the tallest
+   * column the band's top and the bar's top were the same line and the bar looked welded to it
+   * (Nirav, 2026-12-11). A band is the whole category, not the reading in it.
+   */
+  valueAxisIndex: number;
   horizontal: boolean;
   /** What the band says when hovered. */
   tip: (index: number) => string;
 }): Record<string, unknown> => ({
   type: 'bar',
-  ...(opts.horizontal ? { yAxisIndex: opts.axisIndex } : { xAxisIndex: opts.axisIndex }),
+  ...(opts.horizontal
+    ? { yAxisIndex: opts.axisIndex, xAxisIndex: opts.valueAxisIndex }
+    : { xAxisIndex: opts.axisIndex, yAxisIndex: opts.valueAxisIndex }),
   barWidth: '96%',
   z: 1,
   /* The band rests in the wash's OWN hue at zero ALPHA, and the hover takes it to full.
@@ -157,10 +166,19 @@ export const hoverBand = (opts: {
     opts.wash === undefined
       ? { disabled: true }
       : { disabled: false, itemStyle: { color: opts.wash } },
-  data: Array.from({ length: opts.count }, () => opts.top),
+  data: Array.from({ length: opts.count }, () => 1),
   tooltip: {
     formatter: (params: unknown) => opts.tip((params as { dataIndex?: number }).dataIndex ?? 0),
   },
+});
+
+/** The hidden value axis a band fills, 0 to 1, so it spans the plot whatever the data reads. */
+export const bandAxis = (): Record<string, unknown> => ({
+  type: 'value',
+  min: 0,
+  max: 1,
+  show: false,
+  axisPointer: { show: false },
 });
 
 /** The hidden twin of a category axis, for `hoverBand` to lay itself out on. */
