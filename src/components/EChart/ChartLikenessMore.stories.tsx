@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { EChartsOption } from 'echarts';
 import { EChart } from './EChart';
-import { pillOverBand } from './chartTheme';
+import { pillOverBand, placePill } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
 import {
   InCard,
@@ -270,6 +270,33 @@ const HEAT_HEAD = 56;
 const HEAT_NAME = 210;
 const COUNT_RIGHT = HEAT_NAME - 10;
 
+/**
+ * Anchor the pill to the CELL, whatever part of it the pointer is actually over.
+ *
+ * ECharts hands the position callback the rect of the hovered ELEMENT, and a cell's count and
+ * its share are elements of their own — so the pill anchored to whichever glyph the pointer
+ * touched and jumped 25px between the box, the "15" and the "1.4%". One tooltip, three
+ * positions (Nirav, 2026-12-12). A cell is one target, so the box is worked out from the grid
+ * rather than taken from whatever was under the cursor: the geometry is all known except the
+ * chart's width, and the tooltip's own parent is the chart.
+ */
+const pillOverCell =
+  (colCount: number) =>
+  (
+    _point: number[],
+    params: unknown,
+    dom: unknown,
+    _rect: unknown,
+    size: { contentSize: number[] }
+  ): number[] => {
+    const host = (dom as HTMLElement | null)?.parentElement;
+    const width = host?.getBoundingClientRect().width ?? 0;
+    const [col = 0, row = 0] = (params as { value?: number[] }).value ?? [];
+    const colWidth = (width - HEAT_NAME - 10) / colCount;
+    const top = HEAT_HEAD + row * HEAT_BAND;
+    return placePill(dom, HEAT_NAME + (col + 0.5) * colWidth, top, top + HEAT_CELL, size);
+  };
+
 /** The height that gives a cell the CSS's 40, for however many rows there are. */
 const heatHeight = (rows: number): number => HEAT_HEAD + rows * HEAT_BAND + RAMP_ROOM;
 
@@ -385,6 +412,7 @@ const heatOptionFor =
       grid: { left: HEAT_NAME, right: 10, top: HEAT_HEAD, bottom: RAMP_ROOM },
       /* the colour key the original prints under the table */
       graphic: { elements: [...nameColumn(rows, head, countLabel, p), ...rampKey(p)] },
+      tooltip: { position: pillOverCell(cols.length) },
       /* The pill stays just above the hovered CELL, which is where the original puts it —
          measured at 9px against our 11. It was moved clear of the whole table for one round, on
          the reasoning that a pill over a heat map covers data where a pill over a bar covers
