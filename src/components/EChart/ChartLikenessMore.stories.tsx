@@ -385,6 +385,13 @@ const heatOptionFor =
       grid: { left: HEAT_NAME, right: 10, top: HEAT_HEAD, bottom: RAMP_ROOM },
       /* the colour key the original prints under the table */
       graphic: { elements: [...nameColumn(rows, head, countLabel, p), ...rampKey(p)] },
+      /* Clear of the table, not ten pixels above the hovered cell. A pill above a BAR covers
+         empty plot; a pill above a CELL covers three other cells' numbers, and on a heat table
+         every pixel inside the plot is data (Nirav, 2026-12-12: "do you see where the tooltip
+         shows?"). This is a deliberate departure from the original, which floats its tooltip
+         over the rows above — measured at 9px, against our 11, so it was never a placement bug.
+         The arrow still names the column; the words name the row. */
+      tooltip: { position: pillOverBand },
       visualMap: {
         type: 'piecewise',
         show: false,
