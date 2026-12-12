@@ -3,6 +3,7 @@ import * as echarts from 'echarts/core';
 import { BarChart, HeatmapChart, LineChart, PieChart, ScatterChart } from 'echarts/charts';
 import {
   DataZoomComponent,
+  GraphicComponent,
   GridComponent,
   LegendComponent,
   MarkLineComponent,
@@ -27,6 +28,10 @@ echarts.use([
   ScatterChart,
   HeatmapChart,
   GridComponent,
+  /* Anything drawn beside the plot rather than from the data — a colour key, a note. Nothing
+     renders without it and nothing warns, which is how the heat table's scale key came out
+     blank (2026-12-11). */
+  GraphicComponent,
   TooltipComponent,
   LegendComponent,
   DataZoomComponent,

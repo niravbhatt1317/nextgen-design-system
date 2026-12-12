@@ -37,6 +37,7 @@ vi.mock('echarts/charts', () => ({
 }));
 vi.mock('echarts/components', () => ({
   DataZoomComponent: {},
+  GraphicComponent: {},
   GridComponent: {},
   LegendComponent: {},
   MarkLineComponent: {},

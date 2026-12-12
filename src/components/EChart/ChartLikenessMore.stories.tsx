@@ -255,12 +255,116 @@ const levelOf = (n: number, of: number, whole: number): number => {
   return 5;
 };
 
+/** 14x10 swatch, 2px apart, as `.mdt-chart-ramp i` draws them. */
+const SWATCH = { w: 14, h: 10, gap: 2, radius: 4 };
+/** The key's own line (10) plus the 8px the CSS puts above it, plus room for the ring. */
+const RAMP_ROOM = 28;
+/* The table's own measurements, straight out of chart.css: a 40px cell, 2px of page between
+   rows (`border-spacing`), and a header strip above. The engine draws cells to fill their band,
+   so the BAND is 42 and a 1px border leaves the 40 the CSS draws — the same arithmetic the
+   stacked bars needed. */
+const HEAT_CELL = 40;
+const HEAT_BAND = HEAT_CELL + 2;
+const HEAT_HEAD = 56;
+/** The row's name and its count, which are two table columns before the cells begin. */
+const HEAT_NAME = 210;
+const COUNT_RIGHT = HEAT_NAME - 10;
+
+/** The height that gives a cell the CSS's 40, for however many rows there are. */
+const heatHeight = (rows: number): number => HEAT_HEAD + rows * HEAT_BAND + RAMP_ROOM;
+
+/**
+ * Measure a string the way the chart will draw it.
+ *
+ * The key is laid out right to left from the chart's edge, so the swatches have to know how wide
+ * the words beside them are. ECharts measures text itself and tells nobody, so this asks the
+ * canvas the same question. The fallback is only for a DOM that has no 2d context.
+ */
+const widthOf = (text: string, font: string): number => {
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (ctx === null) return text.length * 6.3;
+  ctx.font = font;
+  return ctx.measureText(text).width;
+};
+
+/**
+ * The two table columns the plot has no room for: the row's name heading and its count.
+ *
+ * The original is a real `<table>`, so `head` and `countLabel` are header cells and every row
+ * carries its own total — "Agents · 1,075". A plot has one axis label per row and nowhere to put
+ * a second column, so these are drawn beside it (Nirav, 2026-12-12: "this thing is also
+ * missing"). Right-aligned by measuring, because that is what `.mdt-chart-heat__n` does.
+ */
+const nameColumn = (
+  rows: { label: string; n: number }[],
+  head: string,
+  countLabel: string,
+  p: ChartPalette
+): Record<string, unknown>[] => {
+  const headFont = '500 12px ' + p.font;
+  const cellFont = '13px ' + p.font;
+  const at = (text: string, left: number, top: number, font: string, fill: string) => ({
+    type: 'text',
+    left,
+    top,
+    style: { text, fill, font },
+  });
+  return [
+    at(head, 8, HEAT_HEAD - 22, headFont, p.mutedText),
+    at(
+      countLabel,
+      COUNT_RIGHT - widthOf(countLabel, headFont),
+      HEAT_HEAD - 22,
+      headFont,
+      p.mutedText
+    ),
+    ...rows.map((r, i) => {
+      const n = formatCount(r.n);
+      return at(
+        n,
+        COUNT_RIGHT - widthOf(n, cellFont),
+        HEAT_HEAD + i * HEAT_BAND + (HEAT_CELL - 20) / 2,
+        cellFont,
+        p.mutedText
+      );
+    }),
+  ];
+};
+
+/** The colour key the original prints under the table: worse to the right, better to the left. */
+const rampKey = (p: ChartPalette): Record<string, unknown>[] => {
+  const font = '12px ' + p.font;
+  const right = 'Worse than the fleet';
+  const left = 'Better than the fleet';
+  const swatches = SWATCH.w * 5 + SWATCH.gap * 4;
+  const rightW = widthOf(right, font);
+  const text = (t: string, x: number): Record<string, unknown> => ({
+    type: 'text',
+    right: x,
+    bottom: 0,
+    style: { text: t, fill: p.mutedText, font },
+  });
+  return [
+    text(right, 0),
+    ...p.scaleA.map((colour, i) => ({
+      type: 'rect',
+      right: rightW + 4 + (4 - i) * (SWATCH.w + SWATCH.gap),
+      bottom: 3,
+      shape: { width: SWATCH.w, height: SWATCH.h, r: SWATCH.radius },
+      style: { fill: colour },
+    })),
+    text(left, rightW + 4 + swatches + 4),
+  ];
+};
+
 const heatOptionFor =
   (
     rows: { label: string; n: number; counts: number[] }[],
     cols: string[],
     whole: number[],
-    noun: string
+    noun: string,
+    head: string,
+    countLabel: string
   ) =>
   (p: ChartPalette): EChartsOption => {
     /* level 0 is `muted` — no data at all — then the five steps of scale A, which is what
@@ -272,7 +376,12 @@ const heatOptionFor =
       r.counts.map((n, x) => [x, y, levelOf(n, r.n, whole[x] ?? 0), n])
     );
     return {
-      grid: { left: 110, right: 8, top: 56, bottom: 0 },
+      /* `right` and `bottom` carry two things: the ring, which is a stroke centred on the cell's
+         edge and was shaved on the last column and the last row (Nirav, 2026-12-11), and the
+         scale key below the table. */
+      grid: { left: HEAT_NAME, right: 10, top: HEAT_HEAD, bottom: RAMP_ROOM },
+      /* the colour key the original prints under the table */
+      graphic: { elements: [...nameColumn(rows, head, countLabel, p), ...rampKey(p)] },
       visualMap: {
         type: 'piecewise',
         show: false,
@@ -285,7 +394,20 @@ const heatOptionFor =
         position: 'top',
         axisTick: { show: false },
         axisLine: { show: false },
-        axisLabel: { color: p.mutedText, fontSize: 11, interval: 0, width: 72, overflow: 'break' },
+        /* `th { text-align: right }`, 12/16 at weight 500. The width decides what wraps: the
+           original keeps "Over budget" and "Behind 7.4.0" on one line and breaks "With a
+           problem" and "Crashing module", so it sits between those two measurements. At 72 it
+           broke all four (Nirav, 2026-12-12). */
+        axisLabel: {
+          color: p.mutedText,
+          fontSize: 12,
+          lineHeight: 16,
+          fontWeight: 500,
+          align: 'right',
+          interval: 0,
+          width: 86,
+          overflow: 'break',
+        },
       },
       yAxis: {
         type: 'category',
@@ -293,7 +415,13 @@ const heatOptionFor =
         data: rows.map((r) => r.label),
         axisTick: { show: false },
         axisLine: { show: false },
-        axisLabel: { color: p.text, fontSize: 13, align: 'left', margin: 102 },
+        axisLabel: {
+          color: p.text,
+          fontSize: 13,
+          fontWeight: 500,
+          align: 'left',
+          margin: HEAT_NAME - 8,
+        },
       },
       series: [
         {
@@ -301,6 +429,11 @@ const heatOptionFor =
           data: cells,
           label: {
             show: true,
+            /* `align-items: flex-end` in the CSS — the count and its share sit at the cell's
+               right edge, 8px in, not centred (Nirav, 2026-12-12). */
+            position: 'insideRight',
+            align: 'right',
+            padding: [0, 8, 0, 0],
             /* the count over its share, like the table cell. The share goes quiet except on the two
              darkest shades, where the CSS switches it to the full ink to keep its contrast. */
             formatter: ({ value }) => {
@@ -314,12 +447,20 @@ const heatOptionFor =
               dark: { fontSize: 11, color: p.text, lineHeight: 14 },
             },
           },
-          itemStyle: { borderColor: p.ground, borderWidth: 2, borderRadius: 4 },
+          /* 1px, not 2: the border eats from both sides, so a 42 band less 1 each side is the
+             CSS's 40px cell with its 2px of page between rows. */
+          itemStyle: { borderColor: p.ground, borderWidth: 1, borderRadius: 4 },
           /* The CSS lays an 8% ink wash over the hovered cell. A heatmap cell's colour is the
              DATA, so washing it would say something false; the 2px gap between cells is already
              drawn in the ground colour, so inking that gap marks the cell without touching the
              shade it is reporting. */
-          emphasis: { disabled: false, itemStyle: { borderColor: p.text } },
+          emphasis: {
+            disabled: false,
+            /* `color: 'inherit'` or ECharts lightens the cell on hover, which on a heat map
+               changes the DATA: a hovered cell read a step better than its neighbour holding the
+               same number (Nirav, 2026-12-11). Only the gap may change. */
+            itemStyle: { color: 'inherit', borderColor: p.text },
+          },
           /* a cell's own words, the same ones the original's `tip` carries */
           tooltip: {
             formatter: (params: unknown) => {
@@ -363,8 +504,8 @@ export const HeatTableLikeness: Story = {
       engine={
         <EChart
           spoken="Two zones by five problems, each cell shaded against the whole fleet's rate"
-          height={150}
-          option={heatOptionFor(HEAT_ROWS, HEAT_COLS, WHOLE_RATE, 'agents')}
+          height={heatHeight(HEAT_ROWS.length)}
+          option={heatOptionFor(HEAT_ROWS, HEAT_COLS, WHOLE_RATE, 'agents', 'Zone', 'Agents')}
         />
       }
       loses={
@@ -588,8 +729,15 @@ export const HeatTableVariants: Story = {
         engine={
           <EChart
             spoken="Four network zones by five problems"
-            height={190}
-            option={heatOptionFor(CF_ZONES, CF_COLS, CF_WHOLE, 'collectors')}
+            height={heatHeight(CF_ZONES.length)}
+            option={heatOptionFor(
+              CF_ZONES,
+              CF_COLS,
+              CF_WHOLE,
+              'collectors',
+              'Network zone',
+              'Collectors'
+            )}
           />
         }
       />
