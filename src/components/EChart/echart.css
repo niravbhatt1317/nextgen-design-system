@@ -1,0 +1,48 @@
+/* ── The engine's hover, wearing ChartTip's pill ──────────────────────────────
+   ECharts styles the box itself from the option — surface, radius, padding and
+   ink all come from `buildTheme` — but it draws no arrow, and a hover that points
+   at nothing is not the same hover as the one the rest of the library shows.
+
+   NOTE the absence of `position: relative` here. ECharts positions this box with
+   `position: absolute` plus a transform, measured from the chart container. Adding
+   `position: relative` re-based that transform on the box's place in the normal
+   flow instead, and the hover landed hundreds of pixels below the chart, over the
+   prose underneath it. An absolutely-positioned box is already a containing block
+   for its own pseudo-element, so the rule bought nothing and cost that. */
+.mdt-echart-tip {
+  /* ECharts clips its own box; the arrow has to be allowed outside it */
+  overflow: visible !important;
+}
+/* Before the first hover — and after every one — ECharts leaves the box in the page, empty and
+   zero-high, rather than removing it: measured as `display: block`, `visibility: visible`,
+   `opacity: 1`, `height: 0`. The pill itself is invisible at that size, but the ARROW is a
+   pseudo-element hanging off its edge, so it showed as a stray triangle under the chart before
+   anything was hovered (Nirav, 2026-12-11). `:empty` is the one honest difference between the
+   two states, so the arrow exists only when there is something to point at. */
+.mdt-echart-tip:empty::after {
+  content: none;
+}
+.mdt-echart-tip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  pointer-events: none;
+}
+/* the usual case: the pill sits above its mark, so the arrow points down from its foot */
+.mdt-echart-tip::after {
+  top: 100%;
+  border-top: 6px solid hsl(var(--mdt-inverse));
+}
+/* no room above, so it flipped under the mark — the arrow points up from its head, which is
+   what the hand-rolled ChartTip does in the same spot */
+.mdt-echart-tip--below::after {
+  top: auto;
+  bottom: 100%;
+  border-top: 0;
+  border-bottom: 6px solid hsl(var(--mdt-inverse));
+}

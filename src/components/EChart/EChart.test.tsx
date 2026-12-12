@@ -67,9 +67,9 @@ const paintTokens = (): HTMLStyleElement => {
     .join('');
   style.textContent = `:root{${series}${scales}
     --mdt-chart-good: 150 73% 29%; --mdt-chart-warn: 42 76% 49%; --mdt-chart-crit: 354 64% 47%;
-    --mdt-neutral-20: 0 0% 92%; --mdt-chart-info: 214 68% 50%; --mdt-chart-bar: 217 71% 63%; --mdt-chart-quiet: 0 0% 85%; --mdt-chart-neutral: 0 0% 60%;
+    --mdt-neutral-20: 0 0% 92%; --mdt-accent: 214 60% 95%; --mdt-chart-info: 214 68% 50%; --mdt-chart-bar: 217 71% 63%; --mdt-chart-quiet: 0 0% 85%; --mdt-chart-neutral: 0 0% 60%;
     --mdt-border: 0 0% 80%; --mdt-muted-foreground: 0 0% 40%; --mdt-foreground: 0 0% 10%;
-    --mdt-background: 0 0% 100%; --mdt-popover: 0 0% 100%; --mdt-popover-foreground: 0 0% 10%;}`;
+    --mdt-background: 0 0% 100%; --mdt-inverse: 216 31% 23%; --mdt-inverse-foreground: 0 0% 100%;}`;
   document.head.appendChild(style);
   return style;
 };
@@ -134,7 +134,7 @@ describe('chartTheme', () => {
       const p = readPalette(document.documentElement);
       expect(p.line).toBe('hsl(0, 0%, 80%)');
       expect(p.mutedText).toBe('hsl(0, 0%, 40%)');
-      expect(p.tipGround).toBe('hsl(0, 0%, 100%)');
+      expect(p.tipGround).toBe('hsl(216, 31%, 23%)');
       expect(p.series).toHaveLength(SERIES_COUNT);
       /* the single-series blue is not one of the eight — a chart showing ONE thing wears it */
       expect(p.bar).toBe('hsl(217, 71%, 63%)');
@@ -347,12 +347,29 @@ describe('EChart', () => {
 
     it('pushes the option it was given', () => {
       render(<EChart option={OPTION} spoken="x" />);
-      expect(setOption).toHaveBeenCalledWith(OPTION);
+      expect(setOption).toHaveBeenCalledWith(expect.objectContaining({ series: OPTION.series }));
+    });
+
+    /* ECharts builds its components from the OPTION, not the theme: an option with no `tooltip`
+       key gets no tooltip component at all, and the theme's pill never runs. Every chart on the
+       likeness pages was silent for exactly this. */
+    it('gives a chart a hover even where the option never asked for one', () => {
+      render(<EChart option={OPTION} spoken="x" />);
+      const sent = setOption.mock.calls[0][0] as { tooltip: unknown };
+      expect(sent.tooltip).toEqual({});
+    });
+
+    it('leaves a hover the option did ask for alone', () => {
+      render(<EChart option={{ ...OPTION, tooltip: { show: false } }} spoken="x" />);
+      const sent = setOption.mock.calls[0][0] as { tooltip: unknown };
+      expect(sent.tooltip).toEqual({ show: false });
     });
 
     it('replaces the series instead of merging when asked', () => {
       render(<EChart option={OPTION} spoken="x" replaceMerge />);
-      expect(setOption).toHaveBeenCalledWith(OPTION, { replaceMerge: 'series' });
+      expect(setOption).toHaveBeenCalledWith(expect.objectContaining({ series: OPTION.series }), {
+        replaceMerge: 'series',
+      });
     });
 
     it('accepts an option built from the palette, and resolves it', () => {
@@ -403,7 +420,7 @@ describe('EChart', () => {
       const next: EChartsOption = { series: [{ type: 'bar', data: [9] }] };
       const { rerender } = render(<EChart option={OPTION} spoken="x" />);
       rerender(<EChart option={next} spoken="x" />);
-      expect(setOption).toHaveBeenCalledWith(next);
+      expect(setOption).toHaveBeenCalledWith(expect.objectContaining({ series: next.series }));
       expect(init).toHaveBeenCalledTimes(1);
       expect(dispose).not.toHaveBeenCalled();
     });

@@ -90,3 +90,84 @@ export const Variant = ({
     </div>
   </section>
 );
+
+/* ── The hover band ──────────────────────────────────────────────────────────
+   A mark is only hoverable where it is DRAWN, so a category reading 0 has
+   nothing to hover and nothing to click — it drops out of the chart. The
+   hand-rolled charts make the whole row or column a button; this is the
+   engine's equivalent, and every bar-like chart here needs it. */
+
+/** `.mdt-chart-bar`'s own radius: a hovered band is a rounded rectangle, not a lidded column. */
+export const ROW_RADIUS = 6;
+
+/**
+ * The same colour at zero alpha — invisible, but still the same hue to tween from.
+ *
+ * `tokenColor` hands back `hsl(h, s%, l%)`, so the alpha form is one character and a suffix.
+ * A band with no wash rests fully transparent, because it never changes colour anyway.
+ */
+const fadedOut = (colour: string | undefined): string =>
+  colour === undefined
+    ? 'transparent'
+    : `${colour.replace('hsl(', 'hsla(').replace(/\)$/, '')}, 0)`;
+
+/**
+ * An invisible mark spanning each category, carrying that band's hover, wash and click.
+ *
+ * It sits on an axis of ITS OWN (`axisIndex`). Two bar series on one axis divide the band between
+ * them and align on its top edge, which left a full-height wash 9px below a thin bar — measured.
+ * Series on separate axes lay out independently, so each is centred in its own band.
+ */
+export const hoverBand = (opts: {
+  /** One entry per category; the value is the full extent of the plot. */
+  top: number;
+  count: number;
+  /**
+   * The wash painted behind the hovered band.
+   *
+   * Left out, the band is hit-only: it carries the hover and the click and paints nothing. That
+   * is what a chart with a `track` wants — the pale rail under every bar is already the band, and
+   * a second wash on top of it is one wash too many (Nirav, 2026-12-11).
+   */
+  wash?: string | undefined;
+  axisIndex: number;
+  horizontal: boolean;
+  /** What the band says when hovered. */
+  tip: (index: number) => string;
+}): Record<string, unknown> => ({
+  type: 'bar',
+  ...(opts.horizontal ? { yAxisIndex: opts.axisIndex } : { xAxisIndex: opts.axisIndex }),
+  barWidth: '96%',
+  z: 1,
+  /* The band rests in the wash's OWN hue at zero ALPHA, and the hover takes it to full.
+     Not `transparent`, which is rgba(0,0,0,0): ECharts tweens a state change, and tweening from
+     that toward a pale blue drags the colour through grey — captured mid-hover at
+     rgb(164,170,178), 120ms in, the wash arriving only at 1.3s. That is the "looks light gray
+     then the colour changes" (Nirav, 2026-12-11).
+     Two other fixes were tried and measured: `stateAnimation: { duration: 0 }` removes the flash
+     and the wash with it, and `itemStyle.opacity: 0` makes zrender treat the band as invisible,
+     so it stops answering the pointer at all. Same hue, alpha 0 to 1, keeps both. */
+  /* A ROW is rounded all round; a COLUMN stands on the axis, so its foot is square — the same
+     shape its bars have (Nirav, 2026-12-11). */
+  itemStyle: {
+    color: fadedOut(opts.wash),
+    borderRadius: opts.horizontal ? ROW_RADIUS : [ROW_RADIUS, ROW_RADIUS, 0, 0],
+  },
+  emphasis:
+    opts.wash === undefined
+      ? { disabled: true }
+      : { disabled: false, itemStyle: { color: opts.wash } },
+  data: Array.from({ length: opts.count }, () => opts.top),
+  tooltip: {
+    formatter: (params: unknown) => opts.tip((params as { dataIndex?: number }).dataIndex ?? 0),
+  },
+});
+
+/** The hidden twin of a category axis, for `hoverBand` to lay itself out on. */
+export const hiddenTwin = (data: string[], inverse = false): Record<string, unknown> => ({
+  type: 'category',
+  data,
+  inverse,
+  show: false,
+  axisPointer: { show: false },
+});

@@ -2,7 +2,17 @@ import type { Meta, StoryObj } from '@storybook/react';
 import type { EChartsOption } from 'echarts';
 import { EChart } from './EChart';
 import type { ChartPalette } from './chartTheme';
-import { CARD, InCard, NOT_DOM, Pair, Variant, foot, head } from './likenessParts';
+import {
+  CARD,
+  InCard,
+  NOT_DOM,
+  Pair,
+  Variant,
+  foot,
+  head,
+  hiddenTwin,
+  hoverBand,
+} from './likenessParts';
 import { BarList } from '../Chart/BarList';
 import { ColumnChart } from '../Chart/ColumnChart';
 import { StatusBlocks } from '../Chart/StatusBlocks';
@@ -60,6 +70,7 @@ const atFleet = (i: number) => FLEET[i] ?? { label: '', n: 0, current: false };
 const pct = (n: number) => `${String(shareOf(n, FLEET_TOTAL))}%`;
 /* Where the two value columns sit, measured from the plot's right edge: the counts END at the
    first, the shares START at the second, leaving a 6px gutter between them. */
+const BAR_MAX = Math.max(...FLEET.map((r) => r.n));
 const COUNT_END = 52;
 const SHARE_START = 58;
 
@@ -114,8 +125,25 @@ const valueColumns = (
 ];
 
 const barListOption = (p: ChartPalette): EChartsOption => ({
+  /* The words are the caller's own `tip` string, as the original's are — "7.4.0 · 1,086 agents",
+     not "7.4.0 · 1086".
+
+     `trigger: 'item'`, not 'axis', and that is forced. An axis trigger would wash the whole row
+     the way `.mdt-chart-bar:hover` does — but this chart needs THREE y axes to line its label,
+     count and share columns up (rich-text `align` is a no-op, see docs/echarts-notes.md), and an
+     axis-triggered hover cannot decide which of them to report. It hands back nothing and the
+     pill renders empty and zero-high. Measured. So the hover is on the bar, and the row wash is
+     one of the things a bar list gives up on the engine. */
+  tooltip: {
+    trigger: 'item',
+    formatter: (params: unknown) => {
+      const i = (params as { dataIndex?: number }).dataIndex ?? 0;
+      const row = FLEET[i];
+      return row === undefined ? '' : `${row.label} · ${formatCount(row.n)} agents`;
+    },
+  },
   grid: { left: 163, right: 106, top: 0, bottom: 0 },
-  xAxis: { type: 'value', max: Math.max(...FLEET.map((r) => r.n)), show: false },
+  xAxis: { type: 'value', max: BAR_MAX, show: false },
   yAxis: [
     {
       type: 'category',
@@ -138,13 +166,36 @@ const barListOption = (p: ChartPalette): EChartsOption => ({
       (i) => pct(atFleet(i).n),
       p
     ),
+    {
+      /* The backdrop's OWN axis. Two bar series on one axis divide the band between them and
+         align on its top edge, which left a 26px wash 9px below an 8px bar — measured. Series on
+         separate axes lay out independently, so each is centred in its own band. */
+      type: 'category' as const,
+      inverse: true,
+      data: FLEET.map((r) => r.label),
+      show: false,
+      axisPointer: { show: false },
+    },
   ],
   series: [
+    hoverBand({
+      top: BAR_MAX,
+      count: FLEET.length,
+      wash: p.hoverWash,
+      axisIndex: 3,
+      horizontal: true,
+      tip: (i) => {
+        const r = FLEET[i];
+        return r === undefined ? '' : `${r.label} · ${formatCount(r.n)} agents`;
+      },
+    }),
     {
       type: 'bar',
       barWidth: 8,
       barMinHeight: 2 /* the CSS keeps a 2px stub so a count of 1 still shows */,
       itemStyle: { borderRadius: [0, 4, 4, 0] },
+      z: 2,
+      silent: true /* the backdrop answers for the row, so the bar must not answer twice */,
       data: FLEET.map((r) => ({ value: r.n, itemStyle: { color: r.current ? p.good : p.bar } })),
     },
   ],
@@ -231,14 +282,29 @@ const columnsOption =
         show: false,
         axisPointer: { show: false },
       },
+      hiddenTwin(cols.map((c) => c.label)),
     ],
     /* No `max`: pinning it to the largest reading made the tallest bar exactly as tall as the
        plot, which pushed its count into the same strip of air as the marker's word and they
        landed on each other. Left to the data, `headroom` keeps a buffer above it. */
     yAxis: { type: 'value', show: false },
     series: [
+      hoverBand({
+        top: Math.max(...cols.map((c) => c.n), 1),
+        count: cols.length,
+        wash: p.hoverWash,
+        axisIndex: 2,
+        horizontal: false,
+        tip: (i) => {
+          const c = cols[i];
+          return c === undefined ? '' : `${c.label} silent · ${String(c.n)} agents`;
+        },
+      }),
       {
         type: 'bar',
+        /* The band answers for this category, so the column itself must not: two live marks mean
+           two hovers, in two places, with two different wordings (Nirav, 2026-12-11). */
+        silent: true,
         barCategoryGap: opts.fill ? '28%' : '12%',
         ...(opts.fill ? { barMaxWidth: 64 } : {}),
         barMinHeight: 2,
@@ -428,8 +494,15 @@ const PERIODS = Array.from({ length: 24 }, (_, i) => {
 });
 const toneOf = (v: number, p: ChartPalette) => (v >= 98 ? p.good : v >= 96 ? p.warn : p.crit);
 
+/* A ring is a STROKE, centred on the edge it is drawn on, so half of it falls outside the plot
+   and is clipped — the hovered block came out with its top and bottom shaved (Nirav,
+   2026-12-11). The CSS version uses `outline` with `outline-offset`, which is drawn wholly
+   outside the box and clipped by nothing. The engine's nearest equivalent is to keep the blocks
+   the height they should be and give the plot the extra room the stroke needs. */
+const RING = 2;
+
 const blocksOption = (p: ChartPalette): EChartsOption => ({
-  grid: { left: 0, right: 0, top: 0, bottom: 0 },
+  grid: { left: 0, right: 0, top: RING, bottom: RING },
   xAxis: { type: 'category', data: PERIODS.map((b) => b.label), show: false },
   yAxis: { type: 'value', show: false, max: 1 },
   series: [
@@ -438,9 +511,25 @@ const blocksOption = (p: ChartPalette): EChartsOption => ({
       /* every block is full height: the VALUE is carried by colour, not by size */
       barCategoryGap: '11%',
       itemStyle: { borderRadius: 4 },
+      /* `.mdt-chart-block:hover` draws a 2px outline in the full ink — a wash would be invisible
+         behind a block that already fills its band, so the hovered one is RINGED instead
+         (Nirav, 2026-12-11: "we dont have hover state for this"). */
+      emphasis: {
+        disabled: false,
+        itemStyle: { borderColor: p.text, borderWidth: 2, borderRadius: 4 },
+      },
       data: PERIODS.map((b) => ({ value: 1, itemStyle: { color: toneOf(b.value, p) } })),
     },
   ],
+  /* the block's own words, not the placeholder 1 its height is drawn from */
+  tooltip: {
+    trigger: 'item',
+    formatter: (params: unknown) => {
+      const i = (params as { dataIndex?: number }).dataIndex ?? 0;
+      const b = PERIODS[i];
+      return b === undefined ? '' : `${b.label} · ${b.value.toFixed(1)}% sending data`;
+    },
+  },
 });
 
 /** A status history: one block per period, coloured by its share. */
@@ -459,7 +548,7 @@ export const StatusBlocksLikeness: Story = {
       engine={
         <EChart
           spoken="Agents sending data over 24 hours: steady near 99% with a dip to 95.7% mid-afternoon"
-          height={36}
+          height={36 + RING * 2}
           option={blocksOption}
         />
       }
@@ -546,7 +635,20 @@ const trendOption =
           data: points.map((r) => r.v),
         },
       ],
-      tooltip: { trigger: 'axis', axisPointer: { type: 'line' } },
+      /* The same words as the chart above it. A likeness that says "41 · 98.2326507847976"
+         where the original says "38:00 · 98.6%" is not a likeness — and the theme's default
+         cannot know either the unit or that `t` is an hour, so the chart has to say so. */
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'line' },
+        formatter: (params: unknown) => {
+          const at = (params as { dataIndex?: number }[])[0]?.dataIndex ?? 0;
+          const pt = points[at];
+          return pt === undefined
+            ? ''
+            : `${at === points.length - 1 ? 'Now' : hourOf(pt.t)} · ${pt.v.toFixed(1)}${unit}`;
+        },
+      },
     };
   };
 
@@ -630,9 +732,11 @@ const SILENT_BARS = [
 ];
 const SILENT_TOTAL = SILENT_BARS.reduce((s, r) => s + r.n, 0);
 
+const TRACK_MAX = Math.max(...SILENT_BARS.map((r) => r.n));
+
 const trackBarsOption = (p: ChartPalette): EChartsOption => ({
   grid: { left: 163, right: 106, top: 0, bottom: 0 },
-  xAxis: { type: 'value', max: Math.max(...SILENT_BARS.map((r) => r.n)), show: false },
+  xAxis: { type: 'value', max: TRACK_MAX, show: false },
   yAxis: [
     {
       type: 'category',
@@ -648,10 +752,27 @@ const trackBarsOption = (p: ChartPalette): EChartsOption => ({
       (i) => `${String(shareOf(SILENT_BARS[i]?.n ?? 0, SILENT_TOTAL))}%`,
       p
     ),
+    hiddenTwin(
+      SILENT_BARS.map((r) => r.label),
+      true
+    ),
   ],
   series: [
+    hoverBand({
+      top: TRACK_MAX,
+      count: SILENT_BARS.length,
+      /* no wash: `track` already lays a pale rail under every bar, and that rail IS the band */
+      axisIndex: 3,
+      horizontal: true,
+      tip: (i) => {
+        const r = SILENT_BARS[i];
+        return r === undefined ? '' : `${r.label} silent · ${formatCount(r.n)} agents`;
+      },
+    }),
     {
       type: 'bar',
+      /* the band answers for the row; a second live mark would hover twice */
+      silent: true,
       barWidth: 12,
       /* `track` is exactly what showBackground is for: a pale full-width rail under every bar */
       showBackground: true,
@@ -714,7 +835,7 @@ const DENSE = Array.from({ length: 90 }, (_, i) => ({
 }));
 
 const denseOption = (p: ChartPalette): EChartsOption => ({
-  grid: { left: 0, right: 0, top: 0, bottom: 0 },
+  grid: { left: 0, right: 0, top: RING, bottom: RING },
   xAxis: { type: 'category', data: DENSE.map((b) => b.label), show: false },
   yAxis: { type: 'value', show: false, max: 1 },
   series: [
@@ -723,9 +844,21 @@ const denseOption = (p: ChartPalette): EChartsOption => ({
       /* past 60 blocks the CSS closes the gap from 4 to 2 */
       barCategoryGap: '18%',
       itemStyle: { borderRadius: 2 },
+      emphasis: {
+        disabled: false,
+        itemStyle: { borderColor: p.text, borderWidth: 2, borderRadius: 2 },
+      },
       data: DENSE.map((b) => ({ value: 1, itemStyle: { color: toneOf(b.value, p) } })),
     },
   ],
+  tooltip: {
+    trigger: 'item',
+    formatter: (params: unknown) => {
+      const i = (params as { dataIndex?: number }).dataIndex ?? 0;
+      const b = DENSE[i];
+      return b === undefined ? '' : `${b.label} · ${b.value.toFixed(1)}% sending data`;
+    },
+  },
 });
 
 /** Past 60 blocks the gaps close. */
@@ -745,7 +878,7 @@ export const StatusBlocksVariants: Story = {
         engine={
           <EChart
             spoken="Agents sending data over 90 days, with two short dips"
-            height={36}
+            height={36 + RING * 2}
             option={denseOption}
           />
         }

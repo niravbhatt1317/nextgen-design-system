@@ -24,6 +24,16 @@ export interface ChartSeries {
   tone?: 'good' | 'warn' | 'crit' | undefined;
 }
 
+/** One series' reading at the point being hovered. */
+export interface HoveredReading {
+  /** The series it belongs to. */
+  name: string;
+  /** Where along the bottom, as the caller gave it. */
+  x: string | number | Date;
+  /** The reading, or `null` where there is a gap. */
+  y: number | null;
+}
+
 /** What every chart in this family takes. */
 export interface SeriesChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   /** The series, in the order their colours are assigned. */
@@ -43,6 +53,35 @@ export interface SeriesChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 
   headroom?: number | undefined;
   /** Shown in place of the chart when there is nothing to draw. @default 'Nothing in this scope.' */
   empty?: string | undefined;
+  /**
+   * The hover.
+   *
+   * Left out, every chart gets one: a line chart reads every series at the hovered time, a bar
+   * chart reads the bar under the pointer. `false` turns it off, for a chart small enough to be
+   * read whole — a sparkline beside a number, say, where a hover is noise.
+   *
+   * A function writes your own words, and is handed every reading at the hovered point. Return an
+   * empty string to show nothing for that point.
+   *
+   * @example
+   * ```tsx
+   * tip={(at) => at.map((r) => `${r.name} · ${r.y ?? '—'}ms`).join('<br>')}
+   * ```
+   */
+  tip?: false | ((at: HoveredReading[]) => string) | undefined;
+  /**
+   * What a click on a mark opens.
+   *
+   * Handed the reading that was clicked — the series it belongs to and the `{ x, y }` you passed
+   * in — so a page can open a drawer, filter a table, or navigate, without knowing anything about
+   * the engine underneath.
+   *
+   * @example
+   * ```tsx
+   * onPick={(at) => openDrawer({ service: at.name, when: at.x })}
+   * ```
+   */
+  onPick?: ((at: HoveredReading) => void) | undefined;
 }
 
 export interface LineChartProps extends SeriesChartProps {

@@ -11,7 +11,8 @@ import {
 } from 'echarts/components';
 import { CanvasRenderer, SVGRenderer } from 'echarts/renderers';
 import { cn } from '@/utils';
-import { buildTheme, readPalette } from './chartTheme';
+import './echart.css';
+import { buildTheme, readPalette, withHover } from './chartTheme';
 import { HEADROOM, withHeadroom } from './chartScale';
 import type { ChartPalette } from './chartTheme';
 import type { EChartProps } from './EChart.types';
@@ -110,7 +111,7 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     const push = useCallback((c: echarts.ECharts) => {
       const o = latest.current;
       const built = typeof o === 'function' ? o(colours.current ?? readPalette(document.body)) : o;
-      const resolved = withHeadroom(built, air.current);
+      const resolved = withHover(withHeadroom(built, air.current));
       if (replace.current) c.setOption(resolved, { replaceMerge: 'series' });
       else c.setOption(resolved);
     }, []);

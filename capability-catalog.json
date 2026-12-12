@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1534,
+  "capabilityCount": 1539,
   "counts": {
     "story": 1041,
     "component": 377,
-    "utility": 76,
+    "utility": 81,
     "hook": 40
   },
   "capabilities": [
@@ -430,6 +430,16 @@
       "area": "ScrollArea",
       "summary": "Story: Components/ScrollArea / AlwaysVisible",
       "doc": "Components/ScrollArea AlwaysVisible",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "anchorAbove",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Put the hover above the MARK rather than above the pointer.",
+      "doc": "Put the hover above the MARK rather than above the pointer. A bar hands back its own box, so centring on it is easy. A line does not: an axis-triggered hover reports only where the cursor is, and the cursor is wherever someone's hand happens to be — which left the pill floating in the middle of the plot while the line was at the top. So the live chart is asked to convert the hovered reading into pixels, which is the one thing only it can answer. Without an instance it falls back to the pointer, which is ECharts' own behaviour and never worse than it.",
       "props": [],
       "propDocs": ""
     },
@@ -5659,6 +5669,16 @@
       "propDocs": ""
     },
     {
+      "name": "hiddenTwin",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The hidden twin of a category axis, for `hoverBand` to lay itself out on.",
+      "doc": "The hidden twin of a category axis, for `hoverBand` to lay itself out on.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Histogram",
       "kind": "component",
       "file": "src/components/Chart/Histogram.tsx",
@@ -5795,6 +5815,16 @@
       "area": "Trend line Old",
       "summary": "Story: Deprecated/Trend line Old / Hover",
       "doc": "Deprecated/Trend line Old Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "hoverBand",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "An invisible mark spanning each category, carrying that band's hover, wash and click.",
+      "doc": "An invisible mark spanning each category, carrying that band's hover, wash and click. It sits on an axis of ITS OWN (`axisIndex`). Two bar series on one axis divide the band between them and align on its top edge, which left a full-height wash 9px below a thin bar — measured. Series on separate axes lay out independently, so each is centred in its own band.",
       "props": [],
       "propDocs": ""
     },
@@ -8974,6 +9004,16 @@
       "area": "Banner",
       "summary": "Story: New Components/Banner / Placement",
       "doc": "New Components/Banner Placement",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "placePill",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Place the pill above its mark, or below it where there is no room.",
+      "doc": "Place the pill above its mark, or below it where there is no room. Flipping is not a nicety: near the top of a plot a pill placed above is cut off by the chart's own edge. The hand-rolled `ChartTip` flips in the same spot, so this matches it — and tells the stylesheet which way the arrow should point, which is the one thing CSS cannot work out alone.",
       "props": [],
       "propDocs": ""
     },
@@ -15390,6 +15430,16 @@
       "area": "Tooltip",
       "summary": "Story: New Components/Tooltip / WithHint",
       "doc": "New Components/Tooltip WithHint",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "withHover",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Give an option a hover if it did not ask for one.",
+      "doc": "Give an option a hover if it did not ask for one. ECharts builds its components from the OPTION, not from the theme: an option with no `tooltip` key gets no tooltip component at all, and the theme's careful pill, arrow, placement and wording never run. Every chart on the likeness pages was silent for exactly this reason — they declare series and axes and nothing else. A design system's charts have a hover by default, so this adds the empty object that makes the theme apply. A chart that genuinely wants none says `tooltip: { show: false }`, which is left alone because it is no longer undefined.",
       "props": [],
       "propDocs": ""
     },

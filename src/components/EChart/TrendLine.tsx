@@ -1,8 +1,10 @@
-import { forwardRef } from 'react';
+import { forwardRef, useRef } from 'react';
 import type { EChartsOption } from 'echarts';
 import { cn } from '@/utils';
 import { EChart } from './EChart';
+import { anchorAbove } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
+import type { EChartsInstance } from './EChart.types';
 import type { TrendLineProps } from '../Chart/Chart.types';
 
 /* The hand-rolled TrendLine's measurements, kept so this is a drop-in and not a redesign:
@@ -39,6 +41,8 @@ const TICKS = 2;
 export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
   ({ points, lo, hi, tone = 'info', tip, axis, unit = '%', className }, ref) => {
     const mid = Math.floor((points.length - 1) / 2);
+    /* the live chart, so the hover can sit above the READING rather than above the pointer */
+    const chart = useRef<EChartsInstance | null>(null);
     return (
       <EChart
         ref={ref}
@@ -47,9 +51,14 @@ export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
         height={PLOT + AXIS_ROW}
         /* lo and hi are a scale the caller chose, so there is nothing to leave air above */
         headroom={0}
+        onReady={(c) => {
+          chart.current = c;
+        }}
         option={(p: ChartPalette): EChartsOption => {
           const ink = tone === 'good' ? p.good : p.info;
-          return {
+          /* assembled as a plain object and cast once: ECharts' option type is too strict to
+             build piecewise under exactOptionalPropertyTypes, and it types `position` loosely */
+          const option: Record<string, unknown> = {
             grid: { left: GUTTER, right: 0, top: 8, bottom: 22 },
             xAxis: {
               type: 'category',
@@ -83,6 +92,8 @@ export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
             tooltip: {
               trigger: 'axis',
               axisPointer: { type: 'line' },
+              /* ECharts types `position` loosely; the callback shape is the documented one */
+              position: anchorAbove(chart),
               /* the caller's own one-liner, point for point, so the words do not change either */
               formatter: (params: unknown) => {
                 const first = (params as { dataIndex: number }[])[0];
@@ -104,6 +115,7 @@ export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
               },
             ],
           };
+          return option as EChartsOption;
         }}
       />
     );

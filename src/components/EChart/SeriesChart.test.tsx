@@ -8,12 +8,24 @@ import type { ChartSeries } from './SeriesChart.types';
    from a caller's data — which is the whole of what they add over the primitive. */
 const init = vi.fn();
 const setOption = vi.fn();
+/* a click is taken from the RENDERER, not from a mark, so the whole plot answers — the mock has
+   to offer the same three things the real instance does */
+const zrHandlers: ((e: unknown) => void)[] = [];
+const containPixel = vi.fn(() => true);
+const convertFromPixel = vi.fn((): number[] | null => [1, 2]);
 
 vi.mock('echarts/core', () => ({
   use: vi.fn(),
   init: (...args: unknown[]) => {
     init(...args);
-    return { setOption, resize: vi.fn(), dispose: vi.fn() };
+    return {
+      setOption,
+      resize: vi.fn(),
+      dispose: vi.fn(),
+      getZr: () => ({ on: (_e: string, fn: (e: unknown) => void) => zrHandlers.push(fn) }),
+      containPixel,
+      convertFromPixel,
+    };
   },
 }));
 vi.mock('echarts/charts', () => ({
@@ -44,11 +56,18 @@ interface Option {
     areaStyle?: unknown;
   }[];
   legend: { show?: boolean };
-  xAxis: { type: string; data?: string[] };
-  yAxis: { type: string };
+  /* a bar chart's axes are arrays: the second of the category pair is the hidden twin the band
+     backdrop sits on, so it can be centred in its own band */
+  xAxis: { type: string; data?: string[] } | { type: string; data?: string[] }[];
+  yAxis: { type: string } | { type: string }[];
   dataZoom?: unknown[];
 }
 const sent = (): Option => setOption.mock.calls[0][0] as Option;
+/* a bar chart's first series is the invisible band backdrop; the caller's own start after it */
+const bars = (): Option['series'] => sent().series.slice(1);
+
+/** A bar chart's first series is the band backdrop. */
+const BACKDROP = 1;
 
 const points = (ys: (number | null)[]) => ys.map((y, i) => ({ x: `t${String(i)}`, y }));
 const ONE: ChartSeries[] = [{ name: 'Ticketing', points: points([1, 2, 3]) }];
@@ -59,10 +78,13 @@ const TWO: ChartSeries[] = [...ONE, { name: 'Identity', points: points([3, 2, 1]
 let tokens: HTMLStyleElement;
 beforeEach(() => {
   vi.clearAllMocks();
+  zrHandlers.length = 0;
+  containPixel.mockReturnValue(true);
+  convertFromPixel.mockReturnValue([1, 2]);
   tokens = document.createElement('style');
   tokens.textContent = `[role="img"]{
     ${Array.from({ length: 8 }, (_, i) => `--mdt-chart-categorical-${String(i + 1)}: ${String(i * 11)} 50% 50%;`).join('')}
-    --mdt-chart-neutral: 0 0% 60%; --mdt-chart-good: 150 73% 29%;
+    --mdt-chart-neutral: 0 0% 60%; --mdt-chart-good: 150 73% 29%; --mdt-accent: 214 60% 95%;
     --mdt-chart-warn: 42 76% 49%; --mdt-chart-crit: 354 64% 47%;}`;
   document.head.appendChild(tokens);
 });
@@ -178,28 +200,39 @@ describe('LineChart', () => {
 describe('BarChart', () => {
   it('draws a bar series per series', () => {
     render(<BarChart series={TWO} spoken="x" />);
-    expect(sent().series).toHaveLength(2);
-    expect(sent().series[0].type).toBe('bar');
+    expect(bars()).toHaveLength(2);
+    expect(bars()[0].type).toBe('bar');
   });
 
   it('stands the series side by side unless stacked', () => {
     render(<BarChart series={TWO} spoken="x" />);
-    expect(sent().series[0].stack).toBeUndefined();
+    expect(bars()[0].stack).toBeUndefined();
     vi.clearAllMocks();
     render(<BarChart series={TWO} spoken="x" stacked />);
-    expect(sent().series[0].stack).toBe('all');
+    expect(bars()[0].stack).toBe('all');
   });
 
   it('rounds the data end upward when vertical', () => {
     render(<BarChart series={ONE} spoken="x" />);
-    expect(sent().series[0].itemStyle?.borderRadius).toEqual([4, 4, 0, 0]);
+    expect(bars()[0].itemStyle?.borderRadius).toEqual([4, 4, 0, 0]);
   });
+
+  const axis = (a: Option['xAxis'] | Option['yAxis']) => (Array.isArray(a) ? a[0] : a);
 
   it('turns the categories down the side and rounds rightward when horizontal', () => {
     render(<BarChart series={ONE} spoken="x" horizontal />);
-    expect(sent().yAxis.type).toBe('category');
-    expect(sent().xAxis.type).toBe('value');
-    expect(sent().series[0].itemStyle?.borderRadius).toEqual([0, 4, 4, 0]);
+    expect(axis(sent().yAxis)?.type).toBe('category');
+    expect(axis(sent().xAxis)?.type).toBe('value');
+    expect(bars()[0].itemStyle?.borderRadius).toEqual([0, 4, 4, 0]);
+  });
+
+  /* The backdrop needs an axis of its own, or it shares the band with the bars and aligns on
+     their top edge instead of their centre. */
+  it('gives the backdrop a hidden twin of the category axis', () => {
+    render(<BarChart series={ONE} spoken="x" />);
+    const xs = sent().xAxis as { type: string; show?: boolean }[];
+    expect(xs).toHaveLength(2);
+    expect(xs[1]?.show).toBe(false);
   });
 
   it('says so when there is nothing to draw', () => {
@@ -215,13 +248,13 @@ describe('colour', () => {
     render(
       <BarChart series={[{ name: 'Failed', points: points([1]), tone: 'crit' }]} spoken="x" />
     );
-    expect(sent().series[0].itemStyle?.color).toBe('hsl(354, 64%, 47%)');
+    expect(bars()[0].itemStyle?.color).toBe('hsl(354, 64%, 47%)');
   });
 
   it('assigns identity colours in token order', () => {
     render(<BarChart series={TWO} spoken="x" />);
-    expect(sent().series[0].itemStyle?.color).toBe('hsl(0, 50%, 50%)');
-    expect(sent().series[1].itemStyle?.color).toBe('hsl(11, 50%, 50%)');
+    expect(bars()[0].itemStyle?.color).toBe('hsl(0, 50%, 50%)');
+    expect(bars()[1].itemStyle?.color).toBe('hsl(11, 50%, 50%)');
   });
 
   /* Never cycled: two things in one colour is a wrong answer rather than a missing one. */
@@ -233,44 +266,61 @@ describe('colour', () => {
     }));
     render(<BarChart series={nine} spoken="x" />);
     expect(warn).toHaveBeenCalledWith(expect.stringContaining('9 series'));
-    expect(sent().series[0].itemStyle?.color).toBe('hsl(0, 50%, 50%)');
-    expect(sent().series[8].itemStyle?.color).toBe('hsl(0, 0%, 60%)');
+    expect(bars()[0].itemStyle?.color).toBe('hsl(0, 50%, 50%)');
+    expect(bars()[8].itemStyle?.color).toBe('hsl(0, 0%, 60%)');
     warn.mockRestore();
   });
 });
 
-describe('the unit', () => {
-  interface Formatters {
+describe('the unit and the house one-liner', () => {
+  interface Fmt {
     yAxis: { axisLabel: { formatter: (v: number) => string } };
-    tooltip: { valueFormatter: (v: number | null) => string };
+    tooltip: { formatter: (p: unknown) => string };
   }
-  const fmt = (): Formatters => setOption.mock.calls[0][0] as Formatters;
+  const fmt = (): Fmt => setOption.mock.calls[0][0] as Fmt;
+  const at = (i: number, series = 0) => [{ seriesIndex: series, dataIndex: i }];
 
   it('follows every number on the value axis', () => {
     render(<LineChart series={ONE} spoken="x" unit="ms" />);
     expect(fmt().yAxis.axisLabel.formatter(250)).toBe('250ms');
   });
 
-  it('follows every number in the hover', () => {
-    render(<LineChart series={ONE} spoken="x" unit="%" />);
-    expect(fmt().tooltip.valueFormatter(98.2)).toBe('98.2%');
-  });
-
-  it('is left off where there is none', () => {
+  it('is left off the axis where there is none', () => {
     render(<LineChart series={ONE} spoken="x" />);
     expect(fmt().yAxis.axisLabel.formatter(12)).toBe('12');
   });
 
-  /* A gap reads as nothing at all, not as "null" and not as a zero. */
-  it('writes a missing reading as nothing', () => {
+  /* Pranjal's rule for a chart hover is ONE line — "14:00 · 98.2%" — never a stack of rows with
+     a swatch, which is what ECharts writes left to itself. */
+  it('writes one reading as a single line, the way ChartTip does', () => {
     render(<LineChart series={ONE} spoken="x" unit="ms" />);
-    expect(fmt().tooltip.valueFormatter(null)).toBe('');
+    expect(fmt().tooltip.formatter(at(1))).toBe('t1 · 2ms');
   });
 
-  it('follows the numbers on a bar chart too', () => {
+  it('writes the same single line on a bar chart', () => {
     render(<BarChart series={ONE} spoken="x" unit="MB" />);
-    expect(fmt().tooltip.valueFormatter(40)).toBe('40MB');
-    expect(fmt().yAxis.axisLabel.formatter(40)).toBe('40MB');
+    /* ECharts reports the series index in ITS array, where the backdrop is first — the hover has
+       to read the caller's series, not the one after it. */
+    expect(fmt().tooltip.formatter(at(2, BACKDROP))).toBe('t2 · 3MB');
+  });
+
+  /* Several readings at one time cannot be one line, so they get the time and a line each. */
+  it('writes the time and a line per series where there are several', () => {
+    render(<LineChart series={TWO} spoken="x" unit="ms" />);
+    expect(fmt().tooltip.formatter([...at(1, 0), ...at(1, 1)])).toBe(
+      't1<br>Ticketing · 2ms<br>Identity · 2ms'
+    );
+  });
+
+  /* A gap is an em dash: "t0 · " left a separator pointing at nothing, which reads as a bug. */
+  it('writes a missing reading as an em dash', () => {
+    render(<LineChart series={[{ name: 'a', points: points([null]) }]} spoken="x" unit="ms" />);
+    expect(fmt().tooltip.formatter(at(0))).toBe('t0 · —');
+  });
+
+  it('writes nothing at all where the hovered reading does not exist', () => {
+    render(<LineChart series={ONE} spoken="x" />);
+    expect(fmt().tooltip.formatter(at(99))).toBe('');
   });
 });
 
@@ -315,5 +365,165 @@ describe('the rest of the props', () => {
     expect(host).not.toHaveAttribute('unit');
     expect(host).not.toHaveAttribute('empty');
     expect(host).not.toHaveAttribute('legend');
+  });
+});
+
+describe('the hover', () => {
+  interface Tip {
+    tooltip: { show?: boolean; trigger?: string; formatter?: (p: unknown) => string };
+  }
+  const tt = (): Tip['tooltip'] => (setOption.mock.calls[0][0] as Tip).tooltip;
+
+  it('is there by default, reading every series at the hovered time', () => {
+    render(<LineChart series={TWO} spoken="x" />);
+    expect(tt().show).not.toBe(false);
+    expect(tt().trigger).toBe('axis');
+  });
+
+  it('reads the bar under the pointer on a bar chart', () => {
+    render(<BarChart series={TWO} spoken="x" />);
+    expect(tt().trigger).toBe('item');
+  });
+
+  /* A sparkline beside a number is read whole; a hover there is noise. */
+  it('can be turned off', () => {
+    render(<LineChart series={ONE} spoken="x" tip={false} />);
+    expect(tt().show).toBe(false);
+  });
+
+  describe('the caller’s own words', () => {
+    it('is handed every series’ reading at the hovered point', () => {
+      const tip = vi.fn(() => 'written');
+      render(<LineChart series={TWO} spoken="x" tip={tip} />);
+      const out = tt().formatter?.([
+        { seriesIndex: 0, dataIndex: 1 },
+        { seriesIndex: 1, dataIndex: 1 },
+      ]);
+      expect(out).toBe('written');
+      expect(tip).toHaveBeenCalledWith([
+        { name: 'Ticketing', x: 't1', y: 2 },
+        { name: 'Identity', x: 't1', y: 2 },
+      ]);
+    });
+
+    /* A bar chart hovers one mark, so ECharts hands a single object rather than a list. */
+    it('copes with the single mark a bar chart reports', () => {
+      const tip = vi.fn(() => 'one');
+      render(<BarChart series={ONE} spoken="x" tip={tip} />);
+      expect(tt().formatter?.({ seriesIndex: BACKDROP, dataIndex: 2 })).toBe('one');
+      expect(tip).toHaveBeenCalledWith([{ name: 'Ticketing', x: 't2', y: 3 }]);
+    });
+
+    it('drops a reading the engine reports that does not exist', () => {
+      const tip = vi.fn(() => '');
+      render(<LineChart series={ONE} spoken="x" tip={tip} />);
+      tt().formatter?.([{ seriesIndex: 9, dataIndex: 9 }]);
+      expect(tip).toHaveBeenCalledWith([]);
+    });
+  });
+
+  it('keeps tip off the element', () => {
+    render(<LineChart series={ONE} spoken="x" tip={false} />);
+    expect(screen.getByRole('img')).not.toHaveAttribute('tip');
+  });
+});
+
+describe('the band backdrop', () => {
+  interface Backdrop {
+    itemStyle: { color: string };
+    emphasis: { itemStyle: { color: string } };
+    data: number[];
+    z: number;
+    tooltip: { formatter: (p: unknown) => string };
+  }
+  const backdrop = (): Backdrop =>
+    (setOption.mock.calls[0][0] as { series: Backdrop[] }).series[0] as Backdrop;
+
+  /* A bar is only hoverable where it is DRAWN, so a category whose value is 0 has nothing to
+     hover and nothing to click — the row drops out of the chart. */
+  it('spans every category, invisible, under the bars', () => {
+    render(<BarChart series={TWO} spoken="x" />);
+    expect(backdrop().itemStyle.color).toBe('transparent');
+    expect(backdrop().data).toHaveLength(3);
+    expect(backdrop().z).toBe(1);
+  });
+
+  it('washes its band on hover', () => {
+    render(<BarChart series={ONE} spoken="x" />);
+    expect(backdrop().emphasis.itemStyle.color).toBe('hsl(214, 60%, 95%)');
+  });
+
+  it('reports the reading in its category, not its own placeholder value', () => {
+    render(<BarChart series={ONE} spoken="x" unit="ms" />);
+    expect(backdrop().tooltip.formatter({ dataIndex: 1 })).toBe('t1 · 2ms');
+  });
+
+  it('reports every series where there are several', () => {
+    render(<BarChart series={TWO} spoken="x" />);
+    expect(backdrop().tooltip.formatter({ dataIndex: 0 })).toBe(
+      't0<br>Ticketing · 1<br>Identity · 3'
+    );
+  });
+
+  it('says so where a category has no reading at all', () => {
+    render(<BarChart series={[{ name: 'a', points: points([null, null]) }]} spoken="x" />);
+    expect(backdrop().tooltip.formatter({ dataIndex: 0 })).toBe('t0 · —');
+  });
+});
+
+describe('clicking', () => {
+  const click = (x = 10, y = 20) => {
+    zrHandlers.forEach((fn) => {
+      fn({ offsetX: x, offsetY: y });
+    });
+  };
+
+  it('is not bound at all where no one is listening', () => {
+    render(<BarChart series={ONE} spoken="x" />);
+    expect(zrHandlers).toHaveLength(0);
+  });
+
+  /* The click is taken from the renderer rather than from a mark, so a click anywhere in the
+     plot picks the reading under it — including a row whose bar is too small to hit. */
+  it('hands back the caller’s own reading, not the engine’s indexes', () => {
+    const onPick = vi.fn();
+    render(<BarChart series={ONE} spoken="x" onPick={onPick} />);
+    click();
+    expect(onPick).toHaveBeenCalledWith({ name: 'Ticketing', x: 't1', y: 2 });
+  });
+
+  it('ignores a click outside the plot', () => {
+    const onPick = vi.fn();
+    containPixel.mockReturnValue(false);
+    render(<BarChart series={ONE} spoken="x" onPick={onPick} />);
+    click();
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  it('ignores a click the chart cannot place', () => {
+    const onPick = vi.fn();
+    convertFromPixel.mockReturnValue(null);
+    render(<BarChart series={ONE} spoken="x" onPick={onPick} />);
+    click();
+    expect(onPick).not.toHaveBeenCalled();
+  });
+
+  /* Several series and a click on neither: the nearest reading is the only honest answer. */
+  it('picks the nearest reading where the click landed between series', () => {
+    const onPick = vi.fn();
+    /* category 0: Ticketing reads 1, Identity reads 3. A click at 3 belongs to Identity. */
+    convertFromPixel.mockReturnValue([0, 3]);
+    render(<LineChart series={TWO} spoken="x" onPick={onPick} />);
+    click();
+    expect(onPick).toHaveBeenCalledWith({ name: 'Identity', x: 't0', y: 3 });
+  });
+
+  /* A horizontal bar runs along x, so its CATEGORY is the second of the converted pair. */
+  it('reads the category off the other axis when horizontal', () => {
+    const onPick = vi.fn();
+    convertFromPixel.mockReturnValue([99, 2]);
+    render(<BarChart series={ONE} spoken="x" horizontal onPick={onPick} />);
+    click();
+    expect(onPick).toHaveBeenCalledWith({ name: 'Ticketing', x: 't2', y: 3 });
   });
 });
