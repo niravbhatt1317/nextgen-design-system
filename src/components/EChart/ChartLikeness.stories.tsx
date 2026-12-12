@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { EChartsOption } from 'echarts';
 import { EChart } from './EChart';
+import { pillOverBand } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
 import {
   CARD,
@@ -71,8 +72,15 @@ const atFleet = (i: number) => FLEET[i] ?? { label: '', n: 0, current: false };
 const pct = (n: number) => `${String(shareOf(n, FLEET_TOTAL))}%`;
 /* Where the two value columns sit, measured from the plot's right edge: the counts END at the
    first, the shares START at the second, leaving a 6px gutter between them. */
-/** Breathing room above a count that sits inside the hovered band. */
-const LABEL_AIR = 8;
+/**
+ * How much of the plot is kept clear above the tallest column.
+ *
+ * The count is drawn INSIDE the plot, just above its bar, so its air comes from the axis and not
+ * from the grid: padding the grid moved the plot top and the bar top together and the gap never
+ * changed, which is why 8 and then 16 both measured 4px (Nirav, 2026-12-11, three times). The
+ * room has to come from the SCALE. 0.22 leaves the count 16px of air at every size.
+ */
+const COLUMN_AIR = 0.22;
 const BAR_MAX = Math.max(...FLEET.map((r) => r.n));
 const COUNT_END = 52;
 const SHARE_START = 58;
@@ -265,11 +273,13 @@ const columnsOption =
     opts: { fill: boolean; markAt?: number; markLabel?: string; allTone?: 'bar' | 'crit' }
   ) =>
   (p: ChartPalette): EChartsOption => ({
-    /* The head-room the CSS reserves for the counts (26 filling, 20 plain) plus LABEL_AIR. The
-       band now fills the plot, so it covers that head-room too — and a count sitting exactly on
-       the band's top edge has nothing above it (Nirav, 2026-12-11). The air is inside the band,
-       not above it, so the whole column still lights up. */
-    grid: { left: 0, right: 0, top: (opts.fill ? 26 : 20) + LABEL_AIR, bottom: 24 },
+    /* A marked chart keeps a strip for the marker's word; an unmarked one gives it to the plot.
+       The word and the tallest column's count were landing on the same line and touching
+       (Nirav, 2026-12-11) — they cannot share a strip, because the count follows its bar and the
+       bar is tallest exactly where a marker is most likely to be interesting. This is what the
+       histogram already does with its budget rule (`top: -20px` in the CSS), so the two marked
+       charts in the library now place their words the same way. */
+    grid: { left: 0, right: 0, top: opts.markLabel === undefined ? 4 : 20, bottom: 24 },
     xAxis: [
       {
         type: 'category',
@@ -295,6 +305,9 @@ const columnsOption =
        plot, which pushed its count into the same strip of air as the marker's word and they
        landed on each other. Left to the data, `headroom` keeps a buffer above it. */
     yAxis: [{ type: 'value', show: false }, bandAxis()],
+    /* the band is a whole category, so its pill clears the chart rather than hovering ten pixels
+       above the band's top, where the marker's word lives */
+    tooltip: { position: pillOverBand },
     series: [
       hoverBand({
         count: cols.length,
@@ -359,9 +372,15 @@ const columnsOption =
                   color: p.mutedText,
                   fontSize: 11,
                   position: 'end' as const,
-                  /* the CSS puts the word 6px to the RIGHT of the rule (`left: 6px`) */
+                  /* The CSS pins the word to the TOP of the rule and 6px to its right
+                     (`top: 0; left: 6px`). Without `verticalAlign` ECharts centres it ABOVE the
+                     line instead, which is what made the rule look short and the word look
+                     stranded (Nirav, 2026-12-11). */
+                  /* Above the plot and 6px to the right of the rule, as the CSS has it
+                     (`left: 6px`). Left where ECharts puts it by default — centred ABOVE the
+                     line end — which is the one place it cannot collide with a count. */
                   align: 'left' as const,
-                  padding: [0, 0, 0, 10],
+                  padding: [0, 0, 0, 6],
                 },
               },
             },
@@ -391,8 +410,9 @@ export const ColumnsLikeness: Story = {
       engine={
         <InCard title="Silent for how long">
           <EChart
+            headroom={COLUMN_AIR}
             spoken="Agents by how long they have been silent: 0, 4, 10, 18 and 0, with a day marked"
-            height={210 + LABEL_AIR}
+            height={210}
             option={columnsOption(SILENT, { fill: true, markAt: 3, markLabel: '1 day' })}
           />
         </InCard>
@@ -438,8 +458,9 @@ export const ColumnsVariants: Story = {
         engine={
           <InCard title="How full they are">
             <EChart
+              headroom={COLUMN_AIR}
               spoken="Collectors by how full they are: 9, 1 and 2, with at-capacity marked"
-              height={210 + LABEL_AIR}
+              height={210}
               option={columnsOption(FULL, { fill: true, markAt: 2, markLabel: 'At capacity' })}
             />
           </InCard>
@@ -458,8 +479,9 @@ export const ColumnsVariants: Story = {
         }
         engine={
           <EChart
+            headroom={COLUMN_AIR}
             spoken="Agents by how long they have been silent, plain"
-            height={132 + 24 + LABEL_AIR}
+            height={132 + 24}
             option={columnsOption(SILENT, { fill: false, allTone: 'bar' })}
           />
         }
@@ -478,8 +500,9 @@ export const ColumnsVariants: Story = {
         }
         engine={
           <EChart
+            headroom={COLUMN_AIR}
             spoken="Agents by how long they have been silent, all in the danger red"
-            height={132 + 24 + LABEL_AIR}
+            height={132 + 24}
             option={columnsOption(SILENT, { fill: false, allTone: 'crit' })}
           />
         }

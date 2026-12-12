@@ -1,12 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { EChartsOption } from 'echarts';
 import { EChart } from './EChart';
+import { pillOverBand } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
-import { InCard, NOT_DOM, Pair, Variant, foot } from './likenessParts';
+import {
+  InCard,
+  NOT_DOM,
+  Pair,
+  Variant,
+  bandAxis,
+  foot,
+  hiddenTwin,
+  hoverBand,
+} from './likenessParts';
 import { Histogram } from '../Chart/Histogram';
+
+/** The histogram's own default noun, so the engine's words match the original's exactly. */
+const HOSTS = { one: 'host', many: 'hosts' } as const;
 import { HeatTable } from '../Chart/HeatTable';
 import { StackedBars } from '../Chart/StackedBars';
-import { formatCount, shareOf } from '../Chart/chartFormat';
+import { formatCount, nounFor, shareOf } from '../Chart/chartFormat';
 
 /* ────────────────────────────────────────────────────────────────
  * The second half of the likeness pages: the three charts that are least like a
@@ -67,7 +80,13 @@ const binsOf = (vals: number[], budget: number) => {
 };
 
 const histogramOption =
-  (vals: number[], budget: number, unit: string, fmt: (n: number) => string) =>
+  (
+    vals: number[],
+    budget: number,
+    unit: string,
+    fmt: (n: number) => string,
+    noun: { one: string; many: string }
+  ) =>
   (p: ChartPalette): EChartsOption => {
     const bins = binsOf(vals, budget);
     /* the scale ends on the last BIN EDGE, not on the largest reading — which is why the original
@@ -97,18 +116,42 @@ const histogramOption =
           show: false,
           axisPointer: { show: false },
         },
+        hiddenTwin(bins.map((b) => b.label)),
       ],
-      yAxis: {
-        type: 'value',
-        minInterval: 1,
-        /* three rules, as the original draws — not six */
-        splitNumber: 2,
-        axisLabel: { color: p.mutedText, fontSize: 12, formatter: (v: number) => fmt(v) },
-        splitLine: { lineStyle: { color: p.line } },
-      },
+      yAxis: [
+        {
+          type: 'value',
+          minInterval: 1,
+          /* three rules, as the original draws — not six */
+          splitNumber: 2,
+          axisLabel: { color: p.mutedText, fontSize: 12, formatter: (v: number) => fmt(v) },
+          splitLine: { lineStyle: { color: p.line } },
+        },
+        bandAxis(),
+      ],
+      /* the band is a whole bin, so its pill clears the chart rather than the bin's own top */
+      tooltip: { position: pillOverBand },
       series: [
+        /* An empty bin is the one you most want to ask about — "nothing is over budget" is an
+           answer — and a bar of height 0 cannot be hovered or clicked. The band carries both for
+           the whole bin, exactly as it does on the columns and the bar list. */
+        hoverBand({
+          count: bins.length,
+          wash: p.hoverWash,
+          axisIndex: 2,
+          valueAxisIndex: 1,
+          horizontal: false,
+          tip: (i) => {
+            const b = bins[i];
+            if (b === undefined) return '';
+            const w = budget / 10;
+            return `${fmt(i * w)}–${fmt((i + 1) * w)} ${unit} · ${formatCount(b.n)} ${nounFor(b.n, noun)}`;
+          },
+        }),
         {
           type: 'bar',
+          /* the band answers for the bin; a second live mark would hover twice */
+          silent: true,
           barCategoryGap: '8%',
           itemStyle: { borderRadius: [4, 4, 0, 0] },
           data: bins.map((b) => ({ value: b.n, itemStyle: { color: b.over ? p.crit : p.bar } })),
@@ -154,7 +197,7 @@ export const HistogramLikeness: Story = {
           <EChart
             spoken="2,134 hosts by CPU use against a 5% budget, most under 3%"
             height={162}
-            option={histogramOption(CPU, 5, '%', (n) => String(Math.round(n * 10) / 10))}
+            option={histogramOption(CPU, 5, '%', (n) => String(Math.round(n * 10) / 10), HOSTS)}
           />
         </InCard>
       }
@@ -183,7 +226,7 @@ export const HistogramVariants: Story = {
         <EChart
           spoken="Hosts by memory use against a 350 MB budget"
           height={162}
-          option={histogramOption(MEMORY, 350, 'MB', (n) => formatCount(n))}
+          option={histogramOption(MEMORY, 350, 'MB', (n) => formatCount(n), HOSTS)}
         />
       </InCard>
     </div>
@@ -213,7 +256,12 @@ const levelOf = (n: number, of: number, whole: number): number => {
 };
 
 const heatOptionFor =
-  (rows: { label: string; n: number; counts: number[] }[], cols: string[], whole: number[]) =>
+  (
+    rows: { label: string; n: number; counts: number[] }[],
+    cols: string[],
+    whole: number[],
+    noun: string
+  ) =>
   (p: ChartPalette): EChartsOption => {
     /* level 0 is `muted` — no data at all — then the five steps of scale A, which is what
      chart-s1..s5 alias to. Six fixed steps, so a PIECEWISE visualMap is the honest mapping:
@@ -267,6 +315,22 @@ const heatOptionFor =
             },
           },
           itemStyle: { borderColor: p.ground, borderWidth: 2, borderRadius: 4 },
+          /* The CSS lays an 8% ink wash over the hovered cell. A heatmap cell's colour is the
+             DATA, so washing it would say something false; the 2px gap between cells is already
+             drawn in the ground colour, so inking that gap marks the cell without touching the
+             shade it is reporting. */
+          emphasis: { disabled: false, itemStyle: { borderColor: p.text } },
+          /* a cell's own words, the same ones the original's `tip` carries */
+          tooltip: {
+            formatter: (params: unknown) => {
+              const [x, y, , n] = (params as { value?: number[] }).value ?? [];
+              const r = rows[y ?? 0];
+              const c = cols[x ?? 0];
+              return r === undefined || c === undefined
+                ? ''
+                : `${r.label} · ${c} · ${formatCount(n ?? 0)} ${noun}`;
+            },
+          },
         },
       ],
     };
@@ -300,7 +364,7 @@ export const HeatTableLikeness: Story = {
         <EChart
           spoken="Two zones by five problems, each cell shaded against the whole fleet's rate"
           height={150}
-          option={heatOptionFor(HEAT_ROWS, HEAT_COLS, WHOLE_RATE)}
+          option={heatOptionFor(HEAT_ROWS, HEAT_COLS, WHOLE_RATE, 'agents')}
         />
       }
       loses={
@@ -338,6 +402,8 @@ const MODULES = [
 ];
 /* a segment narrower than this cannot hold a four-digit count at 12px */
 const LABEL_FITS = 0.08;
+/** The stacked bars' noun, so the engine's words match the original's exactly. */
+const AGENTS = { one: 'agent', many: 'agents' } as const;
 const RESTARTS: Record<string, number> = { Metrics: 184, Logs: 136, Patch: 71, Inventory: 60 };
 const toneColour = (tone: string, p: ChartPalette) =>
   tone === 'crit' ? p.crit : tone === 'warn' ? p.warn : tone === 'quiet' ? p.neutral : p.good;
@@ -372,10 +438,28 @@ const stackedOption = (p: ChartPalette): EChartsOption => ({
     name: st.label,
     type: 'bar' as const,
     stack: 'all',
-    barWidth: 22,
-    /* the 2px of page between segments. The CSS gets it from background-clip; a border in the
-       ground's colour is the engine's nearest equivalent, and it insets the top and bottom too. */
-    itemStyle: { color: toneColour(st.tone, p), borderColor: p.ground, borderWidth: 2 },
+    /* 24 less the 1px border top and bottom is the CSS's 22 */
+    barWidth: 24,
+    /* The 2px of page between segments. The CSS gets it from `background-clip: content-box` with
+       a 2px pad on ONE side; a border is the engine's only equivalent and it eats from all four.
+       At 2px it ate thin segments alive — measured against the original, segments the CSS drew
+       7–9px wide came out 1–3px here, so "Patch has crashing agents" was invisible, which is not
+       a style difference but a reading of the data that is wrong (2026-12-11). At 1px the loss is
+       2px across, the same as the CSS's own clip, and the height is given back by `barWidth`. */
+    itemStyle: { color: toneColour(st.tone, p), borderColor: p.ground, borderWidth: 1 },
+    /* The CSS gives every segment its own tooltip and no row-wide hover, so the engine does the
+       same: no band here. A zero-wide segment is unreachable in BOTH, which is a real gap and is
+       logged rather than papered over — see the note under the pair. */
+    emphasis: { disabled: false, itemStyle: { borderColor: p.text } },
+    tooltip: {
+      formatter: (params: unknown) => {
+        const { dataIndex = 0, value = 0 } = params as { dataIndex?: number; value?: number };
+        const row = MODULES[dataIndex];
+        return row === undefined
+          ? ''
+          : `${row.name} · ${st.label} · ${formatCount(value)} ${nounFor(value, AGENTS)}`;
+      },
+    },
     label: {
       show: true,
       position: 'inside',
@@ -505,7 +589,7 @@ export const HeatTableVariants: Story = {
           <EChart
             spoken="Four network zones by five problems"
             height={190}
-            option={heatOptionFor(CF_ZONES, CF_COLS, CF_WHOLE)}
+            option={heatOptionFor(CF_ZONES, CF_COLS, CF_WHOLE, 'collectors')}
           />
         }
       />

@@ -439,6 +439,29 @@ export const buildTheme = (p: ChartPalette): EChartsTheme => {
  * theme apply. A chart that genuinely wants none says `tooltip: { show: false }`, which is left
  * alone because it is no longer undefined.
  */
+/**
+ * Place the pill for a FULL-HEIGHT band — a whole category, not a reading inside one.
+ *
+ * `tipAbove` puts a pill above the mark it describes, which is right for a bar and wrong for a
+ * band: a band starts at the plot top, so a pill ten pixels above it still sits inside the
+ * chart, on top of anything kept in that strip. On a marked columns chart that is the marker's
+ * own word, and the pill covered it (Nirav, 2026-12-11). A band is an axis pointer in bar
+ * clothing, so it gets the placement a line's hover already uses: a constant height, wholly
+ * clear of the chart, centred on the band.
+ */
+export const pillOverBand = (
+  point: number[],
+  _params: unknown,
+  dom: unknown,
+  rect: MarkBox,
+  size: { contentSize: number[] }
+): number[] =>
+  pillClearOfPlot(
+    dom,
+    rect === null || rect === undefined ? (point[0] ?? 0) : rect.x + rect.width / 2,
+    size
+  );
+
 export const withHover = (option: EChartsOption): EChartsOption => {
   const has = (option as Record<string, unknown>).tooltip !== undefined;
   return has ? option : ({ ...option, tooltip: {} } as EChartsOption);
