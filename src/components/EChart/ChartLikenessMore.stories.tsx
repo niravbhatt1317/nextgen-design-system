@@ -371,7 +371,10 @@ const heatOptionFor =
      chart-s1..s5 alias to. Six fixed steps, so a PIECEWISE visualMap is the honest mapping:
      ECharts refuses a heatmap without one, and a continuous range would invent shades we
      do not have. The level rides in dimension 2 and the count in dimension 3. */
-    const shade = [p.quiet, ...p.scaleA];
+    /* `.mdt-chart-heat__c[data-level='0']` is `--mdt-muted`, which is neutral-30. `chart-quiet`
+       is neutral-40 — one step darker — so every 0% cell was reading as though it held something
+       (Nirav, 2026-12-12: "why 0% colrs are darker?"). */
+    const shade = [p.muted, ...p.scaleA];
     const cells = rows.flatMap((r, y) =>
       r.counts.map((n, x) => [x, y, levelOf(n, r.n, whole[x] ?? 0), n])
     );
@@ -388,27 +391,65 @@ const heatOptionFor =
         dimension: 2,
         pieces: shade.map((color, i) => ({ value: i, color })),
       },
-      xAxis: {
-        type: 'category',
-        data: cols,
-        position: 'top',
-        axisTick: { show: false },
-        axisLine: { show: false },
-        /* `th { text-align: right }`, 12/16 at weight 500. The width decides what wraps: the
+      xAxis: [
+        {
+          type: 'category',
+          data: cols,
+          position: 'top',
+          axisTick: { show: false },
+          axisLine: { show: false },
+          /* the headings are drawn by the axis below, which can right-align them */
+          axisLabel: { show: false },
+        },
+        {
+          /* The headings, on a VALUE axis rather than the category one.
+             `th { text-align: right }` means the heading ends at its column's right edge, and a
+             category label cannot do that: its anchor is the band CENTRE, so right-aligning
+             ended every heading at the middle of its column and shifted the row half a column
+             left (Nirav, 2026-12-12, twice). A value axis puts its ticks on the column
+             BOUNDARIES, so a right-aligned label there ends exactly where the CSS ends it —
+             no chart width needed, and it survives a resize. */
+          type: 'value',
+          position: 'top',
+          min: 0,
+          max: cols.length,
+          interval: 1,
+          axisTick: { show: false },
+          axisLine: { show: false },
+          splitLine: { show: false },
+          /* `th { text-align: right }`, 12/16 at weight 500. The width decides what wraps: the
            original keeps "Over budget" and "Behind 7.4.0" on one line and breaks "With a
            problem" and "Crashing module", so it sits between those two measurements. At 72 it
            broke all four (Nirav, 2026-12-12). */
-        axisLabel: {
-          color: p.mutedText,
-          fontSize: 12,
-          lineHeight: 16,
-          fontWeight: 500,
-          align: 'right',
-          interval: 0,
-          width: 86,
-          overflow: 'break',
+          axisLabel: {
+            color: p.mutedText,
+            fontSize: 12,
+            lineHeight: 16,
+            fontWeight: 500,
+            align: 'right',
+            /* The last tick is the one that names the LAST column, and ECharts drops it by
+               default — `showMaxLabel` is auto, which means "hide it if it might not fit", so
+               "Behind 7.4.0" simply was not there (Nirav, 2026-12-12). */
+            showMaxLabel: true,
+            /* ECharts hides a label whose BOX overlaps its neighbour's, and a box is `width`
+               wide whatever the text inside it measures — so an 86px box in an 84px column
+               silently dropped "Over budget" while the words themselves had 8px between them
+               (Nirav, 2026-12-12). The columns decide what fits; this axis does not get to
+               second-guess them. */
+            hideOverlap: false,
+            /* tick 0 closes no column, so it says nothing */
+            formatter: (v: number) => cols[v - 1] ?? '',
+            /* the CSS's `padding: 4px 8px` */
+            padding: [0, 8, 0, 0],
+            /* A heading's box is this wide whatever its text measures, and a box wider than its
+               column overlaps its neighbour's — which makes ECharts drop one of them, as it did
+               with "Over budget" beside the forced last label. 76 is the column less the CSS's
+               own 8px padding, so the boxes stop where the columns do. */
+            width: 76,
+            overflow: 'break',
+          },
         },
-      },
+      ],
       yAxis: {
         type: 'category',
         inverse: true,
@@ -433,7 +474,7 @@ const heatOptionFor =
                right edge, 8px in, not centred (Nirav, 2026-12-12). */
             position: 'insideRight',
             align: 'right',
-            padding: [0, 8, 0, 0],
+            padding: [0, 6, 0, 0],
             /* the count over its share, like the table cell. The share goes quiet except on the two
              darkest shades, where the CSS switches it to the full ink to keep its contrast. */
             formatter: ({ value }) => {
@@ -442,9 +483,15 @@ const heatOptionFor =
               return `{n|${String(n)}}\n{${(level ?? 0) >= 4 ? 'dark' : 'pale'}|${String(shareOf(n ?? 0, of))}%}`;
             },
             rich: {
-              n: { fontSize: 12, color: p.text, lineHeight: 15 },
-              pale: { fontSize: 11, color: p.mutedText, lineHeight: 14 },
-              dark: { fontSize: 11, color: p.text, lineHeight: 14 },
+              /* the CSS's own leading: the count is 13/20 and the share 12/14, which is what
+                 opens the gap between the two lines */
+              /* 18 and 16 rather than the CSS's 20 and 14. The GAP between the two lines is the
+                 same — each line's leading is split above and below it, so 20/14 put 3.5px above
+                 the count and 1px under the share, which read as a cell sitting high in its box
+                 (Nirav, 2026-12-12). 18/16 keeps the 4.5px between them and shares the rest. */
+              n: { fontSize: 13, color: p.text, lineHeight: 18 },
+              pale: { fontSize: 12, color: p.mutedText, lineHeight: 16 },
+              dark: { fontSize: 12, color: p.text, lineHeight: 16 },
             },
           },
           /* 1px, not 2: the border eats from both sides, so a 42 band less 1 each side is the

@@ -90,6 +90,8 @@ export interface ChartPalette {
   bar: string;
   /** A de-emphasised mark, and the grey for a mark with no verdict. */
   quiet: string;
+  /** `--mdt-muted`: the ground under something with no reading at all, a step lighter than `quiet`. */
+  muted: string;
   neutral: string;
   /** The neutral blue a trend line and its wash wear (`--mdt-chart-info`). */
   info: string;
@@ -125,6 +127,7 @@ export const readPalette = (el: Element): ChartPalette => ({
   ...statusColors(el),
   bar: tokenColor(el, 'chart-bar'),
   quiet: tokenColor(el, 'chart-quiet'),
+  muted: tokenColor(el, 'muted'),
   neutral: tokenColor(el, 'chart-neutral'),
   info: tokenColor(el, 'chart-info'),
   track: tokenColor(el, 'neutral-20'),

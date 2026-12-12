@@ -28,5 +28,9 @@ a mark is only hoverable where it is drawn. Two live marks gave two tooltips, in
 worded differently. If you relied on `mouseover` firing from the bar series itself, it now fires
 from the band; `onPick` is unaffected and still hands back your own reading.
 
+**`ChartPalette` gains `muted`** — `--mdt-muted`, the ground under something with no reading at
+all. It is a step lighter than `chart-quiet`, and using `quiet` for it made every empty cell on a
+heat map read as though it held something.
+
 Everything above was verified in a browser. The traps behind each one are written down in
 `docs/echarts-notes.md`, because none of them is findable from the symptom.
