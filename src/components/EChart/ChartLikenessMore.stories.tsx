@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { EChartsOption } from 'echarts';
 import { EChart } from './EChart';
-import { pillOverBand, placePill } from './chartTheme';
+import { pillOverBand } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
 import {
   InCard,
@@ -270,33 +270,6 @@ const HEAT_HEAD = 56;
 const HEAT_NAME = 210;
 const COUNT_RIGHT = HEAT_NAME - 10;
 
-/**
- * Anchor the pill to the CELL, whatever part of it the pointer is actually over.
- *
- * ECharts hands the position callback the rect of the hovered ELEMENT, and a cell's count and
- * its share are elements of their own — so the pill anchored to whichever glyph the pointer
- * touched and jumped 25px between the box, the "15" and the "1.4%". One tooltip, three
- * positions (Nirav, 2026-12-12). A cell is one target, so the box is worked out from the grid
- * rather than taken from whatever was under the cursor: the geometry is all known except the
- * chart's width, and the tooltip's own parent is the chart.
- */
-const pillOverCell =
-  (colCount: number) =>
-  (
-    _point: number[],
-    params: unknown,
-    dom: unknown,
-    _rect: unknown,
-    size: { contentSize: number[] }
-  ): number[] => {
-    const host = (dom as HTMLElement | null)?.parentElement;
-    const width = host?.getBoundingClientRect().width ?? 0;
-    const [col = 0, row = 0] = (params as { value?: number[] }).value ?? [];
-    const colWidth = (width - HEAT_NAME - 10) / colCount;
-    const top = HEAT_HEAD + row * HEAT_BAND;
-    return placePill(dom, HEAT_NAME + (col + 0.5) * colWidth, top, top + HEAT_CELL, size);
-  };
-
 /** The height that gives a cell the CSS's 40, for however many rows there are. */
 const heatHeight = (rows: number): number => HEAT_HEAD + rows * HEAT_BAND + RAMP_ROOM;
 
@@ -412,7 +385,6 @@ const heatOptionFor =
       grid: { left: HEAT_NAME, right: 10, top: HEAT_HEAD, bottom: RAMP_ROOM },
       /* the colour key the original prints under the table */
       graphic: { elements: [...nameColumn(rows, head, countLabel, p), ...rampKey(p)] },
-      tooltip: { position: pillOverCell(cols.length) },
       /* The pill stays just above the hovered CELL, which is where the original puts it —
          measured at 9px against our 11. It was moved clear of the whole table for one round, on
          the reasoning that a pill over a heat map covers data where a pill over a bar covers
@@ -504,6 +476,11 @@ const heatOptionFor =
           data: cells,
           label: {
             show: true,
+            /* A label is part of its mark, not a target of its own. Without this ECharts hands
+               the tooltip the rect of whatever element the pointer touched, so the pill anchored
+               to the count or to the share and jumped 25px depending on where you entered the
+               cell — one tooltip, three positions (Nirav, 2026-12-12). */
+            silent: true,
             /* `align-items: flex-end` in the CSS — the count and its share sit at the cell's
                right edge, 8px in, not centred (Nirav, 2026-12-12). */
             position: 'insideRight',
@@ -656,7 +633,7 @@ const stackedOption = (p: ChartPalette): EChartsOption => ({
       },
     },
   },
-  series: STATES.map((st) => ({
+  series: STATES.map((st, i) => ({
     name: st.label,
     type: 'bar' as const,
     stack: 'all',
@@ -668,7 +645,15 @@ const stackedOption = (p: ChartPalette): EChartsOption => ({
        7–9px wide came out 1–3px here, so "Patch has crashing agents" was invisible, which is not
        a style difference but a reading of the data that is wrong (2026-12-11). At 1px the loss is
        2px across, the same as the CSS's own clip, and the height is given back by `barWidth`. */
-    itemStyle: { color: toneColour(st.tone, p), borderColor: p.ground, borderWidth: 1 },
+    itemStyle: {
+      color: toneColour(st.tone, p),
+      borderColor: p.ground,
+      borderWidth: 1,
+      /* `.mdt-chart-stack-seg:last-child { border-radius: 0 4px 4px 0 }` — the bar is rounded
+         where it ENDS and nowhere else, so only the last state carries it and only on its right
+         (Nirav, 2026-12-12). The first segment is square in the original too. */
+      borderRadius: i === STATES.length - 1 ? [0, 4, 4, 0] : 0,
+    },
     /* The CSS gives every segment its own tooltip and no row-wide hover, so the engine does the
        same: no band here. A zero-wide segment is unreachable in BOTH, which is a real gap and is
        logged rather than papered over — see the note under the pair. */
@@ -684,6 +669,9 @@ const stackedOption = (p: ChartPalette): EChartsOption => ({
     },
     label: {
       show: true,
+      /* the count is part of its segment, not a target of its own — same 6px drift as the heat
+         table's cells had, measured */
+      silent: true,
       position: 'inside',
       fontSize: 12,
       fontWeight: 600,
