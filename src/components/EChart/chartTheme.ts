@@ -280,6 +280,8 @@ interface TipRow {
   axisValueLabel?: string;
   name?: string;
   value?: unknown;
+  /** The colour ECharts drew this series in — the only thing tying a row to its line. */
+  color?: string;
 }
 
 /**
@@ -291,6 +293,12 @@ interface TipRow {
  * likeness pages were showing the engine's own "18 / ● 24" because the rule lived a layer too
  * high. A chart that wants its own words still sets `tooltip.formatter` and overrides this.
  */
+/** The legend's own mark, repeated in the hover so a row can be matched to its line. */
+const swatch = (colour: string | undefined): string =>
+  colour === undefined
+    ? ''
+    : `<i class="mdt-echart-tip__dot" style="--mdt-tip-dot: ${colour}"></i>`;
+
 const houseTip = (params: unknown): string => {
   const rows = (Array.isArray(params) ? params : [params]) as TipRow[];
   const first = rows[0];
@@ -311,7 +319,13 @@ const houseTip = (params: unknown): string => {
     const only = value(first);
     return when === '' ? only : `${when} · ${only}`;
   }
-  const lines = rows.map((r) => `${r.seriesName ?? ''} · ${value(r)}`).join('<br>');
+  /* One line per series needs the series' COLOUR, or four names and four numbers say nothing
+     about which line is which — the reading has to be matched back by eye and there is nothing
+     to match it against (Nirav, 2026-12-12). The swatch is the same mark the legend uses, and it
+     carries its colour in a custom property so the sizes stay in the stylesheet. */
+  const lines = rows
+    .map((r) => `${swatch(r.color)}${r.seriesName ?? ''} · ${value(r)}`)
+    .join('<br>');
   return when === '' ? lines : `${when}<br>${lines}`;
 };
 

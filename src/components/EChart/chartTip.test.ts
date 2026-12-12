@@ -1,4 +1,4 @@
-import { anchorAbove, buildTheme, readPalette } from './chartTheme';
+import { anchorAbove, buildTheme, pillOverBand, readPalette } from './chartTheme';
 
 /* The hover is most of what `buildTheme` now decides, and all of it was found by hand in a
    browser. These pin the behaviours that cost a debugging session each, so the next change to
@@ -59,6 +59,32 @@ describe('the house one-liner', () => {
 
   /* Several readings at one time cannot be one line, so they get the time and a line each. */
   it('writes a line per series where there are several', () => {
+    expect(
+      tip().formatter([
+        { axisValueLabel: '14:00', seriesName: 'A', value: 1 },
+        { axisValueLabel: '14:00', seriesName: 'B', value: 2 },
+      ])
+    ).toBe('14:00<br>A · 1<br>B · 2');
+  });
+
+  /* Four names and four numbers say nothing about which line is which; the swatch is the only
+     thing tying a row back to the line it came from. */
+  it('gives every series its own colour swatch', () => {
+    /* Deliberately not real colours. The formatter never parses what it is handed — it passes
+       the series' colour straight into a custom property — so a sentinel proves the behaviour
+       and proves it is colour-agnostic, where an `hsl(...)` here would only be a typed-in colour
+       for the colour gate to object to. */
+    const out = tip().formatter([
+      { axisValueLabel: '14:00', seriesName: 'A', value: 1, color: 'SERIES-ONE' },
+      { axisValueLabel: '14:00', seriesName: 'B', value: 2, color: 'SERIES-TWO' },
+    ]) as string;
+    expect(out).toContain('--mdt-tip-dot: SERIES-ONE');
+    expect(out).toContain('--mdt-tip-dot: SERIES-TWO');
+    expect(out.match(/mdt-echart-tip__dot/g)).toHaveLength(2);
+  });
+
+  /* A series ECharts gives no colour for gets no swatch, rather than an empty one. */
+  it('leaves the swatch out where there is no colour', () => {
     expect(
       tip().formatter([
         { axisValueLabel: '14:00', seriesName: 'A', value: 1 },
@@ -153,6 +179,33 @@ describe('where the pill goes', () => {
       const orphan = document.createElement('div');
       expect(tip().position([120, 90], null, orphan, null, SIZE)[1]).toBe(-(40 + 10));
     });
+  });
+});
+
+/* A full-height band is a whole category, not a reading in one, so its pill clears the chart
+   rather than hovering over the band's top — where a marker's word or a heading lives. */
+describe('pillOverBand', () => {
+  it('centres on the band it was given', () => {
+    const el = pill(300);
+    const [x, y] = pillOverBand([0, 0], null, el, { x: 100, y: 10, width: 60, height: 200 }, SIZE);
+    expect(x).toBe(100 + 30 - 30);
+    expect(y).toBe(-(40 + 10));
+    expect(el.classList.contains(BELOW)).toBe(false);
+  });
+
+  /* A line hands back `null` rather than a box, so the pointer's own x is all there is. */
+  it('falls back to the pointer where there is no band', () => {
+    const el = pill(300);
+    const [x] = pillOverBand([180, 0], null, el, null, SIZE);
+    expect(x).toBe(180 - 30);
+  });
+
+  it('flips under the chart where the window has no room above', () => {
+    const el = pill(10);
+    const [, y] = pillOverBand([0, 0], null, el, { x: 0, y: 10, width: 60, height: 200 }, SIZE);
+    /* under the CHART, so the chart's own height plus the arrow — not the band's */
+    expect(y).toBe(180 + 10);
+    expect(el.classList.contains(BELOW)).toBe(true);
   });
 });
 

@@ -46,3 +46,16 @@
   border-top: 0;
   border-bottom: 6px solid hsl(var(--mdt-inverse));
 }
+
+/* The swatch beside a series' reading in a multi-series hover. It is the legend's mark repeated,
+   so a row can be matched back to the line it came from; the colour arrives per row in
+   `--mdt-tip-dot`, which keeps every size here rather than in a formatter string. */
+.mdt-echart-tip__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--mdt-tip-dot);
+  vertical-align: baseline;
+}

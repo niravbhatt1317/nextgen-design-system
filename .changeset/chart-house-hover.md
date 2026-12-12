@@ -28,6 +28,11 @@ a mark is only hoverable where it is drawn. Two live marks gave two tooltips, in
 worded differently. If you relied on `mouseover` firing from the bar series itself, it now fires
 from the band; `onPick` is unaffected and still hands back your own reading.
 
+**A multi-series hover carries each series' colour.** Four names and four numbers said nothing
+about which line was which; the swatch beside each row is the same mark the legend uses, and it
+is the only thing tying a reading back to its line. A single-series hover is unchanged — its
+title already names the line.
+
 **`ChartPalette` gains `muted`** — `--mdt-muted`, the ground under something with no reading at
 all. It is a step lighter than `chart-quiet`, and using `quiet` for it made every empty cell on a
 heat map read as though it held something.
