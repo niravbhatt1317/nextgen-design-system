@@ -486,6 +486,14 @@ button.mdt-chart-histo__bin:focus-visible {
 .mdt-chart-heat-wrap {
   overflow-x: auto;
 }
+/* what the one bubble's anchor is positioned against, so it scrolls with the cells */
+.mdt-chart-heat-aim {
+  position: relative;
+}
+.mdt-chart-heat-anchor {
+  position: absolute;
+  pointer-events: none;
+}
 .mdt-chart-heat {
   width: 100%;
   min-width: 640px;

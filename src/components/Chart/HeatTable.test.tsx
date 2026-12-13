@@ -121,3 +121,100 @@ describe('HeatTable', () => {
     expect(onPick).toHaveBeenCalledTimes(1);
   });
 });
+
+/*
+ * The one bubble, and the thing it is for.
+ *
+ * This table used to give every cell its own Radix tooltip, which is the only part of it that did
+ * not scale: measured, a 200-row table spent four fifths of its render on a `Root` per cell that
+ * existed so one of them might open. One bubble whose ANCHOR moves costs the same at any size.
+ */
+describe('HeatTable — the one bubble', () => {
+  const table = () => (
+    <HeatTable
+      head="Zone"
+      countLabel="Agents"
+      cols={['Silent', 'Over budget']}
+      rows={[
+        { label: 'Retail stores', n: 1075, cells: [cell(16, 1075, 0.015), cell(15, 1075, 0.011)] },
+        { label: 'Retail core', n: 1059, cells: [cell(16, 1059, 0.015), cell(0, 1059, 0.011)] },
+      ]}
+    />
+  );
+
+  it('keeps one bubble for the whole table, however many cells there are', () => {
+    const { container } = render(table());
+    expect(container.querySelectorAll('[data-tip]')).toHaveLength(4);
+    /* one anchor and one bubble, not one of each per cell */
+    expect(container.querySelectorAll('.mdt-chart-heat-anchor')).toHaveLength(1);
+  });
+
+  it('opens it on the cell the pointer is over, with that cell’s words', async () => {
+    const { container } = render(table());
+    const cells = container.querySelectorAll<HTMLElement>('[data-tip]');
+    await userEvent.hover(cells[2] as HTMLElement);
+    await waitFor(() => {
+      expect(bubble()).toHaveTextContent('cell 16');
+    });
+    expect(document.querySelectorAll('[role="tooltip"]')).toHaveLength(1);
+  });
+
+  it('moves it to the next cell rather than opening a second', async () => {
+    const { container } = render(table());
+    const cells = container.querySelectorAll<HTMLElement>('[data-tip]');
+    await userEvent.hover(cells[0] as HTMLElement);
+    await waitFor(() => {
+      expect(bubble()).toHaveTextContent('cell 16');
+    });
+    await userEvent.hover(cells[1] as HTMLElement);
+    await waitFor(() => {
+      expect(bubble()).toHaveTextContent('cell 15');
+    });
+    expect(document.querySelectorAll('[role="tooltip"]')).toHaveLength(1);
+  });
+
+  it('opens it on keyboard focus too', async () => {
+    render(table());
+    screen.getAllByRole('button')[0]?.focus();
+    await waitFor(() => {
+      expect(bubble()).toHaveTextContent('cell 16');
+    });
+  });
+
+  /* Radix used to describe the cell WHILE THE BUBBLE WAS OPEN, because the cell was the trigger.
+     The bubble is anchored to a span now, so the cell has to say it itself — and only while it is
+     the one being pointed at. */
+  it('has the live cell name the bubble as its description, and no other cell', async () => {
+    render(table());
+    const buttons = screen.getAllByRole('button');
+    expect(buttons[0]).not.toHaveAttribute('aria-describedby');
+    buttons[0]?.focus();
+    await waitFor(() => {
+      expect(buttons[0]).toHaveAttribute('aria-describedby');
+    });
+    expect(buttons[1]).not.toHaveAttribute('aria-describedby');
+    const id = buttons[0]?.getAttribute('aria-describedby') ?? '';
+    expect(document.getElementById(id)).toHaveTextContent('cell 16');
+  });
+
+  it('closes it when the pointer leaves the table', async () => {
+    const { container } = render(table());
+    const cells = container.querySelectorAll<HTMLElement>('[data-tip]');
+    await userEvent.hover(cells[0] as HTMLElement);
+    await waitFor(() => {
+      expect(bubble()).toBeInTheDocument();
+    });
+    await userEvent.unhover(cells[0] as HTMLElement);
+    await waitFor(() => {
+      expect(bubble()).not.toBeInTheDocument();
+    });
+  });
+
+  /* The pointer reaches the gaps between cells and the headings too; nothing there has words. */
+  it('says nothing where there is nothing to say', async () => {
+    const { container } = render(table());
+    const head = container.querySelector<HTMLElement>('th');
+    await userEvent.hover(head as HTMLElement);
+    expect(bubble()).not.toBeInTheDocument();
+  });
+});

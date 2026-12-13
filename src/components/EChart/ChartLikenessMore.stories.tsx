@@ -568,14 +568,25 @@ export const HeatTableLikeness: Story = {
       }
       loses={
         <>
-          {NOT_DOM} This is the weakest of the six, and the reason is structural:{' '}
+          <b>Ruled against, and this pair is why (Nirav, 2026-12-13).</b> Every other chart on these
+          pages moved onto the engine. This one did not, and the reason is structural:{' '}
           <b>
             the original is a <code>&lt;table&gt;</code>
           </b>{' '}
           — real headers, a count column, a row a screen reader can walk. A heat map series is a
-          grid of coloured squares with no semantics at all. It also shades in six fixed steps,
-          where ECharts&apos; heat map wants a continuous range, so the levels have to be computed
-          per cell as they are here.
+          grid of coloured squares with no semantics at all. The table is read by looking DOWN a row
+          and ACROSS a column, and that is what a table is for: its markup gives a screen reader{' '}
+          <i>&ldquo;Retail stores, Silent, 16&rdquo;</i> from the headers alone, and gives everyone
+          text selection and find-in-page. An <code>&lt;svg&gt;</code> gives one label for the whole
+          picture.
+          <br />
+          <br />
+          The engine CAN draw it — that is what the right-hand side is for, and it is kept so that
+          nobody has to re-derive it. It also shades in six fixed steps where ECharts&apos; heat map
+          wants a continuous range, so the levels are computed per cell as they are here. The rule
+          this settled on:{' '}
+          <b>every chart on the engine, and the thing that is not a chart stays what it is.</b> If
+          you would reach for Cmd-F in it, it is a table.
         </>
       }
     />
