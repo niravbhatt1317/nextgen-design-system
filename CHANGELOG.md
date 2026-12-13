@@ -1,5 +1,621 @@
 # Changelog
 
+## 2.5.0
+
+### Minor Changes
+
+- 9408f55: ButtonGroup gets `variant="split"`, the console's split button: one filled action and its menu, joined, with a hairline seam so the two read as two targets.
+- 9408f55: Card gets two new options: `surface="borderless"`, a tint with no border (neutral-20) that shows on the page and on a tinted area, and `padding="medium"`, a 16 inset for cards that repeat in a stack. `CollapsibleCard` evens its header at 16 on `medium`.
+- 9408f55: Card's defaults change, and every existing Card picks this up. The corner goes from 8 to 12, the rule for cards in the console, which until now patched it on with a class. The `filled` and `outline` edge and the lines inside a card are now one colour, neutral-20 (#ECF1F9 / #1D2A3E), where `--mdt-border` drew #CAD3E2 in light. The header's sentence moves from `muted-foreground` to neutral-90, and the footer's note to neutral-60.
+- 3d0df24: `BarList` moves onto the engine, and its bars go on one scale
+
+  `BarList` is now drawn by ECharts, prop for prop the chart it replaces. The hand-rolled one is
+  kept as `BarListOld` (Storybook: `Deprecated/Bar list Old`) for anything not ready to move; the
+  new one takes the name, so no import changes.
+
+  **One behaviour deliberately changed. The old bars were not on a shared scale.** Each row is its
+  own CSS grid and its value cell is `auto`, so a row with a shorter count got a wider track and drew
+  a longer bar for the same reading — measured at 420px, `702` of `1,086` drew 69.6% of the longest
+  bar where it is 64.6% of it, and `58` drew 6.1% where it is 5.3%. The engine version puts every bar
+  on one scale. A consumer reading bar lengths will see the short rows get slightly shorter; the
+  numbers beside them have not moved.
+
+  What else the move brings, both inherited from `EChart`:
+  - **The keyboard works.** Arrow keys walk the rows, Enter opens one, Escape lets go, and each step
+    says the same words the hover does. The original drew a button per row; the engine draws one
+    `<svg>`, so this had to be given back deliberately.
+  - **The hover is unchanged** — one pill, the caller's own `tip`, and the whole row washed from its
+    label to its share, as `.mdt-chart-bar:hover` does it.
+
+  `ColumnChart`, which moved onto the engine in the previous release, gains the Storybook page it
+  should have had: `New Components/Chart/Column chart`.
+
+  **`EChart` gains two things any chart can use:**
+  - **An option function is now handed the host's measured width** as its second argument, and is
+    re-run whenever that width changes. It is for geometry that is neither a pixel nor a ratio of the
+    whole — a bar list's label column is `minmax(64px, 34%)`, so its plot edge is a measurement. The
+    width is `0` before the host is laid out; treat that as "not measured yet".
+  - **A `style` prop no longer drops the chart's height.** `style` was spread after `{{ height }}`, so
+    a caller passing any style at all collapsed the chart to nothing. They now merge, height first.
+
+- 3d0df24: **The chart layer gets its second theme: Calm.** Eighteen new tokens, and the mechanism that makes a
+  chart theme switchable at all.
+
+  `data-chart-theme="calm"` on any ancestor of a chart repoints every `--mdt-chart-categorical-*` and
+  `--mdt-chart-seq-*` slot inside it at Calm's own values. **No component changed and no component
+  gained a prop** — the switch is eighteen aliases in `globals.css`. The Default theme needs no
+  attribute, which is what keeps it the default, so **nothing an existing consumer renders changes
+  colour**.
+
+  New token names (all additive; nothing renamed or dropped):
+  - `--mdt-chart-calm-1` … `-8` — the eight series slots: clay, fern, sand, steel, teal, mauve, olive,
+    iris
+  - `--mdt-chart-calm-seq-a-1` … `a-5` — magnitude, clay
+  - `--mdt-chart-calm-seq-b-1` … `b-5` — magnitude, teal
+
+  Calm holds chroma between 0.095 and 0.118 in OKLch across all eight, so no series shouts over its
+  neighbours. The cost is stated rather than hidden: the worst of the 28 pairs measures **ΔE 14.1**
+  against the 15 normal-vision floor, chosen on 2026-12-10 after a six-colour set that does clear the
+  floor was offered and declined. Colour-blind separation is 9.0, better than the Default theme's 7.1,
+  and every value clears 3:1 on its own surface in both themes.
+
+  Dark is the light set lifted by a constant **+0.138** in OKLab lightness — not the Default theme's
+  +0.08. The constant belongs to the theme, not the system. At +0.08 the set clears the 3:1 mark floor
+  on `--mdt-card` (`#07101F`) by 0.02 at mauve and fails it on `--mdt-surface-raised` (`#172336`),
+  where fern, steel and mauve measure 2.74, 2.90 and 2.50:1 — and charts sit on both surfaces.
+
+  Documented on **Foundation → Colors → Charts → Themes**, which paints the switch live: two rows of
+  identical markup, one attribute apart.
+
+  **The Charts page was rewritten at the same time.** It had become a record of how the colours were
+  derived rather than a guide to using them. It is now seven short pages — Overview, Series, Scales,
+  Status, Themes, Furniture, Gaps — opening with a table of which kind of colour answers which kind
+  of question, and the three rules in plain words. The measurements moved to `TOKENS.md` and
+  `DECISIONS.md`; none were lost. **Story IDs changed**, so links into this page need updating:
+  `--the-marks` is now `--overview`.
+
+- 3d0df24: The chart layer gets a series palette: the Default theme, first of three.
+
+  **Twenty-five new token names, five new colour values.** `--mdt-chart-categorical-1…8` answer
+  "which one" — identity, never a verdict — alongside the ten `--mdt-chart-*` colours that already
+  answer "how good" and "how much". Three of the eight are steps we already ship (`indigo-60`,
+  `magenta-50`, `lime-60`), named so a chart never reaches for a raw ramp step; five are new values,
+  placed where the Category families leave the wheel empty.
+
+  Two rules ship with them, both on the Storybook Charts page: **assign in order, never cycle**, and
+  **never mix these with `chart-good` / `warn` / `crit`**, which stay reserved.
+
+  Also new: `--mdt-chart-quiet` and `--mdt-chart-neutral`, which name the two grey jobs the charts were
+  painting from `neutral-40` and `neutral-50` directly — same values, so nothing moves a pixel — and
+  `--mdt-chart-seq-b-1…5`, a second magnitude scale at the rust hue. `--mdt-chart-seq-a-1…5` alias the
+  existing `s1`…`s5`, which keep their names.
+
+  **No default changed.** Every existing token keeps its value; the four `chart.css` rules that moved
+  onto `chart-quiet` and `chart-neutral` resolve to the same two ramp steps they always did. This is
+  additive.
+
+  Ruled by Nirav on 2026-12-10, with Calm and Lively to follow — see `DECISIONS.md`.
+
+- 3d0df24: **Charts keep air above their largest reading, and a bar list's two numbers line up.** Both asked
+  for by Nirav on 2026-12-11, looking at the rendered charts.
+
+  **`EChart` gains `headroom`** (default `0.15`). Without it the tallest mark is exactly as tall as
+  the plot — it reads as clipped rather than as the biggest, and anything drawn above a mark is
+  pushed into the same strip of air, where a column's count and a marker's word landed on each
+  other. It applies to every **value** axis, on x as well as y, so a bar list gets the same buffer at
+  its right edge that a column chart gets at its top.
+
+  An axis that names its own `max` keeps it: that is a scale someone chose, not a data ceiling — a
+  trend line reading 0 to 60% means 60, not 69. A chart that wants the buffer simply leaves its top
+  to the data. Exported as `withHeadroom` and `HEADROOM` for anyone building an option by hand.
+
+  **`BarList` splits its value cell into two columns** — the count right-aligned, the share
+  left-aligned in a column of its own width. It was one right-aligned phrase, so a short share pushed
+  its count left and the counts wandered: `1,086` and `1` ended up nowhere near each other. **This is
+  a visual change to a shipped component.** The markup gains one span (`mdt-chart-bar__n` around the
+  count) and the share column's width is `--mdt-chart-share-col`, overridable for a list of longer
+  shares.
+
+- 3d0df24: `Histogram` moves onto the engine, and an empty bar becomes something you can ask about
+
+  The plot is now drawn by ECharts. The hand-rolled component is kept as `HistogramOld` (Storybook:
+  `Deprecated/Histogram Old`); the new one takes the name, so no import changes. The axis words under
+  the plot stay DOM, as they are in the original — they are siblings of the plot, not part of it.
+
+  **One behaviour deliberately changed.** The hover, the click and the keyboard now belong to the
+  whole bin rather than to its bar, so a bar with **no members** can be hovered and chosen —
+  "nothing is over budget" is an answer, and the hand-rolled chart disables exactly that bar because
+  a bar of height 0 has nothing to aim at.
+
+  Verified against the original in a browser on four shapes — CPU against 5%, memory against 350MB,
+  a set entirely within budget, and a wide card. Every bar's x, y, width and height match, including
+  both floors: 3px for a bar within the budget, 4px past it.
+
+  The binning arithmetic moves to `histogramBins.ts` so the two versions cannot drift apart while
+  both exist. It is internal — nothing new is exported.
+
+  **`EChart` gains a mouse click, which fixes a regression in the two charts already migrated.**
+  `onStep` fired only from the keyboard, so `ColumnChart` and `BarList` looked clickable and did
+  nothing where the charts they replace are trees of `<button>`s. A click on a mark now means what
+  Enter on it means. Only the series answering the hover is listened to; the others are `silent`.
+
+- 3d0df24: **Every engine chart hovers the way the hand-rolled ones do.** Found by Nirav on 2026-12-11,
+  looking at the rendered charts rather than at the options.
+
+  **Tooltips now appear at all.** ECharts builds its components from the OPTION, not from the theme,
+  so a chart whose option had no `tooltip` key got no tooltip component and the design system's
+  pill, arrow, placement and wording never ran. `EChart` now adds one unless the caller says
+  `tooltip: { show: false }`. If you were passing your own `tooltip`, nothing changes.
+
+  **The pill is the house pill**: dark surface, 8px corner, an arrow that points at what it
+  describes and flips under the chart when the window has no room above. One line, rounded —
+  a hover was printing `98.2326507847976`.
+
+  **`pillOverBand` is new.** A full-height band is a whole category, not a reading inside one, so
+  its pill sits at a constant height clear of the chart instead of ten pixels above the band's top,
+  where a marker's word or an axis label lives.
+
+  **`graphic` works now.** `GraphicComponent` is registered, so a chart can draw a colour key or a
+  note beside its plot. Nothing rendered before and nothing warned — the same silent shape as a
+  missing `tooltip` or `visualMap`.
+
+  **A changed default: `BarChart`'s bars no longer answer the pointer themselves.** The band behind
+  each category does, so a bar reading 0 is still hoverable and clickable — which it was not, since
+  a mark is only hoverable where it is drawn. Two live marks gave two tooltips, in two places,
+  worded differently. If you relied on `mouseover` firing from the bar series itself, it now fires
+  from the band; `onPick` is unaffected and still hands back your own reading.
+
+  **A multi-series hover carries each series' colour.** Four names and four numbers said nothing
+  about which line was which; the swatch beside each row is the same mark the legend uses, and it
+  is the only thing tying a reading back to its line. A single-series hover is unchanged — its
+  title already names the line.
+
+  **`ChartPalette` gains `muted`** — `--mdt-muted`, the ground under something with no reading at
+  all. It is a step lighter than `chart-quiet`, and using `quiet` for it made every empty cell on a
+  heat map read as though it held something.
+
+  Everything above was verified in a browser. The traps behind each one are written down in
+  `docs/echarts-notes.md`, because none of them is findable from the symptom.
+
+- 3d0df24: **Charts can be read with a keyboard, and `ColumnChart` is the first to move onto the engine.**
+
+  **The keyboard.** `EChart` takes `steps`, and with it the chart becomes focusable: arrow keys walk
+  the marks, Home and End jump to the ends, Enter or Space chooses one, Escape lets go. Each step
+  shows the same pill the pointer shows and says the same words into a live region — read back out
+  of the pill, so what a screen reader hears and what is on screen cannot drift apart.
+
+  This existed to be solved. The hand-rolled charts draw a button per mark and the engine draws one
+  `<svg>`, so every migration was costing a chart its keyboard — five focusable marks to none. It is
+  the one thing the move cost that was not cosmetic.
+
+  **A steppable chart is `role="application"`, not `role="img"`**, announced with
+  `aria-roledescription="chart"`. `img` would lose the keys: a screen reader in browse mode claims
+  the arrows before the handler sees them. A chart with no `steps` stays a picture and is no tab
+  stop, which is right for one nobody can act on.
+
+  **`ColumnChart` is now drawn by the engine.** Prop for prop the same component — `cols`, `tone`,
+  `fill`, `marker` are unchanged and no calling code moves. What changes is underneath:
+  - **a column reading ZERO can be asked about.** A band behind every column carries the hover and
+    the click, where the hand-rolled chart disables that column because a bar of height 0 has
+    nothing to aim at. The engine does more than the original here, not less.
+  - the keyboard above, with `onPick` on the chosen column.
+
+  **The previous one is `ColumnChartOld`**, under `Deprecated` in Storybook. It is exported and
+  nothing of it is gone — the ratchet turns one way — but new work takes `ColumnChart`.
+
+  4,779 tests pass; coverage 95.30 / 91.86 / 94.93 / 96.88. `ColumnChart` 100 / 96.87 / 100 / 100,
+  `EChart` 97.58 / 92.40 / 100 / 100.
+
+- 3d0df24: `KpiGauge` and `KpiBars` move onto the engine, and four hand-drawn SVGs leave the library
+
+  The KpiCard's four charts — the half gauge, the zones gauge, the full health ring and the reading
+  bars — are now drawn by ECharts. The hand-drawn components are kept as `KpiGaugeOld` and
+  `KpiBarsOld`; the new ones take the names, so no import changes.
+
+  **This removes four inline `<svg>` elements from shipped code.** The library's own icon rule allows
+  exactly two (`Icon` and `Spinner`) and calls anything else a defect, for a reason that applies here:
+  a chart drawn by hand cannot be restyled, measured or themed by anything but the stylesheet that
+  drew it.
+
+  **Held to the originals by a pixel diff, not by eye.** Eleven cases, both themes, at 2× device
+  scale: the reading bars differ by **zero pixels**, and the worst of the rest is 1.4% — the
+  antialiasing of a curved stroke and of 8px text. The bars' own 1.4px drift, which the likeness page
+  had recorded as a cost of the engine's layout model, is gone: the chart draws one whole pixel past
+  its right edge and gives it back with a margin, so the plot is exactly n pitches wide and the
+  footprint is unchanged.
+
+  **Hover is opt-in, and now actually is.** A new `tip` prop gives a chart words; without one it shows
+  no pill at all. That needed `tooltip: { show: false }` rather than nothing — `EChart` gives an
+  option with no tooltip an empty one so the theme's pill applies, and an empty tooltip on a gauge is
+  still a tooltip, which ECharts fills with its own "name: value". With a `tip` the reading bars also
+  gain a band per reading and the arrow keys.
+
+  The four options live in `kpiOptions.ts`, apart from the components that render them: each is a
+  page of measured geometry and the components are a handful of lines. It is internal — nothing new
+  is exported beyond the two component names.
+
+  The hand-drawn charts' own tests moved with them, into `KpiChartsOld.test.tsx`: every one reaches
+  for a `.kpi-ring-fill` or a `.kpi-zones-dot` and asserts an attribute on it, which is a test of that
+  drawing rather than of the chart's contract.
+
+- 3d0df24: `StackedBars` moves onto the engine, and a segment keeps its floor
+
+  The bars are now drawn by ECharts. The hand-rolled component is kept as `StackedBarsOld`
+  (Storybook: `Deprecated/Stacked bars Old`); the new one takes the name, so no import changes.
+
+  **The card, the legend switch, the numbers under the bars, the rules behind them and the column
+  beside them stay DOM** — only the plot moved. The rules in particular: they run across the track
+  only, and the plot is the whole card, so an axis's own `splitLine` would have carried them back
+  under the row names.
+
+  **A segment keeps its floor**, which is what this chart most needed. `min-width: 2px`, or 4 for a
+  segment that follows another, so a count of one is still a mark rather than nothing. The engine has
+  no `min-width`, so the floor is worked out in the reading's own units from the plot's measured
+  width, and a count of **none** draws nothing at all rather than the hairline a zero-width bordered
+  rect leaves behind.
+
+  Verified against the original in a browser: the card's height, the track's position and width, every
+  segment's x, y, width and height, the row wash's box, the legend switching a colour off and the
+  scale rescaling with it — at full counts, at tiny ones, with and without the column beside, light
+  and dark.
+
+  One thing the engine cannot match exactly. The 2px of page between segments is a `background-clip`
+  in the stylesheet, clipped off **one** side of each segment; the engine's nearest equivalent is a
+  1px border, which is centred on the edge it is drawn on. Between segments the two agree exactly; at
+  the bar's two ends the engine paints half a pixel short.
+
+  `ChartPalette` gains **`rowWash`** (`--mdt-secondary`). A stacked row's hover is `secondary` where
+  every other chart's row is `accent`; both are carried rather than one quietly standing in for the
+  other, because the difference is in the console's own stylesheet and picking a winner here would
+  change a colour nobody asked to change.
+
+  The scale arithmetic moves to `stackedScale.ts` so the two versions cannot drift apart while both
+  exist. It is internal — nothing new is exported.
+
+- 3d0df24: `StatusBlocks` moves onto the engine, and stops being 90 tab stops
+
+  The block row is now drawn by ECharts. The hand-rolled component is kept as `StatusBlocksOld`
+  (Storybook: `Deprecated/Status blocks Old`); the new one takes the name, so no import changes.
+
+  **The legend, the axis words and the note stay DOM**, because they were never part of the chart —
+  in the original they are siblings of the block row inside the same component. They remain text a
+  screen reader reads and find-in-page finds.
+
+  **One behaviour deliberately changed, and it is an improvement.** The original gives every block
+  its own tab stop, so a 90-block history is 90 stops for a keyboard user to get past, each one
+  opening a tooltip. The engine version is a single stop: arrow keys walk the periods, Home and End
+  jump to the ends, Escape lets go, and each step says the same words the hover does.
+
+  Resting, the two rows are pixel for pixel the same — verified in a browser at 6, 24, 48 and 90
+  blocks, at 300 and 720px wide, light and dark: the row's height and width, every block's x, y,
+  width and height, and where the gaps close from 4 to 2.
+
+  One thing the engine cannot match exactly. `.mdt-chart-block:hover` draws an `outline`, which sits
+  wholly outside the box and takes no space; a border is a stroke centred on the edge it is drawn on.
+  So the hovered block's ring eats 1px of the block where the CSS one eats none. It affects the
+  hovered block only, and the plot is given the room so nothing is clipped.
+
+- 3d0df24: **`LineChart` and `BarChart` handle any amount of data.** Asked for by Nirav on 2026-12-11 — "I
+  want that level of component", the kind an enterprise product can hand a quarter of a million
+  readings to.
+
+  A chart of forty bars and a chart of 250,000 readings are the same picture and completely
+  different problems. Left alone the second one builds a DOM node per mark, animates all of them and
+  locks the tab. **The component now decides how to draw what it is given**, so the caller does not
+  have to know:
+
+  | readings    | how it draws                                                |
+  | ----------- | ----------------------------------------------------------- |
+  | up to 2,000 | one shape per mark, animated — inspectable and crisp        |
+  | over 2,000  | a single canvas, no animation                               |
+  | over 5,000  | drawn in frames, so the tab stays answerable while it fills |
+
+  A **line** is also thinned with `lttb`, at any size. That matters more than the renderer: it keeps
+  the points that make the _shape_ and drops only the ones that would land on a pixel already drawn.
+  "Every tenth point" would lose exactly the spike somebody opened the chart to find — measured at
+  250,000 readings, all six injected spikes survive. **Bars are never thinned**, because every bar is
+  a category somebody asked about.
+
+  Measured in a browser: 250,000 readings paint in about a second beyond page load, on one canvas,
+  with zero SVG nodes, and the next animation frame lands in 15ms — the tab is not stuck.
+
+  `EChart` also gains **`renderer`** (`'svg' | 'canvas'`, default `'svg'`), so a chart can be told
+  directly rather than through a code edit. SVG stays the default: it is crisp at any zoom and can be
+  inspected and measured — the value-column alignment bug on this branch was found by reading
+  `text-anchor` off the rendered labels, which a bitmap cannot tell you.
+
+  Exported for anyone building an option by hand: `planFor`, `pointsIn`, `LARGE`,
+  `PROGRESSIVE_FROM`, `LoadPlan`.
+
+- 7cd6d07: **New token: `--mdt-divider`** (`mdt-border-divider`) - the hairline that separates, as distinct from
+  `--mdt-border`, the edge that outlines a control. It points at `neutral-20` in both themes (#ECF1F9 light,
+  #1D2A3E dark), so it adds no colour. Nirav, 2026-12-10: "use the border token if we have border token as
+  neutral-20, or introduce one if border token value is diff" - `--mdt-border` is neutral-40, so it is a new name.
+
+  **Changed, with no visible difference:** the fourteen components that wrote `neutral-20` out for their edges and
+  lines now read the token - Card, Table and TablePager, TableOld2 and its pager and scope menu, TreeSelect,
+  ActionCard, SelectableCard, IconTile, AdvancedFilter, TargetBuilder, KeyValuesBuilder and PathBrowserDialog - and
+  the drawer's hairlines with them. Same colour in both themes; restyling the hairline is now one edit, not fourteen.
+  Closes "Colour - the hairline has no semantic name" in MISSING-TOKENS.md.
+
+- 3d0df24: **The chart layer gets an engine.** `EChart` draws any ECharts option wearing the design system's
+  colours — and it is the first thing in the library that actually paints with the eight series
+  colours, which until now were a vocabulary with no speaker.
+
+  **New dependency: `echarts` ^6.1.0.** A direct dependency, so it installs with the package and
+  consumers need no extra step. It is **externalised in the build**, so `dist` keeps the import
+  rather than a copy — bundling it under `preserveModules` added ~670 files and 3.7MB, and would
+  have handed anyone who already uses ECharts a second copy of it.
+
+  **What is new**
+  - `EChart` — takes a plain ECharts option and supplies everything the design system owns: the
+    eight series colours in token order, the recessive grid and axes, the tooltip surface, the mark
+    specs (2px lines, 8px markers, 4px rounded data-ends). Renders as SVG, resizes with its box, and
+    repaints itself when `data-theme` or `data-chart-theme` changes — no prop to pass.
+  - The token bridge: `readPalette`, `buildTheme`, `readTheme`, `seriesColors`, `scaleColors`,
+    `statusColors`, `tokenColor`, `tokenValue`, `SERIES_COUNT`, `SCALE_STEPS`. The only place in the
+    chart layer allowed to touch computed styles, because a token's value depends on two attributes
+    that can sit on any ancestor.
+  - `echarts` is re-exported so an app can `use()` chart types beyond the registered set (line, bar,
+    pie, scatter, heatmap, plus grid, tooltip, legend, data-zoom, mark-line and visual-map).
+
+  **What is unchanged.** The seven hand-rolled charts in `src/components/Chart/` and the KPI gauges
+  in `KpiCard` are untouched. This adds the capability they do not have — real axes, time scales,
+  several series at once, zoom — and migrating them is a separate decision.
+
+  **One thing to know:** the parent must have a width. Height is yours to set; width comes from the
+  box, so a shrink-to-fit parent resolves to zero and the chart draws nothing.
+
+- af7b475: AdvancedFilter (the More filters panel) gets an **All / Any** field. Once two or more values are picked on a key with a list of options, one more field arrives beside the value saying how they are read: the row must answer all of them, or any one. The panel is one column wider while a row shows it.
+  - `FilterKey.many` marks a key whose rows hold several values at once (tags, teams). Its row value, or what `get` returns, is the list; the matcher reads every value of it (an array used to read as empty), and its field starts on **All** for _is_.
+  - Every other key with options starts on **Any**, which is what several picked values always meant, so applied filters return what they did before.
+  - `FilterRow.match` (`'all' | 'any'`, type `FilterMatch`) carries the choice. `defaultMatch` and `showsMatch` (also exported as `defaultFilterMatch` and `showsFilterMatch`) give the starting value and whether a row shows the field.
+  - DataTable: quick-filter ticks folded into the panel on a `many` key keep meaning any of them.
+
+- 3d0df24: **`LineChart` and `BarChart`: charts a product drops in and feeds data to.** Asked for by Nirav on
+  2026-12-11 — "i wana make it as a chart which is reusable, any dev can use and feed data and it
+  works live".
+
+  `EChart` is a primitive: it takes a raw ECharts option, so whoever uses it has to know ECharts and
+  has to rediscover every trap — the marker needing a second value axis, rich-text `align` being a
+  no-op, the comma form HSL, the font that must be named. These two know it for them, and nothing
+  about ECharts appears in their props.
+
+  ```tsx
+  <LineChart
+    spoken="Response time for three services over twelve hours"
+    unit="ms"
+    series={rows.map((r) => ({ name: r.service, points: r.readings }))}
+  />
+  ```
+
+  - **Data is plain `{ x, y }` points.** `y: null` leaves a gap rather than drawing through it — a
+    quiet hour is not a zero — and the hover writes a gap as nothing, not as a bare unit.
+  - **New data updates in place** through `setOption`, so a live feed moves the line instead of
+    flashing the whole chart.
+  - **Colours are assigned in token order and never cycled.** Past the eighth series they go grey and
+    the console says why: two things in one colour is a wrong answer rather than a missing one. A
+    series carrying a real verdict can ask for `tone: 'good' | 'warn' | 'crit'`.
+  - **Nothing to draw says so** — "Nothing in this scope.", or your own words — instead of an empty
+    pair of axes.
+  - `LineChart` takes `area`, `smooth`, `zoom` and a `time` or `category` x axis; `BarChart` takes
+    `stacked` and `horizontal`.
+
+  The seven hand-rolled charts are untouched.
+
+- 7cd6d07: The side drawer, section by section - Nikhil's Side Drawer spec (2026-11-03 to 2026-11-05), built from the
+  library's parts and shown in Storybook under **New Components / Side Drawer** with its sub-pages Header, Header
+  section, Footer and Sizes: six stories - three detail drawers (detail view, identity view, tabbed view), a form, a
+  wizard and the anatomy - each composed from a header kind, a header section kind, a count of banners, a body kind and
+  a size as controls, live on a mock page at true size; the Header and Footer pages show the title row and the footer
+  alone. **Foundation / Side drawer structure** is the page beside Page structure: where a drawer's sections go and
+  how they behave - the sections table (header 60 · band 58 · banners · header section · tab strip 48 · body · footer
+  65), the rules, and twelve live wireframe drawers drawn with the real frame and flat blanks.
+
+  Merged onto 2.4.0, which carries Pranjal's side panel (#189), the row family (#196) and KpiCard's `filled` variant:
+  the stories use `RowList`, `KpiCard variant="filled"`, `SheetField` / `SheetFields` and the guard's `leave()` from
+  there rather than copies of their own.
+
+  **New, opt-in:**
+  - `SheetBody` gains `lead`, `tabs` and `tab`. With a `lead` (the banners and the identity band) the body becomes the
+    one scroller the fleet drawers have: the lead scrolls away edge to edge, the `tabs` strip sticks to the top on the
+    page's paper with the frame's inset (one hairline, never two), the content is always tall enough for the strip to
+    pin, the scrollbar is hidden where a strip pins, and a change of `tab` brings a body scrolled past the strip back
+    to it. A `BannerStack` placed in the lead takes the frame's inset as its gutter. Inside a `SheetNavigation` the
+    body remembers where each page was scrolled to, so back returns there (`useSheetPageScroll`, exported). Without
+    `lead` or `tabs` the body renders exactly as before.
+  - `SheetFigures` - a record's standing numbers on the identity's own ground: the library `KpiCard` itself on its
+    quiet fill (`variant="filled"`, `size="sm"`), as the console's Users contact card and both fleets' Figures use it -
+    two to four figures as its segments sharing the width, the label 12/500 in the secondary ink over the value 13/500
+    at text size, a `warning` or `danger` figure keeping its tone on the number (the fleet drawers' FigValue), a figure
+    with `onOpen` the card's clickable segment with the card's own hover cue. Four go two by two in the 480 drawer (the
+    card wraps, as the collector drawer's does). Goes in `SheetIdentity`'s children.
+  - `SheetTitleMenu` - a drawer title that is a choice («Text ▾», the attribute drawers' type): the words read as the
+    title with a chevron, the menu lists the options in their groups with glyphs, a tick on the current one and a
+    search box at eight or more; ↑ ↓ on the closed title step without opening; `locked` renders plain text.
+  - `SheetSwitcher` - the ⇅ title of a page with siblings («Metrics 2/4 ⇅»): the current name with a small count
+    (`count={false}` drops it), a list of the siblings on click, ↑ ↓ on the closed title to step through them with
+    focus staying put. Goes as the last crumb's label of a `Breadcrumb variant="drawer"`, or alone in `SheetTitle`.
+  - Both title choices wear the console's measures (its attribute-type title and its module switcher, read off it
+    2026-11-12): the drawer title's 14/600 on a 20 line, a box 32 tall with 8 either side pulled 8 to the left, 6
+    before the glyph. `SheetTitleMenu`: a 6 corner, neutral-20 under the pointer and while open, the ▾ 16 in
+    neutral-90. `SheetSwitcher`: an 8 corner, the secondary fill under the pointer and while open, the ⇅ 16 in the
+    faint ink (#8FA0BD) on a 1.5 line.
+  - `SheetContent` gains `container` - where the panel is portalled; a transformed container holds the panel inside
+    it (a product shell with its own root, or a gallery showing a drawer inside a mock page).
+  - `BannerStack` gains `rotate` (ms; the collector drawer's 10000): every `rotate` ms while collapsed and left alone
+    the next notice comes to the front, the new one fading in over the old (400 ms) and the rail's lit tick following;
+    never while fanned, pinned, hovered or focused, or while the page is hidden; after the last, back to the worst.
+    Off unless given. Ported from the console's BannerStack.jsx (Nikhil, 2026-10-30, the collector drawer).
+
+  **Changed defaults, named:**
+  - **The drawer trail has its back button again** (Nikhil, 2026-12-09: "keep the ‹ back arrow", over the
+    2026-10-26 trail with no back button in #189). `Breadcrumb variant="drawer"` given `onBack` draws a ghost ‹ and
+    a 1 × 16 nick in neutral-30 before the trail, ten apart: the ‹ goes one page up, named "Back to <the page
+    before>" (`backLabel`), and every earlier step given an `onSelect` or an `href` is still a way back, named by its
+    own words. `SheetNavigationTitle` passes `onBack`, so **every SheetNavigation drawer shows the ‹** on a page
+    after the first, and focus lands on it after a push. `onBack` no longer stands in for the step before the last.
+    Under the pointer an earlier step's underline is dashed (it was solid), as every line that shows on hover is.
+  - **`SheetSection`s are split by a hairline again** (Nikhil, 2026-12-09: "keep my hairline"): `--mdt-divider`, 22
+    above and 22 below it, the Users drawer's divider - it was 32 apart with nothing drawn (#189). This is the profile
+    drawer's look, and the default. **An object drawer turns it off** with the new `SheetBody dividers={false}`, and
+    its sections stand 32 apart with nothing drawn, as before (Nirav, 2026-12-10). The heading, hint and content
+    measures are #189's, unchanged.
+  - Every other hairline a drawer draws - under `SheetHeader`, under `SheetBand`, under the pinned tab strip, over
+    `SheetFooter` - reads the new `--mdt-divider` (neutral-20, the console's `--mdt-border`); it read the library's
+    border token, two steps darker.
+  - The line under a tab strip - in `SheetBand` or `SheetBody`'s pinned strip - runs edge to edge in the tabs' own
+    neutral-30, the strip pulled 1 down so its own line sits on it (the fleet drawers'); it was the strip's inset
+    line alone.
+  - `SheetBody` draws the console's scrollbar where nothing pins: a 10 bar, the thumb a pill in neutral-20, no track;
+    where a strip pins the bar stays hidden.
+  - `SheetIdentity`: the name in the heading ink (neutral-150, as the title and the section heads; it was the
+    foreground), the lines in the drawers' muted ink (neutral-50, the console's `t.muted`; it was the muted
+    foreground), their parts split by a 1 × 14 hairline in neutral-40 (the fleet drawers' line; `metaLine` takes
+    `{ rule }`, ActionCard keeps its 10 in neutral-20), whole parts wrapping onto the next line when short of room.
+    Inside a `size="sm"` (480) drawer with `actions` the actions drop under the name, so the name keeps its room; at
+    md, lg and xl, and without `actions`, nothing changes.
+
+  **In the stories:** the inset follows what the drawer is for - 20 on a record at every width, 24 on a task and
+  20 at 480 - as every record drawer of the console has it; the footer's status line is the console's status word,
+  12/500 in neutral-90; helper lines are in the faint ink; the stage's scrim closes the drawer, as ✕ and Escape do.
+  `Breadcrumb` keeps its "Drawer · three steps" story, now with the ‹.
+
+  **New public names:** `SheetFigures`, `SheetTitleMenu`, `SheetSwitcher`, `useSheetPageScroll`; the types
+  `SheetFigure`, `SheetFiguresProps`, `SheetTitleMenuOption`, `SheetTitleMenuProps`, `SheetSwitcherItem`,
+  `SheetSwitcherProps`; `SheetBodyProps.lead/tabs/tab/dividers`, `SheetContentProps.container`, `SheetSwitcherProps.count`,
+  `BannerStackOwnProps.rotate`. No new tokens.
+
+  Reused: Sheet (the drawer frame), SheetIdentity, SheetSection, SheetField, SheetFields, SheetNavigation,
+  Breadcrumb (drawer), BannerStack, Banner, Tabs, Stepper, KpiCard, RowList, ActionCard, SelectableCard, Card, Table,
+  Input, Select, Textarea, Checkbox, MotadataSwitch, Form/useForm, CodeWell, ConfirmDialog, DropdownMenu, Popover,
+  Command, IconTile, Badge, Button, Icon. Built new, after `npm run find` came back empty: `figures` / `fact strip`
+  (SheetFigures), `title menu` (SheetTitleMenu), `switcher` (SheetSwitcher), `sticky tabs` / `scroll away band`
+  (SheetBody lead + tabs).
+
+- 3d0df24: **`TrendLine` is now drawn by ECharts.** The first of the seven hand-rolled charts moved onto the
+  engine, after Nirav's decision on 2026-12-11: _"i want every chart in the console on one engine."_
+
+  **Nothing to change in your code.** The new one is prop-for-prop identical — `points`, `lo`, `hi`,
+  `tone`, `tip`, `axis`, `unit`, `className` all behave as before, including handing the hover back
+  to your own `tip` function word for word. A page upgrades by taking the new version.
+
+  The CSS original lives on as **`TrendLineOld`** under Deprecated, so nothing is lost and the two
+  can be compared. `check:api` confirms no published name was dropped.
+
+  **One real regression, and it is an accessibility one.** In the CSS version every point was a
+  focusable element, so its one-line hover opened from the keyboard. The engine draws a single
+  `<svg>` and nothing inside it takes focus — the hover is now pointer-only. If a page relies on
+  keyboard access to individual readings, stay on `TrendLineOld` until the chart layer grows a
+  keyboard affordance of its own.
+
+  **What it buys:** the hover becomes the engine's crosshair, which reads every series at the hovered
+  time rather than one point at a time. That is what makes a second or third line on the same axes
+  possible, and it is why this chart was the one worth moving first.
+
+  **`EChart` also gains `onReady`**, handing back the live ECharts instance. Needed wherever the page
+  has to drive the chart rather than only describe it — a legend of your own calling
+  `dispatchAction`, a click handler bound with `on`. It is called again on every rebuild, because a
+  theme change disposes the instance and makes a new one.
+
+### Patch Changes
+
+- 3d0df24: **The Charts page gains the half a token table cannot carry: why these colours, and how to choose
+  between them.** Two new sections, modelled on the way Uber's Base documents its data visualisation
+  palette.
+
+  **Types of data** — the step before picking a colour at all. Categorical splits into nominal and
+  ordinal, numerical into discrete and continuous, each with examples from this product (service,
+  priority, open tickets, response time) and the tokens it wants. Plus the two mistakes this
+  taxonomy exists to prevent: painting a quantity with series colours, and painting a name with a
+  scale.
+
+  **Questions** — why we are not using the brand colours (our primary is black, which is what a
+  button wears; our red means destructive), what order to use them in, what to do past eight, why
+  status is never borrowed as a ninth series, and how the palette was built. In words, not numbers —
+  the measurements stay in `TOKENS.md` and `DECISIONS.md`.
+
+  Documentation only; no token or component changes. The prose lives in a new
+  `src/docs/foundation/chartGuide.tsx`, because the stories file was at 847 lines against the
+  1000-line limit.
+
+- 3d0df24: `HeatTable` keeps one hover bubble instead of one per cell
+
+  The heat table stays a real `<table>` — that was the ruling, and the engine likeness page now says
+  so and stands as the evidence for it. What it does not keep is a Radix tooltip per cell, which was
+  the one thing about it that did not scale.
+
+  Measured, before and after, rendering the component at growing sizes:
+
+  | rows | cells | before | after |
+  | ---- | ----- | ------ | ----- |
+  | 25   | 125   | 42ms   | 11ms  |
+  | 50   | 250   | 71ms   | 21ms  |
+  | 100  | 500   | 183ms  | 30ms  |
+  | 200  | 1,000 | 365ms  | 62ms  |
+
+  The DOM is the same size either way (3,620 nodes at 200 rows); the whole difference is a
+  `Tooltip.Root` per cell — a React state machine that existed so that one of them might open. One
+  bubble whose **anchor** moves costs the same at any size, and keeps Radix's collision flipping, its
+  portal and the design system's own pill.
+
+  Nothing about the hover changes to look at: the bubble opens in the same place, with the same
+  words, on pointer and on keyboard focus alike. A cell still names the bubble as its description
+  while it is the cell being pointed at, which is what Radix did when the cell was the trigger — the
+  id goes on the bubble's text rather than on its container, because Radix puts its own id there.
+
+  `ChartTip` is unchanged and still exported; it remains the right thing for a one-off mark, and the
+  seven deprecated `*Old` charts keep using it.
+
+- 3d0df24: A zones gauge with no zones no longer throws
+
+  `<KpiGauge shape="zones" />` without a `zones` prop handed ECharts an **empty** colour list, and the
+  engine reads `[i][1]` off that list for every tick — so it threw `Cannot read properties of
+undefined (reading '1')` and took the whole page down with it. It now hands over one transparent
+  band, which draws the same nothing the hand-drawn version draws and survives.
+
+  The chart tests could not have caught this: `echarts/core` is mocked in them, because jsdom has no
+  layout and no SVG measurement, so they assert the option rather than the drawing — and a mocked
+  `setOption` accepts anything. The test for this case asserted the empty list and passed.
+
+  So there is now **`npm run check:stories`**, which loads every story in a browser and fails on a
+  runtime error. All 137 chart, KPI and Progress pages pass; this gauge was the only one.
+
+  One more thing the fix turned up: with no zones, the hand-drawn gauge paints its dot **raw black** —
+  `.kpi-zones-dot` sets a stroke and no fill, so SVG's own default wins — which is a dot you cannot
+  see on a dark card. The engine version uses the plain gauge ink instead, the same answer an untoned
+  half gauge already gets. Deliberately not copied.
+
+- 3d0df24: A zones gauge with no zones rests on the plain track instead of on nothing
+
+  `<KpiGauge shape="zones" />` without a `zones` prop drew **no ring at all** — a dot floating in
+  space above a number, which is not a gauge. The hand-drawn version does the same thing, verified
+  side by side: zero paths, zero zones.
+
+  It now rests on the same neutral track the half gauge rests on, so the ring reads as a ring with no
+  status on it, which is what no zones means. The dot sits on it.
+
+  This replaces the `transparent` band that stopped it throwing a release ago: that fixed the crash
+  and kept the original's empty picture. The crash fix was right, the picture was not.
+
+- 3d0df24: **The Lively chart theme is parked, and the record of why it is blocked was wrong.** No token
+  changes: this corrects published documentation and files the finished spec where it can be picked
+  up.
+
+  The Charts page's Gaps section said three of Lively's colours were fills-only and that the theme
+  also wanted a third magnitude scale. Re-measuring on 2026-12-10 found both claims wrong. It is
+  **five of sixteen values**, and **which five depends on the theme** — chartreuse fails in both,
+  coral and ice only in light, violet only in dark — so "fills only" is a property of a token _in a
+  theme_, a harder thing for the chart layer to express than a flag on a token. The third scale was
+  never needed: two is the measured cap for every theme, so Lively is 18 token names carrying 36
+  values, the same shape as Calm.
+
+  The eight series colours are final and measured. They are parked at
+  `docs/parked/chart-theme-lively.md` with their values in paste-ready form, the contrast and
+  separation figures, and the steps to ship — so resuming Lively is implementation, not research.
+
+- 9408f55: The vertical Stepper's tick goes from a 2.5 line to the icon's own 1.75, as the console draws it. Every vertical Stepper picks this up.
+
 ## 2.4.0
 
 ### Minor Changes
