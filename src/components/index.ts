@@ -1326,6 +1326,7 @@ export {
   BarList,
   StatusBlocks,
   Histogram,
+  StackedBars,
   echarts,
   buildTheme,
   readPalette,
@@ -1365,7 +1366,7 @@ export {
   TrendLineOld,
   HistogramOld,
   HeatTable,
-  StackedBars,
+  StackedBarsOld,
 } from './Chart';
 export type {
   ChartTipProps,

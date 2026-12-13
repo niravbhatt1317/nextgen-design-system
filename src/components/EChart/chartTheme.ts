@@ -112,6 +112,15 @@ export interface ChartPalette {
   track: string;
   /** The wash under the row or column being hovered — what `.mdt-chart-bar:hover` paints. */
   hoverWash: string;
+  /**
+   * The wash under a STACKED bar's row (`--mdt-secondary`), which is not the same step.
+   *
+   * `.mdt-chart-stack-row:hover` paints `secondary` where every other chart's row paints `accent`.
+   * Both are carried rather than one quietly standing in for the other: the difference is in the
+   * console's own stylesheet, so picking a winner here would change a colour nobody asked to
+   * change. Worth settling one day; not worth settling by accident (Nirav, 2026-12-13).
+   */
+  rowWash: string;
   /** The axis rule and every gridline. */
   line: string;
   /** Axis numbers and captions. */
@@ -150,6 +159,7 @@ export const readPalette = (el: Element): ChartPalette => ({
   info: tokenColor(el, 'chart-info'),
   track: tokenColor(el, 'neutral-20'),
   hoverWash: tokenColor(el, 'accent'),
+  rowWash: tokenColor(el, 'secondary'),
   line: tokenColor(el, 'border'),
   mutedText: tokenColor(el, 'muted-foreground'),
   text: tokenColor(el, 'foreground'),

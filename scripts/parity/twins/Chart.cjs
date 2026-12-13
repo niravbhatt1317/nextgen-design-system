@@ -44,8 +44,10 @@ const COLS = 'deprecated-column-chart-old--default';
 const COLS_CF = 'deprecated-column-chart-old--collectors';
 const HEAT = 'new-components-chart-heat-table--default';
 const HEAT_CF = 'new-components-chart-heat-table--collectors';
-const STACK = 'new-components-chart-stacked-bars--default';
-const STACK_CF = 'new-components-chart-stacked-bars--collectors';
+/* The stack twins read a row BUTTON and the segment spans inside it, which only the hand-rolled
+   chart has — it is now `Stacked bars Old` under Deprecated. See the note on COLS. */
+const STACK = 'deprecated-stacked-bars-old--default';
+const STACK_CF = 'deprecated-stacked-bars-old--collectors';
 /* Like the columns, the histo twins read a BUTTON PER BAR, which only the hand-rolled chart has —
    it is now `Histogram Old` under Deprecated. See the note on COLS. */
 const HISTO = 'deprecated-histogram-old--default';

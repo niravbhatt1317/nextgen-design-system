@@ -18,7 +18,7 @@ import { HistogramOld } from '../Chart/HistogramOld';
 /** The histogram's own default noun, so the engine's words match the original's exactly. */
 const HOSTS = { one: 'host', many: 'hosts' } as const;
 import { HeatTable } from '../Chart/HeatTable';
-import { StackedBars } from '../Chart/StackedBars';
+import { StackedBarsOld } from '../Chart/StackedBarsOld';
 import { formatCount, nounFor, shareOf } from '../Chart/chartFormat';
 
 /* ────────────────────────────────────────────────────────────────
@@ -697,7 +697,7 @@ export const StackedBarsLikeness: Story = {
     <Pair
       width={560}
       original={
-        <StackedBars
+        <StackedBarsOld
           title="Module health"
           series={STATES}
           unit={{ one: 'agent', many: 'agents' }}
@@ -822,7 +822,7 @@ export const StackedBarsVariants: Story = {
       <Variant
         title="Chart only — no side column, so the chart takes the card's width"
         original={
-          <StackedBars
+          <StackedBarsOld
             title="Module health"
             series={STATES}
             unit={{ one: 'agent', many: 'agents' }}

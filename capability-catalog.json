@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1574,
+  "capabilityCount": 1581,
   "counts": {
-    "story": 1067,
-    "component": 381,
-    "utility": 86,
+    "story": 1072,
+    "component": 382,
+    "utility": 87,
     "hook": 40
   },
   "capabilities": [
@@ -1183,7 +1183,17 @@
     {
       "name": "ChartOnly",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / ChartOnly",
+      "doc": "Deprecated/Stacked bars Old ChartOnly",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ChartOnly",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
       "area": "Stacked bars",
       "summary": "Story: New Components/Chart/Stacked bars / ChartOnly",
       "doc": "New Components/Chart/Stacked bars ChartOnly",
@@ -1602,10 +1612,10 @@
     {
       "name": "Collectors",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
-      "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / Collectors",
-      "doc": "New Components/Chart/Stacked bars Collectors",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / Collectors",
+      "doc": "Deprecated/Stacked bars Old Collectors",
       "props": [],
       "propDocs": ""
     },
@@ -1626,6 +1636,16 @@
       "area": "Histogram",
       "summary": "Story: New Components/Chart/Histogram / Collectors",
       "doc": "New Components/Chart/Histogram Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Collectors",
+      "doc": "New Components/Chart/Stacked bars Collectors",
       "props": [],
       "propDocs": ""
     },
@@ -3019,10 +3039,10 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
-      "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / Default",
-      "doc": "New Components/Chart/Stacked bars Default",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / Default",
+      "doc": "Deprecated/Stacked bars Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -3183,6 +3203,16 @@
       "area": "Series charts",
       "summary": "Story: New Components/Chart/Series charts / Default",
       "doc": "New Components/Chart/Series charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Default",
+      "doc": "New Components/Chart/Stacked bars Default",
       "props": [],
       "propDocs": ""
     },
@@ -5992,10 +6022,10 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
-      "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / Hover",
-      "doc": "New Components/Chart/Stacked bars Hover",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / Hover",
+      "doc": "Deprecated/Stacked bars Old Hover",
       "props": [],
       "propDocs": ""
     },
@@ -7020,6 +7050,16 @@
     {
       "name": "Keyboard",
       "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Keyboard",
+      "doc": "New Components/Chart/Stacked bars Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
       "file": "src/components/EChart/StatusBlocks.stories.tsx",
       "area": "Status blocks",
       "summary": "Story: New Components/Chart/Status blocks / Keyboard",
@@ -7450,10 +7490,20 @@
     {
       "name": "LegendOff",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / LegendOff",
+      "doc": "Deprecated/Stacked bars Old LegendOff",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "LegendSwitch",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
       "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / LegendOff",
-      "doc": "New Components/Chart/Stacked bars LegendOff",
+      "summary": "Story: New Components/Chart/Stacked bars / LegendSwitch",
+      "doc": "New Components/Chart/Stacked bars LegendSwitch",
       "props": [],
       "propDocs": ""
     },
@@ -10336,6 +10386,16 @@
       "propDocs": ""
     },
     {
+      "name": "scaleOf",
+      "kind": "utility",
+      "file": "src/components/Chart/stackedScale.ts",
+      "area": "Chart",
+      "summary": "The scale for what is shown: its end and its numbers, the step widened until they clear.",
+      "doc": "The scale for what is shown: its end and its numbers, the step widened until they clear. Only the series still switched ON count towards the top, so hiding the healthy agents rescales the chart around what is left — which is the point of the legend being a switch.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "ScrollableContent",
       "kind": "story",
       "file": "src/components/Dialog/Dialog.deprecated.stories.tsx",
@@ -11690,22 +11750,12 @@
     {
       "name": "StackedBars",
       "kind": "component",
-      "file": "src/components/Chart/StackedBars.tsx",
-      "area": "Chart",
-      "summary": "StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
-      "doc": "StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBars title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} crashing`, alert: r.values.crashing > 0, rest: ' · 184 restarts' })} onPick={(row, key) => open(row, key)} /> ```",
-      "props": [
-        "title",
-        "series",
-        "rows",
-        "unit",
-        "side",
-        "sideLabel",
-        "onPick",
-        "children",
-        "className"
-      ],
-      "propDocs": "The card's heading, at the left of its title row (the legend sits at the right): \"Module health\" with its ⓘ. The colours, in the order each bar draws them and the legend lists them. The bars, in the caller's order. What the counts count: { one: 'agent', many: 'agents' }. The axis is named with `many`. The column beside the chart: each row's name again and this line. Left out, the chart takes the card's width. The spoken name of the column beside: \"Crashing and restarts per module\". A row (`'all'`) or one colour of its bar (that series' key) was clicked. Rendered inside the card after its body: the caller's drawer."
+      "file": "src/components/EChart/StackedBars.tsx",
+      "area": "EChart",
+      "summary": "One stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
+      "doc": "One stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. Prop for prop the chart it replaces, with the BARS drawn by the engine. The card, the legend switch, the numbers under the bars and the column beside them stay DOM, as they are in the original — only the plot moved. The legend is the switch, at least one colour stays on, and the scale follows what is shown. A click hands back the row and either the colour under the pointer or `'all'`. ```tsx <StackedBars title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} crashing`, alert: r.values.crashing > 0, rest: ' · 184 restarts' })} onPick={(row, key) => open(row, key)} /> ```",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "StackedBars",
@@ -11724,6 +11774,16 @@
       "area": "Drawn with ECharts, 5 to 7",
       "summary": "Story: New Components/Chart/Drawn with ECharts, 5 to 7 / StackedBarsLikeness",
       "doc": "New Components/Chart/Drawn with ECharts, 5 to 7 StackedBarsLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StackedBarsOld",
+      "kind": "component",
+      "file": "src/components/Chart/StackedBarsOld.tsx",
+      "area": "Chart",
+      "summary": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
+      "doc": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. **Superseded by `StackedBars`**, which draws the BARS on the engine and keeps the card, the legend switch, the numbers under the bars and the column beside them as the DOM they always were. Kept for a consumer that has not moved yet (Nirav, 2026-12-13). Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBarsOld title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} c",
       "props": [],
       "propDocs": ""
     },

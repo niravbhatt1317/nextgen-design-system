@@ -2,7 +2,7 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, type ComponentProps } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { StackedBars } from './StackedBars';
+import { StackedBarsOld } from './StackedBarsOld';
 import type { StackedBarsRow, StackedBarsSeries } from './Chart.types';
 
 const bubble = () => document.querySelector<HTMLElement>('.tt');
@@ -34,9 +34,9 @@ const segs = (c: HTMLElement, r = 0) =>
       []),
   ].map((s) => s.getAttribute('data-key'));
 
-function chart(props: Partial<ComponentProps<typeof StackedBars>> = {}) {
+function chart(props: Partial<ComponentProps<typeof StackedBarsOld>> = {}) {
   return (
-    <StackedBars
+    <StackedBarsOld
       title={<span>Module health</span>}
       series={SERIES}
       rows={ROWS}
@@ -51,7 +51,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('StackedBars', () => {
+describe('StackedBarsOld', () => {
   it('draws nothing without rows', () => {
     const { container } = render(chart({ rows: [] }));
     expect(container.firstChild).toBeNull();

@@ -6,6 +6,7 @@ export { ColumnChart } from './ColumnChart';
 export { BarList } from './BarList';
 export { StatusBlocks } from './StatusBlocks';
 export { Histogram } from './Histogram';
+export { StackedBars } from './StackedBars';
 export {
   buildTheme,
   readPalette,

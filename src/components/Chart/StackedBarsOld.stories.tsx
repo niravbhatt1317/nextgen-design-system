@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { InfoTip } from '../InfoTip';
-import { StackedBars } from './StackedBars';
+import { StackedBarsOld } from './StackedBarsOld';
 import type { StackedBarsRow, StackedBarsSeries, StackedBarsSide } from './Chart.types';
 
 /* Agent Fleet's Module health: 2,134 agents, the most crashes first (the console's figures) */
@@ -73,9 +73,9 @@ const Title = ({ children }: { children: string }) => (
   </span>
 );
 
-const meta: Meta<typeof StackedBars> = {
-  title: 'New Components/Chart/Stacked bars',
-  component: StackedBars,
+const meta: Meta<typeof StackedBarsOld> = {
+  title: 'Deprecated/Stacked bars Old',
+  component: StackedBarsOld,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

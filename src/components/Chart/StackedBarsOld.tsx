@@ -3,46 +3,13 @@ import { cn } from '@/utils';
 import { Card, CardBody, CardHeader } from '../Card';
 import { ChartTip } from './ChartTip';
 import { formatCount, nounFor } from './chartFormat';
-import type {
-  StackedBarsProps,
-  StackedBarsRow,
-  StackedBarsSeries,
-  StackedBarsSide,
-} from './Chart.types';
+import { scaleOf } from './stackedScale';
+import type { StackedBarsProps, StackedBarsRow, StackedBarsSide } from './Chart.types';
 import './chart.css';
 
-/* the number axis's steps: a round step, the end on a step just past the longest bar */
-const STEPS = [1, 2, 5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000];
-/* on a narrow chart the step grows until its numbers stand at least this far apart, so no two of them touch */
-const MIN_TICK_GAP = 56;
 /* a segment shows its number only when the number fits: about 7.5 per digit plus 8 of room */
 const DIGIT_W = 7.5;
 const DIGIT_ROOM = 8;
-
-/** The first step for a top value: small totals (a few collectors) start on 1 or 5, so 14 ends at 15, not 20. */
-function firstStep(top: number) {
-  if (top > 1000) return 250;
-  if (top > 400) return 100;
-  if (top > 100) return 25;
-  if (top > 20) return 10;
-  return top > 5 ? 5 : 1;
-}
-
-/** The scale for what is shown: its end and its ticks, the step widened until the numbers clear each other. */
-function scaleOf(rows: StackedBarsRow[], shown: StackedBarsSeries[], width: number) {
-  const top = Math.max(
-    0,
-    ...rows.map((r) => shown.reduce((s, g) => s + (r.values[g.key] ?? 0), 0))
-  );
-  let i = STEPS.indexOf(firstStep(top));
-  const endOf = (step: number) => Math.max(step, Math.ceil(top / step) * step);
-  const stepAt = (k: number) => STEPS[k] ?? 1;
-  while (width > 0 && i < STEPS.length - 1 && (stepAt(i) / endOf(stepAt(i))) * width < MIN_TICK_GAP)
-    i++;
-  const step = stepAt(i);
-  const max = endOf(step);
-  return { max, ticks: Array.from({ length: max / step + 1 }, (_, k) => k * step) };
-}
 
 /** The axis number's anchor: the first starts on 0, the last ends on the bar's end, the rest are centred. */
 const edgeOf = (i: number, n: number) => {
@@ -66,8 +33,12 @@ function SideRow({ row, side }: { row: StackedBarsRow; side: StackedBarsSide }) 
 }
 
 /**
- * StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show
- * themselves and an optional column of figures beside the bars.
+ * StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or
+ * show themselves and an optional column of figures beside the bars.
+ *
+ * **Superseded by `StackedBars`**, which draws the BARS on the engine and keeps the card, the legend
+ * switch, the numbers under the bars and the column beside them as the DOM they always were. Kept for
+ * a consumer that has not moved yet (Nirav, 2026-12-13).
  *
  * Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health
  * mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back
@@ -78,12 +49,12 @@ function SideRow({ row, side }: { row: StackedBarsRow; side: StackedBarsSide }) 
  *
  * @example
  * ```tsx
- * <StackedBars title="Module health" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }}
+ * <StackedBarsOld title="Module health" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }}
  *   side={(r) => ({ lead: `${r.values.crashing} crashing`, alert: r.values.crashing > 0, rest: ' · 184 restarts' })}
  *   onPick={(row, key) => open(row, key)} />
  * ```
  */
-export const StackedBars = forwardRef<HTMLDivElement, StackedBarsProps>(
+export const StackedBarsOld = forwardRef<HTMLDivElement, StackedBarsProps>(
   ({ title, series, rows, unit, side, sideLabel, onPick, children, className }, ref) => {
     const [off, setOff] = useState<string[]>([]);
     const shown = series.filter((g) => !off.includes(g.key));
@@ -240,4 +211,4 @@ export const StackedBars = forwardRef<HTMLDivElement, StackedBarsProps>(
     );
   }
 );
-StackedBars.displayName = 'StackedBars';
+StackedBarsOld.displayName = 'StackedBarsOld';

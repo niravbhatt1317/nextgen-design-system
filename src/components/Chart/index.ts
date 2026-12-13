@@ -5,7 +5,7 @@ export { StatusBlocksOld } from './StatusBlocksOld';
 export { TrendLineOld } from './TrendLineOld';
 export { HistogramOld } from './HistogramOld';
 export { HeatTable } from './HeatTable';
-export { StackedBars } from './StackedBars';
+export { StackedBarsOld } from './StackedBarsOld';
 export type {
   ChartTipProps,
   ChartCountTone,
