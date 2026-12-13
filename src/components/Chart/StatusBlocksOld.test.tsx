@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
-import { StatusBlocks } from './StatusBlocks';
+import { StatusBlocksOld } from './StatusBlocksOld';
 import type { StatusBlock } from './Chart.types';
 
 const bubble = () => document.querySelector<HTMLElement>('.tt');
@@ -15,14 +15,14 @@ const BLOCKS: StatusBlock[] = [
 ];
 const AXIS = ['2h ago', '1h ago', 'Now'];
 
-describe('StatusBlocks', () => {
+describe('StatusBlocksOld', () => {
   it('draws nothing without blocks', () => {
-    const { container } = render(<StatusBlocks blocks={[]} axis={AXIS} label="Sending" />);
+    const { container } = render(<StatusBlocksOld blocks={[]} axis={AXIS} label="Sending" />);
     expect(container.firstChild).toBeNull();
   });
 
   it('one block per period, green at or above 98, amber at or above 96, red under it', () => {
-    const { container } = render(<StatusBlocks blocks={BLOCKS} axis={AXIS} label="Sending" />);
+    const { container } = render(<StatusBlocksOld blocks={BLOCKS} axis={AXIS} label="Sending" />);
     expect(
       [...container.querySelectorAll('.mdt-chart-block')].map((b) => b.getAttribute('data-tone'))
     ).toEqual(['good', 'warn', 'crit', 'good']);
@@ -31,12 +31,12 @@ describe('StatusBlocks', () => {
 
   it('names the thresholds in its legend and moves them with good and warn', () => {
     const { container, rerender } = render(
-      <StatusBlocks blocks={BLOCKS} axis={AXIS} label="Sending" />
+      <StatusBlocksOld blocks={BLOCKS} axis={AXIS} label="Sending" />
     );
     const legend = () =>
       [...container.querySelectorAll('.mdt-chart-legend > span')].map((s) => s.textContent);
     expect(legend()).toEqual(['98% or more', '96–98%', 'Under 96%']);
-    rerender(<StatusBlocks blocks={BLOCKS} axis={AXIS} label="Sending" good={99} warn={95} />);
+    rerender(<StatusBlocksOld blocks={BLOCKS} axis={AXIS} label="Sending" good={99} warn={95} />);
     expect(legend()).toEqual(['99% or more', '95–99%', 'Under 95%']);
     expect(
       [...container.querySelectorAll('.mdt-chart-block')].map((b) => b.getAttribute('data-tone'))
@@ -44,7 +44,7 @@ describe('StatusBlocks', () => {
   });
 
   it('speaks the lowest and the latest, and names the lowest period under the axis', () => {
-    const { container } = render(<StatusBlocks blocks={BLOCKS} axis={AXIS} label="Sending" />);
+    const { container } = render(<StatusBlocksOld blocks={BLOCKS} axis={AXIS} label="Sending" />);
     expect(
       screen.getByRole('img', { name: 'Sending: lowest 95.7%, now 98.2%' })
     ).toBeInTheDocument();
@@ -60,7 +60,7 @@ describe('StatusBlocks', () => {
     const many = Array.from({ length: 61 }, (_, i) => ({ label: `p${String(i)}`, value: 99 }));
     const ref = createRef<HTMLDivElement>();
     const { container } = render(
-      <StatusBlocks
+      <StatusBlocksOld
         ref={ref}
         blocks={many}
         axis={AXIS}
@@ -78,7 +78,7 @@ describe('StatusBlocks', () => {
 
   it('each block takes focus and opens its one line, with what the share counts', async () => {
     const { container, rerender } = render(
-      <StatusBlocks blocks={BLOCKS} axis={AXIS} label="Sending" what="sending data" />
+      <StatusBlocksOld blocks={BLOCKS} axis={AXIS} label="Sending" what="sending data" />
     );
     const last = container.querySelectorAll<HTMLElement>('.mdt-chart-block')[3];
     expect(last).toHaveAttribute('tabindex', '0');
@@ -87,7 +87,7 @@ describe('StatusBlocks', () => {
       expect(bubble()).toHaveTextContent('Now · 98.2% sending data');
     });
     await userEvent.unhover(last as HTMLElement);
-    rerender(<StatusBlocks blocks={BLOCKS} axis={AXIS} label="Sending" />);
+    rerender(<StatusBlocksOld blocks={BLOCKS} axis={AXIS} label="Sending" />);
     await userEvent.hover(
       container.querySelectorAll<HTMLElement>('.mdt-chart-block')[0] as HTMLElement
     );

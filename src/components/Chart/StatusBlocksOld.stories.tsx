@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { StatusBlocks } from './StatusBlocks';
+import { StatusBlocksOld } from './StatusBlocksOld';
 import type { StatusBlock } from './Chart.types';
 
 const hh = (h: number) => String(h % 24).padStart(2, '0');
@@ -15,9 +15,9 @@ const halfHours = (n: number): StatusBlock[] =>
     return { label: i === n - 1 ? 'Now' : `${hh(h)}:${m}–${end}`, value };
   });
 
-const meta: Meta<typeof StatusBlocks> = {
-  title: 'New Components/Chart/Status blocks',
-  component: StatusBlocks,
+const meta: Meta<typeof StatusBlocksOld> = {
+  title: 'Deprecated/Status blocks Old',
+  component: StatusBlocksOld,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

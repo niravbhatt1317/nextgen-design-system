@@ -1,10 +1,10 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1560,
+  "capabilityCount": 1566,
   "counts": {
-    "story": 1057,
-    "component": 379,
+    "story": 1062,
+    "component": 380,
     "utility": 84,
     "hook": 40
   },
@@ -2999,10 +2999,10 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/StatusBlocks.stories.tsx",
-      "area": "Status blocks",
-      "summary": "Story: New Components/Chart/Status blocks / Default",
-      "doc": "New Components/Chart/Status blocks Default",
+      "file": "src/components/Chart/StatusBlocksOld.stories.tsx",
+      "area": "Status blocks Old",
+      "summary": "Story: Deprecated/Status blocks Old / Default",
+      "doc": "Deprecated/Status blocks Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -3143,6 +3143,16 @@
       "area": "Series charts",
       "summary": "Story: New Components/Chart/Series charts / Default",
       "doc": "New Components/Chart/Series charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Default",
+      "doc": "New Components/Chart/Status blocks Default",
       "props": [],
       "propDocs": ""
     },
@@ -3739,7 +3749,17 @@
     {
       "name": "Dense",
       "kind": "story",
-      "file": "src/components/Chart/StatusBlocks.stories.tsx",
+      "file": "src/components/Chart/StatusBlocksOld.stories.tsx",
+      "area": "Status blocks Old",
+      "summary": "Story: Deprecated/Status blocks Old / Dense",
+      "doc": "Deprecated/Status blocks Old Dense",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Dense",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
       "area": "Status blocks",
       "summary": "Story: New Components/Chart/Status blocks / Dense",
       "doc": "New Components/Chart/Status blocks Dense",
@@ -4910,6 +4930,16 @@
       "propDocs": ""
     },
     {
+      "name": "Few",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Few",
+      "doc": "New Components/Chart/Status blocks Few",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "FieldError",
       "kind": "story",
       "file": "src/components/Upload/Upload.stories.tsx",
@@ -5922,10 +5952,10 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/StatusBlocks.stories.tsx",
-      "area": "Status blocks",
-      "summary": "Story: New Components/Chart/Status blocks / Hover",
-      "doc": "New Components/Chart/Status blocks Hover",
+      "file": "src/components/Chart/StatusBlocksOld.stories.tsx",
+      "area": "Status blocks Old",
+      "summary": "Story: Deprecated/Status blocks Old / Hover",
+      "doc": "Deprecated/Status blocks Old Hover",
       "props": [],
       "propDocs": ""
     },
@@ -6924,6 +6954,16 @@
       "area": "Column chart",
       "summary": "Story: New Components/Chart/Column chart / Keyboard",
       "doc": "New Components/Chart/Column chart Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Keyboard",
+      "doc": "New Components/Chart/Status blocks Keyboard",
       "props": [],
       "propDocs": ""
     },
@@ -11720,12 +11760,12 @@
     {
       "name": "StatusBlocks",
       "kind": "component",
-      "file": "src/components/Chart/StatusBlocks.tsx",
-      "area": "Chart",
-      "summary": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
-      "doc": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocks label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
-      "props": ["blocks", "axis", "label", "what", "good", "warn", "control", "className"],
-      "propDocs": "One block per period, oldest first. More than 60 and the gaps close to 2. The labels under the row, spread evenly: [\"24h ago\", \"12h ago\", \"Now\"]. The spoken name of the row: \"Agents sending data, the last 24 hours\". What the share counts, after the number in each hover: \"sending data\" reads \"Now · 98.2% sending data\". At or above this, a block is green. @default 98 At or above this (and under `good`), amber; under it, red. @default 96 A control on the legend's row, at its right (a range switch)."
+      "file": "src/components/EChart/StatusBlocks.tsx",
+      "area": "EChart",
+      "summary": "A status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
+      "doc": "A status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. Prop for prop the chart it replaces, with the BLOCK ROW drawn by the engine. The legend, the axis words and the note are not part of the chart in the original either — they are siblings of the row inside the component — so they stay what they were, which is DOM a screen reader can read and a browser can find. The keyboard changes shape, and improves: the original gives every block its own tab stop, so a 90-block history is 90 stops to get past. Here the chart is one stop and arrow keys walk the periods inside it. ```tsx <StatusBlocks label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }]} /> ```",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "StatusBlocksLikeness",
@@ -11734,6 +11774,16 @@
       "area": "Drawn with ECharts, 1 to 4",
       "summary": "Story: New Components/Chart/Drawn with ECharts, 1 to 4 / StatusBlocksLikeness",
       "doc": "New Components/Chart/Drawn with ECharts, 1 to 4 StatusBlocksLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StatusBlocksOld",
+      "kind": "component",
+      "file": "src/components/Chart/StatusBlocksOld.tsx",
+      "area": "Chart",
+      "summary": "StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
+      "doc": "StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. **Superseded by `StatusBlocks`**, which draws the block row on the engine and keeps the legend, the axis and the note as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one gives EVERY BLOCK its own tab stop, so a 90-block history is 90 stops to get past; the engine version is one stop whose arrow keys walk the periods (Nirav, 2026-12-13). Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocksOld label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
       "props": [],
       "propDocs": ""
     },
@@ -15231,6 +15281,16 @@
       "area": "ConfirmDialog",
       "summary": "Story: New Components/ConfirmDialog / WithConsequences",
       "doc": "New Components/ConfirmDialog WithConsequences",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithControl",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / WithControl",
+      "doc": "New Components/Chart/Status blocks WithControl",
       "props": [],
       "propDocs": ""
     },

@@ -13,8 +13,13 @@ const toneOf = (v: number, good: number, warn: number) => {
 const DENSE_AFTER = 60;
 
 /**
- * StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note
- * naming the lowest period.
+ * StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a
+ * note naming the lowest period.
+ *
+ * **Superseded by `StatusBlocks`**, which draws the block row on the engine and keeps the legend, the
+ * axis and the note as the DOM siblings they always were. Kept for a consumer that has not moved yet.
+ * Note that this one gives EVERY BLOCK its own tab stop, so a 90-block history is 90 stops to get
+ * past; the engine version is one stop whose arrow keys walk the periods (Nirav, 2026-12-13).
  *
  * Ported from the console Health's `StatusBlocks` (the "Agents sending data" history): green at or above `good`
  * (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover ("16:30–17:00 · 98.2% sending
@@ -22,11 +27,11 @@ const DENSE_AFTER = 60;
  *
  * @example
  * ```tsx
- * <StatusBlocks label="Agents sending data, the last 24 hours" what="sending data"
+ * <StatusBlocksOld label="Agents sending data, the last 24 hours" what="sending data"
  *   axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} />
  * ```
  */
-export const StatusBlocks = forwardRef<HTMLDivElement, StatusBlocksProps>(
+export const StatusBlocksOld = forwardRef<HTMLDivElement, StatusBlocksProps>(
   ({ blocks, axis, label, what, good = 98, warn = 96, control, className }, ref) => {
     const last = blocks[blocks.length - 1];
     if (last === undefined) return null;
@@ -84,4 +89,4 @@ export const StatusBlocks = forwardRef<HTMLDivElement, StatusBlocksProps>(
     );
   }
 );
-StatusBlocks.displayName = 'StatusBlocks';
+StatusBlocksOld.displayName = 'StatusBlocksOld';

@@ -4,6 +4,7 @@ export { LineChart, BarChart } from './SeriesChart';
 export { TrendLine } from './TrendLine';
 export { ColumnChart } from './ColumnChart';
 export { BarList } from './BarList';
+export { StatusBlocks } from './StatusBlocks';
 export {
   buildTheme,
   readPalette,

@@ -17,7 +17,7 @@ import {
 } from './likenessParts';
 import { BarListOld } from '../Chart/BarListOld';
 import { ColumnChartOld as ColumnChart } from '../Chart/ColumnChartOld';
-import { StatusBlocks } from '../Chart/StatusBlocks';
+import { StatusBlocksOld } from '../Chart/StatusBlocksOld';
 import { TrendLineOld } from '../Chart/TrendLineOld';
 import { formatCount, shareOf } from '../Chart/chartFormat';
 
@@ -570,7 +570,7 @@ export const StatusBlocksLikeness: Story = {
   render: () => (
     <Pair
       original={
-        <StatusBlocks
+        <StatusBlocksOld
           blocks={PERIODS}
           axis={['24h ago', '12h ago', 'Now']}
           label="Agents sending data, the last 24 hours"
@@ -901,7 +901,7 @@ export const StatusBlocksVariants: Story = {
       <Variant
         title="Dense — 90 days, the gaps closed to 2"
         original={
-          <StatusBlocks
+          <StatusBlocksOld
             blocks={DENSE}
             axis={['90 days ago', '45 days ago', 'Now']}
             label="Agents sending data, the last 90 days"
