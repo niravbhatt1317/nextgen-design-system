@@ -145,6 +145,21 @@ jobs:
       # minutes on every merge for no benefit.
       - name: Build Storybook
         run: npm run build-storybook
+        env:
+          # THE BUILD HAD BECOME A COIN FLIP (2026-12-13).
+          #
+          # 1,209 stories on Node's default heap sat right at the ceiling, so the
+          # same commit passed on one branch and died on another with
+          # `FATAL ERROR: Ineffective mark-compacts near heap limit` and exit 134.
+          # #210 failed where #211 and #212 — which CONTAIN its commit — passed, and
+          # then #212 failed on a push that had deleted 2,350 lines of stories. That
+          # is not a story breaking the build; it is the build having no headroom.
+          #
+          # 4GB on a 16GB runner, which is double the default and nowhere near the
+          # machine. It belongs here rather than in the npm script: the constraint is
+          # this runner, not anyone's laptop, and the script route would need
+          # `cross-env` — a new dependency to solve a CI problem.
+          NODE_OPTIONS: --max-old-space-size=4096
 
       # WITHOUT THIS THE SITE LOSES EVERY STORY (2026-09-30).
       #
