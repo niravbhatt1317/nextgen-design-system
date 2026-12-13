@@ -281,7 +281,7 @@ async function main() {
 
   try {
     /* the two palettes, read once */
-    await page.goto(gallery + '/iframe.html?id=foundation-colors--palette&viewMode=story', { waitUntil: 'domcontentloaded' });
+    await page.goto(gallery + '/iframe.html?id=foundation-colors-palette--palette&viewMode=story', { waitUntil: 'domcontentloaded' });
     await settle(page, 1200);
     const libPalette = await page.evaluate(PALETTE);
     let consolePalette = {};

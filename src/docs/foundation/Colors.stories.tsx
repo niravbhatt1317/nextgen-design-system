@@ -1,14 +1,30 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/Tooltip';
-import type { CSSProperties, ReactNode } from 'react';
+import {
+  CopySwatch,
+  Note,
+  Title,
+  contrast,
+  hexIn,
+  mono,
+  page,
+  rootRules,
+  shadeHex,
+  stepName,
+} from './colorLab';
+import type { ReactNode } from 'react';
 
 /* ────────────────────────────────────────────────────────────────
- * Foundation / Colors
+ * Foundation / Colors / Palette
  *
  * Every swatch on this page is read LIVE from the running stylesheet.
  * Nothing is typed out, so nothing can drift from the token it describes —
  * which is exactly how the page this replaces went wrong.
+ *
+ * The reading, measuring and copying all of that needs now lives in
+ * `colorLab.tsx`, because the Charts page next door needs the same twelve
+ * helpers and two copies of them would drift. What stays here is what is only
+ * true of the ladders: the families, the job of each step, and the disagreement
+ * list.
  * ──────────────────────────────────────────────────────────────── */
 
 interface Family {
@@ -125,201 +141,7 @@ const DISAGREEMENTS: { token: string; console: string }[] = [
 ];
 const SLIGHT = 12;
 
-/* ── reading the live stylesheet ───────────────────────────── */
-
-const readVar = (name: string): string => {
-  if (typeof document === 'undefined') return '';
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-};
-
-/** "218 100% 50%" → that colour as a six-digit hex. Returns '' when the token is missing. */
-const hslToHex = (triplet: string): string => {
-  const parts = triplet.replace(/%/g, '').split(/\s+/).map(Number);
-  const [h, s, l] = parts;
-  if (h === undefined || s === undefined || l === undefined || Number.isNaN(h)) return '';
-  const S = s / 100;
-  const L = l / 100;
-  const c = (1 - Math.abs(2 * L - 1)) * S;
-  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
-  const m = L - c / 2;
-  const segs: [number, number, number][] = [
-    [c, x, 0],
-    [x, c, 0],
-    [0, c, x],
-    [0, x, c],
-    [x, 0, c],
-    [c, 0, x],
-  ];
-  const seg = segs[Math.floor(h / 60) % 6] ?? [0, 0, 0];
-  return `#${seg
-    .map((v) =>
-      Math.round((v + m) * 255)
-        .toString(16)
-        .padStart(2, '0')
-        .toUpperCase()
-    )
-    .join('')}`;
-};
-
-const luminance = (hex: string): number => {
-  const chan = [1, 3, 5]
-    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-    .map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
-  return 0.2126 * (chan[0] ?? 0) + 0.7152 * (chan[1] ?? 0) + 0.0722 * (chan[2] ?? 0);
-};
-
-const contrast = (a: string, b: string): number => {
-  if (a === '' || b === '') return 0;
-  const [hi, lo] = [luminance(a), luminance(b)].sort((p, q) => q - p);
-  return ((hi ?? 0) + 0.05) / ((lo ?? 0) + 0.05);
-};
-
-/** The wash step is written `05`, not `5`, everywhere in the stylesheet. */
-const stepName = (step: number): string => (step < 10 ? `0${String(step)}` : String(step));
-
-const shadeHex = (family: string, step: number): string =>
-  hslToHex(readVar(`--mdt-${family}-${stepName(step)}`));
-
-/**
- * Every `:root` rule in the running stylesheet — where the LIGHT values live, whichever
- * theme is switched on. Read from the rules rather than from the element, so a
- * light-against-light comparison still holds while the page is showing dark. A sheet
- * that hides its rules (a font served from elsewhere) is skipped.
- */
-const rootRules = (): CSSStyleRule[] => {
-  const found: CSSStyleRule[] = [];
-  if (typeof document === 'undefined') return found;
-  const walk = (rules: CSSRuleList): void => {
-    for (const rule of Array.from(rules)) {
-      if (rule instanceof CSSStyleRule) {
-        if (rule.selectorText === ':root') found.push(rule);
-      } else if (rule instanceof CSSGroupingRule) {
-        walk(rule.cssRules);
-      }
-    }
-  };
-  for (const sheet of Array.from(document.styleSheets)) {
-    try {
-      walk(sheet.cssRules);
-    } catch {
-      /* a cross-origin sheet hides its rules */
-    }
-  }
-  return found;
-};
-
-/** The last light declaration of a token; '' when it is not declared. */
-const lightVar = (rules: CSSStyleRule[], name: string): string => {
-  let value = '';
-  for (const rule of rules) {
-    const own = rule.style.getPropertyValue(name).trim();
-    if (own !== '') value = own;
-  }
-  return value;
-};
-
-/** A token's LIGHT value as a hex, following `var(--mdt-…)` hops; '' when it cannot be read. */
-const lightHex = (rules: CSSStyleRule[], name: string): string => {
-  let value = lightVar(rules, name);
-  for (let hop = 0; hop < 5 && value.startsWith('var('); hop += 1) {
-    const ref = /var\((--mdt-[a-z0-9-]+)\)/.exec(value)?.[1];
-    if (ref === undefined) return '';
-    value = lightVar(rules, ref);
-  }
-  if (value === '') return '';
-  return value.startsWith('#') ? value.toUpperCase() : hslToHex(value);
-};
-
-/* ── page furniture ────────────────────────────────────────── */
-
-const page: CSSProperties = {
-  maxWidth: 1080,
-  margin: '0 auto',
-  padding: '32px 24px 72px',
-  fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif',
-  color: 'hsl(var(--mdt-foreground))',
-};
-const mono: CSSProperties = { fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace' };
-
-const Title = ({ children, lead }: { children: ReactNode; lead?: string }): ReactNode => (
-  <header style={{ marginBottom: 28 }}>
-    <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.01em', margin: 0 }}>
-      {children}
-    </h1>
-    {lead !== undefined ? (
-      <p
-        style={{
-          margin: '10px 0 0',
-          maxWidth: '68ch',
-          fontSize: 14.5,
-          lineHeight: 1.6,
-          color: 'hsl(var(--mdt-muted-foreground))',
-        }}
-      >
-        {lead}
-      </p>
-    ) : null}
-  </header>
-);
-
-const Note = ({ children }: { children: ReactNode }): ReactNode => (
-  <div
-    style={{
-      borderLeft: '3px solid hsl(var(--mdt-blue-60))',
-      background: 'hsl(var(--mdt-muted) / 0.5)',
-      borderRadius: '0 10px 10px 0',
-      padding: '14px 18px',
-      margin: '24px 0',
-      fontSize: 13.5,
-      lineHeight: 1.65,
-      maxWidth: '80ch',
-    }}
-  >
-    {children}
-  </div>
-);
-
-/* Pranjal, 2026-09-29: "when i click any color it should be copied. It was there but now its not there". The copy was
- * silent and relied on the async clipboard alone, which a browser withholds outside a secure address (the gallery opened
- * by its network address, not localhost) - then nothing happened and nothing said so. Now it falls back to the old
- * select-and-copy, and the swatch says "Copied" for a second. */
-const copyFallback = (value: string): boolean => {
-  const area = document.createElement('textarea');
-  area.value = value;
-  area.setAttribute('readonly', '');
-  area.style.position = 'fixed';
-  area.style.opacity = '0';
-  document.body.appendChild(area);
-  area.select();
-  let ok = false;
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-deprecated -- the only copy a browser allows outside a secure address
-    ok = document.execCommand('copy');
-  } catch {
-    ok = false;
-  }
-  area.remove();
-  return ok;
-};
-
-const copy = async (value: string): Promise<boolean> => {
-  if (
-    typeof navigator !== 'undefined' &&
-    (navigator.clipboard as unknown) !== undefined &&
-    window.isSecureContext
-  ) {
-    try {
-      await navigator.clipboard.writeText(value);
-      return true;
-    } catch {
-      return copyFallback(value);
-    }
-  }
-  return copyFallback(value);
-};
-
-/** One rung. Click it to copy its hex (Pranjal, 2026-09-29: "not the token name but copy the hex code, and copied should be
- * in a tooltip just above the pallete") - the library Tooltip says "Copied" above the swatch for a second. */
+/** One rung of a ladder: the shared swatch, captioned with its step and hex. */
 const Rung = ({
   family,
   step,
@@ -330,72 +152,29 @@ const Rung = ({
   isInk: boolean;
 }): ReactNode => {
   const hex = shadeHex(family, step);
-  const token = `--mdt-${family}-${stepName(step)}`;
-  const [copied, setCopied] = useState(false);
   return (
-    <TooltipProvider>
-      <Tooltip open={copied}>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            data-copied={copied ? 'true' : undefined}
-            disabled={hex === ''}
-            onClick={() => {
-              void copy(hex).then((ok) => {
-                if (!ok) return;
-                setCopied(true);
-                window.setTimeout(() => {
-                  setCopied(false);
-                }, 1200);
-              });
-            }}
-            title={`${token} — ${hex === '' ? 'MISSING' : hex}`}
-            style={{
-              all: 'unset',
-              cursor: 'pointer',
-              borderRadius: 8,
-              overflow: 'hidden',
-              border: '1px solid hsl(var(--mdt-border))',
-              background: 'hsl(var(--mdt-card))',
-            }}
-          >
-            <span
-              style={{
-                display: 'block',
-                height: 46,
-                background:
-                  hex === ''
-                    ? 'repeating-linear-gradient(45deg, hsl(var(--mdt-red-60)) 0 6px, hsl(var(--mdt-card)) 6px 12px)'
-                    : hex,
-              }}
-            />
-            <span style={{ display: 'block', padding: '5px 4px 6px', textAlign: 'center' }}>
-              <span
-                style={{
-                  display: 'block',
-                  fontSize: 11,
-                  fontWeight: 600,
-                  color: isInk ? 'hsl(var(--mdt-blue-60))' : 'hsl(var(--mdt-muted-foreground))',
-                }}
-              >
-                {stepName(step)}
-              </span>
-              <span
-                style={{
-                  ...mono,
-                  display: 'block',
-                  fontSize: 9,
-                  color: 'hsl(var(--mdt-muted-foreground))',
-                }}
-              >
-                {hex === '' ? 'missing' : hex}
-              </span>
-            </span>
-          </button>
-        </TooltipTrigger>
-        <TooltipContent side="top">Copied</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <CopySwatch hex={hex} token={`--mdt-${family}-${stepName(step)}`}>
+      <span
+        style={{
+          display: 'block',
+          fontSize: 11,
+          fontWeight: 600,
+          color: isInk ? 'hsl(var(--mdt-blue-60))' : 'hsl(var(--mdt-muted-foreground))',
+        }}
+      >
+        {stepName(step)}
+      </span>
+      <span
+        style={{
+          ...mono,
+          display: 'block',
+          fontSize: 9,
+          color: 'hsl(var(--mdt-muted-foreground))',
+        }}
+      >
+        {hex === '' ? 'missing' : hex}
+      </span>
+    </CopySwatch>
   );
 };
 
@@ -450,7 +229,7 @@ const Ladder = ({ family }: { family: Family }): ReactNode => (
 );
 
 const meta = {
-  title: 'Foundation/Colors',
+  title: 'Foundation/Colors/Palette',
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -463,6 +242,9 @@ const meta = {
           'replaces went wrong. Click any swatch to copy its hex.',
           '',
           'Reach for a token, never a hex code: `hsl(var(--mdt-blue-60))`.',
+          '',
+          'The ten colours the charts paint their marks with are an applied set rather than a ramp,',
+          'and live on their own page: [Charts](?path=/docs/foundation-colors-charts--the-marks).',
         ].join('\n'),
       },
     },
@@ -682,7 +464,7 @@ export const StillDisagreed: Story = {
     const light = rootRules();
     const rows = DISAGREEMENTS.map((row) => {
       const [family = '', step = ''] = row.token.split('-');
-      const fromRules = lightHex(light, `--mdt-${row.token}`);
+      const fromRules = hexIn(light, `--mdt-${row.token}`);
       const library = fromRules === '' ? shadeHex(family, Number(step)) : fromRules;
       return {
         token: row.token,
