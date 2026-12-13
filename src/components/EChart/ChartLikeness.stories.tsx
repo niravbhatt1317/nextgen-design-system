@@ -15,7 +15,7 @@ import {
   hiddenTwin,
   hoverBand,
 } from './likenessParts';
-import { BarList } from '../Chart/BarList';
+import { BarListOld } from '../Chart/BarListOld';
 import { ColumnChartOld as ColumnChart } from '../Chart/ColumnChartOld';
 import { StatusBlocks } from '../Chart/StatusBlocks';
 import { TrendLineOld } from '../Chart/TrendLineOld';
@@ -218,7 +218,7 @@ export const BarListLikeness: Story = {
   render: () => (
     <Pair
       original={
-        <BarList
+        <BarListOld
           rows={FLEET.map((r) => ({
             label: r.label,
             n: r.n,
@@ -828,7 +828,7 @@ export const BarListVariants: Story = {
       <Variant
         title="With a track — 12px bars with round ends, on a pale rail"
         original={
-          <BarList
+          <BarListOld
             track
             rows={SILENT_BARS.map((r) => ({
               label: r.label,
@@ -848,7 +848,7 @@ export const BarListVariants: Story = {
       />
       <section>
         <h3 style={head}>Empty — the original says so; the engine cannot</h3>
-        <BarList rows={[]} />
+        <BarListOld rows={[]} />
         <p style={{ ...foot, marginTop: 12 }}>
           No rows reads <b>&ldquo;Nothing in this scope.&rdquo;</b> An ECharts option with no data
           draws an empty plot — axes and all — and has no notion of a sentence to show instead. The

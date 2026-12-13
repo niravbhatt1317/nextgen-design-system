@@ -1,6 +1,6 @@
 export { ChartTip } from './ChartTip';
 export { ColumnChartOld } from './ColumnChartOld';
-export { BarList } from './BarList';
+export { BarListOld } from './BarListOld';
 export { StatusBlocks } from './StatusBlocks';
 export { TrendLineOld } from './TrendLineOld';
 export { Histogram } from './Histogram';

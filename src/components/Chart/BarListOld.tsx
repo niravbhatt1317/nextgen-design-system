@@ -6,7 +6,13 @@ import type { BarListProps } from './Chart.types';
 import './chart.css';
 
 /**
- * BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it.
+ * BarListOld - one row per group, its bar scaled to the biggest group, the count and its share beside it.
+ *
+ * **Superseded by `BarList`**, which draws the same chart on the engine. Kept for a consumer that has
+ * not moved yet. Note that this one's bars are NOT on a shared scale: every row is its own CSS grid
+ * and its value cell is `auto`, so a row with a shorter count gets a wider track and draws a longer
+ * bar for the same reading — 702 of 1,086 measured 69.6% of the longest where it is 64.6% of it
+ * (Nirav, 2026-12-13). `BarList` puts every bar on one scale.
  *
  * Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not
  * a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B
@@ -19,13 +25,13 @@ import './chart.css';
  *
  * @example
  * ```tsx
- * <BarList rows={[
+ * <BarListOld rows={[
  *   { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' },
  *   { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' },
  * ]} />
  * ```
  */
-export const BarList = forwardRef<HTMLDivElement, BarListProps>(
+export const BarListOld = forwardRef<HTMLDivElement, BarListProps>(
   ({ rows, track = false, className }, ref) => {
     if (rows.length === 0) {
       return (
@@ -65,4 +71,4 @@ export const BarList = forwardRef<HTMLDivElement, BarListProps>(
     );
   }
 );
-BarList.displayName = 'BarList';
+BarListOld.displayName = 'BarListOld';

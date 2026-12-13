@@ -522,6 +522,77 @@ describe('EChart redrawing', () => {
     expect(screen.getByRole('img')).toBeInTheDocument();
     expect(init).toHaveBeenCalledTimes(1);
   });
+
+  /* Some geometry is neither a pixel nor a ratio of the whole: a bar list's label column is
+     `minmax(64px, 34%)`, so its plot edge is a measurement. An option FUNCTION is handed it. */
+  describe('the measured width', () => {
+    const widthIs = (px: number): (() => void) => {
+      const was = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+      Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+        configurable: true,
+        get: () => px,
+      });
+      return () => {
+        if (was === undefined)
+          delete (HTMLElement.prototype as Record<string, unknown>).clientWidth;
+        else Object.defineProperty(HTMLElement.prototype, 'clientWidth', was);
+      };
+    };
+
+    /* `height` is written first and a caller's style spread after, so the two merge. Spread the
+       other way round, a `style` prop dropped the height and the chart collapsed to nothing. */
+    it('keeps its height when the caller brings a style of its own', () => {
+      render(<EChart option={OPTION} spoken="x" height={120} style={{ marginBlock: -3 }} />);
+      const host = screen.getByRole('img');
+      expect(host).toHaveStyle({ height: '120px', marginBlock: '-3px' });
+    });
+
+    it('hands the option function the host’s width', () => {
+      const undo = widthIs(640);
+      const option = vi.fn(() => OPTION);
+      render(<EChart option={option} spoken="x" />);
+      expect(option).toHaveBeenCalledWith(expect.anything(), 640);
+      undo();
+    });
+
+    it('rebuilds the option when the width changes', () => {
+      const undo = widthIs(400);
+      const option = vi.fn(() => OPTION);
+      render(<EChart option={option} spoken="x" />);
+      expect(option).toHaveBeenCalledTimes(1);
+      const again = widthIs(800);
+      observers[0]([], {} as ResizeObserver);
+      expect(option).toHaveBeenCalledTimes(2);
+      expect(option).toHaveBeenLastCalledWith(expect.anything(), 800);
+      again();
+      undo();
+    });
+
+    /* A height-only change — and the resize this very call provokes — must not set the whole
+       option again. Redrawing in answer to a redraw is how the class-watching observer once
+       killed the tab. */
+    it('leaves it alone when only the height changed', () => {
+      const undo = widthIs(400);
+      const option = vi.fn(() => OPTION);
+      render(<EChart option={option} spoken="x" />);
+      observers[0]([], {} as ResizeObserver);
+      expect(option).toHaveBeenCalledTimes(1);
+      expect(resize).toHaveBeenCalled();
+      undo();
+    });
+
+    /* A plain object has nothing to re-run, so a resize is a resize and nothing more. */
+    it('does not push a plain option again on a resize', () => {
+      const undo = widthIs(400);
+      render(<EChart option={OPTION} spoken="x" />);
+      const before = setOption.mock.calls.length;
+      const again = widthIs(900);
+      observers[0]([], {} as ResizeObserver);
+      expect(setOption.mock.calls).toHaveLength(before);
+      again();
+      undo();
+    });
+  });
 });
 
 /* The one cost of the move that was not cosmetic: the engine draws ONE `<svg>` where the

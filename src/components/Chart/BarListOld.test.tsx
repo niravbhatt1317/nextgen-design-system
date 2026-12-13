@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { BarList } from './BarList';
+import { BarListOld } from './BarListOld';
 import type { BarListRow } from './Chart.types';
 
 const bubble = () => document.querySelector<HTMLElement>('.tt');
@@ -14,16 +14,16 @@ const VERSIONS: BarListRow[] = [
   { label: '7.1.0', n: 0, tone: 'quiet', tip: '7.1.0 · 0 agents' },
 ];
 
-describe('BarList', () => {
+describe('BarListOld', () => {
   it('no rows reads "Nothing in this scope."', () => {
     const ref = createRef<HTMLDivElement>();
-    render(<BarList ref={ref} rows={[]} className="mine" />);
+    render(<BarListOld ref={ref} rows={[]} className="mine" />);
     expect(screen.getByText('Nothing in this scope.')).toHaveClass('mdt-chart-note', 'mine');
     expect(ref.current).toHaveTextContent('Nothing in this scope.');
   });
 
   it('one row per group: the bar scaled to the biggest, the count and its share of the total', () => {
-    const { container } = render(<BarList rows={VERSIONS} />);
+    const { container } = render(<BarListOld rows={VERSIONS} />);
     const rows = container.querySelectorAll('.mdt-chart-bar');
     expect(rows).toHaveLength(4);
     const bars = container.querySelectorAll<HTMLElement>('.mdt-chart-bar__b');
@@ -34,7 +34,7 @@ describe('BarList', () => {
   });
 
   it('the current row is green with a quiet "current"; a tone colours its bar; a zero bar is marked', () => {
-    const { container } = render(<BarList rows={VERSIONS} />);
+    const { container } = render(<BarListOld rows={VERSIONS} />);
     const bars = container.querySelectorAll('.mdt-chart-bar__b');
     expect(bars[0]).toHaveAttribute('data-current', '');
     expect(container.querySelector('.mdt-chart-bar__l')).toHaveTextContent('7.4.0 current');
@@ -45,15 +45,15 @@ describe('BarList', () => {
   });
 
   it('track lays the pale track under every bar', () => {
-    const { container, rerender } = render(<BarList rows={VERSIONS} />);
+    const { container, rerender } = render(<BarListOld rows={VERSIONS} />);
     expect(container.firstChild).not.toHaveClass('mdt-chart-bars--track');
-    rerender(<BarList rows={VERSIONS} track />);
+    rerender(<BarListOld rows={VERSIONS} track />);
     expect(container.firstChild).toHaveClass('mdt-chart-bars', 'mdt-chart-bars--track');
   });
 
   it('a click opens the row; the hover is the one line', async () => {
     const onPick = vi.fn();
-    render(<BarList rows={[{ label: 'Linux', n: 412, tip: 'Linux · 412 agents', onPick }]} />);
+    render(<BarListOld rows={[{ label: 'Linux', n: 412, tip: 'Linux · 412 agents', onPick }]} />);
     const row = screen.getByRole('button');
     await userEvent.hover(row);
     await waitFor(() => {
@@ -64,7 +64,7 @@ describe('BarList', () => {
   });
 
   it('all-zero rows draw without dividing by zero', () => {
-    const { container } = render(<BarList rows={[{ label: 'None', n: 0, tip: 'None · 0' }]} />);
+    const { container } = render(<BarListOld rows={[{ label: 'None', n: 0, tip: 'None · 0' }]} />);
     expect(container.querySelector<HTMLElement>('.mdt-chart-bar__b')?.style.width).toBe('0%');
     expect(container.querySelector('.mdt-chart-bar__v')).toHaveTextContent('00%');
   });

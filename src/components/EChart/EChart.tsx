@@ -92,6 +92,7 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       stepSeries = 0,
       onStep,
       className,
+      style,
       ...rest
     },
     ref
@@ -128,10 +129,18 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     /* the palette the live instance was built from, so an option FUNCTION can be re-run against
        the same colours when only the option changed */
     const colours = useRef<ChartPalette | null>(null);
+    /* the width the option was last built against — see the resize observer */
+    const wide = useRef(0);
 
     const push = useCallback((c: echarts.ECharts) => {
       const o = latest.current;
-      const built = typeof o === 'function' ? o(colours.current ?? readPalette(document.body)) : o;
+      /* what the option was last built against, so a resize that did not change the width costs a
+         number compare rather than a rebuild of every axis */
+      wide.current = host.current?.clientWidth ?? 0;
+      const built =
+        typeof o === 'function'
+          ? o(colours.current ?? readPalette(document.body), wide.current)
+          : o;
       const resolved = withHover(withHeadroom(built, air.current));
       if (replace.current) c.setOption(resolved, { replaceMerge: 'series' });
       else c.setOption(resolved);
@@ -271,13 +280,23 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       const el = host.current;
       if (el === null || typeof ResizeObserver === 'undefined') return undefined;
       const ro = new ResizeObserver(() => {
-        chart.current?.resize({ height });
+        const c = chart.current;
+        if (c === null) return;
+        c.resize({ height });
+        /* A width-dependent option has to be rebuilt, not just re-laid-out: a grid edge given in
+           pixels does not scale with the box. Only on a WIDTH change, and only for an option that
+           is a function — a height-only change (and the resize this very call provokes) must not
+           set the whole option again, which is how the class-watching MutationObserver once
+           redrew itself to death. */
+        if (typeof latest.current !== 'function') return;
+        if ((host.current?.clientWidth ?? 0) === wide.current) return;
+        push(c);
       });
       ro.observe(el);
       return () => {
         ro.disconnect();
       };
-    }, [height]);
+    }, [height, push]);
 
     /* Either attribute can sit on any ancestor, so watch the tree rather than guess which one.
        ONLY these two attributes: an earlier version also watched `class`, and because ECharts
@@ -315,7 +334,9 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
         onKeyDown={steps === undefined ? undefined : onKey}
         onBlur={steps === undefined ? undefined : letGo}
         className={cn('mdt-w-full', className)}
-        style={{ height }}
+        /* `height` first, so a caller's own style ADDS to it rather than replacing it. Spread
+           after, a `style` prop dropped the height entirely and the chart collapsed to nothing. */
+        style={{ height, ...style }}
         {...rest}
       />
     );

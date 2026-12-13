@@ -1323,6 +1323,7 @@ export {
   BarChart,
   TrendLine,
   ColumnChart,
+  BarList,
   echarts,
   buildTheme,
   readPalette,
@@ -1357,7 +1358,7 @@ export type {
 export {
   ChartTip,
   ColumnChartOld,
-  BarList,
+  BarListOld,
   StatusBlocks,
   TrendLineOld,
   Histogram,

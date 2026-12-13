@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { BarList } from './BarList';
+import { BarListOld } from './BarListOld';
 import type { BarListRow } from './Chart.types';
 
 const agents = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'agent' : 'agents'}`;
@@ -32,9 +32,9 @@ const SILENT: BarListRow[] = [
   tip: `${String(label)} silent · ${agents(Number(n))}`,
 }));
 
-const meta: Meta<typeof BarList> = {
-  title: 'New Components/Chart/Bar list',
-  component: BarList,
+const meta: Meta<typeof BarListOld> = {
+  title: 'Deprecated/Bar list Old',
+  component: BarListOld,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

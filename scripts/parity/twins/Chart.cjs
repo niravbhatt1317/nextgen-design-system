@@ -34,8 +34,14 @@ const hoverIn = (section, mark) => async (page) => {
 
 const AF = '/agent-fleet';
 const CF = '/collectors';
-const COLS = 'new-components-chart-columns--default';
-const COLS_CF = 'new-components-chart-columns--collectors';
+/* The columns twins read a BUTTON PER COLUMN and the classes on it, so they point at the
+   hand-rolled chart, which is now `Column chart Old` under Deprecated. The engine `ColumnChart`
+   that ships in its place draws one `<svg>`: re-twinning it means selectors over `<path>` and
+   `<text>` and a different set of properties to compare, which is its own piece of work and is
+   not done (Nirav, 2026-12-13). Until it is, these still answer the question they always did —
+   whether the shape the console draws is the shape we drew. */
+const COLS = 'deprecated-column-chart-old--default';
+const COLS_CF = 'deprecated-column-chart-old--collectors';
 const HEAT = 'new-components-chart-heat-table--default';
 const HEAT_CF = 'new-components-chart-heat-table--collectors';
 const STACK = 'new-components-chart-stacked-bars--default';

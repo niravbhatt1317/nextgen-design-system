@@ -20,8 +20,17 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    * ```tsx
    * option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })}
    * ```
+   *
+   * **The second argument is the host's width in pixels**, for the geometry a chart cannot write
+   * as a ratio. ECharts sizes a grid edge in pixels or in a percentage of the whole, and some of
+   * these charts need neither: a bar list's label column is `minmax(64px, 34%)`, which is 34% of
+   * the content box with a floor, so the plot's left edge is a measurement rather than a number.
+   * The option is re-run whenever that width changes.
+   *
+   * It is 0 before the host is measured, and in jsdom, where nothing has a layout. Treat 0 as
+   * "not measured yet" and fall back to a sensible fixed geometry rather than dividing by it.
    */
-  option: EChartsOption | ((palette: ChartPalette) => EChartsOption);
+  option: EChartsOption | ((palette: ChartPalette, width: number) => EChartsOption);
   /**
    * The chart's height in pixels. Width always comes from the parent, because a chart that
    * cannot be made narrower is a chart that breaks the page it is on.
