@@ -99,6 +99,47 @@ distance. Whether the info edge should be a new light-blue step is the design ow
 
 ---
 
+## Colour — the Category ramps have no dark step that works as a chart mark
+
+Five families carry `role: 'Category'` in `src/docs/foundation/Colors.stories.tsx` — **indigo, teal,
+magenta, cyan, lime** — ruled in on 2026-09-10 (55 tokens). They are the categorical palette: the
+colours that say "six different things" rather than "more and less of one thing", which is what the
+`--mdt-chart-s1…s5` blue ramp says.
+
+**In light they work.** Checked across every step of all five, all pairs, against `#ffffff`:
+
+| slot | token        | value     |
+| ---- | ------------ | --------- |
+| 1    | `indigo-70`  | `#3945ac` |
+| 2    | `teal-60`    | `#31bfb0` |
+| 3    | `magenta-80` | `#8e1a64` |
+| 4    | `cyan-70`    | `#0d7ca0` |
+| 5    | `lime-60`    | `#659d25` |
+
+Every check passes — colourblind separation ΔE 11.1, normal vision 15.6. Note it is **not** step 60
+across the board: at 60, `cyan` and `teal` are both blue-greens and fall to ΔE 14.5, under the 15
+floor. The steps above are the combination that holds.
+
+**In dark not one step of any of the five is usable as a mark.** Their dark values are pale washes
+built to sit _behind_ light text: `teal-60` is `#C8EAE7` at chroma 0.036, which reads grey; every
+Category value in dark lands at L 0.82–0.91, well above the 0.48–0.70 band a mark needs on the
+`#07101F` card. All 145 owned dark token values were checked, every family: only `#008CFF`
+(`blue-50`/`blue-60`/`azure-60`) and `#A855F7` (`purple-60`) survive, and both are spoken for —
+Brand and AI.
+
+So the categorical palette is **light-only**, and a multi-series chart in dark has nothing to draw
+with. The existing charts are unaffected: they use the status tones and the `s1…s5` ramp, which
+both carry working dark values.
+
+What would close it: **a dark step for each of the five Category families** — not new hues, the
+missing rung on ladders already owned, the way `--mdt-chart-good` goes `#14804A` light to `#34A88A`
+dark. Five values, the design owner's ruling, following the precedent of the 2026-09-10 families.
+
+Found while scoping the ECharts chart layer, 2026-12-08. Measured with the data-visualization
+palette checker (Machado CVD simulation, OKLab ΔE).
+
+---
+
 ## Colour — the hairline has no semantic name
 
 Two edge colours are in use and neither is wrong. **14 components draw neutral-20** (#ECF1F9 light,
