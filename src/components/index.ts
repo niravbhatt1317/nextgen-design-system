@@ -1322,6 +1322,7 @@ export {
   LineChart,
   BarChart,
   TrendLine,
+  ColumnChart,
   echarts,
   buildTheme,
   readPalette,
@@ -1355,7 +1356,7 @@ export type {
 // status history, a trend line, a histogram against a budget, a heat table and the stacked bars of Module health.
 export {
   ChartTip,
-  ColumnChart,
+  ColumnChartOld,
   BarList,
   StatusBlocks,
   TrendLineOld,

@@ -2,6 +2,7 @@ export { EChart, echarts } from './EChart';
 export { LineChart, BarChart } from './SeriesChart';
 /* the engine-backed replacements; the CSS originals live on as <Name>Old under Deprecated */
 export { TrendLine } from './TrendLine';
+export { ColumnChart } from './ColumnChart';
 export {
   buildTheme,
   readPalette,

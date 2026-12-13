@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1539,
+  "capabilityCount": 1549,
   "counts": {
-    "story": 1041,
-    "component": 377,
-    "utility": 81,
+    "story": 1047,
+    "component": 378,
+    "utility": 84,
     "hook": 40
   },
   "capabilities": [
@@ -670,6 +670,16 @@
       "area": "BadgeOld",
       "summary": "BadgeOld - a small label that says what something is.",
       "doc": "BadgeOld - a small label that says what something is. ```tsx <BadgeOld tone=\"success\" dot>Active</BadgeOld> <BadgeOld tone=\"info\" shape=\"square\">3 users</BadgeOld> <BadgeOld tone=\"danger\" emphasis=\"solid\" max={99}>1284</BadgeOld> <BadgeOld tone=\"danger\" icon={<Icon name=\"x\" />} aria-label=\"Failed\" /> <BadgeOld tone=\"success\" dot aria-label=\"Healthy\" /> ``` instead. This version stays only for side-by-side comparison until the removal pull request.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "bandAxis",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The hidden value axis a band fills, 0 to 1, so it spans the plot whatever the data reads.",
+      "doc": "The hidden value axis a band fills, 0 to 1, so it spans the plot whatever the data reads.",
       "props": [],
       "propDocs": ""
     },
@@ -1542,10 +1552,10 @@
     {
       "name": "Collectors",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Collectors",
-      "doc": "New Components/Chart/Columns Collectors",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Collectors",
+      "doc": "Deprecated/Column chart Old Collectors",
       "props": [],
       "propDocs": ""
     },
@@ -1602,12 +1612,22 @@
     {
       "name": "ColumnChart",
       "kind": "component",
-      "file": "src/components/Chart/ColumnChart.tsx",
+      "file": "src/components/EChart/ColumnChart.tsx",
+      "area": "EChart",
+      "summary": "One column per group, its count above it.",
+      "doc": "One column per group, its count above it. Prop for prop the chart it replaces, drawn by the engine. What changes is underneath: a band behind every column carries the hover and the click, so a column reading ZERO can be asked about — the hand-rolled one disables it, because a bar of height 0 has nothing to aim at. The keyboard walks the columns with arrow keys and chooses one with Enter, which the engine would otherwise have cost: it draws one `<svg>` where the original drew a button per column. ```tsx <ColumnChart fill marker={{ at: 3, label: '1 day' }} cols={groups.map((g) => ({ label: g.label, n: g.n, tip: `${g.label} · ${g.n} agents` }))} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ColumnChartOld",
+      "kind": "component",
+      "file": "src/components/Chart/ColumnChartOld.tsx",
       "area": "Chart",
       "summary": "ColumnChart - one column per group with its count above it, scaled to the biggest; each column opens its members.",
       "doc": "ColumnChart - one column per group with its count above it, scaled to the biggest; each column opens its members. Ported from the console Health's `Columns` (Agent Fleet's \"Silent for how long\", Collector Fleet's \"How full they are\"). With `fill` (Pranjal 2026-10-26: \"why make it so close to each other giving it so much negative space ... it should not look cluttered\") the columns fill their card, each column can carry its own tone (grey while it may come back, red from a day on), and `marker` draws a dashed line with its word where that starts. Every column has a one-line hover; a zero column is disabled. ```tsx <ColumnChart fill marker={{ at: 3, label: '1 day' }} cols={[ { label: 'Under 1h', n: 0, tone: 'quiet', tip: 'Under 1h silent · 0 agents' }, { label: '1–2 days', n: 18, tone: 'crit', tip: '1–2 days silent · 18 agents', onPick: open }, ]} /> ```",
-      "props": ["cols", "tone", "fill", "marker", "className"],
-      "propDocs": "The columns, left to right. Every column's colour unless the column names its own. @default 'bar' The columns fill their card: the chart grows to the card's height (at least 210), the gaps are 12, the counts 14/600 and each column at most 64 wide. The fleet Overviews' \"Silent for how long\" and \"How full they are\". A dashed line with its word, just before the column at index `at`: where \"1 day\" or \"At capacity\" starts."
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "ColumnControls",
@@ -2919,10 +2939,10 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Default",
-      "doc": "New Components/Chart/Columns Default",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Default",
+      "doc": "Deprecated/Column chart Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -4505,7 +4525,18 @@
       "area": "EChart",
       "summary": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes.",
       "doc": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes. Takes a plain ECharts option and supplies everything the design system owns: the eight series colours in token order, the recessive grid and axes, the tooltip surface, and the mark specs. It watches `data-theme` and `data-chart-theme`, so a chart repaints when the page switches theme without the caller passing anything. **The parent must have a width.** Height is yours to set; width always comes from the box this sits in, so a shrink-to-fit parent — an inline-block, a centring wrapper, a flex item left at `auto` — resolves to zero and the chart draws nothing, silently. Give the parent a width, or let it be an ordinary block. ```tsx <EChart spoken=\"Response time for three services over twelve hours\" option={{ xAxis: { type: 'time' }, yAxis: { type: 'value' }, series }} /> ```",
-      "props": ["option", "height", "spoken", "headroom", "renderer", "onReady", "replaceMerge"],
+      "props": [
+        "option",
+        "height",
+        "spoken",
+        "headroom",
+        "renderer",
+        "steps",
+        "stepSeries",
+        "onStep",
+        "onReady",
+        "replaceMerge"
+      ],
       "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. **Pass a function to reach the tokens.** The theme covers series colours and furniture, but some options need a colour spelled out in the option itself — a rich-text label, a per-item `itemStyle`, a bar's background track. Those cannot read a CSS variable, so a plain object would have to hard-code a hex and would then be wrong in the other theme. A function is handed the resolved palette and re-run whenever the palette changes. ```tsx option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })} ``` The chart's height in pixels. Width always comes from the parent, because a chart that cannot be made narrower is a chart that breaks the page it is on. What a screen reader is told the chart shows. Required: a canvas or an SVG of marks is nothing without it, and the chart cannot work out its own sentence. The air left above the largest reading, as a fraction of it — so the tallest mark does not touch the top of the plot, and a count or a marker's word above it has somewhere to sit. It appl"
     },
     {
@@ -4815,6 +4846,16 @@
       "area": "RowList",
       "summary": "Story: New Components/RowList / FactRowsWide",
       "doc": "New Components/RowList FactRowsWide",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "fadedOut",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "A band's resting colour: its own hue at zero alpha.",
+      "doc": "A band's resting colour: its own hue at zero alpha. NOT `transparent`, which is rgba(0,0,0,0) — the state tween then drags the wash through grey.",
       "props": [],
       "propDocs": ""
     },
@@ -5549,6 +5590,26 @@
       "propDocs": ""
     },
     {
+      "name": "HalfGauge",
+      "kind": "story",
+      "file": "src/components/EChart/KpiLikeness.stories.tsx",
+      "area": "Drawn with ECharts, the KPI charts",
+      "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / HalfGauge",
+      "doc": "New Components/Chart/Drawn with ECharts, the KPI charts HalfGauge",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HalfGaugeVariants",
+      "kind": "story",
+      "file": "src/components/EChart/KpiLikeness.stories.tsx",
+      "area": "Drawn with ECharts, the KPI charts",
+      "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / HalfGaugeVariants",
+      "doc": "New Components/Chart/Drawn with ECharts, the KPI charts HalfGaugeVariants",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "hasContent",
       "kind": "utility",
       "file": "src/components/RowList/RowText.tsx",
@@ -5615,6 +5676,16 @@
       "area": "Pieces",
       "summary": "Story: New Components/Table/Pieces / Headings",
       "doc": "New Components/Table/Pieces Headings",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HealthRing",
+      "kind": "story",
+      "file": "src/components/EChart/KpiLikeness.stories.tsx",
+      "area": "Drawn with ECharts, the KPI charts",
+      "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / HealthRing",
+      "doc": "New Components/Chart/Drawn with ECharts, the KPI charts HealthRing",
       "props": [],
       "propDocs": ""
     },
@@ -5761,10 +5832,10 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Hover",
-      "doc": "New Components/Chart/Columns Hover",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Hover",
+      "doc": "Deprecated/Column chart Old Hover",
       "props": [],
       "propDocs": ""
     },
@@ -8998,6 +9069,16 @@
       "propDocs": ""
     },
     {
+      "name": "pillOverBand",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Place the pill for a FULL-HEIGHT band — a whole category, not a reading inside one.",
+      "doc": "Place the pill for a FULL-HEIGHT band — a whole category, not a reading inside one. `tipAbove` puts a pill above the mark it describes, which is right for a bar and wrong for a band: a band starts at the plot top, so a pill ten pixels above it still sits inside the chart, on top of anything kept in that strip. On a marked columns chart that is the marker's own word, and the pill covered it (Nirav, 2026-12-11). A band is an axis pointer in bar clothing, so it gets the placement a line's hover already uses: a constant height, wholly clear of the chart, centred on the band.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Placement",
       "kind": "story",
       "file": "src/components/Banner/Banner.stories.tsx",
@@ -9020,10 +9101,10 @@
     {
       "name": "Plain",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Plain",
-      "doc": "New Components/Chart/Columns Plain",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Plain",
+      "doc": "Deprecated/Column chart Old Plain",
       "props": [],
       "propDocs": ""
     },
@@ -9562,6 +9643,16 @@
       "area": "SelectableCard",
       "summary": "Story: New Components/SelectableCard / RadioWithFollowUp",
       "doc": "New Components/SelectableCard RadioWithFollowUp",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ReadingBars",
+      "kind": "story",
+      "file": "src/components/EChart/KpiLikeness.stories.tsx",
+      "area": "Drawn with ECharts, the KPI charts",
+      "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / ReadingBars",
+      "doc": "New Components/Chart/Drawn with ECharts, the KPI charts ReadingBars",
       "props": [],
       "propDocs": ""
     },
@@ -15438,8 +15529,8 @@
       "kind": "utility",
       "file": "src/components/EChart/chartTheme.ts",
       "area": "EChart",
-      "summary": "Give an option a hover if it did not ask for one.",
-      "doc": "Give an option a hover if it did not ask for one. ECharts builds its components from the OPTION, not from the theme: an option with no `tooltip` key gets no tooltip component at all, and the theme's careful pill, arrow, placement and wording never run. Every chart on the likeness pages was silent for exactly this reason — they declare series and axes and nothing else. A design system's charts have a hover by default, so this adds the empty object that makes the theme apply. A chart that genuinely wants none says `tooltip: { show: false }`, which is left alone because it is no longer undefined.",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -16130,6 +16221,26 @@
       "area": "Upload",
       "summary": "Story: New Components/Upload / YouOwnTheList",
       "doc": "New Components/Upload YouOwnTheList",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ZonesGauge",
+      "kind": "story",
+      "file": "src/components/EChart/KpiLikeness.stories.tsx",
+      "area": "Drawn with ECharts, the KPI charts",
+      "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / ZonesGauge",
+      "doc": "New Components/Chart/Drawn with ECharts, the KPI charts ZonesGauge",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ZonesGaugeVariants",
+      "kind": "story",
+      "file": "src/components/EChart/KpiLikeness.stories.tsx",
+      "area": "Drawn with ECharts, the KPI charts",
+      "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / ZonesGaugeVariants",
+      "doc": "New Components/Chart/Drawn with ECharts, the KPI charts ZonesGaugeVariants",
       "props": [],
       "propDocs": ""
     },

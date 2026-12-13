@@ -16,6 +16,37 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-13
+
+### The KPI charts join the migration queue, and the chart count is nine
+
+**Nirav.** `KpiGauge` (three shapes — `half`, `zones`, `ring`) and `KpiBars` are charts, and they
+move onto the engine with the other seven. Until now every plan in this work said "the seven
+charts"; it is nine, and the two in `KpiCard/` were the ones nobody was counting.
+
+They are the strongest case in the set for the engine, not the weakest: `zones` reimplements by
+hand, in SVG path arithmetic, what a gauge series already does — arcs, zones, a mark where the
+value sits, labels at the ends. `KpiBars` is the weakest and is small enough to go last.
+
+Both are exported from the package root, so their names are held by `check:api` and the migration
+keeps them.
+
+### A KPI chart's hover is opt-in, not automatic
+
+**Nirav** — "sometime KPI charts get the hover treatment". Not always, and the difference matters:
+a KpiCard is frequently a button in its own right, so a per-mark tooltip on the chart inside it
+competes with the card's own click rather than helping it.
+
+So the hover arrives the way `tip` and `onPick` already do on the charts in `Chart/` — a prop the
+caller passes when the chart is the thing being read, absent when the card is. A chart with no
+`tip` stays silent and lets the card take the pointer.
+
+This is the first rule in the chart work that is deliberately NOT uniform across the nine. The
+seven in `Chart/` hover because they are the content of their surface; the two in `KpiCard/` sit
+inside a surface that may already be interactive.
+
+---
+
 ## 2026-12-10
 
 ### Charts get three themes, and Default ships first

@@ -22,7 +22,7 @@ import './chart.css';
  * ]} />
  * ```
  */
-export const ColumnChart = forwardRef<HTMLDivElement, ColumnChartProps>(
+export const ColumnChartOld = forwardRef<HTMLDivElement, ColumnChartProps>(
   ({ cols, tone = 'bar', fill = false, marker, className }, ref) => {
     const max = Math.max(1, ...cols.map((c) => c.n));
     return (
@@ -66,4 +66,4 @@ export const ColumnChart = forwardRef<HTMLDivElement, ColumnChartProps>(
     );
   }
 );
-ColumnChart.displayName = 'ColumnChart';
+ColumnChartOld.displayName = 'ColumnChartOld';

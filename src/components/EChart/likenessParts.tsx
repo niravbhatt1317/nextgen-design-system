@@ -106,7 +106,12 @@ export const ROW_RADIUS = 6;
  * `tokenColor` hands back `hsl(h, s%, l%)`, so the alpha form is one character and a suffix.
  * A band with no wash rests fully transparent, because it never changes colour anyway.
  */
-const fadedOut = (colour: string | undefined): string =>
+/**
+ * A band's resting colour: its own hue at zero alpha.
+ *
+ * NOT `transparent`, which is rgba(0,0,0,0) — the state tween then drags the wash through grey.
+ */
+export const fadedOut = (colour: string | undefined): string =>
   colour === undefined
     ? 'transparent'
     : `${colour.replace('hsl(', 'hsla(').replace(/\)$/, '')}, 0)`;

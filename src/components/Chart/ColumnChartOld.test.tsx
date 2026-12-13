@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { ChartTip } from './ChartTip';
-import { ColumnChart } from './ColumnChart';
+import { ColumnChartOld as ColumnChart } from './ColumnChartOld';
 import type { ColumnChartColumn } from './Chart.types';
 
 /** The visible bubble; Radix keeps a second, hidden copy for screen readers. */

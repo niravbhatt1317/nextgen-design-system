@@ -16,7 +16,7 @@ import {
   hoverBand,
 } from './likenessParts';
 import { BarList } from '../Chart/BarList';
-import { ColumnChart } from '../Chart/ColumnChart';
+import { ColumnChartOld as ColumnChart } from '../Chart/ColumnChartOld';
 import { StatusBlocks } from '../Chart/StatusBlocks';
 import { TrendLineOld } from '../Chart/TrendLineOld';
 import { formatCount, shareOf } from '../Chart/chartFormat';
@@ -411,6 +411,8 @@ export const ColumnsLikeness: Story = {
         <InCard title="Silent for how long">
           <EChart
             headroom={COLUMN_AIR}
+            /* the band is series 0 and it is the one that answers, so the keyboard shows it */
+            steps={SILENT.length}
             spoken="Agents by how long they have been silent: 0, 4, 10, 18 and 0, with a day marked"
             height={210}
             option={columnsOption(SILENT, { fill: true, markAt: 3, markLabel: '1 day' })}

@@ -14,6 +14,7 @@ vi.mock('echarts/core', () => ({
 }));
 vi.mock('echarts/charts', () => ({
   BarChart: {},
+  GaugeChart: {},
   HeatmapChart: {},
   LineChart: {},
   PieChart: {},

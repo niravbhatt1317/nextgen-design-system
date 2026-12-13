@@ -1,6 +1,13 @@
 import { forwardRef, useCallback, useEffect, useRef } from 'react';
 import * as echarts from 'echarts/core';
-import { BarChart, HeatmapChart, LineChart, PieChart, ScatterChart } from 'echarts/charts';
+import {
+  BarChart,
+  GaugeChart,
+  HeatmapChart,
+  LineChart,
+  PieChart,
+  ScatterChart,
+} from 'echarts/charts';
 import {
   DataZoomComponent,
   GraphicComponent,
@@ -27,6 +34,9 @@ echarts.use([
   PieChart,
   ScatterChart,
   HeatmapChart,
+  /* The KpiCard's gauges: arcs, zones, a mark where the value sits and labels at the ends — all
+     of which `KpiZones` draws by hand in SVG path arithmetic today (Nirav, 2026-12-13). */
+  GaugeChart,
   GridComponent,
   /* Anything drawn beside the plot rather than from the data — a colour key, a note. Nothing
      renders without it and nothing warns, which is how the heat table's scale key came out
@@ -78,12 +88,18 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       headroom = HEADROOM,
       onReady,
       renderer = 'svg',
+      steps,
+      stepSeries = 0,
+      onStep,
       className,
       ...rest
     },
     ref
   ) => {
     const host = useRef<HTMLDivElement | null>(null);
+    /* where the keyboard is, and the node that says it aloud — see `steps` */
+    const cursor = useRef(-1);
+    const says = useRef<HTMLElement | null>(null);
     const chart = useRef<echarts.ECharts | null>(null);
     /* what the palette looked like when the live instance was built, so a mutation that changed
        no colour costs a string compare instead of a dispose-and-rebuild */
@@ -128,6 +144,91 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
      * element — there is no setTheme. The guard matters more than it looks: this runs from a
      * MutationObserver, and rebuilding unconditionally would redraw in response to its own redraw.
      */
+    /**
+     * Say a mark aloud, in the words the pill uses.
+     *
+     * Read back out of the tooltip rather than rebuilt, so the sentence a screen reader hears
+     * and the one on screen cannot drift apart — they are the same string.
+     */
+    const announce = useCallback(() => {
+      const node = says.current;
+      if (node === null) return;
+      node.textContent = host.current?.querySelector('.mdt-echart-tip')?.textContent ?? '';
+    }, []);
+
+    /** Show the mark the cursor is on, and say it. */
+    const land = useCallback(
+      (at: number) => {
+        cursor.current = at;
+        chart.current?.dispatchAction({ type: 'showTip', seriesIndex: stepSeries, dataIndex: at });
+        window.setTimeout(announce, 0);
+      },
+      [announce, stepSeries]
+    );
+
+    const letGo = useCallback(() => {
+      cursor.current = -1;
+      chart.current?.dispatchAction({ type: 'hideTip' });
+      if (says.current !== null) says.current.textContent = '';
+    }, []);
+
+    /**
+     * The keyboard's whole vocabulary: walk, jump to an end, choose, let go.
+     *
+     * Arrow keys are claimed, so the page does not scroll under a chart someone is reading.
+     */
+    const onKey = useCallback(
+      (e: React.KeyboardEvent<HTMLDivElement>) => {
+        if (steps === undefined || steps <= 0) return;
+        const last = steps - 1;
+        const now = cursor.current;
+        const key = e.key;
+        if (key === 'Enter' || key === ' ') {
+          if (now >= 0) onStep?.(now);
+          e.preventDefault();
+          return;
+        }
+        if (key === 'Escape') {
+          letGo();
+          return;
+        }
+        const next =
+          key === 'ArrowRight' || key === 'ArrowDown'
+            ? Math.min(last, now + 1)
+            : key === 'ArrowLeft' || key === 'ArrowUp'
+              ? Math.max(0, now < 0 ? 0 : now - 1)
+              : key === 'Home'
+                ? 0
+                : key === 'End'
+                  ? last
+                  : -2;
+        if (next === -2) return;
+        e.preventDefault();
+        land(next);
+      },
+      [land, letGo, onStep, steps]
+    );
+
+    /**
+     * A node that says the mark a keyboard is on.
+     *
+     * Appended to the host rather than rendered, because ECharts owns that subtree and React
+     * must not fight it for children. It is removed with the chart.
+     */
+    useEffect(() => {
+      const el = host.current;
+      if (el === null || steps === undefined) return undefined;
+      const node = document.createElement('span');
+      node.className = 'mdt-sr-only';
+      node.setAttribute('aria-live', 'polite');
+      el.appendChild(node);
+      says.current = node;
+      return () => {
+        node.remove();
+        says.current = null;
+      };
+    }, [steps]);
+
     const mount = useCallback(() => {
       const el = host.current;
       if (el === null) return;
@@ -198,10 +299,21 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     }, [mount]);
 
     return (
+      /* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- the rule wants a
+         native interactive element, and a chart has none. This one carries an interactive role,
+         a label, a tab stop and a full keyboard, which is what the rule is there to protect. */
       <div
         ref={setRefs}
-        role="img"
+        /* A chart nobody can act on is a picture. One with `steps` is a widget whose keys ARE
+           the interaction, and `img` would lose them: a screen reader in browse mode claims the
+           arrow keys before the handler sees them. `application` hands them over, and
+           `aria-roledescription` keeps it announced as a chart rather than as an app. */
+        role={steps === undefined ? 'img' : 'application'}
+        aria-roledescription={steps === undefined ? undefined : 'chart'}
         aria-label={spoken}
+        tabIndex={steps === undefined ? undefined : 0}
+        onKeyDown={steps === undefined ? undefined : onKey}
+        onBlur={steps === undefined ? undefined : letGo}
         className={cn('mdt-w-full', className)}
         style={{ height }}
         {...rest}

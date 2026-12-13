@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Card, CardBody, CardHeader } from '../Card';
-import { ColumnChart } from './ColumnChart';
+import { ColumnChartOld as ColumnChart } from './ColumnChartOld';
 import type { ColumnChartColumn } from './Chart.types';
 
 const agents = (n: number) => `${String(n)} ${n === 1 ? 'agent' : 'agents'}`;
@@ -35,7 +35,7 @@ const InCard = ({ title, children }: { title: string; children: React.ReactNode 
 );
 
 const meta: Meta<typeof ColumnChart> = {
-  title: 'New Components/Chart/Columns',
+  title: 'Deprecated/Column chart Old',
   component: ColumnChart,
   tags: ['autodocs'],
   parameters: {

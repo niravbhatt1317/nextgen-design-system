@@ -92,6 +92,18 @@ export interface ChartPalette {
   quiet: string;
   /** `--mdt-muted`: the ground under something with no reading at all, a step lighter than `quiet`. */
   muted: string;
+  /** `.kpi-gauge-track`: the pale rail a gauge's fill runs over. */
+  gaugeTrack: string;
+  /** `.kpi-gauge-fill` with no tone on it: the strongest neutral ink. */
+  gaugeInk: string;
+  /** `.kpi-gauge-number`: NOT `text`, which is pure black — the ramp's own darkest step. */
+  numberInk: string;
+  /** `.kpi-gauge-caption`: a step softer than the number, and not `mutedText` either. */
+  captionInk: string;
+  /** `.kpi-ring-fill`: `--mdt-success`, which is NOT `--mdt-chart-good`. */
+  success: string;
+  /** `.kpi-ring[data-bad] .kpi-ring-fill`: `--mdt-destructive`, likewise not `chart-crit`. */
+  destructive: string;
   neutral: string;
   /** The neutral blue a trend line and its wash wear (`--mdt-chart-info`). */
   info: string;
@@ -128,6 +140,12 @@ export const readPalette = (el: Element): ChartPalette => ({
   bar: tokenColor(el, 'chart-bar'),
   quiet: tokenColor(el, 'chart-quiet'),
   muted: tokenColor(el, 'muted'),
+  gaugeTrack: tokenColor(el, 'neutral-30'),
+  gaugeInk: tokenColor(el, 'neutral-110'),
+  numberInk: tokenColor(el, 'neutral-130'),
+  captionInk: tokenColor(el, 'neutral-90'),
+  success: tokenColor(el, 'success'),
+  destructive: tokenColor(el, 'destructive'),
   neutral: tokenColor(el, 'chart-neutral'),
   info: tokenColor(el, 'chart-info'),
   track: tokenColor(el, 'neutral-20'),

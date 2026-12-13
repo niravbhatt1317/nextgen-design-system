@@ -63,6 +63,31 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    * @default 'svg'
    */
   renderer?: 'svg' | 'canvas' | undefined;
+
+  /**
+   * How many marks a keyboard can step through.
+   *
+   * Give it a number and the chart becomes focusable: arrow keys walk the marks, Home and End
+   * jump to the ends, Enter or Space chooses one, Escape lets go. Each step shows the same pill
+   * the pointer shows and says the same words into a live region.
+   *
+   * It exists because the engine draws ONE `<svg>` where the hand-rolled charts draw a tree of
+   * buttons — a bar list had five focusable marks and an engine chart has none, which is the one
+   * thing the move costs that is not cosmetic (2026-12-13). Omit it and the chart is a picture,
+   * which is right for a chart nobody can act on.
+   */
+  steps?: number | undefined;
+
+  /**
+   * Which series answers the hover, for `steps`.
+   *
+   * 0 unless a full-width band sits in front of the marks, which is how a reading of zero stays
+   * reachable — then the band is series 0 and it is the one to show.
+   */
+  stepSeries?: number | undefined;
+
+  /** Called with a mark's index when the keyboard chooses it. */
+  onStep?: ((index: number) => void) | undefined;
   /**
    * Handed the live ECharts instance once it exists.
    *

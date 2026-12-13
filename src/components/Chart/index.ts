@@ -1,5 +1,5 @@
 export { ChartTip } from './ChartTip';
-export { ColumnChart } from './ColumnChart';
+export { ColumnChartOld } from './ColumnChartOld';
 export { BarList } from './BarList';
 export { StatusBlocks } from './StatusBlocks';
 export { TrendLineOld } from './TrendLineOld';

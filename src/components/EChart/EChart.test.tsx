@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { EChart } from './EChart';
 import {
@@ -23,16 +24,19 @@ const init = vi.fn();
 const setOption = vi.fn();
 const resize = vi.fn();
 const dispose = vi.fn();
+/** What a keyboard step asks the engine to do: show a mark, or let it go. */
+const dispatchAction = vi.fn();
 
 vi.mock('echarts/core', () => ({
   use: vi.fn(),
   init: (...args: unknown[]) => {
     init(...args);
-    return { setOption, resize, dispose };
+    return { setOption, resize, dispose, dispatchAction };
   },
 }));
 vi.mock('echarts/charts', () => ({
   BarChart: {},
+  GaugeChart: {},
   HeatmapChart: {},
   LineChart: {},
   PieChart: {},
@@ -517,5 +521,143 @@ describe('EChart redrawing', () => {
     render(<EChart option={OPTION} spoken="x" />);
     expect(screen.getByRole('img')).toBeInTheDocument();
     expect(init).toHaveBeenCalledTimes(1);
+  });
+});
+
+/* The one cost of the move that was not cosmetic: the engine draws ONE `<svg>` where the
+   hand-rolled charts drew a button per mark. These pin the keyboard that gives it back. */
+describe('the keyboard, when the chart has steps', () => {
+  beforeEach(() => {
+    dispatchAction.mockClear();
+  });
+
+  it('is a picture, and no tab stop, without them', () => {
+    render(<EChart option={OPTION} spoken="x" />);
+    const el = screen.getByRole('img');
+    expect(el).not.toHaveAttribute('tabindex');
+  });
+
+  /* `img` would LOSE the keys: a screen reader in browse mode claims the arrows before the
+     handler sees them, so a chart whose keys are the interaction says so. */
+  it('becomes an application, announced as a chart, with them', () => {
+    render(<EChart option={OPTION} spoken="x" steps={3} />);
+    const el = screen.getByRole('application');
+    expect(el).toHaveAttribute('tabindex', '0');
+    expect(el).toHaveAttribute('aria-roledescription', 'chart');
+    expect(el).toHaveAccessibleName('x');
+  });
+
+  it('walks right from nothing to the first mark', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={3} />);
+    const el = screen.getByRole('application');
+    el.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(dispatchAction).toHaveBeenCalledWith({ type: 'showTip', seriesIndex: 0, dataIndex: 0 });
+  });
+
+  it('stops at the last mark rather than wrapping', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={2} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}');
+    const last = dispatchAction.mock.calls.at(-1);
+    expect(last?.[0]).toEqual({ type: 'showTip', seriesIndex: 0, dataIndex: 1 });
+  });
+
+  it('stops at the first rather than running past it', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={3} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
+    const last = dispatchAction.mock.calls.at(-1);
+    expect(last?.[0]).toEqual({ type: 'showTip', seriesIndex: 0, dataIndex: 0 });
+  });
+
+  it('jumps to either end', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={5} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{End}');
+    expect(dispatchAction).toHaveBeenLastCalledWith({
+      type: 'showTip',
+      seriesIndex: 0,
+      dataIndex: 4,
+    });
+    await userEvent.keyboard('{Home}');
+    expect(dispatchAction).toHaveBeenLastCalledWith({
+      type: 'showTip',
+      seriesIndex: 0,
+      dataIndex: 0,
+    });
+  });
+
+  /* A band sits in FRONT of the marks on the charts that have one, so it is the series that
+     answers and the one a step must show. */
+  it('shows the series that answers, not always the first', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={3} stepSeries={2} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(dispatchAction).toHaveBeenCalledWith({ type: 'showTip', seriesIndex: 2, dataIndex: 0 });
+  });
+
+  it('chooses the mark it is on', async () => {
+    const onStep = vi.fn();
+    render(<EChart option={OPTION} spoken="x" steps={3} onStep={onStep} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}{Enter}');
+    expect(onStep).toHaveBeenCalledWith(1);
+  });
+
+  it('chooses nothing where it has not landed yet', async () => {
+    const onStep = vi.fn();
+    render(<EChart option={OPTION} spoken="x" steps={3} onStep={onStep} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{Enter}');
+    expect(onStep).not.toHaveBeenCalled();
+  });
+
+  it('lets go on Escape', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={3} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowRight}{Escape}');
+    expect(dispatchAction).toHaveBeenLastCalledWith({ type: 'hideTip' });
+  });
+
+  it('lets go when the focus leaves', async () => {
+    render(
+      <>
+        <EChart option={OPTION} spoken="x" steps={3} />
+        <button type="button">after</button>
+      </>
+    );
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.tab();
+    expect(dispatchAction).toHaveBeenLastCalledWith({ type: 'hideTip' });
+  });
+
+  it('ignores a key it has no use for', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={3} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{a}');
+    expect(dispatchAction).not.toHaveBeenCalled();
+  });
+
+  it('does nothing where there are no marks to walk', async () => {
+    render(<EChart option={OPTION} spoken="x" steps={0} />);
+    screen.getByRole('application').focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(dispatchAction).not.toHaveBeenCalled();
+  });
+
+  /* The sentence a screen reader hears is read back OUT of the pill, so it and the one on
+     screen are the same string and cannot drift apart. */
+  it('carries a live region that says what the pill says', () => {
+    const { container } = render(<EChart option={OPTION} spoken="x" steps={3} />);
+    const live = container.querySelector('[aria-live="polite"]');
+    expect(live).toBeInTheDocument();
+    expect(live).toHaveClass('mdt-sr-only');
+  });
+
+  it('carries none where there is nothing to say', () => {
+    const { container } = render(<EChart option={OPTION} spoken="x" />);
+    expect(container.querySelector('[aria-live]')).toBeNull();
   });
 });
