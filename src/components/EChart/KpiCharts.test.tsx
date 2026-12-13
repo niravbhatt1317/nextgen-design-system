@@ -63,7 +63,8 @@ const paint = (): HTMLStyleElement => {
   const style = document.createElement('style');
   style.textContent =
     '[role="img"]{--mdt-chart-good: GOOD; --mdt-chart-warn: WARN; --mdt-chart-crit: CRIT;' +
-    ' --mdt-chart-info: INFO; --mdt-neutral-110: INK; --mdt-success: OK; --mdt-destructive: BAD;}';
+    ' --mdt-chart-info: INFO; --mdt-neutral-110: INK; --mdt-success: OK; --mdt-destructive: BAD;' +
+    ' --mdt-neutral-30: TRACK;}';
   document.head.appendChild(style);
   return style;
 };
@@ -240,10 +241,12 @@ describe('KpiGauge', () => {
     /* The colour list cannot be EMPTY: ECharts reads `[i][1]` off it for every tick and throws,
        which took the whole Storybook page down. A mocked test saw an empty array and was happy;
        only the browser caught it. */
-    it('copes with no zones at all, and still hands the engine a band', () => {
+    /* The original draws no ring at all here, which leaves a dot floating in space — and hands
+       ECharts an empty colour list, which it reads `[i][1]` off and throws on. */
+    it('rests on the plain track when it has no zones', () => {
       const style = paint();
       render(<KpiGauge shape="zones" percent={50} caption="done" />);
-      expect(gauge().axisLine.lineStyle.color).toEqual([[1, 'transparent']]);
+      expect(gauge().axisLine.lineStyle.color).toEqual([[1, 'hsl(TRACK)']]);
       expect(screen.getByRole('img')).toHaveAccessibleName('50% done');
       /* no zone means no status, so the dot is the plain gauge ink — the original paints it the
          SVG default black, which cannot be seen on a dark card */

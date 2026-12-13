@@ -254,14 +254,16 @@ export const zonesOption =
             /* 9 in a 120-wide viewBox shown at 104, so 7.8 here, each zone faint in its own ink */
             lineStyle: {
               width: 7.8,
-              /* A gauge with NO zones draws no ring, as the original does — but the colour list
-                 cannot be empty: ECharts reads `[i][1]` off it for every tick and threw
-                 `Cannot read properties of undefined (reading '1')`, which took the whole story
-                 down with it. One band the colour of nothing says the same and survives
-                 (Nirav, 2026-12-13). */
+              /* With NO zones, the plain neutral track — the same one the half gauge rests on.
+                 The original draws nothing at all here, which leaves a dot floating in space
+                 where a gauge should be (Nirav, 2026-12-13: "why this has no color bg?"), and it
+                 also hands ECharts an EMPTY colour list, which it reads `[i][1]` off for every
+                 tick: `Cannot read properties of undefined (reading '1')`, taking the whole story
+                 down. A track answers both — the ring reads as a ring with no status on it, which
+                 is what no zones means. */
               color:
                 zones.length === 0
-                  ? [[1, 'transparent']]
+                  ? [[1, p.gaugeTrack]]
                   : zones.map((z) => [(z.to - min) / span, faint(toneColour(z.tone, p))]),
             },
           },
