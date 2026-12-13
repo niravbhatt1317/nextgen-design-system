@@ -4,6 +4,10 @@ import './kpiCard.css';
 /**
  * The first charts for a KpiCard's chart area, all 104 × 62 or close. Drawn in the neutral ladder; a toned half gauge
  * and the zones gauge wear the chart palette's status colours (--mdt-chart-good / warn / crit / info).
+ *
+ * **Superseded by `KpiGauge` and `KpiBars` on the engine**, which draw the same four shapes to the pixel
+ * and remove four hand-drawn `<svg>` elements — which this library's own icon rule counts as a defect.
+ * Kept for a consumer that has not moved yet (Nirav, 2026-12-13).
  */
 
 /**
@@ -171,7 +175,7 @@ function spokenOf({ caption, label, target }: KpiGaugeProps, shown: number) {
  * zones with a dot where the value sits; `shape="ring"` draws the full health ring. On the half ring, `tone` paints the
  * fill in a status colour and `target` adds the "good at" tick.
  */
-export function KpiGauge(props: KpiGaugeProps) {
+export function KpiGaugeOld(props: KpiGaugeProps) {
   const { percent, caption, shape = 'half', bad = false, tone, target } = props;
   if (shape === 'zones') return <KpiZones {...props} />;
   const toned = tone !== undefined && shape === 'half';
@@ -249,7 +253,7 @@ export function KpiGauge(props: KpiGaugeProps) {
 }
 
 /** Recent readings as bars, with a base line and a threshold line in the danger colour. */
-export function KpiBars({
+export function KpiBarsOld({
   values,
   base,
   threshold,

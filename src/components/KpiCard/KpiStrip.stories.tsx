@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { KpiCard } from './KpiCard';
-import { KpiGauge } from './KpiCharts';
+import { KpiGauge } from '../EChart/KpiCharts';
 import { KpiStrip } from './KpiStrip';
 
 const meta: Meta<typeof KpiStrip> = {

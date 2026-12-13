@@ -1,6 +1,6 @@
 export { KpiCard, formatKpiValue, KPI_FLOOR, KPI_CHART_WIDTH } from './KpiCard';
 export { KpiStrip } from './KpiStrip';
-export { KpiGauge, KpiBars } from './KpiCharts';
+export { KpiGaugeOld, KpiBarsOld } from './KpiChartsOld';
 export type {
   KpiCardProps,
   KpiCardSize,

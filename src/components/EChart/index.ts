@@ -7,6 +7,7 @@ export { BarList } from './BarList';
 export { StatusBlocks } from './StatusBlocks';
 export { Histogram } from './Histogram';
 export { StackedBars } from './StackedBars';
+export { KpiGauge, KpiBars } from './KpiCharts';
 export {
   buildTheme,
   readPalette,

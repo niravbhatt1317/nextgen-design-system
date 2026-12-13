@@ -3,7 +3,7 @@ import type { EChartsOption } from 'echarts';
 import { EChart } from './EChart';
 import type { ChartPalette } from './chartTheme';
 import { NOT_DOM, Pair, bandAxis, hiddenTwin, hoverBand } from './likenessParts';
-import { KpiBars, KpiGauge } from '../KpiCard/KpiCharts';
+import { KpiBarsOld as KpiBars, KpiGaugeOld as KpiGauge } from '../KpiCard/KpiChartsOld';
 import type { KpiGaugeZone } from '../KpiCard/KpiCard.types';
 
 /* ────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@ import type { KpiGaugeZone } from '../KpiCard/KpiCard.types';
  * already does: arcs, zones, a mark where the value sits, labels at the ends.
  *
  * Same rules as the other likeness pages. Numbers measured out of
- * `KpiCharts.tsx`; what the move costs sits under each pair.
+ * `KpiChartsOld.tsx`; what the move costs sits under each pair.
  * ──────────────────────────────────────────────────────────────── */
 
 const meta = {

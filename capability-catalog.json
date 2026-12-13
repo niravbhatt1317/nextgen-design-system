@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1581,
+  "capabilityCount": 1592,
   "counts": {
-    "story": 1072,
-    "component": 382,
-    "utility": 87,
+    "story": 1075,
+    "component": 384,
+    "utility": 93,
     "hook": 40
   },
   "capabilities": [
@@ -770,6 +770,16 @@
       "area": "Series charts",
       "summary": "Story: New Components/Chart/Series charts / Bars",
       "doc": "New Components/Chart/Series charts Bars",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "barsOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "Recent readings, with a base line and a threshold line.",
+      "doc": "Recent readings, with a base line and a threshold line. The two rules are drawn rather than configured, for the same reason the half gauge's target tick is: a `markLine` is the engine's own answer and it spans the PLOT, while these run 12px past its left edge to meet their labels. Everything else is the engine's — the scale, the bars, and the minimum height a reading of zero still draws.",
       "props": [],
       "propDocs": ""
     },
@@ -3193,6 +3203,16 @@
       "area": "Histogram",
       "summary": "Story: New Components/Chart/Histogram / Default",
       "doc": "New Components/Chart/Histogram Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/KpiCharts.stories.tsx",
+      "area": "KPI charts",
+      "summary": "Story: New Components/Chart/KPI charts / Default",
+      "doc": "New Components/Chart/KPI charts Default",
       "props": [],
       "propDocs": ""
     },
@@ -5760,6 +5780,16 @@
       "propDocs": ""
     },
     {
+      "name": "halfOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The half gauge: a share of a limit over a track, with an optional tone and target tick.",
+      "doc": "The half gauge: a share of a limit over a track, with an optional tone and target tick. `progress` is the whole of the fill — a gauge draws the value over its axis line by name. The tick is the one thing a gauge has no word for: `splitLine` puts ticks at regular intervals, and this is ONE tick at an arbitrary value, crossing the band rather than sitting on it. So it is drawn, with the original's own trigonometry.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "hasContent",
       "kind": "utility",
       "file": "src/components/RowList/RowText.tsx",
@@ -6056,6 +6086,16 @@
       "area": "Bar list",
       "summary": "Story: New Components/Chart/Bar list / Hover",
       "doc": "New Components/Chart/Bar list Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/EChart/KpiCharts.stories.tsx",
+      "area": "KPI charts",
+      "summary": "Story: New Components/Chart/KPI charts / Hover",
+      "doc": "New Components/Chart/KPI charts Hover",
       "props": [],
       "propDocs": ""
     },
@@ -7144,12 +7184,22 @@
     {
       "name": "KpiBars",
       "kind": "component",
-      "file": "src/components/KpiCard/KpiCharts.tsx",
+      "file": "src/components/EChart/KpiCharts.tsx",
+      "area": "EChart",
+      "summary": "Recent readings as bars, with a base line and a threshold line in the danger colour.",
+      "doc": "Recent readings as bars, with a base line and a threshold line in the danger colour. Prop for prop the chart it replaces, drawn by the engine. With a `tip` the readings get a band each, so one can be hovered and walked with the arrow keys; without one the chart is a picture, as the original is. ```tsx <KpiBars values={[56, 44, 32, 38, 26, 34]} base={22} threshold={40} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "KpiBarsOld",
+      "kind": "component",
+      "file": "src/components/KpiCard/KpiChartsOld.tsx",
       "area": "KpiCard",
       "summary": "Recent readings as bars, with a base line and a threshold line in the danger colour.",
       "doc": "Recent readings as bars, with a base line and a threshold line in the danger colour.",
-      "props": ["values", "base", "threshold", "baseLabel", "thresholdLabel", "label"],
-      "propDocs": "Six or so recent readings, oldest first. The base line. The threshold line, drawn in the danger colour.   Spoken description."
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "KpiCard",
@@ -7174,23 +7224,22 @@
     {
       "name": "KpiGauge",
       "kind": "component",
-      "file": "src/components/KpiCard/KpiCharts.tsx",
+      "file": "src/components/EChart/KpiCharts.tsx",
+      "area": "EChart",
+      "summary": "A half ring: a share of a limit, the percent inside, a caption under it.",
+      "doc": "A half ring: a share of a limit, the percent inside, a caption under it. `shape=\"zones\"` splits the ring into status zones with a dot where the value sits; `shape=\"ring\"` draws the full health ring. On the half ring, `tone` paints the fill in a status colour and `target` adds the \"good at\" tick. Prop for prop the chart it replaces, drawn by the engine. The hand-drawn versions were four inline `<svg>` elements, which this library's own icon rule counts as a defect — a chart drawn by hand cannot be restyled, measured or themed by anything but the stylesheet that drew it. ```tsx <KpiGauge percent={72} caption=\"capacity\" target={80} tone=\"warn\" /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "KpiGaugeOld",
+      "kind": "component",
+      "file": "src/components/KpiCard/KpiChartsOld.tsx",
       "area": "KpiCard",
       "summary": "A half ring: a share of a limit, the percent inside, a caption under it.",
       "doc": "A half ring: a share of a limit, the percent inside, a caption under it. `shape=\"zones\"` splits the ring into status zones with a dot where the value sits; `shape=\"ring\"` draws the full health ring. On the half ring, `tone` paints the fill in a status colour and `target` adds the \"good at\" tick.",
-      "props": [
-        "percent",
-        "caption",
-        "label",
-        "shape",
-        "bad",
-        "tone",
-        "target",
-        "zones",
-        "min",
-        "max"
-      ],
-      "propDocs": "0 to 100. For `shape=\"zones\"`, the value on the `min` to `max` scale. The word under the number: \"capacity\". Drawn by the half gauge only; the ring only speaks it, and the zones gauge speaks it as what the number counts (\"98.5% sending data: On target\"). Spoken description; defaults to \"<percent>% <caption>\". `half`: 104 × 62 in the neutral ladder, for a KpiCard's chart area. `zones`: the console Health's headline gauge, drawn on 120 × 76 and shown at 104 × 62 - the half ring split into its `zones`, each faint in its status colour, a dot in the full colour where the value sits, the value and its zone's word in the middle, the two ends labelled. The target is the green zone, so no \"good at\" line is needed. `ring`: the console Overview's health ring, 150 × 150, in the success green; a thin outer ring at 100%. Ring only: the fill in the danger colour instead of the success green. @default false Half only: the fill in a status colour from the chart palette instead of the neutral ladder (the console's status gauge). A toned gauge reads a status, so its number keeps one decimal (96.4%) and its dot shows even at 0%. Half only: a tick on the ring at this percent, in the ink colour - the \"g"
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "KpiStrip",
@@ -8084,6 +8133,16 @@
       "area": "Strip",
       "summary": "Story: New Components/KPI Card/Strip / Mixed",
       "doc": "New Components/KPI Card/Strip Mixed",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "mixedInk",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -10233,6 +10292,26 @@
       "area": "Toolbar Old",
       "summary": "Story: Deprecated/Toolbar Old / RightAligned",
       "doc": "Deprecated/Toolbar Old RightAligned",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Ring",
+      "kind": "story",
+      "file": "src/components/EChart/KpiCharts.stories.tsx",
+      "area": "KPI charts",
+      "summary": "Story: New Components/Chart/KPI charts / Ring",
+      "doc": "New Components/Chart/KPI charts Ring",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ringOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The full ring: a share of a whole, from twelve o'clock, with a halo once it is done.",
+      "doc": "The full ring: a share of a whole, from twelve o'clock, with a halo once it is done. The original draws it as a `strokeDasharray` on a circle rotated -90°, which is the hand-rolled way of saying \"start at the top and go clockwise\" — `startAngle: 90, endAngle: -270` says it. At 100% the original swaps the dashed stroke for a plain closed circle, because a dash left a visible notch where its two ends met. The engine has the same problem and the same answer: `roundCap` goes off once the ring is full, so the two ends butt instead of overlapping.",
       "props": [],
       "propDocs": ""
     },
@@ -13841,6 +13920,16 @@
       "propDocs": ""
     },
     {
+      "name": "toneColour",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The ink a fill wears.",
+      "doc": "The ink a fill wears. `.kpi-gauge-fill` with no `data-tone` on it is `--mdt-neutral-110`, not a status colour — the default half gauge is the plain dark ink on \"Licensed users limit\". Falling through to `good` painted that case green, which is a different reading, not a different shade.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "toneForName",
       "kind": "utility",
       "file": "src/components/Avatar/Avatar.tsx",
@@ -16551,6 +16640,16 @@
       "area": "Drawn with ECharts, the KPI charts",
       "summary": "Story: New Components/Chart/Drawn with ECharts, the KPI charts / ZonesGaugeVariants",
       "doc": "New Components/Chart/Drawn with ECharts, the KPI charts ZonesGaugeVariants",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "zonesOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The zones gauge: the half ring split into status zones, with a dot where the value sits.",
+      "doc": "The zones gauge: the half ring split into status zones, with a dot where the value sits. `axisLine.lineStyle.color` takes the zones as fractions of the scale, which is the whole of what the hand-drawn arc paths are for. The dot is the POINTER with a circle icon: it already tracks the value, so nothing has to work out where on the ring the value sits. Every number here is the stylesheet's, scaled by 104/120 — it draws on a 120 × 71.5 viewBox shown at 104 × 62.",
       "props": [],
       "propDocs": ""
     },
