@@ -30,6 +30,7 @@ export type {
   FilterKeyType,
   FilterJoin,
   FilterRow,
+  FilterMatch,
   FilterGroup,
   FilterItem,
   FilterValue,
@@ -52,6 +53,9 @@ export {
   isComplete as isFilterComplete,
   liveItems as liveFilterItems,
   matchRow as matchFilterRow,
+  /* All / Any (2026-12-09): the match a row starts on, and whether a row shows the field */
+  defaultMatch as defaultFilterMatch,
+  showsMatch as showsFilterMatch,
 } from './AdvancedFilter';
 
 // AiMark - the gradient AI mark. DEPRECATED 2026-09-15: no replacement yet;
@@ -629,11 +633,15 @@ export {
   SheetSection,
   SheetField,
   SheetFields,
+  SheetFigures,
+  SheetTitleMenu,
+  SheetSwitcher,
   SheetNavigation,
   SheetPage,
   SheetNavigationTitle,
   useSheetNavigation,
   useSheetLeaveGuard,
+  useSheetPageScroll,
 } from './Sheet';
 export type {
   SheetIdentityProps,
@@ -641,6 +649,12 @@ export type {
   SheetFieldProps,
   SheetFieldRatio,
   SheetFieldsProps,
+  SheetFigure,
+  SheetFiguresProps,
+  SheetTitleMenuOption,
+  SheetTitleMenuProps,
+  SheetSwitcherItem,
+  SheetSwitcherProps,
   SheetNavigationEntry,
   SheetNavigationProps,
   UseSheetNavigationReturn,

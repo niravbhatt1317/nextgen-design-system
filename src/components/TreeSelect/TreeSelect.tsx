@@ -19,12 +19,12 @@ import type { TreeSelectGroup, TreeSelectItem, TreeSelectProps } from './TreeSel
 const ROW =
   'mdt-relative mdt-flex mdt-min-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-px-2 mdt-py-0.5 hover:mdt-bg-secondary';
 const BRANCH =
-  "mdt-pl-[21px] before:mdt-absolute before:mdt-left-0 before:mdt-top-1/2 before:mdt-w-4 before:mdt-border-0 before:mdt-border-t before:mdt-border-solid before:mdt-border-neutral-20 before:mdt-content-['']";
+  "mdt-pl-[21px] before:mdt-absolute before:mdt-left-0 before:mdt-top-1/2 before:mdt-w-4 before:mdt-border-0 before:mdt-border-t before:mdt-border-solid before:mdt-border-divider before:mdt-content-['']";
 const LAST =
   "after:mdt-absolute after:mdt-bottom-0 after:mdt-left-[-1px] after:mdt-top-1/2 after:mdt-w-px after:mdt-bg-popover after:mdt-content-['']";
 const TWO_LINE = 'mdt-items-start before:mdt-top-4 after:mdt-top-4';
 /* the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall */
-const KIDS = 'mdt-ml-[22px] mdt-border-0 mdt-border-l mdt-border-solid mdt-border-neutral-20';
+const KIDS = 'mdt-ml-[22px] mdt-border-0 mdt-border-l mdt-border-solid mdt-border-divider';
 const LEAF_KIDS = 'mdt-ml-[35px]';
 const LEAF_ROW = 'mdt-min-h-7 mdt-pl-[29px]';
 /* the words of a row are a button with nothing of its own: they pick, or they fold */
@@ -455,7 +455,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
           sideOffset={4}
           className="mdt-w-[var(--radix-popover-trigger-width)] mdt-min-w-80 mdt-overflow-hidden mdt-p-0"
         >
-          <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-border-0 mdt-border-b mdt-border-solid mdt-border-neutral-20 mdt-p-2">
+          <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-p-2">
             <Input
               size="sm"
               value={q}

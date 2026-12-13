@@ -89,7 +89,15 @@ const innerPress = (event: MouseEvent<HTMLElement>): boolean => {
 };
 
 /** The decorative control: a ring or a box, filled in the ink when chosen. */
-const Control = ({ radio, on, className }: { radio: boolean; on: boolean; className?: string | undefined }) => (
+const Control = ({
+  radio,
+  on,
+  className,
+}: {
+  radio: boolean;
+  on: boolean;
+  className?: string | undefined;
+}) => (
   <span
     aria-hidden
     className={cn(
@@ -308,18 +316,25 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
           >
             {title}
             {tag !== undefined && (
-              <span className="mdt-inline-flex mdt-h-[18px] mdt-shrink-0 mdt-items-center mdt-rounded-full mdt-border mdt-border-neutral-20 mdt-px-1.5 mdt-text-[11px] mdt-font-medium mdt-leading-none mdt-text-faint">
+              <span className="mdt-inline-flex mdt-h-[18px] mdt-shrink-0 mdt-items-center mdt-rounded-full mdt-border mdt-border-divider mdt-px-1.5 mdt-text-[11px] mdt-font-medium mdt-leading-none mdt-text-faint">
                 {tag}
               </span>
             )}
           </span>
           {hasDesc && (
-            <span id={descId} className={cn('mdt-text-xs mdt-leading-normal mdt-text-faint', face.desc)}>
+            <span
+              id={descId}
+              className={cn('mdt-text-xs mdt-leading-normal mdt-text-faint', face.desc)}
+            >
               {description}
             </span>
           )}
         </span>
-        <Control radio={radio} on={on} className={cn(face.control, on && radio && face.controlOn)} />
+        <Control
+          radio={radio}
+          on={on}
+          className={cn(face.control, on && radio && face.controlOn)}
+        />
       </span>
       {children !== undefined && children !== null && children !== false && (
         <span className="mdt-mt-auto mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1.5 mdt-pt-0.5">

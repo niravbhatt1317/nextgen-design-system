@@ -15,12 +15,16 @@ export {
   SHEET_SIZES,
 } from './Sheet';
 export { SheetIdentity, SheetSection, SheetField, SheetFields } from './SheetParts';
+export { SheetFigures } from './SheetFigures';
+export { SheetTitleMenu } from './SheetTitleMenu';
+export { SheetSwitcher } from './SheetSwitcher';
 export {
   SheetNavigation,
   SheetPage,
   SheetNavigationTitle,
   useSheetNavigation,
   useSheetLeaveGuard,
+  useSheetPageScroll,
 } from './SheetNavigation';
 export type { SheetVariants } from './Sheet';
 export type {
@@ -45,6 +49,12 @@ export type {
   SheetFieldProps,
   SheetFieldRatio,
   SheetFieldsProps,
+  SheetFigure,
+  SheetFiguresProps,
+  SheetTitleMenuOption,
+  SheetTitleMenuProps,
+  SheetSwitcherItem,
+  SheetSwitcherProps,
   SheetNavigationEntry,
   SheetNavigationProps,
   UseSheetNavigationReturn,

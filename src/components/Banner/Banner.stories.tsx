@@ -425,7 +425,7 @@ export const LongMessage: Story = {
 /** The frame a page puts its strips in: edge to edge, under the breadcrumb band, above the heading. */
 const PageTop = ({ children }: { children: React.ReactNode }) => (
   <div className="mdt-w-full mdt-bg-background">
-    <div className="mdt-flex mdt-h-12 mdt-items-center mdt-border-0 mdt-border-b mdt-border-solid mdt-border-neutral-20 mdt-px-6 mdt-text-sm mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-h-12 mdt-items-center mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-px-6 mdt-text-sm mdt-text-muted-foreground">
       Collector Fleet
     </div>
     <div className="mdt-flex mdt-flex-col">{children}</div>

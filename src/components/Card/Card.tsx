@@ -59,10 +59,10 @@ export const cardVariants = cva(
         // A tint with no border: 1.13 light, 1.32 dark against the page, and it still shows on a tinted area.
         borderless: 'mdt-border-transparent mdt-bg-neutral-20 mdt-text-card-foreground',
         // White on white measures 1.00 against the page. The border IS the shape.
-        filled: 'mdt-border-neutral-20 mdt-bg-card mdt-text-card-foreground',
+        filled: 'mdt-border-divider mdt-bg-card mdt-text-card-foreground',
         // 1.05 light, 1.05 dark: it recedes on purpose, and disappears on a tinted area of its own colour.
         secondary: 'mdt-border-transparent mdt-bg-secondary mdt-text-card-foreground',
-        outline: 'mdt-border-neutral-20 mdt-bg-transparent mdt-text-card-foreground',
+        outline: 'mdt-border-divider mdt-bg-transparent mdt-text-card-foreground',
         elevated: 'mdt-border-transparent mdt-bg-card mdt-text-card-foreground mdt-shadow-md',
       },
       padding: { normal: '', medium: '', compact: '', none: '' },
@@ -196,7 +196,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
           pad.x,
           pad.top,
           plain ? 'mdt-pb-0' : pad.bottom,
-          !plain && 'mdt-border-b mdt-border-solid mdt-border-neutral-20',
+          !plain && 'mdt-border-b mdt-border-solid mdt-border-divider',
           // Nothing after it, so nothing to divide.
           'last:mdt-border-b-0',
           className
@@ -281,7 +281,7 @@ const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
           pad.x,
           plain ? 'mdt-pt-0' : pad.top,
           pad.bottom,
-          !plain && 'mdt-border-t mdt-border-solid mdt-border-neutral-20',
+          !plain && 'mdt-border-t mdt-border-solid mdt-border-divider',
           className
         )}
         data-slot="card-footer"

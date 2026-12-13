@@ -3,7 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Sheet, SheetBody, SheetContent, SheetHeader, SheetTitle } from './Sheet';
 import { SheetField, SheetIdentity, SheetSection } from './SheetParts';
-import type { SheetContentProps } from './Sheet.types';
+import type { SheetContentProps, SheetIdentityProps, SheetSize } from './Sheet.types';
 
 const Drawer = ({
   onOpenChange = vi.fn(),
@@ -122,6 +122,44 @@ describe('SheetIdentity', () => {
   it('needs only a name', () => {
     render(<SheetIdentity name="Sarah Johnson" />);
     expect(screen.getByText('Sarah Johnson')).toBeInTheDocument();
+  });
+
+  describe('the 480 fold', () => {
+    const identityIn = (size: SheetSize, props: Partial<SheetIdentityProps> = {}) =>
+      render(
+        <Sheet open>
+          <SheetContent layout="drawer" size={size} aria-describedby={undefined}>
+            <SheetTitle>Identity</SheetTitle>
+            <SheetIdentity name="mssql-24-0001" data-testid="identity" {...props} />
+          </SheetContent>
+        </Sheet>
+      );
+    const identity = () => screen.getByTestId('identity');
+    const actionsSlot = () => document.querySelector('[data-slot="sheet-identity-actions"]');
+
+    it('drops the actions under the name in the 480 drawer', () => {
+      identityIn('sm', { actions: <button type="button">Edit</button> });
+      expect(identity()).toHaveAttribute('data-folded', 'true');
+      expect(identity().firstElementChild).toHaveClass('mdt-grid');
+      expect(actionsSlot()).toHaveClass('mdt-col-start-2');
+      expect(actionsSlot()).not.toHaveClass('mdt-self-start');
+      expect(actionsSlot()).toContainElement(screen.getByRole('button', { name: 'Edit' }));
+    });
+
+    it('keeps the actions at the top right in the 560 drawer', () => {
+      identityIn('md', { actions: <button type="button">Edit</button> });
+      expect(identity()).not.toHaveAttribute('data-folded');
+      expect(identity().firstElementChild).toHaveClass('mdt-flex');
+      expect(actionsSlot()).toHaveClass('mdt-self-start');
+      expect(actionsSlot()).not.toHaveClass('mdt-col-start-2');
+    });
+
+    it('never folds without actions', () => {
+      identityIn('sm');
+      expect(identity()).not.toHaveAttribute('data-folded');
+      expect(identity().firstElementChild).toHaveClass('mdt-flex');
+      expect(actionsSlot()).toBeNull();
+    });
   });
 });
 

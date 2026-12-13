@@ -91,7 +91,7 @@ function PathBrowserDialog({
       >
         {/* the console header: its hairline in neutral-20, 2 between the title and the store line (the library's 8 is
          * the gap of a title over a sentence; this line is the title's caption) */}
-        <DialogHeader className="mdt-space-y-0.5 mdt-border-neutral-20">
+        <DialogHeader className="mdt-space-y-0.5 mdt-border-divider">
           <DialogTitle className="mdt-text-base mdt-leading-6">{title}</DialogTitle>
           {subtitle !== undefined ? (
             <DialogDescription className="mdt-text-neutral-50">{subtitle}</DialogDescription>
@@ -149,7 +149,7 @@ function PathBrowserDialog({
           </div>
         </DialogBody>
 
-        <DialogFooter className="mdt-border-neutral-20">
+        <DialogFooter className="mdt-border-divider">
           <Button
             variant="outline"
             onClick={() => {

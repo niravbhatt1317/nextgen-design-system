@@ -26,6 +26,9 @@ export default defineConfig({
         'dist/',
         'src/**/*.d.ts',
         'src/**/*.stories.{ts,tsx}',
+        /* story-only helpers beside a component's stories (the Side Drawer's stage, record and bodies): drawn for
+         * the gallery, shipped to nobody - on the same footing as the stories themselves and `.storybook/` */
+        'src/**/stories/**',
         'src/**/*.test.{ts,tsx}',
         'src/**/*.spec.{ts,tsx}',
         'src/index.ts',

@@ -181,7 +181,7 @@ export const Surfaces: Story = {
         <div
           key={look.surface}
           data-look={look.surface}
-          className="mdt-grid mdt-gap-x-5 mdt-gap-y-4 mdt-border-0 mdt-border-t mdt-border-solid mdt-border-neutral-20 mdt-py-5"
+          className="mdt-grid mdt-gap-x-5 mdt-gap-y-4 mdt-border-0 mdt-border-t mdt-border-solid mdt-border-divider mdt-py-5"
           style={{ gridTemplateColumns: 'minmax(0, 268px) minmax(0, 1fr) minmax(0, 1fr)' }}
         >
           <div className="mdt-min-w-0">
@@ -465,7 +465,7 @@ const ROW = [
   'hover:mdt-bg-accent focus-visible:mdt-bg-accent',
   'focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:-mdt-outline-offset-2 focus-visible:mdt-outline-ring',
   "before:[&+&]:mdt-absolute before:[&+&]:mdt-left-2.5 before:[&+&]:mdt-right-2.5 before:[&+&]:mdt-top-0 before:[&+&]:mdt-content-['']",
-  'before:[&+&]:mdt-border-0 before:[&+&]:mdt-border-t before:[&+&]:mdt-border-solid before:[&+&]:mdt-border-neutral-20',
+  'before:[&+&]:mdt-border-0 before:[&+&]:mdt-border-t before:[&+&]:mdt-border-solid before:[&+&]:mdt-border-divider',
   'before:[&+&:hover]:mdt-border-transparent before:[&+&:focus-visible]:mdt-border-transparent',
   'before:[&:hover+&]:mdt-border-transparent before:[&:focus-visible+&]:mdt-border-transparent',
 ].join(' ');

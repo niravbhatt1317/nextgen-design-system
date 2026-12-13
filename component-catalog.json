@@ -2,7 +2,7 @@
   "generatedFrom": "src/components (CVA definitions)",
   "componentCount": 55,
   "variantGroupCount": 189,
-  "variantValueCount": 579,
+  "variantValueCount": 585,
   "components": [
     {
       "component": "ActionCard",
@@ -11,7 +11,7 @@
         {
           "name": "actionCardVariants",
           "variants": {
-            "variant": ["default", "add", "edit"],
+            "variant": ["default", "add", "edit", "compact"],
             "interactive": ["true", "false"]
           },
           "defaults": {
@@ -117,7 +117,7 @@
           "name": "bannerVariants",
           "variants": {
             "tone": ["info", "warning", "danger", "success", "ai", "neutral"],
-            "placement": ["inline", "page"],
+            "placement": ["inline", "page", "strip"],
             "stacked": ["true", "false"]
           },
           "defaults": {
@@ -178,7 +178,7 @@
           "name": "buttonGroupVariants",
           "variants": {
             "orientation": ["horizontal", "vertical"],
-            "variant": ["default", "attached"],
+            "variant": ["default", "attached", "split"],
             "size": ["xs", "sm", "md", "lg", "xl"],
             "fullWidth": ["true", "false"]
           },
@@ -257,8 +257,8 @@
         {
           "name": "cardVariants",
           "variants": {
-            "surface": ["filled", "secondary", "outline", "elevated"],
-            "padding": ["normal", "compact", "none"]
+            "surface": ["borderless", "filled", "secondary", "outline", "elevated"],
+            "padding": ["normal", "medium", "compact", "none"]
           },
           "defaults": {
             "surface": "filled",
@@ -503,7 +503,7 @@
         {
           "name": "iconTileVariants",
           "variants": {
-            "tone": ["slate", "blue", "green", "amber", "rose", "purple", "outline"],
+            "tone": ["slate", "blue", "green", "amber", "rose", "purple", "outline", "brand"],
             "size": ["sm", "md", "lg", "xl", "2xl"],
             "shape": ["square", "circle"]
           },

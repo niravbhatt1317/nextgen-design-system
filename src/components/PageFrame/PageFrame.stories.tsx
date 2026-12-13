@@ -243,7 +243,7 @@ const EmptyBlank = (): ReactNode => (
 
 /** Paging, inside the table's own footer, pinned to the bottom of the view. */
 const PagerBlank = (): ReactNode => (
-  <div className="mdt-sticky mdt-bottom-0 mdt-z-[19] mdt-flex mdt-flex-none mdt-items-center mdt-gap-3 mdt-border-t mdt-border-neutral-20 mdt-bg-background mdt-px-4 mdt-py-2">
+  <div className="mdt-sticky mdt-bottom-0 mdt-z-[19] mdt-flex mdt-flex-none mdt-items-center mdt-gap-3 mdt-border-t mdt-border-divider mdt-bg-background mdt-px-4 mdt-py-2">
     <Blank w={72} h={7} />
     <span className="mdt-flex-1" />
     <Blank w={28} h={7} />
@@ -284,7 +284,7 @@ const ExpandingTable = ({ rows = 16 }: { rows?: number }): ReactNode => (
           {[44, 38, 40, 58].map((w) => (
             <th
               key={w}
-              className="mdt-sticky mdt-top-0 mdt-z-[30] mdt-h-10 mdt-border-b mdt-border-neutral-20 mdt-bg-neutral-10 mdt-px-4 mdt-text-left dark:mdt-bg-neutral-140"
+              className="mdt-sticky mdt-top-0 mdt-z-[30] mdt-h-10 mdt-border-b mdt-border-divider mdt-bg-neutral-10 mdt-px-4 mdt-text-left dark:mdt-bg-neutral-140"
             >
               <Blank w={w} h={7} />
             </th>
@@ -300,7 +300,7 @@ const ExpandingTable = ({ rows = 16 }: { rows?: number }): ReactNode => (
             [94, 54, 72, 64],
           ][i % 4] ?? [100, 56, 60, 70];
           return (
-            <tr key={`r${String(i)}`} className="mdt-h-[54px] mdt-border-b mdt-border-neutral-20">
+            <tr key={`r${String(i)}`} className="mdt-h-[54px] mdt-border-b mdt-border-divider">
               <td className="mdt-px-4">
                 <span className="mdt-flex mdt-items-center mdt-gap-2.5">
                   <Blank w={26} h={26} round />
