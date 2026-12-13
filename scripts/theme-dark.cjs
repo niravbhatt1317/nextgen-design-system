@@ -274,6 +274,32 @@ const explicit = {
   'chart-seq-b-3': '#5D290B',
   'chart-seq-b-4': '#7A3610',
   'chart-seq-b-5': '#9B4616',
+  /* the CALM chart theme (Nirav 2026-12-10). The light set lifted by a constant +0.138 in OKLab lightness - not the
+   * +0.08 the Default theme uses. The constant is a property of where a theme's light band sits: Calm's bottoms at
+   * L 0.419 against Default's 0.449. At +0.08 the set clears 3:1 on the card (--mdt-card, #07101F) by 0.02 at mauve
+   * and FAILS it on a raised surface (--mdt-surface-raised, #172336), where fern, steel and mauve measure 2.74, 2.90
+   * and 2.50:1 - and charts sit on both. Raising only those three was measured and rejected: it pulls mauve into clay
+   * and takes the whole set from ΔE 14.2 to 9.9. Lifted together: ΔE 14.0, CVD 9.2, and 3.85:1 on the card / 3.19:1
+   * on a raised surface, more headroom than the Default theme's own 3.74 / 3.10. Nothing sits on the gamut edge. */
+  'chart-calm-1': '#D58194',
+  'chart-calm-2': '#558339',
+  'chart-calm-3': '#FEAD84',
+  'chart-calm-4': '#397FB8',
+  'chart-calm-5': '#68CDC9',
+  'chart-calm-6': '#9B5C81',
+  'chart-calm-7': '#A2A041',
+  'chart-calm-8': '#A3A1EA',
+  /* Calm's two magnitude scales, clay and teal, on the same curve as the Default theme's two */
+  'chart-calm-seq-a-1': '#2F131A',
+  'chart-calm-seq-a-2': '#441925',
+  'chart-calm-seq-a-3': '#5D2333',
+  'chart-calm-seq-a-4': '#7B2F44',
+  'chart-calm-seq-a-5': '#9C3E58',
+  'chart-calm-seq-b-1': '#002322',
+  'chart-calm-seq-b-2': '#003130',
+  'chart-calm-seq-b-3': '#004442',
+  'chart-calm-seq-b-4': '#005957',
+  'chart-calm-seq-b-5': '#00726F',
   'info-foreground': D('color.text.inverse'),
   'success-foreground': D('color.text.inverse'),
   'warning-foreground': D('color.text.inverse'),

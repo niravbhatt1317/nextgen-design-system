@@ -70,6 +70,51 @@ sequential scale spends lightness on magnitude, so hue is all that is left to te
 most of our families collapse onto each other. Default gets blue (shipped) plus rust, which separate
 by 18.3; a third would drop the worst pair to 13.3.
 
+### A chart theme is an attribute, not a prop
+
+`data-chart-theme="calm"` on any ancestor of a chart repoints every `--mdt-chart-categorical-*` and
+`--mdt-chart-seq-*` slot inside it at that theme's own values. **No chart component changes to gain
+a theme**, and no component gets a `theme` prop — a prop would have to be threaded through every
+chart, every wrapper and every consumer's call site, and a chart nested in a themed dashboard would
+need it passed again. The Default theme needs no attribute, which is what makes it the default.
+
+The theme's values are their own tokens (`--mdt-chart-calm-*`), and the attribute block only
+aliases. That is what keeps dark mode from needing a nested selector: the Calm tokens already carry
+their dark values from the generated block, so one rule serves both themes and nothing has to match
+"dark AND calm" on the same element. Scoping literal values under the attribute instead would have
+forced `[data-theme='dark'][data-chart-theme='calm']` **and** its descendant form, and taught the
+dark generator to write nested selectors.
+
+### Calm accepts ΔE 14.1, under the 15 floor
+
+The Calm theme's worst pair of 28 measures ΔE 14.1 in OKLab, against a normal-vision floor of 15.
+**Nirav**, 2026-12-10, having been shown that a six-colour Calm set clears the floor: _"now but i
+want to add 8 in the calm too. we can't have like 6 in calm right."_
+
+The floor is not reachable with eight. Calm's whole character is a narrow chroma band — 0.095 to
+0.118 in OKLch, which is why nothing in it shouts — and with chroma near-constant, separation has to
+come from lightness and hue alone. Eight hues on one chroma ring cannot all clear 15. What is bought
+for it: colour-blind separation of 9.0, **better** than Default's 7.1. What is owed for it: a legend
+and direct labels, which every chart here already owes.
+
+### The dark lift constant belongs to the theme, not to the system
+
+Default derives its dark set by lifting the light set a constant `+0.08` in OKLab lightness. Calm
+uses `+0.138`. The constant is a property of where a theme's light band sits: Calm's bottoms at
+L 0.419 against Default's 0.449.
+
+**The two dark surfaces disagree, and that is what settled it.** `--mdt-card` is `#07101F`;
+`--mdt-surface-raised`, a card on a card, is `#172336`. Charts appear on both. At `+0.08` Calm
+clears the 3:1 mark floor on the card by **0.02** at mauve and **fails on a raised surface**, where
+fern, steel and mauve measure 2.74, 2.90 and 2.50:1. A palette that is legal on one of two surfaces
+a chart actually sits on is not legal.
+
+**Lifting only the three that failed was measured and rejected.** It clears contrast but pulls mauve
+into clay and takes the whole set from ΔE 14.2 to 9.9, which is worse than the problem. Lifting all
+eight together keeps the light palette's tonal order — the thing that makes the two themes read as
+one family — and holds at ΔE 14.0 and CVD 9.2, measuring 3.85:1 on the card and 3.19:1 on a raised
+surface, more headroom than the Default theme's own 3.74 and 3.10.
+
 ---
 
 ## 2026-11-05
