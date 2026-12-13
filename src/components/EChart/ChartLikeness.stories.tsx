@@ -35,7 +35,7 @@ import { formatCount, shareOf } from '../Chart/chartFormat';
  * ──────────────────────────────────────────────────────────────── */
 
 const meta = {
-  title: 'New Components/Chart/Drawn with ECharts, 1 to 4',
+  title: 'New Components/Chart/The move onto ECharts/1 to 4',
   parameters: {
     layout: 'padded',
     docs: {

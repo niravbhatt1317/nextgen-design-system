@@ -22,7 +22,7 @@ import type { KpiGaugeZone } from '../KpiCard/KpiCard.types';
  * ──────────────────────────────────────────────────────────────── */
 
 const meta = {
-  title: 'New Components/Chart/Drawn with ECharts, the KPI charts',
+  title: 'New Components/Chart/The move onto ECharts/The KPI charts',
   parameters: {
     layout: 'padded',
     docs: {
