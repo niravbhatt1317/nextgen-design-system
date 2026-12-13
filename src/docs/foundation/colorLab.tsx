@@ -144,9 +144,19 @@ export const varIn = (rules: CSSStyleRule[], name: string): string => {
   return value;
 };
 
-/** A token's value within `rules` as a hex, following `var(--mdt-…)` hops; '' when unreadable. */
-export const hexIn = (rules: CSSStyleRule[], name: string): string => {
+/**
+ * A token's value within `rules` as a hex, following `var(--mdt-…)` hops; '' when unreadable.
+ *
+ * `declaredIn` is for a token that is **declared once and themed through its alias** — the dark
+ * block does not repeat `--mdt-chart-quiet: var(--mdt-neutral-40)`, because the alias already
+ * resolves to the dark neutral-40 at runtime. Reading only the dark rules therefore finds nothing
+ * and reports a token that works perfectly as "missing". Pass the light rules as `declaredIn` and
+ * the declaration is taken from there while every hop is still resolved in `rules`, which is what
+ * the browser does.
+ */
+export const hexIn = (rules: CSSStyleRule[], name: string, declaredIn?: CSSStyleRule[]): string => {
   let value = varIn(rules, name);
+  if (value === '' && declaredIn !== undefined) value = varIn(declaredIn, name);
   for (let hop = 0; hop < 5 && value.startsWith('var('); hop += 1) {
     const ref = /var\(\s*(--mdt-[a-z0-9-]+)/.exec(value)?.[1];
     if (ref === undefined) return '';

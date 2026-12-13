@@ -4,7 +4,7 @@ import { cn } from '@/utils';
 import { Badge } from '../Badge';
 import { KpiCard } from './KpiCard';
 import type { KpiGaugeZone, KpiMetricProps } from './KpiCard.types';
-import { KpiBars, KpiGauge } from './KpiCharts';
+import { KpiBars, KpiGauge } from '../EChart/KpiCharts';
 
 // The card's props are a union (one metric, or `items`); the controls table follows the single-metric shape.
 const meta: Meta<KpiMetricProps> = {

@@ -201,18 +201,16 @@ describe('the panel — the All / Any field', () => {
 
 describe('the panel — it never leaves the window', () => {
   const at = (left: number, width: number, windowWidth: number) => {
-    const rect = vi
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockReturnValue({
-        left,
-        top: 0,
-        right: left,
-        bottom: 0,
-        width: 0,
-        height: 0,
-        x: left,
-        y: 0,
-      } as DOMRect);
+    const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      left,
+      top: 0,
+      right: left,
+      bottom: 0,
+      width: 0,
+      height: 0,
+      x: left,
+      y: 0,
+    } as DOMRect);
     const own = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(width);
     const win = vi
       .spyOn(document.documentElement, 'clientWidth', 'get')

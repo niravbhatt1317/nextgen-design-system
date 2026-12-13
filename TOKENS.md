@@ -54,7 +54,7 @@ warning, no clue. It has to be wrapped —
 `color: hsl(var(--mdt-primary))`. Storing the triplet rather than the colour is what buys the
 `/ 0.12` alpha syntax the components rely on.
 
-**But 46 of the 297 tokens are not triplets**, and wrapping one of those breaks it just as
+**But 46 of the 336 tokens are not triplets**, and wrapping one of those breaks it just as
 silently. What a token holds decides how you write it:
 
 | What it holds             | Count | Write it as                                                            | Which tokens                                                                                                                                              |
@@ -261,6 +261,138 @@ amber; any lighter one fails the colour-blind check on the dark ground.
 
 All ten are HSL triplets (`hsl(var(--mdt-chart-good))`). Light is in `:root`; dark is the explicit
 map in `scripts/theme-dark.cjs`, generated into the dark block like every other colour.
+
+---
+
+## The series palette — the Default chart theme (added 2026-12-10)
+
+**Twenty-five more names, and the design owner ruled them.** Nirav, 2026-12-10, after reading how
+Atlassian, Dynatrace and Uber build theirs: three chart _themes_ — **Default** (this one), **Calm**
+and **Lively** — each with eight series colours and its own magnitude scales. Default ships first
+because it breaks no existing rule.
+
+**The ten above answer "how good" and "how much". These eight answer "which one."** They carry no
+verdict and never will.
+
+| Token                         | Light                 | Dark                  | Job                                    |
+| ----------------------------- | --------------------- | --------------------- | -------------------------------------- |
+| `--mdt-chart-categorical-1`   | `#4F5BC4` indigo-60   | `#6474DF`             | series one                             |
+| `--mdt-chart-categorical-2`   | `#E354A7` magenta-50  | `#FF6FC0`             | series two                             |
+| `--mdt-chart-categorical-3`   | `#659D25` lime-60     | `#7DB643`             | series three                           |
+| `--mdt-chart-categorical-4`   | `#A14301` rust        | `#BC5B27`             | series four                            |
+| `--mdt-chart-categorical-5`   | `#A275FD` violet      | `#B699FF`             | series five                            |
+| `--mdt-chart-categorical-6`   | `#006453` teal        | `#287B69`             | series six — only past five series     |
+| `--mdt-chart-categorical-7`   | `#0A95CB` cyan        | `#4EACCC`             | series seven — only past five series   |
+| `--mdt-chart-categorical-8`   | `#A23679` plum        | `#BD4F91`             | series eight — only past five series   |
+| `--mdt-chart-quiet`           | `#CAD3E2` neutral-40  | `#485975`             | a de-emphasised mark on the card       |
+| `--mdt-chart-neutral`         | `#8FA0BD` neutral-50  | `#6A7FA0`             | the same, against other marks          |
+| `--mdt-chart-seq-a-1` … `a-5` | `#F1F6FE` → `#5F91E4` | `#0F1D33` → `#2F62AA` | magnitude, blue — aliases of `s1`…`s5` |
+| `--mdt-chart-seq-b-1` … `b-5` | `#FDF3EF` → `#D47444` | `#2F1508` → `#9B4616` | magnitude, rust                        |
+
+**Three of the eight are steps we already ship** (`indigo-60`, `magenta-50`, `lime-60`), named here
+so a chart never reaches for a raw ramp step. **Five are new values**, placed where the Category
+families leave the wheel empty — the warm side is all status ramps, so it never goes quiet. The two
+greys are **aliases, not new colours**: the charts were already painting those two steps directly.
+
+**Two rules, and they are the whole of it.**
+
+1. **Assign in order, never cycle.** The first series is `categorical-1`, the second
+   `categorical-2`. A ninth is never a generated hue — it folds into "Other", or the chart becomes
+   small multiples. Colour follows the entity, never its rank: a filter that removes a series must
+   not repaint the survivors.
+2. **Never mix these with status.** A chart that shows `chart-crit` beside `categorical-4` teaches
+   people that colour means two different things, and the reserved set stops meaning anything.
+
+**Measured, not asserted.** All 28 pairs separate by ΔE 15.1 or better in OKLab, in both themes
+(colour-blind ΔE 7.1, inside the band that is legal with labels). Every value clears 3:1 against its
+own surface; the lowest is 3.23:1.
+
+**The dark values are not the ramps' dark steps**, and that is the one surprising thing here. The
+Category generation collapses eleven steps onto four near-white pastels sitting ΔE 2.1 apart, which
+cannot carry eight series — that gap is why `MISSING-TOKENS.md` had an entry for it. Dark is the
+light set lifted by a constant `+0.08` in OKLab lightness, which keeps the light palette's own tonal
+order and so keeps the two themes reading as one family. Slots 6 and 7 are hand-picked instead: the
+plain lift put dark teal and dark cyan at a colour-blind ΔE of 4.3.
+
+**Why two magnitude scales and not three.** At the two steps where hue still does any work, blue +
+rust separate by ΔE 18.3; adding a third drops the worst pair to 13.3. `seq-a` is the blue ramp
+`s1`…`s5` under a second name so both scales are addressed the same way; the old names stay because
+`check:api` never lets a published name leave.
+
+---
+
+## The Calm chart theme (added 2026-12-10)
+
+**Eighteen more names.** The second of the three themes, and the one Dynatrace's charts are the
+reference for. It is the same eight slots and the same two magnitude scales as Default — what
+changes is that **chroma is held between 0.095 and 0.118 in OKLch across all eight**, so no one
+series shouts over its neighbours. That band is the theme.
+
+| Token                              | Light                 | Dark                  | Job             |
+| ---------------------------------- | --------------------- | --------------------- | --------------- |
+| `--mdt-chart-calm-1`               | `#A7586B` clay        | `#D58194`             | series one      |
+| `--mdt-chart-calm-2`               | `#2F5A0B` fern        | `#558339`             | series two      |
+| `--mdt-chart-calm-3`               | `#CF825A` sand        | `#FEAD84`             | series three    |
+| `--mdt-chart-calm-4`               | `#01568C` steel       | `#397FB8`             | series four     |
+| `--mdt-chart-calm-5`               | `#37A19E` teal        | `#68CDC9`             | series five     |
+| `--mdt-chart-calm-6`               | `#703559` mauve       | `#9B5C81`             | series six      |
+| `--mdt-chart-calm-7`               | `#797604` olive       | `#A2A041`             | series seven    |
+| `--mdt-chart-calm-8`               | `#7A77BC` iris        | `#A3A1EA`             | series eight    |
+| `--mdt-chart-calm-seq-a-1` … `a-5` | `#FDF2F4` → `#D56B85` | `#2F131A` → `#9C3E58` | magnitude, clay |
+| `--mdt-chart-calm-seq-b-1` … `b-5` | `#EDF8F8` → `#00A7A4` | `#002322` → `#00726F` | magnitude, teal |
+
+**A theme is an attribute, not a prop.** `data-chart-theme="calm"` on any ancestor of a chart
+points every `--mdt-chart-categorical-*` and `--mdt-chart-seq-*` slot inside it at Calm's own
+values. **No chart component changes to gain a theme.** The Default theme needs no attribute, which
+is what makes it the default.
+
+The switch is deliberately **not** nested inside `[data-theme='dark']`, and does not need to be:
+`--mdt-chart-calm-*` carries its own dark value from the generated block, so one rule serves both
+themes and nothing has to match "dark AND calm" on the same element.
+
+**Measured, and one number is under its floor.** The worst of the 28 pairs is **ΔE 14.1** against
+the 15 normal-vision floor. That is the price of the chroma band: with chroma near-constant,
+separation has to come from lightness and hue alone. It was **chosen rather than missed** — a
+six-colour Calm set does clear 15, and it was offered on 2026-12-10 and declined, because a theme
+that cannot carry eight series is not the same theme. Colour-blind separation is _better_ than
+Default's, at 9.0 against 7.1, and every value clears 3:1 on its own surface in both themes. Calm
+charts owe a legend and direct labels, which is the debt every chart here already carries.
+
+**Dark is a constant lift, but not the same constant: `+0.138`, against Default's `+0.08`.** The
+constant is a property of where a theme's light band sits, not a universal. Calm's light band
+bottoms at L 0.419 against Default's 0.449.
+
+**Which dark surface matters, because the two disagree.** `--mdt-card` is `#07101F` in dark; a card
+that sits on top of another, `--mdt-surface-raised`, is `#172336`. **Charts appear on both.** At
+`+0.08` the Calm set clears the 3:1 mark floor on the card by a margin of **0.02** at mauve, and
+**fails it on a raised surface**, where fern, steel and mauve measure 2.74, 2.90 and 2.50:1.
+
+Lifting **only those three** was measured and rejected: it pulls mauve into clay and takes the whole
+set from ΔE 14.2 to 9.9. Lifted together the set holds at ΔE 14.0 and CVD 9.2, and measures 3.85:1
+on the card and 3.19:1 on a raised surface — **more headroom than the Default theme's own 3.74 and
+3.10** — with nothing on the gamut edge.
+
+**Why two scales and not eight, one per series colour.** Two reasons, and the second is the hard
+one. Nothing asks for eight: a series colour answers "which one" and a chart can have eight of
+those, but a scale answers "how much" and a chart has one measure, occasionally two. And eight
+could not be told apart anyway — all eight Calm hues were built into scales on this curve and
+measured at the two steps where hue still does any work, and **15 of the 28 pairs fall under ΔE
+15**: clay against mauve is **3.4**, fern against olive 4.5, steel against iris 6.3. The Default
+theme has the same count, where magenta against plum is **ΔE 0.3**. The cause is structural — a
+scale spends its lightness on magnitude, so hue is all that is left to separate two of them, and at
+the light end every scale converges on near-white whatever its hue.
+
+**Clay and teal are picked for separation, not for ramp quality.** Clay+teal measures 19.0, which is
+effectively the best pair Calm has (olive+iris is 19.1). Teal pays for it: it is the one hue of the
+eight that cannot hold the curve's top chroma, tracking exactly for steps 1–4 and falling 0.023
+short at step 5, where `#00A7A4` sits on the sRGB gamut edge. Every other hue holds the curve to
+within 0.001.
+
+**Both scales ride the Default theme's own curve** — the mean of its blue and rust lightness and
+chroma curves, at the clay and teal hues — so every scale in the library behaves identically and
+differs only in hue. Clay against teal separates by ΔE 24.8 at the top step and 2.4 at the
+lightest, the same shape as Default's own two (25.9 and 2.3): two ramps that both start near-white
+must meet there, and a scale is read against its own neighbours.
 
 ---
 
@@ -600,7 +732,7 @@ A hardcoded value is invisible debt. A missing token is a five-minute conversati
 
 ## Token count
 
-**297 tokens.** `globals.css` is the source — this table is maintained by hand and a hand-kept count
+**336 tokens.** `globals.css` is the source — this table is maintained by hand and a hand-kept count
 drifts, so re-derive it rather than quote it. It read "92 primitive, 25 semantic" until 2026-10-15,
 when the five category families, the avatar tones and the `--mdt-fixed-*` set had already landed and
 gone uncounted: **74 tokens absent from a reference whose job is to list them.**
@@ -627,7 +759,7 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 
 | Semantic and per-component | Count   |
 | -------------------------- | ------- |
-| Semantic                   | 38      |
+| Semantic                   | 39      |
 | Badge tones                | 24      |
 | Feedback surface           | 20      |
 | Avatar tones               | 12      |
@@ -635,7 +767,9 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 | Fixed (theme-invariant)    | 7       |
 | Destructive fill           | 4       |
 | Chart palette              | 10      |
-| **Subtotal**               | **126** |
+| Chart series palette       | 20      |
+| Chart Calm theme           | 18      |
+| **Subtotal**               | **165** |
 
 | Scales and other | Count  |
 | ---------------- | ------ |
@@ -647,4 +781,19 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 | Sizes            | 1      |
 | **Subtotal**     | **24** |
 
-**147 + 126 + 24 = 297.** (286 until 2026-10-28, when the chart palette's ten arrived; 296 until 2026-12-10, when `--mdt-divider` did.)
+**147 + 165 + 24 = 336.** (286 until 2026-10-28, when the chart palette's ten arrived; 306 on
+2026-12-10 with the Default theme's twenty; 335 the same day with Calm's eighteen; 336 when
+`--mdt-divider` came in from main.)
+
+**Two numbers in this table were wrong before Calm touched it, and re-deriving found them** —
+which is the reason the paragraph above says to re-derive rather than quote. The series palette is
+**20** names, not the 25 it claimed (`categorical-1`…`8`, two greys, `seq-a-1`…`5`, `seq-b-1`…`5`),
+and its 25 was never added into the subtotal either, so the two errors partly hid each other.
+Semantic is **38**, not 37. Counted by parsing the `:root` block of `globals.css` for
+`--mdt-*:` declarations and bucketing them by prefix.
+
+**Semantic went to 39 by two corrections landing at once (2026-12-13).** This branch re-derived it
+from 37 to 38 — a miscount — while `main` took it from 37 to 38 by adding `--mdt-divider`, a real
+new token. Both wrote 38 for different reasons, and merging them without looking would have lost
+the divider from the count. Verified by diffing the `--mdt-*` names in each `:root`: `main` adds
+exactly one, this branch adds thirty-eight.

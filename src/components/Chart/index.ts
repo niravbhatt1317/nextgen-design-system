@@ -1,11 +1,11 @@
 export { ChartTip } from './ChartTip';
-export { ColumnChart } from './ColumnChart';
-export { BarList } from './BarList';
-export { StatusBlocks } from './StatusBlocks';
-export { TrendLine } from './TrendLine';
-export { Histogram } from './Histogram';
+export { ColumnChartOld } from './ColumnChartOld';
+export { BarListOld } from './BarListOld';
+export { StatusBlocksOld } from './StatusBlocksOld';
+export { TrendLineOld } from './TrendLineOld';
+export { HistogramOld } from './HistogramOld';
 export { HeatTable } from './HeatTable';
-export { StackedBars } from './StackedBars';
+export { StackedBarsOld } from './StackedBarsOld';
 export type {
   ChartTipProps,
   ChartCountTone,

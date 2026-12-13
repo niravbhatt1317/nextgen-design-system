@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1556,
+  "capabilityCount": 1649,
   "counts": {
-    "story": 1041,
-    "component": 403,
-    "utility": 70,
+    "story": 1092,
+    "component": 416,
+    "utility": 99,
     "hook": 42
   },
   "capabilities": [
@@ -264,6 +264,16 @@
       "propDocs": ""
     },
     {
+      "name": "AllEightColours",
+      "kind": "story",
+      "file": "src/components/EChart/EChart.stories.tsx",
+      "area": "EChart",
+      "summary": "Story: New Components/Chart/EChart / AllEightColours",
+      "doc": "New Components/Chart/EChart AllEightColours",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AllKinds",
       "kind": "story",
       "file": "src/components/Sheet/SideDrawerFooter.stories.tsx",
@@ -414,6 +424,16 @@
       "propDocs": ""
     },
     {
+      "name": "AllWithin",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / AllWithin",
+      "doc": "New Components/Chart/Histogram AllWithin",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AlongsideContent",
       "kind": "story",
       "file": "src/components/IconTile/IconTile.stories.tsx",
@@ -470,6 +490,16 @@
       "area": "Sheet",
       "summary": "The figure with its redlines: a bare drawer (no page, no scrim) in a 560 × 600 box, scaled to the room it has, and beside it a tag per part on a dashed line at the part's top edge.",
       "doc": "The figure with its redlines: a bare drawer (no page, no scrim) in a 560 × 600 box, scaled to the room it has, and beside it a tag per part on a dashed line at the part's top edge. The tags are placed after layout and again on every resize; one that would overlap the tag before it moves down.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "anchorAbove",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Put the hover above the MARK rather than above the pointer.",
+      "doc": "Put the hover above the MARK rather than above the pointer. A bar hands back its own box, so centring on it is easy. A line does not: an axis-triggered hover reports only where the cursor is, and the cursor is wherever someone's hand happens to be — which left the pill floating in the middle of the plot while the line was at the top. So the live chart is asked to convert the hovered reading into pixels, which is the one thing only it can answer. Without an instance it falls back to the pointer, which is ECharts' own behaviour and never worse than it.",
       "props": [],
       "propDocs": ""
     },
@@ -540,6 +570,16 @@
       "area": "AdvancedFilter",
       "summary": "The list, filtered.",
       "doc": "The list, filtered. An empty filter returns it whole.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Area",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Area",
+      "doc": "New Components/Chart/Series charts Area",
       "props": [],
       "propDocs": ""
     },
@@ -754,6 +794,16 @@
       "propDocs": ""
     },
     {
+      "name": "bandAxis",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The hidden value axis a band fills, 0 to 1, so it spans the plot whatever the data reads.",
+      "doc": "The hidden value axis a band fills, 0 to 1, so it spans the plot whatever the data reads.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Banner",
       "kind": "component",
       "file": "src/components/Banner/Banner.tsx",
@@ -774,14 +824,54 @@
       "propDocs": ""
     },
     {
+      "name": "BarChart",
+      "kind": "component",
+      "file": "src/components/EChart/SeriesChart.tsx",
+      "area": "EChart",
+      "summary": "BarChart - a count or an amount per group, several series side by side or stacked.",
+      "doc": "BarChart - a count or an amount per group, several series side by side or stacked. ```tsx <BarChart spoken=\"Open tickets by service, this week and last\" series={[{ name: 'This week', points: byService }]} /> ```",
+      "props": ["stacked", "horizontal"],
+      "propDocs": "Stack the series into one bar per category instead of standing them side by side. Bars run left to right, with the names down the side."
+    },
+    {
       "name": "BarList",
       "kind": "component",
-      "file": "src/components/Chart/BarList.tsx",
+      "file": "src/components/EChart/BarList.tsx",
+      "area": "EChart",
+      "summary": "One row per group, its bar scaled to the biggest group, the count and its share beside it.",
+      "doc": "One row per group, its bar scaled to the biggest group, the count and its share beside it. Prop for prop the chart it replaces, drawn by the engine. A chart, not a progress bar — no track — unless `track` lays a pale full-width one under every bar. A row can be `current` (green, with a quiet \"current\") or carry a tone; no rows reads \"Nothing in this scope.\" The count and the share are two COLUMNS, not one right-aligned phrase, so the counts line up with each other and the shares with each other. They are two AXES for the same reason: ECharts accepts an `align` on a rich-text fragment and ignores it. The keyboard walks the rows with arrow keys and chooses one with Enter, which the engine would otherwise have cost — it draws one `<svg>` where the original drew a button per row. ```tsx <BarList rows={[ { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' }, { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' }, ]} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "BarListOld",
+      "kind": "component",
+      "file": "src/components/Chart/BarListOld.tsx",
       "area": "Chart",
-      "summary": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it.",
-      "doc": "BarList - one row per group, its bar scaled to the biggest group, the count and its share of the total beside it. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" ```tsx <BarList rows={[ { label: '7.4.0', n: 1086, current: true, tip: '7.4.0 · 1,086 agents' }, { label: '7.3.2', n: 702, tip: '7.3.2 · 702 agents' }, ]} /> ```",
-      "props": ["rows", "track", "className"],
-      "propDocs": "A pale full-width track under every bar, and 12px bars with round ends. @default false"
+      "summary": "BarListOld - one row per group, its bar scaled to the biggest group, the count and its share beside it.",
+      "doc": "BarListOld - one row per group, its bar scaled to the biggest group, the count and its share beside it. **Superseded by `BarList`**, which draws the same chart on the engine. Kept for a consumer that has not moved yet. Note that this one's bars are NOT on a shared scale: every row is its own CSS grid and its value cell is `auto`, so a row with a shorter count gets a wider track and draws a longer bar for the same reading — 702 of 1,086 measured 69.6% of the longest where it is 64.6% of it (Nirav, 2026-12-13). `BarList` puts every bar on one scale. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" The count and the share are two COLUMNS, not one right-aligned phrase: the count right-aligned so the counts line up with each other, the share left-aligned so the shares do. Right-aligning the pair as a whole let a sho",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Bars",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Bars",
+      "doc": "New Components/Chart/Series charts Bars",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "barsOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "Recent readings, with a base line and a threshold line.",
+      "doc": "Recent readings, with a base line and a threshold line. The two rules are drawn rather than configured, for the same reason the half gauge's target tick is: a `markLine` is the engine's own answer and it spans the PLOT, while these run 12px past its left edge to meet their labels. Everything else is the engine's — the scale, the bars, and the minimum height a reading of zero still draws.",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "BetaExample",
@@ -790,6 +880,16 @@
       "area": "Button Old",
       "summary": "Story: Deprecated/Button Old / BetaExample",
       "doc": "Deprecated/Button Old BetaExample",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "binsOf",
+      "kind": "utility",
+      "file": "src/components/Chart/histogramBins.ts",
+      "area": "Chart",
+      "summary": "Sort each reading into its bar: at or under the budget stays left of the line, over it right.",
+      "doc": "Sort each reading into its bar: at or under the budget stays left of the line, over it right. The clamp either side of the budget is not tidying. A reading exactly ON the budget belongs under it, and `Math.floor(v / w)` for such a reading lands in bar 10 — the first bar PAST the line — so one host sitting exactly on budget would read as over it.",
       "props": [],
       "propDocs": ""
     },
@@ -890,6 +990,16 @@
       "area": "Progress",
       "summary": "Story: New Components/Progress / BreakdownWithoutMax",
       "doc": "New Components/Progress BreakdownWithoutMax",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "buildTheme",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Build the ECharts theme for one element's current palette.",
+      "doc": "Build the ECharts theme for one element's current palette. Everything recessive is deliberate: the grid and axes are furniture, the marks are the content. Axis ticks are off and gridlines are a single hairline in the border token, because a chart people can read is one where the data is the loudest thing on it.",
       "props": [],
       "propDocs": ""
     },
@@ -1203,7 +1313,17 @@
     {
       "name": "ChartOnly",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / ChartOnly",
+      "doc": "Deprecated/Stacked bars Old ChartOnly",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ChartOnly",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
       "area": "Stacked bars",
       "summary": "Story: New Components/Chart/Stacked bars / ChartOnly",
       "doc": "New Components/Chart/Stacked bars ChartOnly",
@@ -1622,10 +1742,10 @@
     {
       "name": "Collectors",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Collectors",
-      "doc": "New Components/Chart/Columns Collectors",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Collectors",
+      "doc": "Deprecated/Column chart Old Collectors",
       "props": [],
       "propDocs": ""
     },
@@ -1642,7 +1762,37 @@
     {
       "name": "Collectors",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / Collectors",
+      "doc": "Deprecated/Stacked bars Old Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/EChart/ColumnChart.stories.tsx",
+      "area": "Column chart",
+      "summary": "Story: New Components/Chart/Column chart / Collectors",
+      "doc": "New Components/Chart/Column chart Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Collectors",
+      "doc": "New Components/Chart/Histogram Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
       "area": "Stacked bars",
       "summary": "Story: New Components/Chart/Stacked bars / Collectors",
       "doc": "New Components/Chart/Stacked bars Collectors",
@@ -1682,12 +1832,22 @@
     {
       "name": "ColumnChart",
       "kind": "component",
-      "file": "src/components/Chart/ColumnChart.tsx",
+      "file": "src/components/EChart/ColumnChart.tsx",
+      "area": "EChart",
+      "summary": "One column per group, its count above it.",
+      "doc": "One column per group, its count above it. Prop for prop the chart it replaces, drawn by the engine. What changes is underneath: a band behind every column carries the hover and the click, so a column reading ZERO can be asked about — the hand-rolled one disables it, because a bar of height 0 has nothing to aim at. The keyboard walks the columns with arrow keys and chooses one with Enter, which the engine would otherwise have cost: it draws one `<svg>` where the original drew a button per column. ```tsx <ColumnChart fill marker={{ at: 3, label: '1 day' }} cols={groups.map((g) => ({ label: g.label, n: g.n, tip: `${g.label} · ${g.n} agents` }))} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ColumnChartOld",
+      "kind": "component",
+      "file": "src/components/Chart/ColumnChartOld.tsx",
       "area": "Chart",
       "summary": "ColumnChart - one column per group with its count above it, scaled to the biggest; each column opens its members.",
       "doc": "ColumnChart - one column per group with its count above it, scaled to the biggest; each column opens its members. Ported from the console Health's `Columns` (Agent Fleet's \"Silent for how long\", Collector Fleet's \"How full they are\"). With `fill` (Pranjal 2026-10-26: \"why make it so close to each other giving it so much negative space ... it should not look cluttered\") the columns fill their card, each column can carry its own tone (grey while it may come back, red from a day on), and `marker` draws a dashed line with its word where that starts. Every column has a one-line hover; a zero column is disabled. ```tsx <ColumnChart fill marker={{ at: 3, label: '1 day' }} cols={[ { label: 'Under 1h', n: 0, tone: 'quiet', tip: 'Under 1h silent · 0 agents' }, { label: '1–2 days', n: 18, tone: 'crit', tip: '1–2 days silent · 18 agents', onPick: open }, ]} /> ```",
-      "props": ["cols", "tone", "fill", "marker", "className"],
-      "propDocs": "The columns, left to right. Every column's colour unless the column names its own. @default 'bar' The columns fill their card: the chart grows to the card's height (at least 210), the gaps are 12, the counts 14/600 and each column at most 64 wide. The fleet Overviews' \"Silent for how long\" and \"How full they are\". A dashed line with its word, just before the column at index `at`: where \"1 day\" or \"At capacity\" starts."
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "ColumnControls",
@@ -3029,20 +3189,20 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/BarList.stories.tsx",
-      "area": "Bar list",
-      "summary": "Story: New Components/Chart/Bar list / Default",
-      "doc": "New Components/Chart/Bar list Default",
+      "file": "src/components/Chart/BarListOld.stories.tsx",
+      "area": "Bar list Old",
+      "summary": "Story: Deprecated/Bar list Old / Default",
+      "doc": "Deprecated/Bar list Old Default",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Default",
-      "doc": "New Components/Chart/Columns Default",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Default",
+      "doc": "Deprecated/Column chart Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -3059,40 +3219,40 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/Histogram.stories.tsx",
-      "area": "Histogram",
-      "summary": "Story: New Components/Chart/Histogram / Default",
-      "doc": "New Components/Chart/Histogram Default",
+      "file": "src/components/Chart/HistogramOld.stories.tsx",
+      "area": "Histogram Old",
+      "summary": "Story: Deprecated/Histogram Old / Default",
+      "doc": "Deprecated/Histogram Old Default",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
-      "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / Default",
-      "doc": "New Components/Chart/Stacked bars Default",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / Default",
+      "doc": "Deprecated/Stacked bars Old Default",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/StatusBlocks.stories.tsx",
-      "area": "Status blocks",
-      "summary": "Story: New Components/Chart/Status blocks / Default",
-      "doc": "New Components/Chart/Status blocks Default",
+      "file": "src/components/Chart/StatusBlocksOld.stories.tsx",
+      "area": "Status blocks Old",
+      "summary": "Story: Deprecated/Status blocks Old / Default",
+      "doc": "Deprecated/Status blocks Old Default",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/TrendLine.stories.tsx",
-      "area": "Trend line",
-      "summary": "Story: New Components/Chart/Trend line / Default",
-      "doc": "New Components/Chart/Trend line Default",
+      "file": "src/components/Chart/TrendLineOld.stories.tsx",
+      "area": "Trend line Old",
+      "summary": "Story: Deprecated/Trend line Old / Default",
+      "doc": "Deprecated/Trend line Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -3183,6 +3343,96 @@
       "area": "Dialog",
       "summary": "Story: New Components/Dialog / Default",
       "doc": "New Components/Dialog Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Default",
+      "doc": "New Components/Chart/Bar list Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/ColumnChart.stories.tsx",
+      "area": "Column chart",
+      "summary": "Story: New Components/Chart/Column chart / Default",
+      "doc": "New Components/Chart/Column chart Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/EChart.stories.tsx",
+      "area": "EChart",
+      "summary": "Story: New Components/Chart/EChart / Default",
+      "doc": "New Components/Chart/EChart Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Default",
+      "doc": "New Components/Chart/Histogram Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/KpiCharts.stories.tsx",
+      "area": "KPI charts",
+      "summary": "Story: New Components/Chart/KPI charts / Default",
+      "doc": "New Components/Chart/KPI charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Default",
+      "doc": "New Components/Chart/Series charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Default",
+      "doc": "New Components/Chart/Stacked bars Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Default",
+      "doc": "New Components/Chart/Status blocks Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / Default",
+      "doc": "New Components/Chart/Trend line Default",
       "props": [],
       "propDocs": ""
     },
@@ -3769,7 +4019,17 @@
     {
       "name": "Dense",
       "kind": "story",
-      "file": "src/components/Chart/StatusBlocks.stories.tsx",
+      "file": "src/components/Chart/StatusBlocksOld.stories.tsx",
+      "area": "Status blocks Old",
+      "summary": "Story: Deprecated/Status blocks Old / Dense",
+      "doc": "Deprecated/Status blocks Old Dense",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Dense",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
       "area": "Status blocks",
       "summary": "Story: New Components/Chart/Status blocks / Dense",
       "doc": "New Components/Chart/Status blocks Dense",
@@ -4639,6 +4899,37 @@
       "propDocs": "The duration, in minutes. 0 (or nothing) is an empty box: the three placeholders. The starting duration in minutes of an uncontrolled box. Fires with the next duration in minutes - once a segment is left or Enter is pressed (the box laid out again, hours past 23 and minutes past 59 carried over), or a list row picked. A half-typed number is never fought. Above the box: 13/500 in neutral-90, 6 under it. Error text under the box; also paints the danger border. Helper text under the box, shown when there is no error. 32 (sm, the default) · 36 (md) · 40 (lg). Off: the neutral-10 ground, the faint ink, a not-allowed cursor. The most days the box holds - a larger count typed is held at it. 999. The step of the Minutes list - 5: 0, 5, 10 … 55. A minute typed off the step shows in its place. A press on Hours or Minutes drops a list under it (ArrowDown too); `false` leaves the numbers to be typed. Class name for the outer wrapper (the label, the box and the message). Class name for the box itself."
     },
     {
+      "name": "EChart",
+      "kind": "component",
+      "file": "src/components/EChart/EChart.tsx",
+      "area": "EChart",
+      "summary": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes.",
+      "doc": "EChart - an ECharts chart wearing the design system's colours, redrawn when the theme changes. Takes a plain ECharts option and supplies everything the design system owns: the eight series colours in token order, the recessive grid and axes, the tooltip surface, and the mark specs. It watches `data-theme` and `data-chart-theme`, so a chart repaints when the page switches theme without the caller passing anything. **The parent must have a width.** Height is yours to set; width always comes from the box this sits in, so a shrink-to-fit parent — an inline-block, a centring wrapper, a flex item left at `auto` — resolves to zero and the chart draws nothing, silently. Give the parent a width, or let it be an ordinary block. ```tsx <EChart spoken=\"Response time for three services over twelve hours\" option={{ xAxis: { type: 'time' }, yAxis: { type: 'value' }, series }} /> ```",
+      "props": [
+        "option",
+        "height",
+        "spoken",
+        "headroom",
+        "renderer",
+        "steps",
+        "stepSeries",
+        "onStep",
+        "onReady",
+        "replaceMerge"
+      ],
+      "propDocs": "The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's theme supplies those, and anything set here overrides the theme rather than merging politely. **Pass a function to reach the tokens.** The theme covers series colours and furniture, but some options need a colour spelled out in the option itself — a rich-text label, a per-item `itemStyle`, a bar's background track. Those cannot read a CSS variable, so a plain object would have to hard-code a hex and would then be wrong in the other theme. A function is handed the resolved palette and re-run whenever the palette changes. ```tsx option={(p) => ({ series: [{ type: 'bar', itemStyle: { color: p.good } }] })} ``` **The second argument is the host's width in pixels**, for the geometry a chart cannot write as a ratio. ECharts sizes a grid edge in pixels or in a percentage of the whole, and some of these charts need neither: a bar list's label column is `minmax(64px, 34%)`, which is 34% of the content box with a floor, so the plot's left edge is a measurement rather than a number. The option is re-run whenever that width changes. It is 0 before the host is measured, and in jsdom, where nothing has a la"
+    },
+    {
+      "name": "echarts",
+      "kind": "utility",
+      "file": "src/components/EChart/EChart.tsx",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "EdgeCases",
       "kind": "story",
       "file": "src/components/Progress/Progress.stories.tsx",
@@ -4721,10 +5012,10 @@
     {
       "name": "Empty",
       "kind": "story",
-      "file": "src/components/Chart/BarList.stories.tsx",
-      "area": "Bar list",
-      "summary": "Story: New Components/Chart/Bar list / Empty",
-      "doc": "New Components/Chart/Bar list Empty",
+      "file": "src/components/Chart/BarListOld.stories.tsx",
+      "area": "Bar list Old",
+      "summary": "Story: Deprecated/Bar list Old / Empty",
+      "doc": "Deprecated/Bar list Old Empty",
       "props": [],
       "propDocs": ""
     },
@@ -4735,6 +5026,26 @@
       "area": "DatePicker",
       "summary": "Story: New Components/DatePicker / Empty",
       "doc": "New Components/DatePicker Empty",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Empty",
+      "kind": "story",
+      "file": "src/components/EChart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Empty",
+      "doc": "New Components/Chart/Bar list Empty",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Empty",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Empty",
+      "doc": "New Components/Chart/Series charts Empty",
       "props": [],
       "propDocs": ""
     },
@@ -4925,6 +5236,26 @@
       "area": "RowList",
       "summary": "Story: New Components/RowList / FactRowsWide",
       "doc": "New Components/RowList FactRowsWide",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "fadedOut",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "A band's resting colour: its own hue at zero alpha.",
+      "doc": "A band's resting colour: its own hue at zero alpha. NOT `transparent`, which is rgba(0,0,0,0) — the state tween then drags the wash through grey.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Few",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Few",
+      "doc": "New Components/Chart/Status blocks Few",
       "props": [],
       "propDocs": ""
     },
@@ -5689,6 +6020,16 @@
       "propDocs": ""
     },
     {
+      "name": "halfOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The half gauge: a share of a limit over a track, with an optional tone and target tick.",
+      "doc": "The half gauge: a share of a limit over a track, with an optional tone and target tick. `progress` is the whole of the fill — a gauge draws the value over its axis line by name. The tick is the one thing a gauge has no word for: `splitLine` puts ticks at regular intervals, and this is ONE tick at an arbitrary value, crossing the band rather than sitting on it. So it is drawn, with the original's own trigonometry.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "hasContent",
       "kind": "utility",
       "file": "src/components/RowList/RowText.tsx",
@@ -5764,9 +6105,29 @@
       "file": "src/components/Chart/HeatTable.tsx",
       "area": "Chart",
       "summary": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it.",
-      "doc": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it. Ported from the console Health's `HeatTable` (\"Where the problems are\", both fleets). Each cell shows its count and, under it, its share of the row; a cell is a button opening its members, with a one-line hover (\"Retail stores · Silent · 16 agents\"); hover darkens the cell's own shade, keyboard focus rings it. A zero cell is disabled. On the two darkest shades the share reads in the full ink, where the quiet grey would lose its contrast. ```tsx <HeatTable head=\"Zone\" countLabel=\"Agents\" cols={['Silent', 'Over budget']} rows={[{ label: 'Retail stores', n: 1075, cells: [{ n: 16, of: 1075, fleetRate: 0.015, tip: 'Retail stores · Silent · 16 agents', onPick }] }]} /> ```",
+      "doc": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it. Ported from the console Health's `HeatTable` (\"Where the problems are\", both fleets). Each cell shows its count and, under it, its share of the row; a cell is a button opening its members, with a one-line hover (\"Retail stores · Silent · 16 agents\"); hover darkens the cell's own shade, keyboard focus rings it. A zero cell is disabled. On the two darkest shades the share reads in the full ink, where the quiet grey would lose its contrast. **This is the one chart that stayed a table** when the rest moved onto the engine, and the reason is in its job: it is read by looking DOWN a row and ACROSS a column, which is what a `<table>` is for. Real table markup gives a screen reader \"Retail stores, Silent, 16\" from the headers alone, and gives everyone text selection and find-in-page; an `<svg>` gives one label for the whole picture. The engine can draw it - `The move onto ECharts / The heat table` holds the proof - and drawing it would have cost all three (Nirav, 2026-12-13). ```tsx <HeatTable head=\"Zone\" countLabel=\"Agents\" cols={",
       "props": ["head", "countLabel", "cols", "rows", "className"],
       "propDocs": "The first column's heading: what the rows are (\"Zone\", \"Platform\"). The count column's heading: \"Agents\", \"Collectors\". The problem columns' headings."
+    },
+    {
+      "name": "HeatTableLikeness",
+      "kind": "story",
+      "file": "src/components/EChart/HeatTableProof.stories.tsx",
+      "area": "The heat table",
+      "summary": "Story: New Components/Chart/The move onto ECharts/The heat table / HeatTableLikeness",
+      "doc": "New Components/Chart/The move onto ECharts/The heat table HeatTableLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HeatTableVariants",
+      "kind": "story",
+      "file": "src/components/EChart/HeatTableProof.stories.tsx",
+      "area": "The heat table",
+      "summary": "Story: New Components/Chart/The move onto ECharts/The heat table / HeatTableVariants",
+      "doc": "New Components/Chart/The move onto ECharts/The heat table HeatTableVariants",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "Held",
@@ -5789,14 +6150,34 @@
       "propDocs": ""
     },
     {
+      "name": "hiddenTwin",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The hidden twin of a category axis, for `hoverBand` to lay itself out on.",
+      "doc": "The hidden twin of a category axis, for `hoverBand` to lay itself out on.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Histogram",
       "kind": "component",
-      "file": "src/components/Chart/Histogram.tsx",
+      "file": "src/components/EChart/Histogram.tsx",
+      "area": "EChart",
+      "summary": "How a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
+      "doc": "How a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. Prop for prop the chart it replaces, with the PLOT drawn by the engine. The axis words under it stay DOM, as they are in the original — they are siblings of the plot, not part of it. Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it. The hover, the click and the keyboard belong to the whole bin rather than to its bar, which means **an empty bin can be asked about** — \"nothing is over budget\" is an answer, and the hand-rolled chart disables exactly that bin. ```tsx <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit=\"%\" onPick={(m, range) => open(m, range)} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HistogramOld",
+      "kind": "component",
+      "file": "src/components/Chart/HistogramOld.tsx",
       "area": "Chart",
-      "summary": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
-      "doc": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit=\"%\" onPick={(members, range) => open(members, range)} /> ```",
-      "props": ["vals", "budget", "unit", "noun", "format", "onPick", "className"],
-      "propDocs": "One reading per member (a host), in the budget's unit. The budget. Every bar is a tenth of it wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; bars past it are red. The unit, after the numbers: \"%\", \"MB\", \"Mbps\". What one reading is, in the hovers: singular at 1. @default { one: 'host', many: 'hosts' } How a bar's edges are written. @default up to two decimals (\"0.5\", \"12\") Makes every bar with members a button handing back which `vals` fall in it (their indexes) and its range (\"0.5–1 %\")."
+      "summary": "HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
+      "doc": "HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. **Superseded by `Histogram`**, which draws the plot on the engine and keeps the axis words under it as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one DISABLES a bar with no members, so \"nothing is over budget\" cannot be asked about; the engine version answers for the whole bin (Nirav, 2026-12-13). Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <HistogramOld vals={hosts.map((h) => h.cpu)} budget={",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "Horizontal",
@@ -5819,6 +6200,16 @@
       "propDocs": ""
     },
     {
+      "name": "HorizontalBars",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / HorizontalBars",
+      "doc": "New Components/Chart/Series charts HorizontalBars",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "HorizontalWithDivider",
       "kind": "story",
       "file": "src/components/Stack/Stack.stories.tsx",
@@ -5831,20 +6222,20 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/BarList.stories.tsx",
-      "area": "Bar list",
-      "summary": "Story: New Components/Chart/Bar list / Hover",
-      "doc": "New Components/Chart/Bar list Hover",
+      "file": "src/components/Chart/BarListOld.stories.tsx",
+      "area": "Bar list Old",
+      "summary": "Story: Deprecated/Bar list Old / Hover",
+      "doc": "Deprecated/Bar list Old Hover",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Hover",
-      "doc": "New Components/Chart/Columns Hover",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Hover",
+      "doc": "Deprecated/Column chart Old Hover",
       "props": [],
       "propDocs": ""
     },
@@ -5861,40 +6252,70 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/Histogram.stories.tsx",
-      "area": "Histogram",
-      "summary": "Story: New Components/Chart/Histogram / Hover",
-      "doc": "New Components/Chart/Histogram Hover",
+      "file": "src/components/Chart/HistogramOld.stories.tsx",
+      "area": "Histogram Old",
+      "summary": "Story: Deprecated/Histogram Old / Hover",
+      "doc": "Deprecated/Histogram Old Hover",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
-      "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / Hover",
-      "doc": "New Components/Chart/Stacked bars Hover",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / Hover",
+      "doc": "Deprecated/Stacked bars Old Hover",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/StatusBlocks.stories.tsx",
-      "area": "Status blocks",
-      "summary": "Story: New Components/Chart/Status blocks / Hover",
-      "doc": "New Components/Chart/Status blocks Hover",
+      "file": "src/components/Chart/StatusBlocksOld.stories.tsx",
+      "area": "Status blocks Old",
+      "summary": "Story: Deprecated/Status blocks Old / Hover",
+      "doc": "Deprecated/Status blocks Old Hover",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/TrendLine.stories.tsx",
-      "area": "Trend line",
-      "summary": "Story: New Components/Chart/Trend line / Hover",
-      "doc": "New Components/Chart/Trend line Hover",
+      "file": "src/components/Chart/TrendLineOld.stories.tsx",
+      "area": "Trend line Old",
+      "summary": "Story: Deprecated/Trend line Old / Hover",
+      "doc": "Deprecated/Trend line Old Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/EChart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Hover",
+      "doc": "New Components/Chart/Bar list Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Hover",
+      "kind": "story",
+      "file": "src/components/EChart/KpiCharts.stories.tsx",
+      "area": "KPI charts",
+      "summary": "Story: New Components/Chart/KPI charts / Hover",
+      "doc": "New Components/Chart/KPI charts Hover",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "hoverBand",
+      "kind": "utility",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "An invisible mark spanning each category, carrying that band's hover, wash and click.",
+      "doc": "An invisible mark spanning each category, carrying that band's hover, wash and click. It sits on an axis of ITS OWN (`axisIndex`). Two bar series on one axis divide the band between them and align on its top edge, which left a full-height wash 9px below a thin bar — measured. Series on separate axes lay out independently, so each is centred in its own band.",
       "props": [],
       "propDocs": ""
     },
@@ -5986,6 +6407,16 @@
       "area": "Stepper",
       "summary": "Story: New Components/Stepper / HowManySteps",
       "doc": "New Components/Stepper HowManySteps",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Huge",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Huge",
+      "doc": "New Components/Chart/Series charts Huge",
       "props": [],
       "propDocs": ""
     },
@@ -6332,7 +6763,17 @@
     {
       "name": "Info",
       "kind": "story",
-      "file": "src/components/Chart/TrendLine.stories.tsx",
+      "file": "src/components/Chart/TrendLineOld.stories.tsx",
+      "area": "Trend line Old",
+      "summary": "Story: Deprecated/Trend line Old / Info",
+      "doc": "Deprecated/Trend line Old Info",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Info",
+      "kind": "story",
+      "file": "src/components/EChart/TrendLine.stories.tsx",
       "area": "Trend line",
       "summary": "Story: New Components/Chart/Trend line / Info",
       "doc": "New Components/Chart/Trend line Info",
@@ -6867,6 +7308,56 @@
       "propDocs": ""
     },
     {
+      "name": "Keyboard",
+      "kind": "story",
+      "file": "src/components/EChart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Keyboard",
+      "doc": "New Components/Chart/Bar list Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
+      "file": "src/components/EChart/ColumnChart.stories.tsx",
+      "area": "Column chart",
+      "summary": "Story: New Components/Chart/Column chart / Keyboard",
+      "doc": "New Components/Chart/Column chart Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Keyboard",
+      "doc": "New Components/Chart/Histogram Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
+      "area": "Stacked bars",
+      "summary": "Story: New Components/Chart/Stacked bars / Keyboard",
+      "doc": "New Components/Chart/Stacked bars Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / Keyboard",
+      "doc": "New Components/Chart/Status blocks Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "KeyboardNavigation",
       "kind": "story",
       "file": "src/components/Item/Item.stories.tsx",
@@ -6943,12 +7434,22 @@
     {
       "name": "KpiBars",
       "kind": "component",
-      "file": "src/components/KpiCard/KpiCharts.tsx",
+      "file": "src/components/EChart/KpiCharts.tsx",
+      "area": "EChart",
+      "summary": "Recent readings as bars, with a base line and a threshold line in the danger colour.",
+      "doc": "Recent readings as bars, with a base line and a threshold line in the danger colour. Prop for prop the chart it replaces, drawn by the engine. With a `tip` the readings get a band each, so one can be hovered and walked with the arrow keys; without one the chart is a picture, as the original is. ```tsx <KpiBars values={[56, 44, 32, 38, 26, 34]} base={22} threshold={40} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "KpiBarsOld",
+      "kind": "component",
+      "file": "src/components/KpiCard/KpiChartsOld.tsx",
       "area": "KpiCard",
       "summary": "Recent readings as bars, with a base line and a threshold line in the danger colour.",
       "doc": "Recent readings as bars, with a base line and a threshold line in the danger colour.",
-      "props": ["values", "base", "threshold", "baseLabel", "thresholdLabel", "label"],
-      "propDocs": "Six or so recent readings, oldest first. The base line. The threshold line, drawn in the danger colour.   Spoken description."
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "KpiCard",
@@ -6973,23 +7474,22 @@
     {
       "name": "KpiGauge",
       "kind": "component",
-      "file": "src/components/KpiCard/KpiCharts.tsx",
+      "file": "src/components/EChart/KpiCharts.tsx",
+      "area": "EChart",
+      "summary": "A half ring: a share of a limit, the percent inside, a caption under it.",
+      "doc": "A half ring: a share of a limit, the percent inside, a caption under it. `shape=\"zones\"` splits the ring into status zones with a dot where the value sits; `shape=\"ring\"` draws the full health ring. On the half ring, `tone` paints the fill in a status colour and `target` adds the \"good at\" tick. Prop for prop the chart it replaces, drawn by the engine. The hand-drawn versions were four inline `<svg>` elements, which this library's own icon rule counts as a defect — a chart drawn by hand cannot be restyled, measured or themed by anything but the stylesheet that drew it. ```tsx <KpiGauge percent={72} caption=\"capacity\" target={80} tone=\"warn\" /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "KpiGaugeOld",
+      "kind": "component",
+      "file": "src/components/KpiCard/KpiChartsOld.tsx",
       "area": "KpiCard",
       "summary": "A half ring: a share of a limit, the percent inside, a caption under it.",
       "doc": "A half ring: a share of a limit, the percent inside, a caption under it. `shape=\"zones\"` splits the ring into status zones with a dot where the value sits; `shape=\"ring\"` draws the full health ring. On the half ring, `tone` paints the fill in a status colour and `target` adds the \"good at\" tick.",
-      "props": [
-        "percent",
-        "caption",
-        "label",
-        "shape",
-        "bad",
-        "tone",
-        "target",
-        "zones",
-        "min",
-        "max"
-      ],
-      "propDocs": "0 to 100. For `shape=\"zones\"`, the value on the `min` to `max` scale. The word under the number: \"capacity\". Drawn by the half gauge only; the ring only speaks it, and the zones gauge speaks it as what the number counts (\"98.5% sending data: On target\"). Spoken description; defaults to \"<percent>% <caption>\". `half`: 104 × 62 in the neutral ladder, for a KpiCard's chart area. `zones`: the console Health's headline gauge, drawn on 120 × 76 and shown at 104 × 62 - the half ring split into its `zones`, each faint in its status colour, a dot in the full colour where the value sits, the value and its zone's word in the middle, the two ends labelled. The target is the green zone, so no \"good at\" line is needed. `ring`: the console Overview's health ring, 150 × 150, in the success green; a thin outer ring at 100%. Ring only: the fill in the danger colour instead of the success green. @default false Half only: the fill in a status colour from the chart palette instead of the neutral ladder (the console's status gauge). A toned gauge reads a status, so its number keeps one decimal (96.4%) and its dot shows even at 0%. Half only: a tick on the ring at this percent, in the ink colour - the \"g"
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "KpiRow",
@@ -7299,10 +7799,20 @@
     {
       "name": "LegendOff",
       "kind": "story",
-      "file": "src/components/Chart/StackedBars.stories.tsx",
+      "file": "src/components/Chart/StackedBarsOld.stories.tsx",
+      "area": "Stacked bars Old",
+      "summary": "Story: Deprecated/Stacked bars Old / LegendOff",
+      "doc": "Deprecated/Stacked bars Old LegendOff",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "LegendSwitch",
+      "kind": "story",
+      "file": "src/components/EChart/StackedBars.stories.tsx",
       "area": "Stacked bars",
-      "summary": "Story: New Components/Chart/Stacked bars / LegendOff",
-      "doc": "New Components/Chart/Stacked bars LegendOff",
+      "summary": "Story: New Components/Chart/Stacked bars / LegendSwitch",
+      "doc": "New Components/Chart/Stacked bars LegendSwitch",
       "props": [],
       "propDocs": ""
     },
@@ -7335,6 +7845,16 @@
       "doc": "Whether a step's piece of the track can light up. Passed over or not available is not progress, so a skipped or a disabled step never earns a fill - the same rule its disc follows.",
       "props": [],
       "propDocs": ""
+    },
+    {
+      "name": "LineChart",
+      "kind": "component",
+      "file": "src/components/EChart/SeriesChart.tsx",
+      "area": "EChart",
+      "summary": "LineChart - several readings over time on one pair of axes, with a crosshair that reads them all.",
+      "doc": "LineChart - several readings over time on one pair of axes, with a crosshair that reads them all. The shape nothing in this library could draw before: a real axis, several series at once, an optional zoom. Hand it series and it draws them; hand it new series and it updates in place. ```tsx <LineChart spoken=\"Response time for three services over twelve hours\" unit=\"ms\" series={[{ name: 'Ticketing', points: readings.map((r) => ({ x: r.at, y: r.ms })) }]} /> ```",
+      "props": ["area", "smooth", "xType", "zoom"],
+      "propDocs": "A pale wash under the line. @default false Round the corners of the line. @default false How the readings are spaced along the bottom. `time` spaces them by when they happened, so an hour with no reading leaves a gap; `category` spaces them evenly whatever their `x`. A brush under the chart for zooming into a range. @default false"
     },
     {
       "name": "LineClamp",
@@ -7433,6 +7953,16 @@
       "area": "Drawer",
       "summary": "Story: New Components/Drawer / ListToPageOpen",
       "doc": "New Components/Drawer ListToPageOpen",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Live",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Live",
+      "doc": "New Components/Chart/Series charts Live",
       "props": [],
       "propDocs": ""
     },
@@ -7697,6 +8227,16 @@
       "propDocs": ""
     },
     {
+      "name": "MagnitudeScale",
+      "kind": "story",
+      "file": "src/components/EChart/EChart.stories.tsx",
+      "area": "EChart",
+      "summary": "Story: New Components/Chart/EChart / MagnitudeScale",
+      "doc": "New Components/Chart/EChart MagnitudeScale",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Many",
       "kind": "story",
       "file": "src/components/BannerStack/BannerStack.stories.tsx",
@@ -7829,7 +8369,17 @@
     {
       "name": "Memory",
       "kind": "story",
-      "file": "src/components/Chart/Histogram.stories.tsx",
+      "file": "src/components/Chart/HistogramOld.stories.tsx",
+      "area": "Histogram Old",
+      "summary": "Story: Deprecated/Histogram Old / Memory",
+      "doc": "Deprecated/Histogram Old Memory",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Memory",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
       "area": "Histogram",
       "summary": "Story: New Components/Chart/Histogram / Memory",
       "doc": "New Components/Chart/Histogram Memory",
@@ -7883,6 +8433,16 @@
       "area": "Strip",
       "summary": "Story: New Components/KPI Card/Strip / Mixed",
       "doc": "New Components/KPI Card/Strip Mixed",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "mixedInk",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -8095,6 +8655,16 @@
     {
       "name": "Narrow",
       "kind": "story",
+      "file": "src/components/EChart/BarList.stories.tsx",
+      "area": "Bar list",
+      "summary": "Story: New Components/Chart/Bar list / Narrow",
+      "doc": "New Components/Chart/Bar list Narrow",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Narrow",
+      "kind": "story",
       "file": "src/components/KpiCard/KpiStrip.stories.tsx",
       "area": "Strip",
       "summary": "Story: New Components/KPI Card/Strip / Narrow",
@@ -8179,6 +8749,16 @@
       "area": "Stack",
       "summary": "Story: Layout/Stack / NestedStacks",
       "doc": "Layout/Stack NestedStacks",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "niceCeil",
+      "kind": "utility",
+      "file": "src/components/Chart/histogramBins.ts",
+      "area": "Chart",
+      "summary": "A round number at or above `v` for the top of the count scale.",
+      "doc": "A round number at or above `v` for the top of the count scale. 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 or 10 times a power of ten — so the half-way rule is a round number too, which is the whole reason the scale is not simply the largest bar.",
       "props": [],
       "propDocs": ""
     },
@@ -8533,6 +9113,16 @@
       "propDocs": ""
     },
     {
+      "name": "OtherUnit",
+      "kind": "story",
+      "file": "src/components/EChart/TrendLine.stories.tsx",
+      "area": "Trend line",
+      "summary": "Story: New Components/Chart/Trend line / OtherUnit",
+      "doc": "New Components/Chart/Trend line OtherUnit",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "OTPInput",
       "kind": "component",
       "file": "src/components/OTPInput/OTPInput.tsx",
@@ -8863,6 +9453,16 @@
       "propDocs": ""
     },
     {
+      "name": "Pair",
+      "kind": "component",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "The two charts, one above the other, with what the move costs underneath.",
+      "doc": "The two charts, one above the other, with what the move costs underneath.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Panel",
       "kind": "story",
       "file": "src/components/Dialog/Dialog.stories.tsx",
@@ -9108,6 +9708,16 @@
       "propDocs": ""
     },
     {
+      "name": "pillOverBand",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Place the pill for a FULL-HEIGHT band — a whole category, not a reading inside one.",
+      "doc": "Place the pill for a FULL-HEIGHT band — a whole category, not a reading inside one. `tipAbove` puts a pill above the mark it describes, which is right for a bar and wrong for a band: a band starts at the plot top, so a pill ten pixels above it still sits inside the chart, on top of anything kept in that strip. On a marked columns chart that is the marker's own word, and the pill covered it (Nirav, 2026-12-11). A band is an axis pointer in bar clothing, so it gets the placement a line's hover already uses: a constant height, wholly clear of the chart, centred on the band.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Placement",
       "kind": "story",
       "file": "src/components/Banner/Banner.stories.tsx",
@@ -9118,12 +9728,42 @@
       "propDocs": ""
     },
     {
+      "name": "placePill",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Place the pill above its mark, or below it where there is no room.",
+      "doc": "Place the pill above its mark, or below it where there is no room. Flipping is not a nicety: near the top of a plot a pill placed above is cut off by the chart's own edge. The hand-rolled `ChartTip` flips in the same spot, so this matches it — and tells the stylesheet which way the arrow should point, which is the one thing CSS cannot work out alone.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Plain",
       "kind": "story",
-      "file": "src/components/Chart/ColumnChart.stories.tsx",
-      "area": "Columns",
-      "summary": "Story: New Components/Chart/Columns / Plain",
-      "doc": "New Components/Chart/Columns Plain",
+      "file": "src/components/Chart/ColumnChartOld.stories.tsx",
+      "area": "Column chart Old",
+      "summary": "Story: Deprecated/Column chart Old / Plain",
+      "doc": "Deprecated/Column chart Old Plain",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Plain",
+      "kind": "story",
+      "file": "src/components/EChart/ColumnChart.stories.tsx",
+      "area": "Column chart",
+      "summary": "Story: New Components/Chart/Column chart / Plain",
+      "doc": "New Components/Chart/Column chart Plain",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "planFor",
+      "kind": "utility",
+      "file": "src/components/EChart/chartLoad.ts",
+      "area": "EChart",
+      "summary": "Decide how to draw a chart of `points` readings.",
+      "doc": "Decide how to draw a chart of `points` readings.",
       "props": [],
       "propDocs": ""
     },
@@ -9194,6 +9834,16 @@
       "area": "ToolbarButton",
       "summary": "Story: New Components/ToolbarButton / Playground",
       "doc": "New Components/ToolbarButton Playground",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "pointsIn",
+      "kind": "utility",
+      "file": "src/components/EChart/chartLoad.ts",
+      "area": "EChart",
+      "summary": "Count the readings a chart is being asked to draw.",
+      "doc": "Count the readings a chart is being asked to draw.",
       "props": [],
       "propDocs": ""
     },
@@ -9566,6 +10216,16 @@
       "propDocs": ""
     },
     {
+      "name": "QuarterMillion",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / QuarterMillion",
+      "doc": "New Components/Chart/Series charts QuarterMillion",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "QuickFilter",
       "kind": "story",
       "file": "src/components/Popover/Popover.stories.tsx",
@@ -9662,6 +10322,26 @@
       "area": "Textarea Old",
       "summary": "Story: Deprecated 2/Textarea Old / ReadOnly",
       "doc": "Deprecated 2/Textarea Old ReadOnly",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "readPalette",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Read every colour a chart needs, as the given element currently sees them.",
+      "doc": "Read every colour a chart needs, as the given element currently sees them.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "readTheme",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Read an element's palette and build its ECharts theme in one step.",
+      "doc": "Read an element's palette and build its ECharts theme in one step.",
       "props": [],
       "propDocs": ""
     },
@@ -9966,6 +10646,26 @@
       "propDocs": ""
     },
     {
+      "name": "Ring",
+      "kind": "story",
+      "file": "src/components/EChart/KpiCharts.stories.tsx",
+      "area": "KPI charts",
+      "summary": "Story: New Components/Chart/KPI charts / Ring",
+      "doc": "New Components/Chart/KPI charts Ring",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ringOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The full ring: a share of a whole, from twelve o'clock, with a halo once it is done.",
+      "doc": "The full ring: a share of a whole, from twelve o'clock, with a halo once it is done. The original draws it as a `strokeDasharray` on a circle rotated -90°, which is the hand-rolled way of saying \"start at the top and go clockwise\" — `startAngle: 90, endAngle: -270` says it. At 100% the original swaps the dashed stroke for a plain closed circle, because a dash left a visible notch where its two ends met. The engine has the same problem and the same answer: `roundCap` goes off once the ring is full, so the two ends butt instead of overlapping.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "RoundedSquare",
       "kind": "story",
       "file": "src/components/Badge/Badge.stories.tsx",
@@ -10121,6 +10821,26 @@
       "area": "DataTable Old",
       "summary": "Story: Deprecated/DataTable Old / SavedViews",
       "doc": "Deprecated/DataTable Old SavedViews",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "scaleColors",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "One magnitude scale, light to dark.",
+      "doc": "One magnitude scale, light to dark.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "scaleOf",
+      "kind": "utility",
+      "file": "src/components/Chart/stackedScale.ts",
+      "area": "Chart",
+      "summary": "The scale for what is shown: its end and its numbers, the step widened until they clear.",
+      "doc": "The scale for what is shown: its end and its numbers, the step widened until they clear. Only the series still switched ON count towards the top, so hiding the healthy agents rescales the chart around what is left — which is the point of the legend being a switch.",
       "props": [],
       "propDocs": ""
     },
@@ -10484,6 +11204,16 @@
       "doc": "Separator component for visually dividing content. ```tsx // Horizontal separator <Separator /> // Vertical separator <Separator orientation=\"vertical\" /> // Dashed separator with spacing <Separator variant=\"dashed\" spacing=\"md\" /> // Thick separator <Separator thickness=\"thick\" /> // With label (centered) <Separator label=\"OR\" /> // With label (left aligned) <Separator label=\"Continue with\" labelPosition=\"left\" /> // With custom label styling <Separator label=\"OR\" labelClassName=\"font-bold text-primary\" /> ```",
       "props": ["decorative", "label", "labelPosition", "labelClassName"],
       "propDocs": "Whether the separator is purely decorative When true, uses role=\"none\", otherwise role=\"separator\" Label to display on the separator (e.g., \"OR\", \"Continue with\") When provided, the separator will be split with the label in between Position of the label on the separator Custom className for the label element"
+    },
+    {
+      "name": "seriesColors",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "Every series colour, in token order.",
+      "doc": "Every series colour, in token order. Never reordered, never cycled.",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "ServerSide",
@@ -11038,6 +11768,16 @@
       "propDocs": ""
     },
     {
+      "name": "Single",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Single",
+      "doc": "New Components/Chart/Series charts Single",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "SizeLarge",
       "kind": "story",
       "file": "src/components/Combobox/Combobox.stories.tsx",
@@ -11541,22 +12281,32 @@
     {
       "name": "StackedBars",
       "kind": "component",
-      "file": "src/components/Chart/StackedBars.tsx",
+      "file": "src/components/EChart/StackedBars.tsx",
+      "area": "EChart",
+      "summary": "One stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
+      "doc": "One stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. Prop for prop the chart it replaces, with the BARS drawn by the engine. The card, the legend switch, the numbers under the bars and the column beside them stay DOM, as they are in the original — only the plot moved. The legend is the switch, at least one colour stays on, and the scale follows what is shown. A click hands back the row and either the colour under the pointer or `'all'`. ```tsx <StackedBars title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} crashing`, alert: r.values.crashing > 0, rest: ' · 184 restarts' })} onPick={(row, key) => open(row, key)} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StackedBars",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / StackedBars",
+      "doc": "New Components/Chart/Series charts StackedBars",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StackedBarsOld",
+      "kind": "component",
+      "file": "src/components/Chart/StackedBarsOld.tsx",
       "area": "Chart",
-      "summary": "StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
-      "doc": "StackedBars - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBars title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} crashing`, alert: r.values.crashing > 0, rest: ' · 184 restarts' })} onPick={(row, key) => open(row, key)} /> ```",
-      "props": [
-        "title",
-        "series",
-        "rows",
-        "unit",
-        "side",
-        "sideLabel",
-        "onPick",
-        "children",
-        "className"
-      ],
-      "propDocs": "The card's heading, at the left of its title row (the legend sits at the right): \"Module health\" with its ⓘ. The colours, in the order each bar draws them and the legend lists them. The bars, in the caller's order. What the counts count: { one: 'agent', many: 'agents' }. The axis is named with `many`. The column beside the chart: each row's name again and this line. Left out, the chart takes the card's width. The spoken name of the column beside: \"Crashing and restarts per module\". A row (`'all'`) or one colour of its bar (that series' key) was clicked. Rendered inside the card after its body: the caller's drawer."
+      "summary": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
+      "doc": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. **Superseded by `StackedBars`**, which draws the BARS on the engine and keeps the card, the legend switch, the numbers under the bars and the column beside them as the DOM they always were. Kept for a consumer that has not moved yet (Nirav, 2026-12-13). Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBarsOld title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} c",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "StandsAside",
@@ -11661,12 +12411,32 @@
     {
       "name": "StatusBlocks",
       "kind": "component",
-      "file": "src/components/Chart/StatusBlocks.tsx",
+      "file": "src/components/EChart/StatusBlocks.tsx",
+      "area": "EChart",
+      "summary": "A status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
+      "doc": "A status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. Prop for prop the chart it replaces, with the BLOCK ROW drawn by the engine. The legend, the axis words and the note are not part of the chart in the original either — they are siblings of the row inside the component — so they stay what they were, which is DOM a screen reader can read and a browser can find. The keyboard changes shape, and improves: the original gives every block its own tab stop, so a 90-block history is 90 stops to get past. Here the chart is one stop and arrow keys walk the periods inside it. ```tsx <StatusBlocks label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }]} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "StatusBlocksOld",
+      "kind": "component",
+      "file": "src/components/Chart/StatusBlocksOld.tsx",
       "area": "Chart",
-      "summary": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
-      "doc": "StatusBlocks - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocks label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
-      "props": ["blocks", "axis", "label", "what", "good", "warn", "control", "className"],
-      "propDocs": "One block per period, oldest first. More than 60 and the gaps close to 2. The labels under the row, spread evenly: [\"24h ago\", \"12h ago\", \"Now\"]. The spoken name of the row: \"Agents sending data, the last 24 hours\". What the share counts, after the number in each hover: \"sending data\" reads \"Now · 98.2% sending data\". At or above this, a block is green. @default 98 At or above this (and under `good`), amber; under it, red. @default 96 A control on the legend's row, at its right (a range switch)."
+      "summary": "StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
+      "doc": "StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. **Superseded by `StatusBlocks`**, which draws the block row on the engine and keeps the legend, the axis and the note as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one gives EVERY BLOCK its own tab stop, so a 90-block history is 90 stops to get past; the engine version is one stop whose arrow keys walk the periods (Nirav, 2026-12-13). Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocksOld label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "statusColors",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "The three reserved verdict colours.",
+      "doc": "The three reserved verdict colours. Never borrowed as series colours.",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "StatusRecipe",
@@ -13333,6 +14103,16 @@
       "propDocs": ""
     },
     {
+      "name": "ThemeSwitch",
+      "kind": "story",
+      "file": "src/components/EChart/EChart.stories.tsx",
+      "area": "EChart",
+      "summary": "Story: New Components/Chart/EChart / ThemeSwitch",
+      "doc": "New Components/Chart/EChart ThemeSwitch",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TheRowsTakeOverTheScroll",
       "kind": "story",
       "file": "src/components/PageFrame/PageFrame.stories.tsx",
@@ -13640,6 +14420,36 @@
       "doc": "ToggleGroupItem - individual toggle button within a ToggleGroup. ```tsx <ToggleGroupItem value=\"bold\" aria-label=\"Toggle bold\"> <BoldIcon /> </ToggleGroupItem> // With text <ToggleGroupItem value=\"option1\">Option 1</ToggleGroupItem> // With icon and text <ToggleGroupItem value=\"grid\"> <GridIcon /> Grid View </ToggleGroupItem> ```",
       "props": ["value", "variant", "size"],
       "propDocs": "The unique value for this item Visual style variant (overrides parent) Size variant (overrides parent)"
+    },
+    {
+      "name": "tokenColor",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "One token's current value as a colour ECharts understands.",
+      "doc": "One token's current value as a colour ECharts understands. Returns an `hsl(...)` string, because our tokens hold a bare triple rather than a colour — the stylesheet wraps them at the point of use and so must we. An unknown token yields an empty string, which is the honest answer and lets the caller decide, rather than painting a wrong colour.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "tokenValue",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "One token's raw value, for the tokens that are not colours.",
+      "doc": "One token's raw value, for the tokens that are not colours. `--mdt-font-sans` is the only one of these so far, and it matters more than it looks: ECharts MEASURES text to lay out a legend, and it cannot measure a font it was told is `inherit`. Give it the real stack or the legend labels overlap each other.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "toneColour",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The ink a fill wears.",
+      "doc": "The ink a fill wears. `.kpi-gauge-fill` with no `data-tone` on it is `--mdt-neutral-110`, not a status colour — the default half gauge is the plain dark ink on \"Licensed users limit\". Falling through to `good` painted that case green, which is a different reading, not a different shade.",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "toneForName",
@@ -13998,12 +14808,22 @@
     {
       "name": "TrendLine",
       "kind": "component",
-      "file": "src/components/Chart/TrendLine.tsx",
-      "area": "Chart",
+      "file": "src/components/EChart/TrendLine.tsx",
+      "area": "EChart",
       "summary": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point.",
-      "doc": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLine points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
-      "props": ["points", "lo", "hi", "tone", "tip", "axis", "unit", "className"],
-      "propDocs": "The readings, oldest first. The bottom of the scale. The top of the scale. The line and its wash: the good green or the neutral blue. @default 'info' Each point's one-line hover: \"14:00 · 98.2%\". The three labels under the line: the start, the middle and the end (\"Now\"). After each number on the side scale. @default '%'"
+      "doc": "TrendLine - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Drawn by ECharts rather than by hand, and deliberately **prop-for-prop identical** to the CSS version it replaces (now `TrendLineOld`), so a page upgrades by taking the new version rather than by being rewritten. What changes under it: the hover is the engine's crosshair, which reads every series at the hovered time instead of one point at a time — the reason this chart was worth moving at all. What is lost: each point was a focusable element, so its hover opened from the keyboard; the engine draws one `<svg>` and nothing inside it takes focus. ```tsx <TrendLine points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TrendLineOld",
+      "kind": "component",
+      "file": "src/components/Chart/TrendLineOld.tsx",
+      "area": "Chart",
+      "summary": "TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point.",
+      "doc": "TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLineOld points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "TriggerVariants",
@@ -14082,6 +14902,16 @@
       "area": "Table",
       "summary": "Story: New Components/Table / TwoLineCells",
       "doc": "New Components/Table TwoLineCells",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "TwoThousand",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / TwoThousand",
+      "doc": "New Components/Chart/Series charts TwoThousand",
       "props": [],
       "propDocs": ""
     },
@@ -14646,6 +15476,16 @@
       "propDocs": ""
     },
     {
+      "name": "Variant",
+      "kind": "component",
+      "file": "src/components/EChart/likenessParts.tsx",
+      "area": "EChart",
+      "summary": "One named variant: the original and the engine's version of it, one above the other.",
+      "doc": "One named variant: the original and the engine's version of it, one above the other.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "VariantOutline",
       "kind": "story",
       "file": "src/components/Combobox/Combobox.stories.tsx",
@@ -15006,6 +15846,16 @@
       "propDocs": ""
     },
     {
+      "name": "WithAGap",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / WithAGap",
+      "doc": "New Components/Chart/Series charts WithAGap",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithAHeaderSection",
       "kind": "story",
       "file": "src/components/Sheet/SideDrawerStructure.stories.tsx",
@@ -15126,6 +15976,16 @@
       "propDocs": ""
     },
     {
+      "name": "WithAVerdict",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / WithAVerdict",
+      "doc": "New Components/Chart/Series charts WithAVerdict",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithBadgeCounter",
       "kind": "story",
       "file": "src/components/TabsOld2/TabsOld2.stories.tsx",
@@ -15242,6 +16102,16 @@
       "area": "ConfirmDialog",
       "summary": "Story: New Components/ConfirmDialog / WithConsequences",
       "doc": "New Components/ConfirmDialog WithConsequences",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithControl",
+      "kind": "story",
+      "file": "src/components/EChart/StatusBlocks.stories.tsx",
+      "area": "Status blocks",
+      "summary": "Story: New Components/Chart/Status blocks / WithControl",
+      "doc": "New Components/Chart/Status blocks WithControl",
       "props": [],
       "propDocs": ""
     },
@@ -15576,6 +16446,16 @@
       "propDocs": ""
     },
     {
+      "name": "withHeadroom",
+      "kind": "utility",
+      "file": "src/components/EChart/chartScale.ts",
+      "area": "EChart",
+      "summary": "Leave `by` worth of air above the largest reading on every value axis.",
+      "doc": "Leave `by` worth of air above the largest reading on every value axis. Applies to **both** `xAxis` and `yAxis`, because a horizontal bar chart measures along x — a bar list wants the same buffer at its right edge that a column chart wants at its top. An axis that names its own `max` keeps it: that is a scale someone chose, not a data ceiling. So a chart that wants the buffer simply does not pin its top — which is also the fix for the case that prompted this, where the columns option pinned `max` to the largest reading and the tallest bar was therefore exactly as tall as the plot.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "WithHelperText",
       "kind": "story",
       "file": "src/components/InputOld2/InputOld2.stories.tsx",
@@ -15622,6 +16502,16 @@
       "area": "Tooltip",
       "summary": "Story: New Components/Tooltip / WithHint",
       "doc": "New Components/Tooltip WithHint",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "withHover",
+      "kind": "utility",
+      "file": "src/components/EChart/chartTheme.ts",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -16228,7 +17118,17 @@
     {
       "name": "WithTrack",
       "kind": "story",
-      "file": "src/components/Chart/BarList.stories.tsx",
+      "file": "src/components/Chart/BarListOld.stories.tsx",
+      "area": "Bar list Old",
+      "summary": "Story: Deprecated/Bar list Old / WithTrack",
+      "doc": "Deprecated/Bar list Old WithTrack",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithTrack",
+      "kind": "story",
+      "file": "src/components/EChart/BarList.stories.tsx",
       "area": "Bar list",
       "summary": "Story: New Components/Chart/Bar list / WithTrack",
       "doc": "New Components/Chart/Bar list WithTrack",
@@ -16322,6 +17222,26 @@
       "area": "Upload",
       "summary": "Story: New Components/Upload / YouOwnTheList",
       "doc": "New Components/Upload YouOwnTheList",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "zonesOption",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The zones gauge: the half ring split into status zones, with a dot where the value sits.",
+      "doc": "The zones gauge: the half ring split into status zones, with a dot where the value sits. `axisLine.lineStyle.color` takes the zones as fractions of the scale, which is the whole of what the hand-drawn arc paths are for. The dot is the POINTER with a circle icon: it already tracks the value, so nothing has to work out where on the ring the value sits. Every number here is the stylesheet's, scaled by 104/120 — it draws on a 120 × 71.5 viewBox shown at 104 × 62.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Zoomable",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / Zoomable",
+      "doc": "New Components/Chart/Series charts Zoomable",
       "props": [],
       "propDocs": ""
     }

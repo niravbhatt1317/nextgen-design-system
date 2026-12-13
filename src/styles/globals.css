@@ -356,6 +356,104 @@
     --mdt-chart-s4: 217.1 76.4% 75.1%; /* #8FB4F0 */
     --mdt-chart-s5: 217.4 71.1% 63.3%; /* #5F91E4 */
 
+    /* THE SERIES PALETTE — the Default chart theme (Nirav 2026-12-10). Eight colours for IDENTITY, assigned in token
+       order and never cycled: categorical-1 is the first series in a chart, categorical-8 the eighth. They answer
+       "which one", never "how good" — a chart NEVER mixes these with chart-good / warn / crit, which answer the
+       second question and stay reserved. Past five series, separation falls off; 6-8 are there for the charts that
+       genuinely need them.
+
+       Three are steps we already ship, named here so a chart never reaches for a raw ramp step. Five are new values,
+       placed where the Category families leave the wheel empty — the warm side is all status ramps, so it never goes
+       quiet. All 28 pairs measure ΔE 15.1 or better in OKLab (CVD 7.1), and every value clears 3:1 against its own
+       surface, light and dark. The dark values are NOT the ramps' dark steps: the Category generation collapses
+       eleven steps onto four near-white pastels that sit ΔE 2.1 apart, which is unusable as eight series. Dark is
+       the light set lifted by a constant +0.08 in OKLab lightness, except 6 and 7, which are hand-picked because the
+       lift put dark violet and dark cyan at CVD ΔE 4.3. The map is in scripts/theme-dark.cjs. */
+    --mdt-chart-categorical-1: var(--mdt-indigo-60); /* #4F5BC4 */
+    --mdt-chart-categorical-2: var(--mdt-magenta-50); /* #E354A7 */
+    --mdt-chart-categorical-3: var(--mdt-lime-60); /* #659D25 */
+    --mdt-chart-categorical-4: 24.75 98.77% 31.76%; /* #A14301 rust */
+    --mdt-chart-categorical-5: 259.85 97.14% 72.55%; /* #A275FD violet */
+    --mdt-chart-categorical-6: 169.8 100% 19.61%; /* #006453 teal */
+    --mdt-chart-categorical-7: 196.79 90.61% 41.76%; /* #0A95CB cyan */
+    --mdt-chart-categorical-8: 322.78 50% 42.35%; /* #A23679 plum */
+
+    /* The two grey jobs. Both say "this mark has no story to tell", and they are two tokens because the mark sits in
+       two different places. `quiet` is a mark ON THE CARD — a column, a bar — which only has to recede from the card
+       behind it. `neutral` is the same intent where the mark sits AGAINST OTHER MARKS — a stacked segment, a legend
+       key — and the lighter grey would disappear into its neighbours instead of reading as a deliberate choice. Both
+       point at ramp steps the charts were already naming directly (neutral-40 and neutral-50); naming the ROLE is the
+       whole point, so a chart stops asking for a step by number. No new values. */
+    --mdt-chart-quiet: var(--mdt-neutral-40); /* #CAD3E2 light · #485975 dark */
+    --mdt-chart-neutral: var(--mdt-neutral-50); /* #8FA0BD light · #6A7FA0 dark */
+
+    /* MAGNITUDE SCALES — "how much", one hue running light to dark. Scale A is the blue ramp this palette already
+       shipped as chart-s1..s5; the aliases exist so both scales are addressed the same way, and the old names stay
+       because check:api never lets a published name leave. Scale B is new: the same lightness and chroma curve as A,
+       at the rust hue, so the two behave identically and differ only in hue. Two is the cap for this theme — a third
+       drops the worst pair from ΔE 18.3 to 13.3 at the two steps where hue still does any work. */
+    --mdt-chart-seq-a-1: var(--mdt-chart-s1);
+    --mdt-chart-seq-a-2: var(--mdt-chart-s2);
+    --mdt-chart-seq-a-3: var(--mdt-chart-s3);
+    --mdt-chart-seq-a-4: var(--mdt-chart-s4);
+    --mdt-chart-seq-a-5: var(--mdt-chart-s5);
+    --mdt-chart-seq-b-1: 17.14 77.78% 96.47%; /* #FDF3EF */
+    --mdt-chart-seq-b-2: 19.41 73.91% 90.98%; /* #F9E2D7 */
+    --mdt-chart-seq-b-3: 18.75 72.73% 82.75%; /* #F3C7B3 */
+    --mdt-chart-seq-b-4: 19.22 67.32% 70%; /* #E6A07F */
+    --mdt-chart-seq-b-5: 20 62.61% 54.9%; /* #D47444 */
+
+    /* THE CALM THEME (Nirav 2026-12-10). The second of the three chart themes, and the one Dynatrace's charts are the
+       reference for: eight series colours that sit in a NARROW chroma band (0.095-0.118 in OKLch) so that no one
+       series shouts over its neighbours. That band is the whole theme. It is also what it costs: with chroma held
+       almost constant, separation has to come from lightness and hue alone, and the worst of the 28 pairs measures
+       ΔE 14.1 rather than the Default theme's 15.1 — under the 15 floor, accepted deliberately on 2026-12-10 after
+       the six-colour alternative (which does clear it) was offered and declined. Every value clears 3:1 against its
+       own surface in both themes, and CVD separation is 9.0, better than Default's 7.1.
+
+       Dark is the light set lifted by a constant +0.138 in OKLab lightness — NOT the +0.08 the Default theme uses.
+       The constant is a property of where a theme's light band sits, not a universal: Calm's light band bottoms at
+       L 0.419 against Default's 0.449. At +0.08 the set clears 3:1 on the card (--mdt-card, #07101F) by a margin of
+       0.02 at mauve, and FAILS it on a raised surface (--mdt-surface-raised, #172336), where fern, steel and mauve
+       measure 2.74, 2.90 and 2.50:1 — and charts sit on both. Raising only those three was measured and rejected: it
+       pulls mauve into clay and collapses the set from ΔE 14.2 to 9.9. Lifting all eight keeps the light palette's
+       tonal order, which is what makes the two themes read as one family, and lands Calm at 3.85:1 on the card and
+       3.19:1 on a raised surface — more headroom than the Default theme's own 3.74 and 3.10. The map is in
+       scripts/theme-dark.cjs. */
+    --mdt-chart-calm-1: 345.57 30.98% 50%; /* #A7586B clay */
+    --mdt-chart-calm-2: 92.66 78.22% 19.8%; /* #2F5A0B fern */
+    --mdt-chart-calm-3: 20.51 54.93% 58.24%; /* #CF825A sand */
+    --mdt-chart-calm-4: 203.31 98.58% 27.65%; /* #01568C steel */
+    --mdt-chart-calm-5: 178.3 49.07% 42.35%; /* #37A19E teal */
+    --mdt-chart-calm-6: 323.39 35.76% 32.35%; /* #703559 mauve */
+    --mdt-chart-calm-7: 58.46 93.6% 24.51%; /* #797604 olive */
+    --mdt-chart-calm-8: 242.61 33.99% 60.2%; /* #7A77BC iris */
+
+    /* The Calm theme's two magnitude scales. Clay and teal are picked for SEPARATION, not for ramp quality: made
+       into scales, all 28 pairs of Calm's eight were measured at the two steps where hue still does any work, and
+       clay+teal is 19.0 — effectively the best available (olive+iris is 19.1). Fifteen of those 28 pairs fall below
+       ΔE 15 and could never ship together; clay+mauve is 3.4. That is also the answer to "why not a scale for all
+       eight": a scale spends its lightness on magnitude, so hue is the only thing left to tell two of them apart,
+       and at the light end every scale converges on near-white whatever its hue.
+
+       Teal pays a small price for being picked. It is the one hue of the eight that cannot hold the curve's top
+       chroma — it tracks exactly for steps 1-4 and falls 0.023 short at step 5, where #00A7A4 sits on the sRGB
+       gamut edge. Every other hue holds the curve to within 0.001.
+
+       Both ride the SAME lightness and chroma curve as the Default theme's two (the mean of its blue and rust), so
+       every scale in the library behaves identically and differs only in hue. Two scales, as in Default: the third
+       slot is a Lively-theme question and is not answered here. */
+    --mdt-chart-calm-seq-a-1: 349.09 73.33% 97.06%; /* #FDF2F4 */
+    --mdt-chart-calm-seq-a-2: 350.77 72.22% 92.94%; /* #FAE0E4 */
+    --mdt-chart-calm-seq-a-3: 348.98 69.01% 86.08%; /* #F4C3CC */
+    --mdt-chart-calm-seq-a-4: 346.92 61.9% 75.29%; /* #E799AA */
+    --mdt-chart-calm-seq-a-5: 345.28 55.79% 62.75%; /* #D56B85 */
+    --mdt-chart-calm-seq-b-1: 180 44% 95.1%; /* #EDF8F8 */
+    --mdt-chart-calm-seq-b-2: 175.71 45.16% 87.84%; /* #D2EEEC */
+    --mdt-chart-calm-seq-b-3: 177.86 45.9% 76.08%; /* #A6DEDC */
+    --mdt-chart-calm-seq-b-4: 178.24 47.22% 57.65%; /* #60C6C3 */
+    --mdt-chart-calm-seq-b-5: 178.92 100% 32.75%; /* #00A7A4 */
+
     --mdt-warning: var(--mdt-orange-50);
     --mdt-warning-foreground: var(--mdt-black);
 
@@ -629,8 +727,8 @@
   }
 
   /* ── THE DARK THEME · GENERATED BY scripts/theme-dark.cjs FROM scripts/dark-theme/tokens.cjs · DO NOT EDIT BY HAND ── */
-  /* 249 colour variables from the map (151 by the semantic token for the job, 98 by the tinted-chip rule for a ramp step);
-     3 colour variables keep their light value (ai-gradient-from, ai-gradient-via, ai-gradient-to); the 24 badge tokens
+  /* 280 colour variables from the map (182 by the semantic token for the job, 98 by the tinted-chip rule for a ramp step);
+     10 colour variables keep their light value (chart-quiet, chart-neutral, chart-seq-a-1, chart-seq-a-2, chart-seq-a-3, chart-seq-a-4, chart-seq-a-5, ai-gradient-from, ai-gradient-via, ai-gradient-to); the 24 badge tokens
      (--mdt-badge-<tone>-fill / -ink / -dot, full colours) are the map's badge tier; the rest of :root is not colour. */
   [data-theme='dark'],
   .dark {
@@ -829,6 +927,37 @@
     --mdt-chart-s3: 216.49 56.92% 25.49%; /* #1C3966 */
     --mdt-chart-s4: 215.88 56.73% 33.53%; /* #254C86 */
     --mdt-chart-s5: 215.12 56.68% 42.55%; /* #2F62AA */
+    --mdt-chart-categorical-1: 232.2 65.78% 63.33%; /* #6474DF */
+    --mdt-chart-categorical-2: 326.25 100% 71.76%; /* #FF6FC0 */
+    --mdt-chart-categorical-3: 89.74 46.18% 48.82%; /* #7DB643 */
+    --mdt-chart-categorical-4: 20.94 65.64% 44.51%; /* #BC5B27 */
+    --mdt-chart-categorical-5: 257.06 100% 80%; /* #B699FF */
+    --mdt-chart-categorical-6: 166.99 50.92% 31.96%; /* #287B69 */
+    --mdt-chart-categorical-7: 195.24 55.26% 55.29%; /* #4EACCC */
+    --mdt-chart-categorical-8: 324 45.45% 52.55%; /* #BD4F91 */
+    --mdt-chart-seq-b-1: 20 70.91% 10.78%; /* #2F1508 */
+    --mdt-chart-seq-b-2: 20.69 76.32% 14.9%; /* #431D09 */
+    --mdt-chart-seq-b-3: 21.95 78.85% 20.39%; /* #5D290B */
+    --mdt-chart-seq-b-4: 21.51 76.81% 27.06%; /* #7A3610 */
+    --mdt-chart-seq-b-5: 21.65 75.14% 34.71%; /* #9B4616 */
+    --mdt-chart-calm-1: 346.43 50% 67.06%; /* #D58194 */
+    --mdt-chart-calm-2: 97.3 39.36% 36.86%; /* #558339 */
+    --mdt-chart-calm-3: 20.16 98.39% 75.69%; /* #FEAD84 */
+    --mdt-chart-calm-4: 206.93 52.7% 47.25%; /* #397FB8 */
+    --mdt-chart-calm-5: 177.62 50.25% 60.59%; /* #68CDC9 */
+    --mdt-chart-calm-6: 324.76 25.51% 48.43%; /* #9B5C81 */
+    --mdt-chart-calm-7: 58.76 42.73% 44.51%; /* #A2A041 */
+    --mdt-chart-calm-8: 241.64 63.48% 77.45%; /* #A3A1EA */
+    --mdt-chart-calm-seq-a-1: 345 42.42% 12.94%; /* #2F131A */
+    --mdt-chart-calm-seq-a-2: 343.26 46.24% 18.24%; /* #441925 */
+    --mdt-chart-calm-seq-a-3: 343.45 45.31% 25.1%; /* #5D2333 */
+    --mdt-chart-calm-seq-a-4: 343.42 44.71% 33.33%; /* #7B2F44 */
+    --mdt-chart-calm-seq-a-5: 343.4 43.12% 42.75%; /* #9C3E58 */
+    --mdt-chart-calm-seq-b-1: 178.29 100% 6.86%; /* #002322 */
+    --mdt-chart-calm-seq-b-2: 178.78 100% 9.61%; /* #003130 */
+    --mdt-chart-calm-seq-b-3: 178.24 100% 13.33%; /* #004442 */
+    --mdt-chart-calm-seq-b-4: 178.65 100% 17.45%; /* #005957 */
+    --mdt-chart-calm-seq-b-5: 178.42 100% 22.35%; /* #00726F */
     --mdt-warning: 50.16 100% 49.02%; /* #FAD100 */
     --mdt-warning-foreground: 217.24 56.86% 10%; /* #0B1628 */
     --mdt-success: 144.15 65.43% 52.35%; /* #36D576 */
@@ -926,6 +1055,34 @@
     color-scheme: dark;
   }
   /* ── END OF THE GENERATED DARK THEME ── */
+  /* ── THE CHART THEME SWITCH ──────────────────────────────────────────────────────────────────────────────
+     A chart theme is picked with an attribute on any ancestor of the chart: <div data-chart-theme="calm">. The
+     default theme needs no attribute, which is what makes it the default. All this block does is point the slot
+     names a chart component actually uses at one theme's own values, so NO component changes to gain a theme.
+
+     It is deliberately not nested inside [data-theme='dark']. It does not need to be: --mdt-chart-calm-* already
+     carries its own dark value from the generated block above, so one rule serves both themes and there is no
+     selector that has to match "dark AND calm" on the same element. */
+  [data-chart-theme='calm'] {
+    --mdt-chart-categorical-1: var(--mdt-chart-calm-1);
+    --mdt-chart-categorical-2: var(--mdt-chart-calm-2);
+    --mdt-chart-categorical-3: var(--mdt-chart-calm-3);
+    --mdt-chart-categorical-4: var(--mdt-chart-calm-4);
+    --mdt-chart-categorical-5: var(--mdt-chart-calm-5);
+    --mdt-chart-categorical-6: var(--mdt-chart-calm-6);
+    --mdt-chart-categorical-7: var(--mdt-chart-calm-7);
+    --mdt-chart-categorical-8: var(--mdt-chart-calm-8);
+    --mdt-chart-seq-a-1: var(--mdt-chart-calm-seq-a-1);
+    --mdt-chart-seq-a-2: var(--mdt-chart-calm-seq-a-2);
+    --mdt-chart-seq-a-3: var(--mdt-chart-calm-seq-a-3);
+    --mdt-chart-seq-a-4: var(--mdt-chart-calm-seq-a-4);
+    --mdt-chart-seq-a-5: var(--mdt-chart-calm-seq-a-5);
+    --mdt-chart-seq-b-1: var(--mdt-chart-calm-seq-b-1);
+    --mdt-chart-seq-b-2: var(--mdt-chart-calm-seq-b-2);
+    --mdt-chart-seq-b-3: var(--mdt-chart-calm-seq-b-3);
+    --mdt-chart-seq-b-4: var(--mdt-chart-calm-seq-b-4);
+    --mdt-chart-seq-b-5: var(--mdt-chart-calm-seq-b-5);
+  }
 }
 
 @layer base {

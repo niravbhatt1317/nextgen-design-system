@@ -16,6 +16,193 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-13
+
+### Every chart on the engine — and the thing that is not a chart stays what it is
+
+**Nirav.** The migration is done: `ColumnChart`, `BarList`, `StatusBlocks`, `Histogram`,
+`StackedBars`, `KpiGauge` (three shapes) and `KpiBars` are drawn by ECharts. Two things are
+deliberately NOT, and both were ruled rather than overlooked.
+
+**`HeatTable` stays a real `<table>`.** Its job is lookup — read down a row, across a column, take
+a number. Table markup gives a screen reader "Retail stores, Silent, 16" from the headers alone,
+and gives everyone text selection and find-in-page; an `<svg>` gives one label for the whole
+picture. The engine CAN draw it — `New Components/Chart/The move onto ECharts / The heat table` holds the
+proof, kept so nobody has to re-derive it — and drawing it would have cost all three. What it did
+get is the engine's lesson without the engine: one hover bubble whose anchor moves, in place of a
+Radix tooltip per cell, which took a 200-row table from 365ms to 62ms.
+
+**`ProgressBreakdown` stays as it is.** Structurally it is a stacked bar with one row, which is why
+it came up at all. It is not a chart by the test that matters here: no axis, no scale, no hover, no
+click, and it is read off its legend rather than off its shape. It was never part of the console's
+chart set — it lives in `Progress/`, not `Chart/` — and it already wears semantic tokens, so there
+is no theme to unify either. Every other migration paid for itself in hover, in a keyboard, or in a
+bug it exposed; this one would pay for nothing.
+
+**The test, for the next one that comes up:** a plot you read for its SHAPE goes on the engine. A
+thing you read as a value, or look things up in, does not. If you would reach for Cmd-F in it, it
+is a table.
+
+### The KPI charts join the migration queue, and the chart count is nine
+
+**Nirav.** `KpiGauge` (three shapes — `half`, `zones`, `ring`) and `KpiBars` are charts, and they
+move onto the engine with the other seven. Until now every plan in this work said "the seven
+charts"; it is nine, and the two in `KpiCard/` were the ones nobody was counting.
+
+They are the strongest case in the set for the engine, not the weakest: `zones` reimplements by
+hand, in SVG path arithmetic, what a gauge series already does — arcs, zones, a mark where the
+value sits, labels at the ends. `KpiBars` is the weakest and is small enough to go last.
+
+Both are exported from the package root, so their names are held by `check:api` and the migration
+keeps them.
+
+### A KPI chart's hover is opt-in, not automatic
+
+**Nirav** — "sometime KPI charts get the hover treatment". Not always, and the difference matters:
+a KpiCard is frequently a button in its own right, so a per-mark tooltip on the chart inside it
+competes with the card's own click rather than helping it.
+
+So the hover arrives the way `tip` and `onPick` already do on the charts in `Chart/` — a prop the
+caller passes when the chart is the thing being read, absent when the card is. A chart with no
+`tip` stays silent and lets the card take the pointer.
+
+This is the first rule in the chart work that is deliberately NOT uniform across the nine. The
+seven in `Chart/` hover because they are the content of their surface; the two in `KpiCard/` sit
+inside a surface that may already be interactive.
+
+---
+
+## 2026-12-10
+
+### Charts get three themes, and Default ships first
+
+**Nirav**, 2026-12-10: _"i want to introduce 3 themes for the charts specifically. the default will
+be default, then calm and then lively."_ Each theme carries eight series colours and its own
+magnitude scales, light and dark. Status stays outside all three and is never themed — an alert is
+the same colour whichever theme a dashboard wears.
+
+**Default ships first** because it breaks no existing rule. Calm is next. Lively is last and is
+blocked on a capability, not a decision: three of its values are legal as large fills and illegal as
+thin marks, and the chart layer has to be able to enforce that split before the tokens exist, or the
+tokens are a trap for whoever uses them.
+
+### The series palette: eight, five of them new
+
+The question had been open since the charts landed — nothing in the palette answered "colour six
+lines that are only different from each other". Four things were settled on the way to the answer,
+and each one reversed something I had asserted earlier:
+
+**A series palette may use one family twice, and judging it on all pairs was wrong at first and
+right in the end.** Atlassian's eight come from five hue families and are assigned in order, so they
+design to _neighbours_. That is correct for a line chart and wrong for a donut and a legend, where
+every colour sits beside every other. Nirav caught this by eye —
+_"sometime this both colors look similar, categorical.02 and categorical.04"_ — on the pair that
+measured ΔE 11.5, the worst in the set. **All pairs is the bar.** The final eight hold ΔE 15.1.
+
+**Teal and cyan separate by lightness, not hue.** They were the two greyest steps in the Category
+set, 44° apart, which is why they collided. Rebuilt as a dark pine and a light cyan, the pair goes
+from ΔE 11.5 to 21.3 with both still clearing 3:1.
+
+**The primary five are the five that separate, not one per Category family.** Dropping that symmetry
+took the first five from ΔE 11.5 / colour-blind 7.3 to 16.8 / 10.2.
+
+**Dark is not the ramps' dark.** The Category dark generation collapses eleven steps onto four
+near-white pastels ΔE 2.1 apart. Dark is the light set lifted a constant +0.08 in OKLab lightness,
+with slots 6 and 7 hand-picked.
+
+### The quiet tone is two tokens, because it is two jobs
+
+**Nirav**, earlier in the same thread: _"what if i needed for the quiet colors? bcz both serves diff
+use cases."_ A de-emphasised column sits on the card and only has to recede from it. A de-emphasised
+stacked segment sits against its neighbours, where the lighter grey disappears instead of reading as
+a choice. So `--mdt-chart-quiet` (neutral-40) and `--mdt-chart-neutral` (neutral-50). Same two steps
+the charts were already painting; the role is what is named now, and nothing moved a pixel.
+
+### Two magnitude scales per theme, not five
+
+Generating a scale for every family was costed and rejected. At the two steps where hue still does
+any work, a plum scale is **ΔE 0.1** from a magenta one and a violet scale is 3.2 from indigo — a
+sequential scale spends lightness on magnitude, so hue is all that is left to tell two apart, and
+most of our families collapse onto each other. Default gets blue (shipped) plus rust, which separate
+by 18.3; a third would drop the worst pair to 13.3.
+
+### A chart theme is an attribute, not a prop
+
+`data-chart-theme="calm"` on any ancestor of a chart repoints every `--mdt-chart-categorical-*` and
+`--mdt-chart-seq-*` slot inside it at that theme's own values. **No chart component changes to gain
+a theme**, and no component gets a `theme` prop — a prop would have to be threaded through every
+chart, every wrapper and every consumer's call site, and a chart nested in a themed dashboard would
+need it passed again. The Default theme needs no attribute, which is what makes it the default.
+
+The theme's values are their own tokens (`--mdt-chart-calm-*`), and the attribute block only
+aliases. That is what keeps dark mode from needing a nested selector: the Calm tokens already carry
+their dark values from the generated block, so one rule serves both themes and nothing has to match
+"dark AND calm" on the same element. Scoping literal values under the attribute instead would have
+forced `[data-theme='dark'][data-chart-theme='calm']` **and** its descendant form, and taught the
+dark generator to write nested selectors.
+
+### Calm accepts ΔE 14.1, under the 15 floor
+
+The Calm theme's worst pair of 28 measures ΔE 14.1 in OKLab, against a normal-vision floor of 15.
+**Nirav**, 2026-12-10, having been shown that a six-colour Calm set clears the floor: _"now but i
+want to add 8 in the calm too. we can't have like 6 in calm right."_
+
+The floor is not reachable with eight. Calm's whole character is a narrow chroma band — 0.095 to
+0.118 in OKLch, which is why nothing in it shouts — and with chroma near-constant, separation has to
+come from lightness and hue alone. Eight hues on one chroma ring cannot all clear 15. What is bought
+for it: colour-blind separation of 9.0, **better** than Default's 7.1. What is owed for it: a legend
+and direct labels, which every chart here already owes.
+
+### The dark lift constant belongs to the theme, not to the system
+
+Default derives its dark set by lifting the light set a constant `+0.08` in OKLab lightness. Calm
+uses `+0.138`. The constant is a property of where a theme's light band sits: Calm's bottoms at
+L 0.419 against Default's 0.449.
+
+**The two dark surfaces disagree, and that is what settled it.** `--mdt-card` is `#07101F`;
+`--mdt-surface-raised`, a card on a card, is `#172336`. Charts appear on both. At `+0.08` Calm
+clears the 3:1 mark floor on the card by **0.02** at mauve and **fails on a raised surface**, where
+fern, steel and mauve measure 2.74, 2.90 and 2.50:1. A palette that is legal on one of two surfaces
+a chart actually sits on is not legal.
+
+**Lifting only the three that failed was measured and rejected.** It clears contrast but pulls mauve
+into clay and takes the whole set from ΔE 14.2 to 9.9, which is worse than the problem. Lifting all
+eight together keeps the light palette's tonal order — the thing that makes the two themes read as
+one family — and holds at ΔE 14.0 and CVD 9.2, measuring 3.85:1 on the card and 3.19:1 on a raised
+surface, more headroom than the Default theme's own 3.74 and 3.10.
+
+### Lively is parked, not cancelled — and its blocker is bigger than first written
+
+**Nirav**, 2026-12-10, asked whether to add the third theme now, and on the measurement ruled to
+park it where it can be picked up cheaply. The values are final; the spec lives at
+[`docs/parked/chart-theme-lively.md`](docs/parked/chart-theme-lively.md).
+
+Two corrections to the entry above, both from re-measuring rather than re-reading:
+
+**It is five values, not three, and the split is per theme.** The original ruling said "three of
+its values are legal as large fills and illegal as thin marks". Measured against white in light and
+`--mdt-surface-raised` in dark, it is five of sixteen — chartreuse fails in both themes, coral and
+ice only in light, violet only in dark. That makes fill-only a property of **a token in a theme**,
+not of a token, which is a harder capability than the one scoped. Only four of the eight hues clear
+3:1 in both themes, so shipping the passing subset is not a fallback.
+
+**Lively does not need a third magnitude scale.** `MISSING-TOKENS.md` had called the missing
+`seq-c` the second half of the blocker, contradicting its own next item — two scales is the
+measured cap for every theme. Half the recorded blocker was never real. Lively is 18 token names
+carrying 36 values, the same shape as Calm.
+
+**What is not wrong with it: the colours.** Lively separates better than either theme that shipped
+— worst normal-vision pair 22.3 in light and 17.3 in dark, against Calm's 14.1, which we knowingly
+accepted below the 15 floor. The failure is entirely in how the values meet the surface, and it is
+not nudgeable: chartreuse measures 1.48:1 on white and ice 1.50:1, and that near-fluorescent
+quality is the theme. Darken the five until they pass and you have re-derived Default.
+
+**Nothing is asking for it.** At the time of parking the console's rulebook had zero open chart
+items, and Default and Calm were both still unmerged — so no consumer had used the
+`data-chart-theme` mechanism even once.
+
+---
+
 ## 2026-11-05
 
 ### The card footer's note stays neutral-60, below AA

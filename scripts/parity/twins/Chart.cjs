@@ -34,13 +34,23 @@ const hoverIn = (section, mark) => async (page) => {
 
 const AF = '/agent-fleet';
 const CF = '/collectors';
-const COLS = 'new-components-chart-columns--default';
-const COLS_CF = 'new-components-chart-columns--collectors';
+/* The columns twins read a BUTTON PER COLUMN and the classes on it, so they point at the
+   hand-rolled chart, which is now `Column chart Old` under Deprecated. The engine `ColumnChart`
+   that ships in its place draws one `<svg>`: re-twinning it means selectors over `<path>` and
+   `<text>` and a different set of properties to compare, which is its own piece of work and is
+   not done (Nirav, 2026-12-13). Until it is, these still answer the question they always did —
+   whether the shape the console draws is the shape we drew. */
+const COLS = 'deprecated-column-chart-old--default';
+const COLS_CF = 'deprecated-column-chart-old--collectors';
 const HEAT = 'new-components-chart-heat-table--default';
 const HEAT_CF = 'new-components-chart-heat-table--collectors';
-const STACK = 'new-components-chart-stacked-bars--default';
-const STACK_CF = 'new-components-chart-stacked-bars--collectors';
-const HISTO = 'new-components-chart-histogram--default';
+/* The stack twins read a row BUTTON and the segment spans inside it, which only the hand-rolled
+   chart has — it is now `Stacked bars Old` under Deprecated. See the note on COLS. */
+const STACK = 'deprecated-stacked-bars-old--default';
+const STACK_CF = 'deprecated-stacked-bars-old--collectors';
+/* Like the columns, the histo twins read a BUTTON PER BAR, which only the hand-rolled chart has —
+   it is now `Histogram Old` under Deprecated. See the note on COLS. */
+const HISTO = 'deprecated-histogram-old--default';
 
 /* one frame: the same part on both sides */
 const twin = (name, props, story, storySel, path, consoleSel, open) => ({
