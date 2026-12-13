@@ -18,6 +18,31 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ## 2026-12-13
 
+### Every chart on the engine — and the thing that is not a chart stays what it is
+
+**Nirav.** The migration is done: `ColumnChart`, `BarList`, `StatusBlocks`, `Histogram`,
+`StackedBars`, `KpiGauge` (three shapes) and `KpiBars` are drawn by ECharts. Two things are
+deliberately NOT, and both were ruled rather than overlooked.
+
+**`HeatTable` stays a real `<table>`.** Its job is lookup — read down a row, across a column, take
+a number. Table markup gives a screen reader "Retail stores, Silent, 16" from the headers alone,
+and gives everyone text selection and find-in-page; an `<svg>` gives one label for the whole
+picture. The engine CAN draw it — `New Components/Chart/Drawn with ECharts, 5 to 7` holds the
+proof, kept so nobody has to re-derive it — and drawing it would have cost all three. What it did
+get is the engine's lesson without the engine: one hover bubble whose anchor moves, in place of a
+Radix tooltip per cell, which took a 200-row table from 365ms to 62ms.
+
+**`ProgressBreakdown` stays as it is.** Structurally it is a stacked bar with one row, which is why
+it came up at all. It is not a chart by the test that matters here: no axis, no scale, no hover, no
+click, and it is read off its legend rather than off its shape. It was never part of the console's
+chart set — it lives in `Progress/`, not `Chart/` — and it already wears semantic tokens, so there
+is no theme to unify either. Every other migration paid for itself in hover, in a keyboard, or in a
+bug it exposed; this one would pay for nothing.
+
+**The test, for the next one that comes up:** a plot you read for its SHAPE goes on the engine. A
+thing you read as a value, or look things up in, does not. If you would reach for Cmd-F in it, it
+is a table.
+
 ### The KPI charts join the migration queue, and the chart count is nine
 
 **Nirav.** `KpiGauge` (three shapes — `half`, `zones`, `ring`) and `KpiBars` are charts, and they
