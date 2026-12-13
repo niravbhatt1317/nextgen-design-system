@@ -19,6 +19,7 @@ vi.mock('echarts/core', () => ({
   init: (...args: unknown[]) => {
     init(...args);
     return {
+      on: vi.fn(),
       setOption,
       resize: vi.fn(),
       dispose: vi.fn(),

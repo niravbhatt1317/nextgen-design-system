@@ -4,11 +4,24 @@ import { createRef } from 'react';
 import { BarList } from './BarList';
 import type { BarListRow } from '../Chart/Chart.types';
 
+/**
+ * What `EChart` binds to the live instance: a click on a mark means the same as Enter on it.
+ *
+ * Captured rather than ignored, so a test can fire the handler the component registered and prove
+ * the pointer reaches `onStep` — jsdom has no ECharts to click.
+ */
+const listen = vi.fn();
+/** Fire the handler `EChart` registered for `click`. */
+const clickMark = (seriesIndex: number, dataIndex: number): void => {
+  const bound = listen.mock.calls.find((c) => c[0] === 'click');
+  (bound?.[1] as ((e: unknown) => void) | undefined)?.({ seriesIndex, dataIndex });
+};
+
 const setOption = vi.fn();
 const dispatchAction = vi.fn();
 vi.mock('echarts/core', () => ({
   use: vi.fn(),
-  init: () => ({ setOption, resize: vi.fn(), dispose: vi.fn(), dispatchAction }),
+  init: () => ({ setOption, resize: vi.fn(), dispose: vi.fn(), dispatchAction, on: listen }),
 }));
 vi.mock('echarts/charts', () => ({
   BarChart: {},
@@ -122,6 +135,8 @@ const measured = (px: number): (() => void) => {
 beforeEach(() => {
   setOption.mockClear();
   dispatchAction.mockClear();
+  /* every render binds another click handler; a stale one belongs to an unmounted chart */
+  listen.mockClear();
 });
 
 describe('BarList', () => {
@@ -393,6 +408,14 @@ describe('BarList', () => {
       render(<BarList rows={[{ ...FLEET[0], onPick } as BarListRow, ...FLEET.slice(1)]} />);
       screen.getByRole('application').focus();
       await userEvent.keyboard('{ArrowDown}{Enter}');
+      expect(onPick).toHaveBeenCalledTimes(1);
+    });
+
+    /* The original's marks are buttons, so a pointer has to be able to press one too. */
+    it('opens the row a pointer clicks', () => {
+      const onPick = vi.fn();
+      render(<BarList rows={[{ ...FLEET[0], onPick } as BarListRow, ...FLEET.slice(1)]} />);
+      clickMark(0, 0);
       expect(onPick).toHaveBeenCalledTimes(1);
     });
 

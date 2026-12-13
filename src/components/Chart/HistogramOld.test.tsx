@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { Histogram } from './Histogram';
+import { HistogramOld } from './HistogramOld';
 
 const bubble = () => document.querySelector<HTMLElement>('.tt');
 const heights = (c: HTMLElement) =>
@@ -15,9 +15,9 @@ const heights = (c: HTMLElement) =>
 const SLOW = 20_000;
 const VALS = [0.2, 2.5, 2.7, 9.99, 10, 10.5, 12];
 
-describe('Histogram', () => {
+describe('HistogramOld', () => {
   it('one bar per tenth of the budget; the scale ends at 1.25 × the budget, the budget on a bar edge', () => {
-    const { container } = render(<Histogram vals={VALS} budget={10} unit="%" />);
+    const { container } = render(<HistogramOld vals={VALS} budget={10} unit="%" />);
     const bins = container.querySelectorAll('.mdt-chart-histo__bin');
     expect(bins).toHaveLength(13);
     expect(container.querySelector<HTMLElement>('.mdt-chart-histo__budget')?.style.left).toMatch(
@@ -30,7 +30,7 @@ describe('Histogram', () => {
   });
 
   it('a reading on the budget stays left of the line; anything over it is right of it, red', () => {
-    const { container } = render(<Histogram vals={VALS} budget={10} unit="%" />);
+    const { container } = render(<HistogramOld vals={VALS} budget={10} unit="%" />);
     const h = heights(container);
     expect(h[0]).toBe('50%');
     expect(h[2]).toBe('100%');
@@ -45,7 +45,7 @@ describe('Histogram', () => {
 
   it('the count scale is a round number; the side reads it, the middle and 0', () => {
     const many = Array.from({ length: 7 }, () => 1);
-    const { container } = render(<Histogram vals={many} budget={10} unit="%" />);
+    const { container } = render(<HistogramOld vals={many} budget={10} unit="%" />);
     expect(
       [...container.querySelectorAll('.mdt-chart-histo__y')].map((s) => s.textContent)
     ).toEqual(['8', '4', '0']);
@@ -53,12 +53,12 @@ describe('Histogram', () => {
   });
 
   it('the scale reaches past the last reading; the budget label flips sides past 62%', () => {
-    const { container, rerender } = render(<Histogram vals={[1, 17]} budget={10} unit="MB" />);
+    const { container, rerender } = render(<HistogramOld vals={[1, 17]} budget={10} unit="MB" />);
     expect(container.querySelectorAll('.mdt-chart-histo__bin')).toHaveLength(17);
     const label = () => container.querySelector<HTMLElement>('.mdt-chart-histo__budget-l');
     expect(label()?.style.left).toMatch(/^58\.8/);
     expect(label()?.style.paddingLeft).toBe('4px');
-    rerender(<Histogram vals={[1, 2]} budget={10} unit="MB" />);
+    rerender(<HistogramOld vals={[1, 2]} budget={10} unit="MB" />);
     expect(label()?.style.right).toMatch(/^23\.0/);
     expect(label()?.style.paddingRight).toBe('4px');
   });
@@ -66,7 +66,7 @@ describe('Histogram', () => {
   it(
     'without onPick each bar is a focusable span with its one line, singular at one',
     async () => {
-      const { container } = render(<Histogram vals={[0.2, 2.5, 2.7]} budget={10} unit="%" />);
+      const { container } = render(<HistogramOld vals={[0.2, 2.5, 2.7]} budget={10} unit="%" />);
       const bins = container.querySelectorAll<HTMLElement>('.mdt-chart-histo__bin');
       expect(bins[0]?.tagName).toBe('SPAN');
       expect(bins[0]).toHaveAttribute('tabindex', '0');
@@ -89,7 +89,7 @@ describe('Histogram', () => {
       const onPick = vi.fn();
       const ref = createRef<HTMLDivElement>();
       render(
-        <Histogram ref={ref} vals={VALS} budget={10} unit="%" onPick={onPick} className="mine" />
+        <HistogramOld ref={ref} vals={VALS} budget={10} unit="%" onPick={onPick} className="mine" />
       );
       expect(ref.current).toHaveClass('mdt-chart-histo-wrap', 'mine');
       expect(screen.getByRole('button', { name: '1–2 %: 0 hosts' })).toBeDisabled();
@@ -103,7 +103,7 @@ describe('Histogram', () => {
 
   it('takes its own noun and number format', () => {
     render(
-      <Histogram
+      <HistogramOld
         vals={[100, 300]}
         budget={350}
         unit="MB"

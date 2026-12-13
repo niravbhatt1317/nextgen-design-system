@@ -1325,6 +1325,7 @@ export {
   ColumnChart,
   BarList,
   StatusBlocks,
+  Histogram,
   echarts,
   buildTheme,
   readPalette,
@@ -1362,7 +1363,7 @@ export {
   BarListOld,
   StatusBlocksOld,
   TrendLineOld,
-  Histogram,
+  HistogramOld,
   HeatTable,
   StackedBars,
 } from './Chart';

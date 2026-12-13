@@ -2,45 +2,22 @@ import { forwardRef, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '@/utils';
 import { ChartTip } from './ChartTip';
 import { formatCount, formatReading, nounFor } from './chartFormat';
+import { BUDGET_BINS, binsOf, niceCeil } from './histogramBins';
 import type { HistogramProps } from './Chart.types';
 import './chart.css';
 
 const HOSTS = { one: 'host', many: 'hosts' };
-/* the budget's bar index: a bar is a tenth of the budget, so bars 0-9 hold what is within it and 10 on what is over */
-const BUDGET_BINS = 10;
-/* the scale reaches at least a quarter past the budget, so there is room to show what is over it */
-const HEADROOM = 1.25;
 /* the budget's name sits right of its line, or left of it once the line is past 62% across, so it never runs off */
 const LABEL_FLIP_AT = 62;
-/* float slack, so a reading exactly on a bar edge lands in the bar it starts */
-const EPS = 1e-9;
-
-/** A round number at or above `v` for the top of the count scale: 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 or 10 × a power of 10. */
-const niceCeil = (v: number) => {
-  const e = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1))));
-  return [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((m) => m * e).find((x) => x >= v) ?? v;
-};
-
-/** Sorts each reading into its bar: at or under the budget stays left of the line, anything over it right of it. */
-function binsOf(vals: number[], budget: number) {
-  const w = budget / BUDGET_BINS;
-  const top = Math.max(budget * HEADROOM, ...vals);
-  const n = Math.max(BUDGET_BINS + 1, Math.ceil(top / w - EPS));
-  const members: number[][] = Array.from({ length: n }, () => []);
-  vals.forEach((v, j) => {
-    const raw = Math.floor(v / w + EPS);
-    const i = Math.min(
-      n - 1,
-      v <= budget ? Math.min(BUDGET_BINS - 1, raw) : Math.max(BUDGET_BINS, raw)
-    );
-    members[i]?.push(j);
-  });
-  return { w, max: n * w, members };
-}
 
 /**
- * Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading,
- * every bar past the budget's dashed line red.
+ * HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the
+ * reading, every bar past the budget's dashed line red.
+ *
+ * **Superseded by `Histogram`**, which draws the plot on the engine and keeps the axis words under it
+ * as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one
+ * DISABLES a bar with no members, so "nothing is over budget" cannot be asked about; the engine
+ * version answers for the whole bin (Nirav, 2026-12-13).
  *
  * Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: "Now use this third
  * chart"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under
@@ -51,10 +28,10 @@ function binsOf(vals: number[], budget: number) {
  *
  * @example
  * ```tsx
- * <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit="%" onPick={(members, range) => open(members, range)} />
+ * <HistogramOld vals={hosts.map((h) => h.cpu)} budget={5} unit="%" onPick={(members, range) => open(members, range)} />
  * ```
  */
-export const Histogram = forwardRef<HTMLDivElement, HistogramProps>(
+export const HistogramOld = forwardRef<HTMLDivElement, HistogramProps>(
   ({ vals, budget, unit, noun = HOSTS, format = formatReading, onPick, className }, ref) => {
     const { w, max, members } = binsOf(vals, budget);
     const yMax = niceCeil(Math.max(1, ...members.map((m) => m.length)));
@@ -129,4 +106,4 @@ export const Histogram = forwardRef<HTMLDivElement, HistogramProps>(
     );
   }
 );
-Histogram.displayName = 'Histogram';
+HistogramOld.displayName = 'HistogramOld';

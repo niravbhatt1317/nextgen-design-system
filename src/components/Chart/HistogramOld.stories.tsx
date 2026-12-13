@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { Card, CardBody, CardHeader } from '../Card';
-import { Histogram } from './Histogram';
+import { HistogramOld } from './HistogramOld';
 
 /* Agent Fleet's Host cost, 2,134 hosts: how many fall in each tenth of the budget (the console's figures) */
 const fromBins = (counts: number[], w: number) =>
@@ -25,9 +25,9 @@ const InCard = ({ title, children }: { title: string; children: React.ReactNode 
   </Card>
 );
 
-const meta: Meta<typeof Histogram> = {
-  title: 'New Components/Chart/Histogram',
-  component: Histogram,
+const meta: Meta<typeof HistogramOld> = {
+  title: 'Deprecated/Histogram Old',
+  component: HistogramOld,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -50,7 +50,7 @@ type Story = StoryObj<typeof meta>;
 /** CPU against a 5% budget, each bar opening its hosts. */
 const renderDefault = () => (
   <InCard title="CPU">
-    <Histogram vals={CPU} budget={5} unit="%" onPick={() => undefined} />
+    <HistogramOld vals={CPU} budget={5} unit="%" onPick={() => undefined} />
   </InCard>
 );
 
@@ -60,7 +60,7 @@ export const Default: Story = { render: renderDefault };
 export const Memory: Story = {
   render: () => (
     <InCard title="Memory">
-      <Histogram vals={MEMORY} budget={350} unit="MB" format={whole} />
+      <HistogramOld vals={MEMORY} budget={350} unit="MB" format={whole} />
     </InCard>
   ),
 };

@@ -3,7 +3,7 @@ export { ColumnChartOld } from './ColumnChartOld';
 export { BarListOld } from './BarListOld';
 export { StatusBlocksOld } from './StatusBlocksOld';
 export { TrendLineOld } from './TrendLineOld';
-export { Histogram } from './Histogram';
+export { HistogramOld } from './HistogramOld';
 export { HeatTable } from './HeatTable';
 export { StackedBars } from './StackedBars';
 export type {

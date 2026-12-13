@@ -46,7 +46,9 @@ const HEAT = 'new-components-chart-heat-table--default';
 const HEAT_CF = 'new-components-chart-heat-table--collectors';
 const STACK = 'new-components-chart-stacked-bars--default';
 const STACK_CF = 'new-components-chart-stacked-bars--collectors';
-const HISTO = 'new-components-chart-histogram--default';
+/* Like the columns, the histo twins read a BUTTON PER BAR, which only the hand-rolled chart has —
+   it is now `Histogram Old` under Deprecated. See the note on COLS. */
+const HISTO = 'deprecated-histogram-old--default';
 
 /* one frame: the same part on both sides */
 const twin = (name, props, story, storySel, path, consoleSel, open) => ({

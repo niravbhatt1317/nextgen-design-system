@@ -20,6 +20,19 @@ import { HEADROOM, withHeadroom } from './chartScale';
 /* ECharts draws to a real box. jsdom gives every element a zero one and has no SVG measurement,
    so the engine itself is mocked: what is worth asserting here is that we init with a theme,
    push the option, resize on a box change and dispose on unmount — not that ECharts can draw. */
+/**
+ * What `EChart` binds to the live instance: a click on a mark means the same as Enter on it.
+ *
+ * Captured rather than ignored, so a test can fire the handler the component registered and prove
+ * the pointer reaches `onStep` — jsdom has no ECharts to click.
+ */
+const listen = vi.fn();
+/** Fire the handler `EChart` registered for `click`. */
+const clickMark = (seriesIndex: number, dataIndex: number): void => {
+  const bound = listen.mock.calls.find((c) => c[0] === 'click');
+  (bound?.[1] as ((e: unknown) => void) | undefined)?.({ seriesIndex, dataIndex });
+};
+
 const init = vi.fn();
 const setOption = vi.fn();
 const resize = vi.fn();
@@ -31,7 +44,7 @@ vi.mock('echarts/core', () => ({
   use: vi.fn(),
   init: (...args: unknown[]) => {
     init(...args);
-    return { setOption, resize, dispose, dispatchAction };
+    return { setOption, resize, dispose, dispatchAction, on: listen };
   },
 }));
 vi.mock('echarts/charts', () => ({
@@ -538,6 +551,30 @@ describe('EChart redrawing', () => {
         else Object.defineProperty(HTMLElement.prototype, 'clientWidth', was);
       };
     };
+
+    /* The chart it replaces is a tree of `<button>`s, so a mouse can press one. Wiring only the
+       keyboard left the engine charts looking clickable and doing nothing. */
+    it('chooses a mark when it is clicked, as Enter does', () => {
+      const onStep = vi.fn();
+      render(<EChart option={OPTION} spoken="x" steps={4} stepSeries={0} onStep={onStep} />);
+      clickMark(0, 2);
+      expect(onStep).toHaveBeenCalledWith(2);
+    });
+
+    it('ignores a click on a series that is not the one answering', () => {
+      const onStep = vi.fn();
+      render(<EChart option={OPTION} spoken="x" steps={4} stepSeries={0} onStep={onStep} />);
+      clickMark(1, 2);
+      expect(onStep).not.toHaveBeenCalled();
+    });
+
+    /* ECharts fires `click` for the blank plot too, with no `dataIndex`. */
+    it('ignores a click that landed on no mark at all', () => {
+      const onStep = vi.fn();
+      render(<EChart option={OPTION} spoken="x" steps={4} stepSeries={0} onStep={onStep} />);
+      clickMark(0, undefined as unknown as number);
+      expect(onStep).not.toHaveBeenCalled();
+    });
 
     /* `height` is written first and a caller's style spread after, so the two merge. Spread the
        other way round, a `style` prop dropped the height and the chart collapsed to nothing. */

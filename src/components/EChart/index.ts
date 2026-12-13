@@ -5,6 +5,7 @@ export { TrendLine } from './TrendLine';
 export { ColumnChart } from './ColumnChart';
 export { BarList } from './BarList';
 export { StatusBlocks } from './StatusBlocks';
+export { Histogram } from './Histogram';
 export {
   buildTheme,
   readPalette,

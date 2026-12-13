@@ -95,7 +95,15 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    */
   stepSeries?: number | undefined;
 
-  /** Called with a mark's index when the keyboard chooses it. */
+  /**
+   * Called with a mark's index when someone CHOOSES it — Enter or Space from the keyboard, or a
+   * click on it.
+   *
+   * Both, because the chart it replaces is a tree of `<button>`s and a mouse can press one. Wiring
+   * only the keyboard left the engine charts looking clickable and doing nothing (2026-12-13).
+   * A click only counts on `stepSeries`, which is the mark that answers the hover: the others are
+   * `silent` and never hear a pointer anyway.
+   */
   onStep?: ((index: number) => void) | undefined;
   /**
    * Handed the live ECharts instance once it exists.

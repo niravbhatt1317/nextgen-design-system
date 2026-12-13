@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1566,
+  "capabilityCount": 1574,
   "counts": {
-    "story": 1062,
-    "component": 380,
-    "utility": 84,
+    "story": 1067,
+    "component": 381,
+    "utility": 86,
     "hook": 40
   },
   "capabilities": [
@@ -404,6 +404,16 @@
       "propDocs": ""
     },
     {
+      "name": "AllWithin",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / AllWithin",
+      "doc": "New Components/Chart/Histogram AllWithin",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AlongsideContent",
       "kind": "story",
       "file": "src/components/IconTile/IconTile.stories.tsx",
@@ -770,6 +780,16 @@
       "area": "Button Old",
       "summary": "Story: Deprecated/Button Old / BetaExample",
       "doc": "Deprecated/Button Old BetaExample",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "binsOf",
+      "kind": "utility",
+      "file": "src/components/Chart/histogramBins.ts",
+      "area": "Chart",
+      "summary": "Sort each reading into its bar: at or under the budget stays left of the line, over it right.",
+      "doc": "Sort each reading into its bar: at or under the budget stays left of the line, over it right. The clamp either side of the budget is not tidying. A reading exactly ON the budget belongs under it, and `Math.floor(v / w)` for such a reading lands in bar 10 — the first bar PAST the line — so one host sitting exactly on budget would read as over it.",
       "props": [],
       "propDocs": ""
     },
@@ -1596,6 +1616,16 @@
       "area": "Column chart",
       "summary": "Story: New Components/Chart/Column chart / Collectors",
       "doc": "New Components/Chart/Column chart Collectors",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Collectors",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Collectors",
+      "doc": "New Components/Chart/Histogram Collectors",
       "props": [],
       "propDocs": ""
     },
@@ -2979,10 +3009,10 @@
     {
       "name": "Default",
       "kind": "story",
-      "file": "src/components/Chart/Histogram.stories.tsx",
-      "area": "Histogram",
-      "summary": "Story: New Components/Chart/Histogram / Default",
-      "doc": "New Components/Chart/Histogram Default",
+      "file": "src/components/Chart/HistogramOld.stories.tsx",
+      "area": "Histogram Old",
+      "summary": "Story: Deprecated/Histogram Old / Default",
+      "doc": "Deprecated/Histogram Old Default",
       "props": [],
       "propDocs": ""
     },
@@ -3133,6 +3163,16 @@
       "area": "EChart",
       "summary": "Story: New Components/Chart/EChart / Default",
       "doc": "New Components/Chart/EChart Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Default",
+      "doc": "New Components/Chart/Histogram Default",
       "props": [],
       "propDocs": ""
     },
@@ -5832,12 +5872,12 @@
     {
       "name": "Histogram",
       "kind": "component",
-      "file": "src/components/Chart/Histogram.tsx",
-      "area": "Chart",
-      "summary": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
-      "doc": "Histogram - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit=\"%\" onPick={(members, range) => open(members, range)} /> ```",
-      "props": ["vals", "budget", "unit", "noun", "format", "onPick", "className"],
-      "propDocs": "One reading per member (a host), in the budget's unit. The budget. Every bar is a tenth of it wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; bars past it are red. The unit, after the numbers: \"%\", \"MB\", \"Mbps\". What one reading is, in the hovers: singular at 1. @default { one: 'host', many: 'hosts' } How a bar's edges are written. @default up to two decimals (\"0.5\", \"12\") Makes every bar with members a button handing back which `vals` fall in it (their indexes) and its range (\"0.5–1 %\")."
+      "file": "src/components/EChart/Histogram.tsx",
+      "area": "EChart",
+      "summary": "How a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
+      "doc": "How a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. Prop for prop the chart it replaces, with the PLOT drawn by the engine. The axis words under it stay DOM, as they are in the original — they are siblings of the plot, not part of it. Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it. The hover, the click and the keyboard belong to the whole bin rather than to its bar, which means **an empty bin can be asked about** — \"nothing is over budget\" is an answer, and the hand-rolled chart disables exactly that bin. ```tsx <Histogram vals={hosts.map((h) => h.cpu)} budget={5} unit=\"%\" onPick={(m, range) => open(m, range)} /> ```",
+      "props": [],
+      "propDocs": ""
     },
     {
       "name": "HistogramLikeness",
@@ -5846,6 +5886,16 @@
       "area": "Drawn with ECharts, 5 to 7",
       "summary": "Story: New Components/Chart/Drawn with ECharts, 5 to 7 / HistogramLikeness",
       "doc": "New Components/Chart/Drawn with ECharts, 5 to 7 HistogramLikeness",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "HistogramOld",
+      "kind": "component",
+      "file": "src/components/Chart/HistogramOld.tsx",
+      "area": "Chart",
+      "summary": "HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
+      "doc": "HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. **Superseded by `Histogram`**, which draws the plot on the engine and keeps the axis words under it as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one DISABLES a bar with no members, so \"nothing is over budget\" cannot be asked about; the engine version answers for the whole bin (Nirav, 2026-12-13). Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <HistogramOld vals={hosts.map((h) => h.cpu)} budget={",
       "props": [],
       "propDocs": ""
     },
@@ -5932,10 +5982,10 @@
     {
       "name": "Hover",
       "kind": "story",
-      "file": "src/components/Chart/Histogram.stories.tsx",
-      "area": "Histogram",
-      "summary": "Story: New Components/Chart/Histogram / Hover",
-      "doc": "New Components/Chart/Histogram Hover",
+      "file": "src/components/Chart/HistogramOld.stories.tsx",
+      "area": "Histogram Old",
+      "summary": "Story: Deprecated/Histogram Old / Hover",
+      "doc": "Deprecated/Histogram Old Hover",
       "props": [],
       "propDocs": ""
     },
@@ -6960,6 +7010,16 @@
     {
       "name": "Keyboard",
       "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
+      "area": "Histogram",
+      "summary": "Story: New Components/Chart/Histogram / Keyboard",
+      "doc": "New Components/Chart/Histogram Keyboard",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Keyboard",
+      "kind": "story",
       "file": "src/components/EChart/StatusBlocks.stories.tsx",
       "area": "Status blocks",
       "summary": "Story: New Components/Chart/Status blocks / Keyboard",
@@ -7910,7 +7970,17 @@
     {
       "name": "Memory",
       "kind": "story",
-      "file": "src/components/Chart/Histogram.stories.tsx",
+      "file": "src/components/Chart/HistogramOld.stories.tsx",
+      "area": "Histogram Old",
+      "summary": "Story: Deprecated/Histogram Old / Memory",
+      "doc": "Deprecated/Histogram Old Memory",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Memory",
+      "kind": "story",
+      "file": "src/components/EChart/Histogram.stories.tsx",
       "area": "Histogram",
       "summary": "Story: New Components/Chart/Histogram / Memory",
       "doc": "New Components/Chart/Histogram Memory",
@@ -8250,6 +8320,16 @@
       "area": "Stack",
       "summary": "Story: Layout/Stack / NestedStacks",
       "doc": "Layout/Stack NestedStacks",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "niceCeil",
+      "kind": "utility",
+      "file": "src/components/Chart/histogramBins.ts",
+      "area": "Chart",
+      "summary": "A round number at or above `v` for the top of the count scale.",
+      "doc": "A round number at or above `v` for the top of the count scale. 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 or 10 times a power of ten — so the half-way rule is a round number too, which is the whole reason the scale is not simply the largest bar.",
       "props": [],
       "propDocs": ""
     },

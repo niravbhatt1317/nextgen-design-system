@@ -123,6 +123,10 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
     air.current = headroom;
     const ready = useRef(onReady);
     ready.current = onReady;
+    const chose = useRef(onStep);
+    chose.current = onStep;
+    const band = useRef(stepSeries);
+    band.current = stepSeries;
     const paint = useRef(renderer);
     paint.current = renderer;
 
@@ -250,6 +254,15 @@ export const EChart = forwardRef<HTMLDivElement, EChartProps>(
       const next = echarts.init(el, buildTheme(palette), { renderer: paint.current });
       push(next);
       chart.current = next;
+      /* A mark is CHOSEN by Enter or by a click, and both mean the same thing. Bound here rather
+         than in an effect of its own because a palette change disposes the instance and makes a
+         new one — anything bound to the old one goes with it. Only the step series answers: the
+         real marks are `silent` so a pointer never reaches them. */
+      next.on('click', (e: unknown) => {
+        const hit = e as { seriesIndex?: number; dataIndex?: number };
+        if (hit.seriesIndex !== band.current || hit.dataIndex === undefined) return;
+        chose.current?.(hit.dataIndex);
+      });
       /* after the option, so whatever binds here sees a chart that already has its data */
       ready.current?.(next);
     }, [push, renderer]);

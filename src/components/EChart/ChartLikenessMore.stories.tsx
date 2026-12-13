@@ -13,7 +13,7 @@ import {
   hiddenTwin,
   hoverBand,
 } from './likenessParts';
-import { Histogram } from '../Chart/Histogram';
+import { HistogramOld } from '../Chart/HistogramOld';
 
 /** The histogram's own default noun, so the engine's words match the original's exactly. */
 const HOSTS = { one: 'host', many: 'hosts' } as const;
@@ -189,7 +189,7 @@ export const HistogramLikeness: Story = {
     <Pair
       original={
         <InCard title="CPU">
-          <Histogram vals={CPU} budget={5} unit="%" onPick={() => undefined} />
+          <HistogramOld vals={CPU} budget={5} unit="%" onPick={() => undefined} />
         </InCard>
       }
       engine={
@@ -219,7 +219,7 @@ export const HistogramVariants: Story = {
   render: () => (
     <div style={{ width: 436 }}>
       <InCard title="Memory">
-        <Histogram vals={MEMORY} budget={350} unit="MB" format={(n) => formatCount(n)} />
+        <HistogramOld vals={MEMORY} budget={350} unit="MB" format={(n) => formatCount(n)} />
       </InCard>
       <div style={{ height: 14 }} />
       <InCard title="Memory">

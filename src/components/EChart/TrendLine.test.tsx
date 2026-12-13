@@ -9,7 +9,7 @@ vi.mock('echarts/core', () => ({
   use: vi.fn(),
   init: (...args: unknown[]) => {
     init(...args);
-    return { setOption, resize: vi.fn(), dispose: vi.fn() };
+    return { setOption, resize: vi.fn(), dispose: vi.fn(), on: vi.fn() };
   },
 }));
 vi.mock('echarts/charts', () => ({
