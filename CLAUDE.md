@@ -1010,6 +1010,8 @@ Your role: implement solutions, run tests/builds/lint, create code changes.
 npm run find -- <words>       # what do we already have for this? SEARCH BEFORE BUILDING
 npm run catalog               # rebuild CAPABILITIES.md and capability-catalog.json
 npm run check:exports         # every component reachable from the package root? FAILS if not
+npm run check:stories         # load every story in a browser; FAILS if one throws (needs `npm run storybook`)
+npm run check:stories -- chart   # ...only the stories whose title matches
 npm run check:api             # has a published name disappeared? FAILS if so
 npm run check:tokens          # report hardcoded values (does not fail)
 npm run check:tokens:strict   # same, but exits non-zero on violations
@@ -1294,6 +1296,14 @@ Playwright is already a dependency.
 Where the difference is too small to trust your eye, **measure it**: render both versions into a
 canvas and compare the pixels. That is how "the Sidebar swap is invisible" became a number (0.01%)
 instead of an opinion.
+
+**A chart's unit tests cannot catch a chart that throws.** `echarts/core` is mocked in them, because
+jsdom has no layout and no SVG measurement, so they assert the OPTION rather than the drawing — and
+a mocked `setOption` accepts anything. A zones gauge handed the engine an empty colour list on
+2026-12-13; the unit test asserted that empty list and passed, and the real engine read `[i][1]` off
+it and threw, taking the whole Storybook page down. `npm run check:stories` loads every story in a
+browser and fails on a runtime error, which is the only thing that would have caught it. Run it
+after changing anything that draws.
 
 ---
 

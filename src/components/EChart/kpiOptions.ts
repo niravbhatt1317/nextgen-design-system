@@ -226,7 +226,11 @@ export const zonesOption =
     const span = max - min || 1;
     const shown = Number(percent.toFixed(1));
     const zone = zones.find((z) => shown >= z.from && shown <= z.to) ?? zones[0];
-    const ink = zone === undefined ? p.good : toneColour(zone.tone, p);
+    /* No zone means no status, which `toneColour` already answers with the plain gauge ink. The
+       original paints that case BLACK — `.kpi-zones-dot` sets a stroke and no fill, so SVG's own
+       default wins, measured at rgb(0, 0, 0) — and black on a dark card is a dot you cannot see.
+       Not copied (Nirav, 2026-12-13). */
+    const ink = toneColour(zone?.tone, p);
     const wordInk = zone === undefined ? ink : mixedInk(ink, zone.tone, p.text);
     return {
       series: [
@@ -250,7 +254,15 @@ export const zonesOption =
             /* 9 in a 120-wide viewBox shown at 104, so 7.8 here, each zone faint in its own ink */
             lineStyle: {
               width: 7.8,
-              color: zones.map((z) => [(z.to - min) / span, faint(toneColour(z.tone, p))]),
+              /* A gauge with NO zones draws no ring, as the original does — but the colour list
+                 cannot be empty: ECharts reads `[i][1]` off it for every tick and threw
+                 `Cannot read properties of undefined (reading '1')`, which took the whole story
+                 down with it. One band the colour of nothing says the same and survives
+                 (Nirav, 2026-12-13). */
+              color:
+                zones.length === 0
+                  ? [[1, 'transparent']]
+                  : zones.map((z) => [(z.to - min) / span, faint(toneColour(z.tone, p))]),
             },
           },
           ...BARE,

@@ -237,10 +237,18 @@ describe('KpiGauge', () => {
       expect(gauge().axisLine.lineStyle.color[0]?.[0]).toBe(5);
     });
 
-    it('copes with no zones at all', () => {
+    /* The colour list cannot be EMPTY: ECharts reads `[i][1]` off it for every tick and throws,
+       which took the whole Storybook page down. A mocked test saw an empty array and was happy;
+       only the browser caught it. */
+    it('copes with no zones at all, and still hands the engine a band', () => {
+      const style = paint();
       render(<KpiGauge shape="zones" percent={50} caption="done" />);
-      expect(gauge().axisLine.lineStyle.color).toEqual([]);
+      expect(gauge().axisLine.lineStyle.color).toEqual([[1, 'transparent']]);
       expect(screen.getByRole('img')).toHaveAccessibleName('50% done');
+      /* no zone means no status, so the dot is the plain gauge ink — the original paints it the
+         SVG default black, which cannot be seen on a dark card */
+      expect(gauge().pointer?.itemStyle?.color).toBe('hsl(INK)');
+      style.remove();
     });
   });
 
