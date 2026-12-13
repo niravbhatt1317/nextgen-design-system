@@ -54,7 +54,7 @@ warning, no clue. It has to be wrapped —
 `color: hsl(var(--mdt-primary))`. Storing the triplet rather than the colour is what buys the
 `/ 0.12` alpha syntax the components rely on.
 
-**But 46 of the 335 tokens are not triplets**, and wrapping one of those breaks it just as
+**But 46 of the 336 tokens are not triplets**, and wrapping one of those breaks it just as
 silently. What a token holds decides how you write it:
 
 | What it holds             | Count | Write it as                                                            | Which tokens                                                                                                                                              |
@@ -408,11 +408,16 @@ must meet there, and a scale is read against its own neighbours.
 
 ### Controls
 
-| Token          | Tailwind            | Light        | Dark         | Used for                 |
-| -------------- | ------------------- | ------------ | ------------ | ------------------------ |
-| `--mdt-border` | `mdt-border-border` | `neutral-40` | `neutral-90` | All borders and dividers |
-| `--mdt-input`  | `mdt-border-input`  | `neutral-40` | `neutral-90` | Form field borders       |
-| `--mdt-ring`   | `mdt-ring-ring`     | `azure-60`   | `neutral-50` | Focus rings              |
+| Token           | Tailwind             | Light        | Dark                     | Used for                                                        |
+| --------------- | -------------------- | ------------ | ------------------------ | --------------------------------------------------------------- |
+| `--mdt-border`  | `mdt-border-border`  | `neutral-40` | `neutral-90`             | The edge that outlines a control                                |
+| `--mdt-divider` | `mdt-border-divider` | `neutral-20` | `neutral-20` (`#1D2A3E`) | The hairline that separates: card and table edges, drawer rules |
+| `--mdt-input`   | `mdt-border-input`   | `neutral-40` | `neutral-90`             | Form field borders                                              |
+| `--mdt-ring`    | `mdt-ring-ring`      | `azure-60`   | `neutral-50`             | Focus rings                                                     |
+
+`--mdt-divider` is Nirav's, 2026-12-10: the console draws its hairlines in neutral-20 while the
+library's `--mdt-border` is neutral-40, so the hairline got its own name instead of fourteen files
+repeating a primitive. No new colour - it points at `neutral-20` in both themes.
 
 ---
 
@@ -727,7 +732,7 @@ A hardcoded value is invisible debt. A missing token is a five-minute conversati
 
 ## Token count
 
-**335 tokens.** `globals.css` is the source — this table is maintained by hand and a hand-kept count
+**336 tokens.** `globals.css` is the source — this table is maintained by hand and a hand-kept count
 drifts, so re-derive it rather than quote it. It read "92 primitive, 25 semantic" until 2026-10-15,
 when the five category families, the avatar tones and the `--mdt-fixed-*` set had already landed and
 gone uncounted: **74 tokens absent from a reference whose job is to list them.**
@@ -754,7 +759,7 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 
 | Semantic and per-component | Count   |
 | -------------------------- | ------- |
-| Semantic                   | 38      |
+| Semantic                   | 39      |
 | Badge tones                | 24      |
 | Feedback surface           | 20      |
 | Avatar tones               | 12      |
@@ -764,7 +769,7 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 | Chart palette              | 10      |
 | Chart series palette       | 20      |
 | Chart Calm theme           | 18      |
-| **Subtotal**               | **164** |
+| **Subtotal**               | **165** |
 
 | Scales and other | Count  |
 | ---------------- | ------ |
@@ -776,8 +781,9 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 | Sizes            | 1      |
 | **Subtotal**     | **24** |
 
-**147 + 164 + 24 = 335.** (286 until 2026-10-28, when the chart palette's ten arrived; 306 on
-2026-12-10 with the Default theme's twenty; 335 the same day with Calm's eighteen.)
+**147 + 165 + 24 = 336.** (286 until 2026-10-28, when the chart palette's ten arrived; 306 on
+2026-12-10 with the Default theme's twenty; 335 the same day with Calm's eighteen; 336 when
+`--mdt-divider` came in from main.)
 
 **Two numbers in this table were wrong before Calm touched it, and re-deriving found them** —
 which is the reason the paragraph above says to re-derive rather than quote. The series palette is
@@ -785,3 +791,9 @@ which is the reason the paragraph above says to re-derive rather than quote. The
 and its 25 was never added into the subtotal either, so the two errors partly hid each other.
 Semantic is **38**, not 37. Counted by parsing the `:root` block of `globals.css` for
 `--mdt-*:` declarations and bucketing them by prefix.
+
+**Semantic went to 39 by two corrections landing at once (2026-12-13).** This branch re-derived it
+from 37 to 38 — a miscount — while `main` took it from 37 to 38 by adding `--mdt-divider`, a real
+new token. Both wrote 38 for different reasons, and merging them without looking would have lost
+the divider from the count. Verified by diffing the `--mdt-*` names in each `:root`: `main` adds
+exactly one, this branch adds thirty-eight.

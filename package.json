@@ -52,7 +52,7 @@
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,md,json}\"",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "node scripts/build-storybook.cjs",
     "test:storybook": "test-storybook",
     "test:storybook:ci": "concurrently -k -s first -n \"SB,TEST\" -c \"magenta,blue\" \"npm run build-storybook --quiet\" \"wait-on tcp:127.0.0.1:6006 && npm run test:storybook\"",
     "prepare": "(husky || true) && npm run build",

@@ -863,7 +863,7 @@ before this rule existed, so blocking on them would stop every push. Switch CI t
 for both, and that is logged in `MISSING-TOKENS.md` as two of the missing categories. So `px-3` is
 not a violation; it is what every component does. A raw `p-[13px]` is.
 
-**Do not add colours.** **296 tokens today — 147 primitive steps and 37 semantic names**
+**Do not add colours.** **297 tokens today — 147 primitive steps and 38 semantic names**
 (`TOKENS.md` carries the full census; `globals.css` is the source). Do not quote a palette size from
 memory, this line included: it said "88 primitives and 25 semantic pairs" until 2026-10-15, by which
 point it was wrong by 59, and the console's rulebook caught the drift before we did (open item O-83).

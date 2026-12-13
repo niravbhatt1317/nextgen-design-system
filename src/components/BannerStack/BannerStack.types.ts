@@ -36,6 +36,17 @@ export interface BannerStackOwnProps {
    */
   stackedAnnouncement?: ((count: number) => string) | undefined;
 
+  /**
+   * Taking turns, in ms (the collector drawer's 10000): every `rotate` ms while the stack is
+   * collapsed and left alone, the next notice comes to the front - the new one fading in over
+   * the old (400 ms), the rail's lit tick following it - and after the last, back to the worst.
+   * No turn while the fan is open or pinned, a popover grown from a notice is open, focus is
+   * inside, the pointer is over it or the page is hidden; the count restarts when the fan folds.
+   * Nothing re-orders: the fan still lists them from the one in front. Off (0) unless given.
+   * @default 0
+   */
+  rotate?: number | undefined;
+
   className?: string | undefined;
 }
 

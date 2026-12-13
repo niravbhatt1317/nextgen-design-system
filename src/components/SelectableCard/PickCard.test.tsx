@@ -136,7 +136,7 @@ describe('PickCard', () => {
       for (const c of [
         'mdt-p-3.5',
         'mdt-rounded-xl',
-        'mdt-border-neutral-20',
+        'mdt-border-divider',
         'hover:mdt-border-input',
         'hover:mdt-bg-secondary',
         'mdt-w-full',

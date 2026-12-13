@@ -213,6 +213,7 @@ const explicit = {
   'ink-400': D('color.text.subtlest'),
   'ink-500': D('color.text.subtle'),
   border: D('color.border'),
+  divider: D('color.border') /* the hairline - neutral-20's dark value */,
   'feedback-neutral-border': D('color.border'),
   input: D('color.border.input'),
   ring: D('color.border.focused'),

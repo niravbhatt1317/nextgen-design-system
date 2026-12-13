@@ -468,7 +468,7 @@ export const DocksOnScroll: Story = {
             {kpi.map(([k, v, note]) => (
               <div
                 key={k}
-                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-neutral-20 mdt-bg-background mdt-p-5"
+                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-background mdt-p-5"
               >
                 <div className="mdt-text-xs mdt-text-muted-foreground">{k}</div>
                 <div className="mdt-mt-1 mdt-text-2xl mdt-font-semibold mdt-tabular-nums">{v}</div>

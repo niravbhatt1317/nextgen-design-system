@@ -80,7 +80,7 @@
   margin-left: calc(8px * var(--tbl-old2-morph));
 }
 .tbl-old2[data-divider='light'] {
-  --tbl-old2-divider: hsl(var(--mdt-neutral-20));
+  --tbl-old2-divider: hsl(var(--mdt-divider));
 }
 .dark .tbl-old2 {
   --tbl-old2-divider: hsl(var(--mdt-border) / 0.6);

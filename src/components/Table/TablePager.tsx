@@ -49,7 +49,7 @@ function TablePager({
   const disabled = total === 0;
 
   return (
-    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-neutral-20 mdt-bg-card mdt-px-4 mdt-py-2 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90">
+    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-px-4 mdt-py-2 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90">
       <span className="tbl-count">
         {message ?? `${fmt(from)}–${fmt(to)} of ${fmt(total)} ${noun}`}
       </span>
@@ -109,7 +109,7 @@ function TablePager({
           className={cn(
             CONTROL,
             /* the typed page wears the reading ink at 14, as every field's value (Pranjal, 2026-09-27) */
-            'mdt-w-11 mdt-text-center mdt-tabular-nums mdt-text-sm mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90'
+            'mdt-w-11 mdt-text-center mdt-text-sm mdt-tabular-nums mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90'
           )}
           value={typed}
           inputMode="numeric"
@@ -152,7 +152,7 @@ function TablePager({
 /** The other footer: a count and a "Load more" button that the table also presses as you scroll near the bottom. */
 function TableLoadMore({ shown, total, noun, loading = false, onMore }: TableLoadMoreProps) {
   return (
-    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-3 mdt-border-t mdt-border-solid mdt-border-neutral-20 mdt-bg-card mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-3 mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
       <span>
         Showing {fmt(Math.min(shown, total))} of {fmt(total)} {noun}
       </span>

@@ -102,7 +102,7 @@ const KeyValuesBuilder = forwardRef<HTMLDivElement, KeyValuesBuilderProps>(
           </span>
         )}
 
-        <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-neutral-20 mdt-bg-secondary mdt-p-2.5">
+        <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-divider mdt-bg-secondary mdt-p-2.5">
           {shown.map((r, i) => {
             const choices = options
               .filter((o) => o.value === r.key || !used.includes(o.value))
@@ -114,7 +114,10 @@ const KeyValuesBuilder = forwardRef<HTMLDivElement, KeyValuesBuilderProps>(
                  Keyed by the picked key - unique across rows, since the picker leaves a held key out - so a removed
                  row takes its half-typed value and error line with it; only a row with no key yet goes by its place
                  (Nirav's review of #188) */
-              <div key={r.key || `blank-${String(i)}`} className="mdt-flex mdt-items-start mdt-gap-2">
+              <div
+                key={r.key || `blank-${String(i)}`}
+                className="mdt-flex mdt-items-start mdt-gap-2"
+              >
                 <div className="mdt-w-56 mdt-shrink-0">
                   <Select
                     mode="single"
