@@ -1,48 +1,29 @@
 /* ────────────────────────────────────────────────────────────────
- * The furniture the likeness pages are built from.
+ * Two things that have nothing to do with each other and one file,
+ * because both are shared and neither is big enough to live alone.
  *
- * It lives here rather than in a stories file because the pair of
- * them would otherwise pass the 1000-line blocker — and because
- * both pages have to frame their comparisons identically, or the
- * comparison is between two framings rather than two charts.
+ * `hoverBand` and its axes are the real work: every bar-like chart
+ * in here needs them, and they SHIP.
+ *
+ * `Pair` and `Variant` frame the heat table proof page. There used
+ * to be three such pages and they had to frame their comparisons
+ * identically, or the comparison was between two framings rather
+ * than two charts. One page is left; the framing stays here because
+ * the page is already long enough on its own.
  * ──────────────────────────────────────────────────────────────── */
 import type { CSSProperties, ReactNode } from 'react';
-import { Card, CardBody, CardHeader } from '../Card';
 
-/** The width the originals' own stories use, so a likeness is measured at the same size. */
-export const CARD = 436;
+/** The width the originals' own stories use, so a comparison is measured at the same size. */
+const CARD = 436;
 
-export const head: CSSProperties = { font: '600 13px/1.4 inherit', margin: '0 0 8px' };
+const head: CSSProperties = { font: '600 13px/1.4 inherit', margin: '0 0 8px' };
 
-export const foot: CSSProperties = {
+const foot: CSSProperties = {
   font: '13px/1.6 inherit',
   color: 'hsl(var(--mdt-muted-foreground))',
   borderTop: '1px solid hsl(var(--mdt-border))',
   paddingTop: 12,
 };
-
-/**
- * What every one of them loses, said once.
- *
- * It is the same sentence each time because it has one cause: the hand-rolled charts are a tree
- * of DOM elements and the engine draws a single SVG.
- */
-export const NOT_DOM = (
-  <>
-    Each mark stops being a focusable element with its own <code>ChartTip</code> hover, because the
-    engine draws one <code>&lt;svg&gt;</code> instead of a tree of buttons. Labels become SVG text:
-    not selectable, and truncated by <code>axisLabel.overflow</code> rather than{' '}
-    <code>text-overflow</code>.
-  </>
-);
-
-/** The console's Overview card — the wrapper the originals' stories use. */
-export const InCard = ({ title, children }: { title: string; children: ReactNode }): ReactNode => (
-  <Card className="mdt-flex mdt-w-[436px] mdt-flex-col mdt-rounded-xl">
-    <CardHeader plain heading={title} />
-    <CardBody className="mdt-flex mdt-flex-1 mdt-flex-col">{children}</CardBody>
-  </Card>
-);
 
 /** The two charts, one above the other, with what the move costs underneath. */
 export const Pair = ({

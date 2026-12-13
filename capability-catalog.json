@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1592,
+  "capabilityCount": 1571,
   "counts": {
-    "story": 1075,
-    "component": 384,
-    "utility": 93,
+    "story": 1057,
+    "component": 383,
+    "utility": 91,
     "hook": 40
   },
   "capabilities": [
@@ -734,32 +734,12 @@
       "propDocs": ""
     },
     {
-      "name": "BarListLikeness",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / BarListLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 BarListLikeness",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "BarListOld",
       "kind": "component",
       "file": "src/components/Chart/BarListOld.tsx",
       "area": "Chart",
       "summary": "BarListOld - one row per group, its bar scaled to the biggest group, the count and its share beside it.",
       "doc": "BarListOld - one row per group, its bar scaled to the biggest group, the count and its share beside it. **Superseded by `BarList`**, which draws the same chart on the engine. Kept for a consumer that has not moved yet. Note that this one's bars are NOT on a shared scale: every row is its own CSS grid and its value cell is `auto`, so a row with a shorter count gets a wider track and draws a longer bar for the same reading — 702 of 1,086 measured 69.6% of the longest where it is 64.6% of it (Nirav, 2026-12-13). `BarList` puts every bar on one scale. Ported from the console Health's `BarList` (Fleet state: versions, platforms, rings, modules running). A chart, not a progress bar - no track - unless `track` lays a pale full-width one under every bar (Pranjal 2026-10-22, option B of \"Silent for how long\"). A row can be `current` (green, with a quiet \"current\") or carry a tone (red, grey). Every row is a button with a one-line hover. No rows reads \"Nothing in this scope.\" The count and the share are two COLUMNS, not one right-aligned phrase: the count right-aligned so the counts line up with each other, the share left-aligned so the shares do. Right-aligning the pair as a whole let a sho",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "BarListVariants",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / BarListVariants",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 BarListVariants",
       "props": [],
       "propDocs": ""
     },
@@ -1726,26 +1706,6 @@
       "area": "Grid",
       "summary": "Story: Layout/Grid / Columns",
       "doc": "Layout/Grid Columns",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "ColumnsLikeness",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / ColumnsLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 ColumnsLikeness",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "ColumnsVariants",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / ColumnsVariants",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 ColumnsVariants",
       "props": [],
       "propDocs": ""
     },
@@ -5170,16 +5130,6 @@
       "propDocs": ""
     },
     {
-      "name": "foot",
-      "kind": "utility",
-      "file": "src/components/EChart/likenessParts.tsx",
-      "area": "EChart",
-      "summary": "",
-      "doc": "",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "Footers",
       "kind": "story",
       "file": "src/components/Table/Table.stories.tsx",
@@ -5760,26 +5710,6 @@
       "propDocs": ""
     },
     {
-      "name": "HalfGauge",
-      "kind": "story",
-      "file": "src/components/EChart/KpiLikeness.stories.tsx",
-      "area": "The KPI charts",
-      "summary": "Story: New Components/Chart/The move onto ECharts/The KPI charts / HalfGauge",
-      "doc": "New Components/Chart/The move onto ECharts/The KPI charts HalfGauge",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "HalfGaugeVariants",
-      "kind": "story",
-      "file": "src/components/EChart/KpiLikeness.stories.tsx",
-      "area": "The KPI charts",
-      "summary": "Story: New Components/Chart/The move onto ECharts/The KPI charts / HalfGaugeVariants",
-      "doc": "New Components/Chart/The move onto ECharts/The KPI charts HalfGaugeVariants",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "halfOption",
       "kind": "utility",
       "file": "src/components/EChart/kpiOptions.ts",
@@ -5796,16 +5726,6 @@
       "area": "RowList",
       "summary": "Something to show - neither left out, nor null, nor an empty string.",
       "doc": "Something to show - neither left out, nor null, nor an empty string.",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "head",
-      "kind": "utility",
-      "file": "src/components/EChart/likenessParts.tsx",
-      "area": "EChart",
-      "summary": "",
-      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -5860,42 +5780,32 @@
       "propDocs": ""
     },
     {
-      "name": "HealthRing",
-      "kind": "story",
-      "file": "src/components/EChart/KpiLikeness.stories.tsx",
-      "area": "The KPI charts",
-      "summary": "Story: New Components/Chart/The move onto ECharts/The KPI charts / HealthRing",
-      "doc": "New Components/Chart/The move onto ECharts/The KPI charts HealthRing",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "HeatTable",
       "kind": "component",
       "file": "src/components/Chart/HeatTable.tsx",
       "area": "Chart",
       "summary": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it.",
-      "doc": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it. Ported from the console Health's `HeatTable` (\"Where the problems are\", both fleets). Each cell shows its count and, under it, its share of the row; a cell is a button opening its members, with a one-line hover (\"Retail stores · Silent · 16 agents\"); hover darkens the cell's own shade, keyboard focus rings it. A zero cell is disabled. On the two darkest shades the share reads in the full ink, where the quiet grey would lose its contrast. **This is the one chart that stayed a table** when the rest moved onto the engine, and the reason is in its job: it is read by looking DOWN a row and ACROSS a column, which is what a `<table>` is for. Real table markup gives a screen reader \"Retail stores, Silent, 16\" from the headers alone, and gives everyone text selection and find-in-page; an `<svg>` gives one label for the whole picture. The engine can draw it - `The move onto ECharts / 5 to 7` holds the proof - and drawing it would have cost all three (Nirav, 2026-12-13). ```tsx <HeatTable head=\"Zone\" countLabel=\"Agents\" cols={['Silent",
+      "doc": "HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it. Ported from the console Health's `HeatTable` (\"Where the problems are\", both fleets). Each cell shows its count and, under it, its share of the row; a cell is a button opening its members, with a one-line hover (\"Retail stores · Silent · 16 agents\"); hover darkens the cell's own shade, keyboard focus rings it. A zero cell is disabled. On the two darkest shades the share reads in the full ink, where the quiet grey would lose its contrast. **This is the one chart that stayed a table** when the rest moved onto the engine, and the reason is in its job: it is read by looking DOWN a row and ACROSS a column, which is what a `<table>` is for. Real table markup gives a screen reader \"Retail stores, Silent, 16\" from the headers alone, and gives everyone text selection and find-in-page; an `<svg>` gives one label for the whole picture. The engine can draw it - `The move onto ECharts / The heat table` holds the proof - and drawing it would have cost all three (Nirav, 2026-12-13). ```tsx <HeatTable head=\"Zone\" countLabel=\"Agents\" cols={",
       "props": ["head", "countLabel", "cols", "rows", "className"],
       "propDocs": "The first column's heading: what the rows are (\"Zone\", \"Platform\"). The count column's heading: \"Agents\", \"Collectors\". The problem columns' headings."
     },
     {
       "name": "HeatTableLikeness",
       "kind": "story",
-      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
-      "area": "5 to 7",
-      "summary": "Story: New Components/Chart/The move onto ECharts/5 to 7 / HeatTableLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/5 to 7 HeatTableLikeness",
+      "file": "src/components/EChart/HeatTableProof.stories.tsx",
+      "area": "The heat table",
+      "summary": "Story: New Components/Chart/The move onto ECharts/The heat table / HeatTableLikeness",
+      "doc": "New Components/Chart/The move onto ECharts/The heat table HeatTableLikeness",
       "props": [],
       "propDocs": ""
     },
     {
       "name": "HeatTableVariants",
       "kind": "story",
-      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
-      "area": "5 to 7",
-      "summary": "Story: New Components/Chart/The move onto ECharts/5 to 7 / HeatTableVariants",
-      "doc": "New Components/Chart/The move onto ECharts/5 to 7 HeatTableVariants",
+      "file": "src/components/EChart/HeatTableProof.stories.tsx",
+      "area": "The heat table",
+      "summary": "Story: New Components/Chart/The move onto ECharts/The heat table / HeatTableVariants",
+      "doc": "New Components/Chart/The move onto ECharts/The heat table HeatTableVariants",
       "props": [],
       "propDocs": ""
     },
@@ -5940,32 +5850,12 @@
       "propDocs": ""
     },
     {
-      "name": "HistogramLikeness",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
-      "area": "5 to 7",
-      "summary": "Story: New Components/Chart/The move onto ECharts/5 to 7 / HistogramLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/5 to 7 HistogramLikeness",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "HistogramOld",
       "kind": "component",
       "file": "src/components/Chart/HistogramOld.tsx",
       "area": "Chart",
       "summary": "HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red.",
       "doc": "HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. **Superseded by `Histogram`**, which draws the plot on the engine and keeps the axis words under it as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one DISABLES a bar with no members, so \"nothing is over budget\" cannot be asked about; the engine version answers for the whole bin (Nirav, 2026-12-13). Ported from the console Health's `Histogram` (Host cost, version C, Pranjal 2026-10-22: \"Now use this third chart\"). Each bar is a tenth of the budget wide, so the budget sits on a bar edge and no bar mixes members under and over it; the scale ends just past the last reading or at 1.25 × the budget; the budget is named on its line; a red bar keeps 4px, any other 3px. No band, no wash, no legend line. With `onPick` every bar with members is a button handing back which readings fall in it (Pranjal 2026-10-22: \"on chart level click agents list in sidedrawer will open\"). Each bar has a one-line hover: \"0–0.5 % · 43 hosts\". ```tsx <HistogramOld vals={hosts.map((h) => h.cpu)} budget={",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "HistogramVariants",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
-      "area": "5 to 7",
-      "summary": "Story: New Components/Chart/The move onto ECharts/5 to 7 / HistogramVariants",
-      "doc": "New Components/Chart/The move onto ECharts/5 to 7 HistogramVariants",
       "props": [],
       "propDocs": ""
     },
@@ -6467,16 +6357,6 @@
       "area": "Icon",
       "summary": "Story: New Components/Icon / InButtons",
       "doc": "New Components/Icon InButtons",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "InCard",
-      "kind": "component",
-      "file": "src/components/EChart/likenessParts.tsx",
-      "area": "EChart",
-      "summary": "The console's Overview card — the wrapper the originals' stories use.",
-      "doc": "The console's Overview card — the wrapper the originals' stories use.",
       "props": [],
       "propDocs": ""
     },
@@ -9976,16 +9856,6 @@
       "propDocs": ""
     },
     {
-      "name": "ReadingBars",
-      "kind": "story",
-      "file": "src/components/EChart/KpiLikeness.stories.tsx",
-      "area": "The KPI charts",
-      "summary": "Story: New Components/Chart/The move onto ECharts/The KPI charts / ReadingBars",
-      "doc": "New Components/Chart/The move onto ECharts/The KPI charts ReadingBars",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "ReadOnly",
       "kind": "story",
       "file": "src/components/InputOld2/InputOld2.stories.tsx",
@@ -11847,32 +11717,12 @@
       "propDocs": ""
     },
     {
-      "name": "StackedBarsLikeness",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
-      "area": "5 to 7",
-      "summary": "Story: New Components/Chart/The move onto ECharts/5 to 7 / StackedBarsLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/5 to 7 StackedBarsLikeness",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "StackedBarsOld",
       "kind": "component",
       "file": "src/components/Chart/StackedBarsOld.tsx",
       "area": "Chart",
       "summary": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
       "doc": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. **Superseded by `StackedBars`**, which draws the BARS on the engine and keeps the card, the legend switch, the numbers under the bars and the column beside them as the DOM they always were. Kept for a consumer that has not moved yet (Nirav, 2026-12-13). Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBarsOld title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} c",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "StackedBarsVariants",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikenessMore.stories.tsx",
-      "area": "5 to 7",
-      "summary": "Story: New Components/Chart/The move onto ECharts/5 to 7 / StackedBarsVariants",
-      "doc": "New Components/Chart/The move onto ECharts/5 to 7 StackedBarsVariants",
       "props": [],
       "propDocs": ""
     },
@@ -11987,32 +11837,12 @@
       "propDocs": ""
     },
     {
-      "name": "StatusBlocksLikeness",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / StatusBlocksLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 StatusBlocksLikeness",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "StatusBlocksOld",
       "kind": "component",
       "file": "src/components/Chart/StatusBlocksOld.tsx",
       "area": "Chart",
       "summary": "StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period.",
       "doc": "StatusBlocksOld - a status history: one block per period, coloured by its share, with a legend, an axis and a note naming the lowest period. **Superseded by `StatusBlocks`**, which draws the block row on the engine and keeps the legend, the axis and the note as the DOM siblings they always were. Kept for a consumer that has not moved yet. Note that this one gives EVERY BLOCK its own tab stop, so a 90-block history is 90 stops to get past; the engine version is one stop whose arrow keys walk the periods (Nirav, 2026-12-13). Ported from the console Health's `StatusBlocks` (the \"Agents sending data\" history): green at or above `good` (98%), amber at or above `warn` (96%), red under it. Each block has a one-line hover (\"16:30–17:00 · 98.2% sending data\") and takes keyboard focus for it. A `control` (the range switch) sits at the right of the legend's row. ```tsx <StatusBlocksOld label=\"Agents sending data, the last 24 hours\" what=\"sending data\" axis={['24h ago', '12h ago', 'Now']} blocks={[{ label: '16:30–17:00', value: 98.9 }, { label: 'Now', value: 98.2 }]} /> ```",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "StatusBlocksVariants",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / StatusBlocksVariants",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 StatusBlocksVariants",
       "props": [],
       "propDocs": ""
     },
@@ -14284,32 +14114,12 @@
       "propDocs": ""
     },
     {
-      "name": "TrendLineLikeness",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / TrendLineLikeness",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 TrendLineLikeness",
-      "props": [],
-      "propDocs": ""
-    },
-    {
       "name": "TrendLineOld",
       "kind": "component",
       "file": "src/components/Chart/TrendLineOld.tsx",
       "area": "Chart",
       "summary": "TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point.",
       "doc": "TrendLineOld - a reading over time as a line with a pale wash under it, a three-step side scale, and a hover on every point. Ported from the console Health's `TrendLine` (Fleet state's \"On the current version\" over the chosen range). The line and its wash wear the neutral blue or the good green; each point is a full-height strip that, under the pointer or keyboard focus, shows a hairline and a dot and opens its one-line hover (\"14:00 · 98.2%\"). ```tsx <TrendLineOld points={pts} lo={0} hi={60} tone=\"good\" axis={['16:30', '04:30', 'Now']} tip={(p) => `${timeOf(p.t)} · ${p.v.toFixed(1)}%`} /> ```",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "TrendLineVariants",
-      "kind": "story",
-      "file": "src/components/EChart/ChartLikeness.stories.tsx",
-      "area": "1 to 4",
-      "summary": "Story: New Components/Chart/The move onto ECharts/1 to 4 / TrendLineVariants",
-      "doc": "New Components/Chart/The move onto ECharts/1 to 4 TrendLineVariants",
       "props": [],
       "propDocs": ""
     },
@@ -16620,26 +16430,6 @@
       "area": "Upload",
       "summary": "Story: New Components/Upload / YouOwnTheList",
       "doc": "New Components/Upload YouOwnTheList",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "ZonesGauge",
-      "kind": "story",
-      "file": "src/components/EChart/KpiLikeness.stories.tsx",
-      "area": "The KPI charts",
-      "summary": "Story: New Components/Chart/The move onto ECharts/The KPI charts / ZonesGauge",
-      "doc": "New Components/Chart/The move onto ECharts/The KPI charts ZonesGauge",
-      "props": [],
-      "propDocs": ""
-    },
-    {
-      "name": "ZonesGaugeVariants",
-      "kind": "story",
-      "file": "src/components/EChart/KpiLikeness.stories.tsx",
-      "area": "The KPI charts",
-      "summary": "Story: New Components/Chart/The move onto ECharts/The KPI charts / ZonesGaugeVariants",
-      "doc": "New Components/Chart/The move onto ECharts/The KPI charts ZonesGaugeVariants",
       "props": [],
       "propDocs": ""
     },

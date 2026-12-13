@@ -27,7 +27,7 @@ deliberately NOT, and both were ruled rather than overlooked.
 **`HeatTable` stays a real `<table>`.** Its job is lookup — read down a row, across a column, take
 a number. Table markup gives a screen reader "Retail stores, Silent, 16" from the headers alone,
 and gives everyone text selection and find-in-page; an `<svg>` gives one label for the whole
-picture. The engine CAN draw it — `New Components/Chart/The move onto ECharts / 5 to 7` holds the
+picture. The engine CAN draw it — `New Components/Chart/The move onto ECharts / The heat table` holds the
 proof, kept so nobody has to re-derive it — and drawing it would have cost all three. What it did
 get is the engine's lesson without the engine: one hover bubble whose anchor moves, in place of a
 Radix tooltip per cell, which took a 200-row table from 365ms to 62ms.

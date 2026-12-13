@@ -41,7 +41,7 @@ interface Aim {
  * is read by looking DOWN a row and ACROSS a column, which is what a `<table>` is for. Real table markup gives a
  * screen reader "Retail stores, Silent, 16" from the headers alone, and gives everyone text selection and
  * find-in-page; an `<svg>` gives one label for the whole picture. The engine can draw it - `The move onto
- * ECharts / 5 to 7` holds the proof - and drawing it would have cost all three (Nirav, 2026-12-13).
+ * ECharts / The heat table` holds the proof - and drawing it would have cost all three (Nirav, 2026-12-13).
  *
  * @example
  * ```tsx
