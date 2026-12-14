@@ -1363,6 +1363,8 @@ export {
 } from './EChart';
 export type {
   EChartProps,
+  ChartRenderer,
+  ChartRendererProps,
   ChartPalette,
   EChartsTheme,
   ChartPoint,
