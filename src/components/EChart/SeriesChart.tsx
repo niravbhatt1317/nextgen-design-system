@@ -7,12 +7,13 @@
  * to rediscover every trap this branch hit. These two know it for
  * them, and nothing about ECharts shows in their props.
  * ──────────────────────────────────────────────────────────────── */
-import { forwardRef, useRef } from 'react';
+import { forwardRef, useEffect, useRef } from 'react';
 import type { EChartsOption } from 'echarts';
 import { cn } from '@/utils';
 import { EChart } from './EChart';
 import { SERIES_COUNT, anchorAbove } from './chartTheme';
 import { planFor, pointsIn } from './chartLoad';
+import { bindRange, rangeBrush, showRange } from './chartRange';
 import type { ChartPalette } from './chartTheme';
 import type { EChartsInstance } from './EChart.types';
 import type {
@@ -38,6 +39,23 @@ const ZOOM_ROOM = 40;
  * dangling separator pointing at nothing, which reads as a bug rather than as missing data.
  */
 const NO_READING = '—';
+
+/**
+ * Which series ends each bar of a stack: the last one with a reading there, one index per category.
+ *
+ * Only that segment gets rounded corners (Nirav, 2026-12-14): rounding every segment put a notch at
+ * each join, so a stack read as separate bars balanced on each other. A series with no reading or a
+ * zero at a category draws nothing there, so the segment under it ends that bar instead.
+ */
+export const stackEnds = (series: ChartSeries[]): number[] =>
+  (series[0]?.points ?? []).map((_, j) => {
+    let end = -1;
+    series.forEach((s, i) => {
+      const y = s.points[j]?.y;
+      if (y !== null && y !== undefined && y !== 0) end = i;
+    });
+    return end;
+  });
 const reading = (v: number | null, unit?: string): string =>
   v === null ? NO_READING : `${String(v)}${unit ?? ''}`;
 
@@ -374,10 +392,17 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
     legend: _legend,
     tip: _tip,
     onPick: _onPick,
+    onRange,
+    range,
     renderer,
     ...rest
   } = props;
   const chart = useRef<EChartsInstance | null>(null);
+  const side = horizontal === true;
+  /* the picked range follows the prop on a chart that is already drawn; a new one picks it up in `onReady` */
+  useEffect(() => {
+    if (chart.current !== null && onRange !== undefined) showRange(chart.current, side, range);
+  }, [range, side, onRange]);
   if (isEmpty(series)) return <Empty text={empty} className={props.className} ref={ref} />;
   warnOnce(series);
   const categories = series[0]?.points.map((pt) => String(pt.x)) ?? [];
@@ -391,13 +416,21 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
         /* Bound here rather than once, because a theme change disposes the instance and makes a
            new one — see `onReady`. Handlers cannot pile up: each one is bound to its own chart. */
         bindPick(c, series, horizontal === true, props.onPick);
+        if (onRange !== undefined) {
+          bindRange(c, side, categories.length, onRange);
+          showRange(c, side, range);
+        }
       }}
       {...rest}
       option={(p: ChartPalette): EChartsOption => {
         const names = nameAxis(p, categories);
         const values = valueAxis(p, unit);
+        const corner =
+          horizontal === true ? [0, END_RADIUS, END_RADIUS, 0] : [END_RADIUS, END_RADIUS, 0, 0];
+        const ends = stacked === true ? stackEnds(series) : [];
         return {
           ...frame(props, 0, chart, BACKDROP),
+          ...(onRange === undefined ? {} : rangeBrush(p, side)),
           animation: plan.animation,
           ...hover(props, 'item', chart, BACKDROP),
           /* the hidden twin carries the backdrop; `show: false` keeps it off the picture */
@@ -413,14 +446,11 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
               ...plan.series,
               ...(stacked === true ? { stack: 'all' } : {}),
               barMinHeight: 2,
-              itemStyle: {
-                color: colourOf(s, i, p),
-                borderRadius:
-                  horizontal === true
-                    ? [0, END_RADIUS, END_RADIUS, 0]
-                    : [END_RADIUS, END_RADIUS, 0, 0],
-              },
-              data: s.points.map((pt) => pt.y),
+              /* side by side, every bar is its own end; stacked, only the segment that ends the bar */
+              itemStyle: { color: colourOf(s, i, p), borderRadius: stacked === true ? 0 : corner },
+              data: s.points.map((pt, j) =>
+                ends[j] === i ? { value: pt.y, itemStyle: { borderRadius: corner } } : pt.y
+              ),
             })),
           ],
         } as EChartsOption;

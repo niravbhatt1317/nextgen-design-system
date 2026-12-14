@@ -9,6 +9,7 @@ import {
   ScatterChart,
 } from 'echarts/charts';
 import {
+  BrushComponent,
   DataZoomComponent,
   GraphicComponent,
   GridComponent,
@@ -45,6 +46,8 @@ echarts.use([
   TooltipComponent,
   LegendComponent,
   DataZoomComponent,
+  /* a bar chart's `onRange`: the pointer drags out a stretch of categories, the engine draws it */
+  BrushComponent,
   MarkLineComponent,
   VisualMapComponent,
   /* Both, so `renderer` can be a prop rather than an edit. SVG is the default here (see the prop's

@@ -6,6 +6,8 @@ import { Histogram } from './Histogram';
 import { KpiBars, KpiGauge } from './KpiCharts';
 import { BarChart, LineChart } from './SeriesChart';
 import { StackedBars } from './StackedBars';
+import { SegmentGauge } from './SegmentGauge';
+import { Sparkline } from './Sparkline';
 import { StatusBlocks } from './StatusBlocks';
 import { TrendLine } from './TrendLine';
 import type { ChartRenderer } from './EChart.types';
@@ -57,6 +59,9 @@ const SERIES = [
 ];
 const TREND = Array.from({ length: 12 }, (_, t) => ({ t, v: 96 + ((t * 7) % 4) }));
 
+/** Two days of a reading, for the sparklines. */
+const SPARK = Array.from({ length: 48 }, (_, i) => Math.round(30 + 9 * Math.sin(i / 4)));
+
 const Panel = ({ name, children }: { name: string; children: ReactNode }) => (
   <section className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-4">
     <h3 className="mdt-text-sm mdt-font-medium mdt-text-foreground">{name}</h3>
@@ -64,7 +69,7 @@ const Panel = ({ name, children }: { name: string; children: ReactNode }) => (
   </section>
 );
 
-/** All ten charts, each drawn by the renderer the control names. */
+/** All twelve charts, each drawn by the renderer the control names. */
 export const EveryChart: Story = {
   render: ({ renderer }) => (
     <div className="mdt-grid mdt-grid-cols-2 mdt-gap-4">
@@ -144,6 +149,49 @@ export const EveryChart: Story = {
             renderer={renderer}
           />
           <KpiBars values={[56, 44, 32, 38, 26, 34]} base={22} threshold={40} renderer={renderer} />
+        </div>
+      </Panel>
+      <Panel name="Sparkline">
+        <div className="mdt-flex mdt-items-end mdt-gap-6">
+          <div className="mdt-w-32">
+            <Sparkline label="CPU" unit="%" points={SPARK} tone="warn" renderer={renderer} />
+          </div>
+          <Sparkline
+            size="kpi"
+            label="Queue"
+            points={SPARK}
+            threshold={40}
+            dot
+            renderer={renderer}
+          />
+        </div>
+      </Panel>
+      <Panel name="SegmentGauge">
+        <div className="mdt-flex mdt-items-end mdt-gap-6">
+          <SegmentGauge
+            label="Space"
+            limit={85}
+            ends={['Empty', 'Full']}
+            figure="Fits"
+            figureTone="good"
+            parts={[
+              { value: 52, label: 'In use now', tone: 'quiet' },
+              { value: 14, label: 'Its work', tone: 'good', stand: true },
+            ]}
+            renderer={renderer}
+          />
+          <SegmentGauge
+            label="Troubleshooting budget"
+            size="panel"
+            max={2048}
+            figure="332"
+            caption="of 2,048 MB"
+            parts={[
+              { value: 230, label: 'Log slice' },
+              { value: 102, label: 'Flare' },
+            ]}
+            renderer={renderer}
+          />
         </div>
       </Panel>
       <div className="mdt-col-span-2">

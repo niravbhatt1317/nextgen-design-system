@@ -8,6 +8,17 @@ export { StatusBlocks } from './StatusBlocks';
 export { Histogram } from './Histogram';
 export { StackedBars } from './StackedBars';
 export { KpiGauge, KpiBars } from './KpiCharts';
+export { Sparkline } from './Sparkline';
+export { SegmentGauge } from './SegmentGauge';
+export { sparkScale } from './sparkScale';
+export type { SparkScale } from './sparkScale';
+export type { SparklineProps, SparklineSize, SparklineTone } from './Sparkline.types';
+export type {
+  SegmentGaugePart,
+  SegmentGaugeProps,
+  SegmentGaugeSize,
+  SegmentGaugeTone,
+} from './SegmentGauge.types';
 export {
   buildTheme,
   readPalette,

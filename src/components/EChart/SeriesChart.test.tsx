@@ -13,13 +13,21 @@ const setOption = vi.fn();
 const zrHandlers: ((e: unknown) => void)[] = [];
 const containPixel = vi.fn(() => true);
 const convertFromPixel = vi.fn((): number[] | null => [1, 2]);
+/* what a range picker drives: the brush is switched on and drawn by action, and a finished drag
+   arrives as an instance event */
+const dispatchAction = vi.fn();
+const chartHandlers: [string, (e: unknown) => void][] = [];
+const fireChart = (event: string, payload: unknown): void => {
+  chartHandlers.filter(([e]) => e === event).forEach(([, fn]) => fn(payload));
+};
 
 vi.mock('echarts/core', () => ({
   use: vi.fn(),
   init: (...args: unknown[]) => {
     init(...args);
     return {
-      on: vi.fn(),
+      on: (e: string, fn: (p: unknown) => void) => chartHandlers.push([e, fn]),
+      dispatchAction,
       setOption,
       resize: vi.fn(),
       dispose: vi.fn(),
@@ -38,6 +46,7 @@ vi.mock('echarts/charts', () => ({
   ScatterChart: {},
 }));
 vi.mock('echarts/components', () => ({
+  BrushComponent: {},
   DataZoomComponent: {},
   GraphicComponent: {},
   GridComponent: {},
@@ -82,6 +91,7 @@ let tokens: HTMLStyleElement;
 beforeEach(() => {
   vi.clearAllMocks();
   zrHandlers.length = 0;
+  chartHandlers.length = 0;
   containPixel.mockReturnValue(true);
   convertFromPixel.mockReturnValue([1, 2]);
   tokens = document.createElement('style');
@@ -213,6 +223,39 @@ describe('BarChart', () => {
     vi.clearAllMocks();
     render(<BarChart series={TWO} spoken="x" stacked />);
     expect(bars()[0].stack).toBe('all');
+  });
+
+  it('rounds only the segment that ends each stacked bar', () => {
+    /* Identity reads 3, 2, 0: at the last category Ticketing ends the bar */
+    const top: ChartSeries[] = [ONE[0]!, { name: 'Identity', points: points([3, 2, 0]) }];
+    render(<BarChart series={top} spoken="x" stacked />);
+    const [low, high] = bars();
+    expect(low?.itemStyle?.borderRadius).toBe(0);
+    expect(high?.itemStyle?.borderRadius).toBe(0);
+    expect(high?.data).toEqual([
+      { value: 3, itemStyle: { borderRadius: [4, 4, 0, 0] } },
+      { value: 2, itemStyle: { borderRadius: [4, 4, 0, 0] } },
+      0,
+    ]);
+    expect(low?.data).toEqual([1, 2, { value: 3, itemStyle: { borderRadius: [4, 4, 0, 0] } }]);
+  });
+
+  it('rounds the right-hand end of a stacked horizontal bar', () => {
+    render(<BarChart series={TWO} spoken="x" stacked horizontal />);
+    expect(bars()[1]?.data?.[0]).toEqual({ value: 3, itemStyle: { borderRadius: [0, 4, 4, 0] } });
+  });
+
+  it('rounds nothing where no series has a reading', () => {
+    const gaps: ChartSeries[] = [
+      { name: 'a', points: points([null, 1]) },
+      { name: 'b', points: points([null, null]) },
+    ];
+    render(<BarChart series={gaps} spoken="x" stacked />);
+    expect(bars()[0]?.data).toEqual([
+      null,
+      { value: 1, itemStyle: { borderRadius: [4, 4, 0, 0] } },
+    ]);
+    expect(bars()[1]?.data).toEqual([null, null]);
   });
 
   it('rounds the data end upward when vertical', () => {
@@ -528,5 +571,79 @@ describe('clicking', () => {
     render(<BarChart series={ONE} spoken="x" horizontal onPick={onPick} />);
     click();
     expect(onPick).toHaveBeenCalledWith({ name: 'Ticketing', x: 't2', y: 3 });
+  });
+});
+
+describe('BarChart range', () => {
+  const brushOf = (): Record<string, unknown> | undefined =>
+    (setOption.mock.calls[0]?.[0] as { brush?: Record<string, unknown> }).brush;
+  const picked = (): unknown =>
+    dispatchAction.mock.calls
+      .map((c) => c[0] as { type: string })
+      .filter((a) => a.type === 'brush')
+      .at(-1);
+
+  it('has no brush unless it takes a range', () => {
+    render(<BarChart series={ONE} spoken="x" />);
+    expect(brushOf()).toBeUndefined();
+    expect(dispatchAction).not.toHaveBeenCalled();
+  });
+
+  it('turns the pointer into a range picker along the categories', () => {
+    render(<BarChart series={ONE} spoken="x" onRange={vi.fn()} />);
+    expect(brushOf()).toMatchObject({ xAxisIndex: 0, brushType: 'lineX', brushMode: 'single' });
+    expect(dispatchAction).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'takeGlobalCursor', key: 'brush' })
+    );
+  });
+
+  it('runs down the side on a horizontal chart', () => {
+    render(<BarChart series={ONE} spoken="x" horizontal onRange={vi.fn()} range={[0, 1]} />);
+    expect(brushOf()).toMatchObject({ yAxisIndex: 0, brushType: 'lineY' });
+    expect(picked()).toEqual({
+      type: 'brush',
+      areas: [{ brushType: 'lineY', yAxisIndex: 0, coordRange: [0, 1] }],
+    });
+  });
+
+  it('hands a finished drag back as two category indexes, in order and clamped', () => {
+    const onRange = vi.fn();
+    render(<BarChart series={ONE} spoken="x" onRange={onRange} />);
+    fireChart('brushEnd', { areas: [{ coordRange: [2.4, -1] }] });
+    expect(onRange).toHaveBeenCalledWith(0, 2);
+    fireChart('brushEnd', { areas: [{ coordRange: [0.6, 9] }] });
+    expect(onRange).toHaveBeenLastCalledWith(1, 2);
+  });
+
+  it('ignores a drag that ended with nothing drawn', () => {
+    const onRange = vi.fn();
+    render(<BarChart series={ONE} spoken="x" onRange={onRange} />);
+    fireChart('brushEnd', { areas: [] });
+    fireChart('brushEnd', {});
+    fireChart('brushEnd', { areas: [{ coordRange: [1] }] });
+    expect(onRange).not.toHaveBeenCalled();
+  });
+
+  it('draws the range it is given, follows it, and clears it with null', () => {
+    const { rerender } = render(
+      <BarChart series={ONE} spoken="x" onRange={vi.fn()} range={[0, 1]} />
+    );
+    expect(picked()).toEqual({
+      type: 'brush',
+      areas: [{ brushType: 'lineX', xAxisIndex: 0, coordRange: [0, 1] }],
+    });
+    rerender(<BarChart series={ONE} spoken="x" onRange={vi.fn()} range={[1, 2]} />);
+    expect(picked()).toEqual({
+      type: 'brush',
+      areas: [{ brushType: 'lineX', xAxisIndex: 0, coordRange: [1, 2] }],
+    });
+    rerender(<BarChart series={ONE} spoken="x" onRange={vi.fn()} range={null} />);
+    expect(picked()).toEqual({ type: 'brush', areas: [] });
+  });
+
+  it('draws no range on a chart that does not take one', () => {
+    const { rerender } = render(<BarChart series={ONE} spoken="x" range={[0, 1]} />);
+    rerender(<BarChart series={ONE} spoken="x" range={[1, 2]} />);
+    expect(dispatchAction).not.toHaveBeenCalled();
   });
 });

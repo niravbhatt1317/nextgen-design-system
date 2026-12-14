@@ -115,4 +115,20 @@ export interface BarChartProps extends SeriesChartProps {
   stacked?: boolean | undefined;
   /** Bars run left to right, with the names down the side. */
   horizontal?: boolean | undefined;
+  /**
+   * Drag across the bars to pick a run of them: handed the first and last category's index, both
+   * included. Given, the pointer becomes a range picker over the whole plot — the way a timeline
+   * of events narrows the table under it to the stretch you drew.
+   *
+   * @example
+   * ```tsx
+   * onRange={(from, to) => setWindow([bins[from].t, bins[to].t + binMs])}
+   * ```
+   */
+  onRange?: ((from: number, to: number) => void) | undefined;
+  /**
+   * The run of bars shown as picked: the first and last category's index. `null` clears it. Pass
+   * back what `onRange` handed you to keep the pick on screen after the chart redraws.
+   */
+  range?: readonly [number, number] | null | undefined;
 }
