@@ -23,14 +23,15 @@ export interface FilterKey<Row = unknown> {
   get?: ((row: Row) => unknown) | undefined;
   /**
    * For a `pick` key: a row holds SEVERAL of its values at once (tags, teams), so the row's value - or what `get`
-   * returns - is the list. Such a key can ask for *all* of the picked values; a key whose rows hold one value cannot.
+   * returns - is the list. Such a key can ask for *all* of the picked values, so it is the key that offers the
+   * Any / All switch; a key whose rows hold one value cannot, and has none.
    */
   many?: boolean | undefined;
 }
 
 /**
  * How several picked values are read: the row must answer **all** of them, or **any** one. The panel offers the choice
- * in a field of its own, beside the value, once a `pick` row has two or more values picked.
+ * as a switch docked in the front of the value field of a `many` key, once two or more values are picked.
  */
 export type FilterMatch = 'all' | 'any';
 
@@ -43,7 +44,10 @@ export interface FilterRow {
   op: string | null;
   /** A string for text and dates, a string[] for a pick key, a number of days as a string for "within the last". */
   value: unknown;
-  /** All or any of the picked values. Unset means the default for the key and the operator - see `defaultMatch`. */
+  /**
+   * All or any of the picked values, on a `many` key. Unset means Any (`defaultMatch`). The panel drops it when
+   * fewer than two values are left, and it is not read on a key whose rows hold one value.
+   */
   match?: FilterMatch | undefined;
 }
 
@@ -73,7 +77,10 @@ export interface AdvancedFilterProps<Row = unknown> {
   value?: FilterValue | undefined;
   /** Apply, Enter, and Clear all (with an empty filter). */
   onApply: (next: FilterValue) => void;
-  /** The panel's width. 656 from the Figma frame. */
+  /**
+   * The panel's width. 748: the Figma frame's 656 and 92 more for the value, which holds the Any / All switch, two
+   * chips and a "+N" (2026-12-11). The rows' columns are fixed, so a narrower panel clips the row's action.
+   */
   width?: number | undefined;
   /** The heading. "Filters" unless the page says otherwise. */
   title?: string | undefined;

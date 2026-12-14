@@ -72,6 +72,56 @@ inside a surface that may already be interactive.
 
 ---
 
+## 2026-12-11
+
+### In the More filters panel, Any / All is a switch docked in the value field, and starts on Any
+
+**Nikhil**, in two briefs on the day. The first took the choice out of the row ("Today a second
+dropdown ('Any' / 'All') appears at the end of the row once two values are picked. It shifts the
+layout, sits after the values it describes, and is easy to miss") and put it in the value list's
+header. The second replaced that the same day: "It moves inside the value field, at the front, the
+way a phone number field holds its country code, and it becomes a one-click switch in place of a
+dropdown." And of the first build: "This brief replaces all of it. End state: exactly one Any / All
+control."
+
+What that settles, in `AdvancedFilter`:
+
+- **No field beside the value.** The All / Any field of 2026-12-09 (Pranjal: "when user selects
+  more than 1 tag then another operator will be added in a new field beside the selected tags") is
+  gone. The choice it carried, `FilterRow.match`, its place in the filter and what it means are kept.
+- **Three conditions.** The switch shows when the key offers it, the operator takes values (is /
+  is not) and two or more values are picked: "With one value there is nothing to choose between, so
+  there is no switch." Otherwise the value field is the plain field.
+- **It is the And / Or switch** ("Reuse that component or its styles, so both look and behave the
+  same"), without a box of its own. The look the two share is `AdvancedFilter/switchLook.ts`.
+- **It starts on Any** ("Default is Any"; "It resets to Any"). On 2026-12-09 it started on All for
+  _is_ on a `many` key, and 2.5.0 (2026-12-13) shipped that. So a row saved on 2.5.0 with several
+  values on a `many` key and no `match` of its own was read as All and is read as Any from here; a
+  row that carries its `match` keeps its meaning. The console was on 2.3.0 when this was built.
+- **The value list's header** is a count, Select all and Clear, "both always there"; each rests
+  when it has nothing to do. The first brief's single action is withdrawn.
+- **No word between the chips**: the first brief's "or" / "and" is withdrawn ("the chips (no
+  joining words between them)").
+
+**Where the build follows the earlier behaviour and not the brief's expectation - told to Nikhil,
+his to confirm:**
+
+- **Which keys offer it.** A key marked `many`, whose rows hold several values at once (the first
+  brief: "For a field with one value per entry, 'All' can never match"). The second brief asks for
+  "the same rule the current Any / All dropdown uses"; that rule was every key with options. The
+  narrower one is kept, because both briefs speak of fields that offer it and fields that do not.
+- **The choice is dropped when fewer than two values are left**, as the All / Any field dropped
+  it, so the filter a page is handed has the shape it had. The second brief expected the choice to
+  be kept ("including when the selection drops to one value and grows back") and ruled for exactly
+  this: "If the current dropdown behaves differently, keep its behaviour and tell me."
+
+**Not ruled, built:** the panel is 748 wide where the Figma frame is 656: the value column is 298,
+so the switch, two chips and a "+N" read whole. The value field counts its own room and holds at
+206 too, with one chip and a larger "+N". Told to Nikhil with both builds; his to confirm or send
+back.
+
+---
+
 ## 2026-12-10
 
 ### Charts get three themes, and Default ships first
