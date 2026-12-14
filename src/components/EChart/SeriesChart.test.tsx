@@ -515,6 +515,34 @@ describe('the band backdrop', () => {
     render(<BarChart series={[{ name: 'a', points: points([null, null]) }]} spoken="x" />);
     expect(backdrop().tooltip.formatter({ dataIndex: 0 })).toBe('t0 · —');
   });
+
+  /* A caller's `tip` used to write the bar's hover but not the band's, so one chart read two ways
+     depending on whether the pointer was on a bar or beside it (the console's Events chart). */
+  it("writes the caller's own tip, handed every series' reading in the band", () => {
+    const tip = vi.fn((at: { name: string; y: number | null }[]) =>
+      at.map((r) => `${r.name}=${String(r.y)}`).join('/')
+    );
+    render(<BarChart series={TWO} spoken="x" tip={tip} />);
+    expect(backdrop().tooltip.formatter({ dataIndex: 2 })).toBe('Ticketing=3/Identity=1');
+    expect(tip).toHaveBeenCalledWith([
+      { name: 'Ticketing', x: 't2', y: 3 },
+      { name: 'Identity', x: 't2', y: 1 },
+    ]);
+  });
+
+  it('hands the tip the empty readings too, so it can say there are none', () => {
+    const tip = vi.fn(() => 'none');
+    render(<BarChart series={[{ name: 'a', points: points([null]) }]} spoken="x" tip={tip} />);
+    expect(backdrop().tooltip.formatter({ dataIndex: 0 })).toBe('none');
+    expect(tip).toHaveBeenCalledWith([{ name: 'a', x: 't0', y: null }]);
+  });
+
+  it('hands the tip nothing past the last category', () => {
+    const tip = vi.fn(() => '');
+    render(<BarChart series={ONE} spoken="x" tip={tip} />);
+    backdrop().tooltip.formatter({ dataIndex: 9 });
+    expect(tip).toHaveBeenCalledWith([]);
+  });
 });
 
 describe('clicking', () => {

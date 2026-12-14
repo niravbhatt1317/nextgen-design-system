@@ -1,9 +1,9 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1682,
+  "capabilityCount": 1683,
   "counts": {
-    "story": 1111,
+    "story": 1112,
     "component": 419,
     "utility": 110,
     "hook": 42
@@ -9339,6 +9339,16 @@
       "area": "Select Old",
       "summary": "Story: Deprecated 2/Select Old / OverlayPlacement",
       "doc": "Deprecated 2/Select Old OverlayPlacement",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "OwnHover",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / OwnHover",
+      "doc": "New Components/Chart/Series charts OwnHover",
       "props": [],
       "propDocs": ""
     },

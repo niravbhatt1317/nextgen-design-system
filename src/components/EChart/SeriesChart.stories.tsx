@@ -116,6 +116,22 @@ export const Bars: Story = {
   ),
 };
 
+/**
+ * A hover in the caller's own words. `tip` writes it everywhere in a bar's band - on the bar and
+ * beside it - so one chart reads one way (before 2.7.1 the space beside a bar kept the house line).
+ */
+export const OwnHover: Story = {
+  args: { spoken: 'see render', series: [] },
+  render: () => (
+    <BarChart
+      spoken="Open tickets by service, this week"
+      height={300}
+      series={[bars('This week', [52, 44, 25, 29])]}
+      tip={(at) => `${String(at[0]?.x ?? '')}: ${String(at[0]?.y ?? 0)} open tickets this week`}
+    />
+  ),
+};
+
 /** The same two, stacked. */
 export const StackedBars: Story = {
   args: { spoken: 'see render', series: [] },
