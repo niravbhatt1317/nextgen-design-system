@@ -58,7 +58,7 @@ const spokenZones = (props: KpiGaugeProps, shown: number): string => {
  * ```
  */
 export function KpiGauge(props: KpiGaugeProps & Tipped): React.JSX.Element {
-  const { percent, caption, shape = 'half', bad = false, tone, target, tip } = props;
+  const { percent, caption, shape = 'half', bad = false, tone, target, tip, renderer } = props;
   /* `show: false`, not nothing. `EChart` gives an option with no `tooltip` an empty one so the
      theme's pill applies, and an empty tooltip on a gauge is still a tooltip — ECharts falls back
      to its own "name: value" and the picture grew a pill it never had (Nirav, 2026-12-13). */
@@ -69,6 +69,7 @@ export function KpiGauge(props: KpiGaugeProps & Tipped): React.JSX.Element {
     const shown = Number(percent.toFixed(1));
     return (
       <EChart
+        renderer={renderer}
         className="kpi-zones"
         height={KPI_SIZE.zones.height}
         style={{ width: KPI_SIZE.zones.width }}
@@ -81,6 +82,7 @@ export function KpiGauge(props: KpiGaugeProps & Tipped): React.JSX.Element {
   if (shape === 'ring') {
     return (
       <EChart
+        renderer={renderer}
         className="kpi-ring"
         height={KPI_SIZE.ring.height}
         style={{ width: KPI_SIZE.ring.width }}
@@ -95,6 +97,7 @@ export function KpiGauge(props: KpiGaugeProps & Tipped): React.JSX.Element {
   const shown = toned ? Number(percent.toFixed(1)) : Math.round(percent);
   return (
     <EChart
+      renderer={renderer}
       className="kpi-gauge"
       height={KPI_SIZE.half.height}
       style={{ width: KPI_SIZE.half.width }}
@@ -124,12 +127,14 @@ export function KpiBars({
   thresholdLabel = '2x',
   label,
   tip,
+  renderer,
 }: KpiBarsProps & Tipped): React.JSX.Element {
   const spoken =
     label ??
     `${String(values[values.length - 1] ?? 0)} now, ${baseLabel.toLowerCase()} ${String(base)}, ${thresholdLabel} threshold ${String(threshold)}`;
   return (
     <EChart
+      renderer={renderer}
       className="kpi-bars"
       height={KPI_SIZE.bars.height}
       /* Drawn half a gap wider than it measures, and pulled back by the same — see

@@ -5,6 +5,16 @@ import type { ECharts as EChartsInstance } from 'echarts/core';
 
 export type { EChartsInstance };
 
+/** How a chart is drawn: one DOM node per mark (`svg`), or one bitmap for all of them (`canvas`). */
+export type ChartRenderer = 'svg' | 'canvas';
+
+/**
+ * The `renderer` prop every chart in the library takes, with `EChart`'s own documentation.
+ *
+ * One definition so the ten charts cannot drift: each one extends this rather than restating it.
+ */
+export type ChartRendererProps = Pick<EChartProps, 'renderer'>;
+
 export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   /**
    * The ECharts option. Leave `color`, fonts and axis styling out of it — the design system's
@@ -71,7 +81,7 @@ export interface EChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 'chil
    *
    * @default 'svg'
    */
-  renderer?: 'svg' | 'canvas' | undefined;
+  renderer?: ChartRenderer | undefined;
 
   /**
    * How many marks a keyboard can step through.

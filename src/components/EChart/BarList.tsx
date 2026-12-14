@@ -274,7 +274,7 @@ const build =
  * ```
  */
 const BarList = forwardRef<HTMLDivElement, BarListProps>(
-  ({ rows, track = false, className }, ref) => {
+  ({ rows, track = false, renderer, className }, ref) => {
     if (rows.length === 0) {
       return (
         <div ref={ref} className={cn('mdt-chart-note', className)}>
@@ -296,6 +296,7 @@ const BarList = forwardRef<HTMLDivElement, BarListProps>(
         style={{ display: 'flow-root' }}
       >
         <EChart
+          renderer={renderer}
           /* The plot is ONE GAP TALLER than the list, with half a gap trimmed off each end.
 
              A band is a row and the gap after it, because ECharts divides the plot into equal

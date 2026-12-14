@@ -145,11 +145,12 @@ const build =
  * ```
  */
 const ColumnChart = forwardRef<HTMLDivElement, ColumnChartProps>(
-  ({ cols, tone = 'bar', fill = false, marker, className }, ref) => {
+  ({ cols, tone = 'bar', fill = false, marker, renderer, className }, ref) => {
     const said = cols.map((c) => `${c.label} ${String(c.n)}`).join(', ');
     return (
       <EChart
         ref={ref}
+        renderer={renderer}
         className={cn('mdt-chart-columns', className)}
         height={fill ? FILL_HEIGHT : PLAIN_HEIGHT}
         headroom={COLUMN_AIR}

@@ -39,13 +39,14 @@ const TICKS = 2;
  * ```
  */
 export const TrendLine = forwardRef<HTMLDivElement, TrendLineProps>(
-  ({ points, lo, hi, tone = 'info', tip, axis, unit = '%', className }, ref) => {
+  ({ points, lo, hi, tone = 'info', tip, axis, unit = '%', renderer, className }, ref) => {
     const mid = Math.floor((points.length - 1) / 2);
     /* the live chart, so the hover can sit above the READING rather than above the pointer */
     const chart = useRef<EChartsInstance | null>(null);
     return (
       <EChart
         ref={ref}
+        renderer={renderer}
         className={cn(className)}
         spoken={axis.join(' to ')}
         height={PLOT + AXIS_ROW}

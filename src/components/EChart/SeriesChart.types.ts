@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from 'react';
+import type { ChartRenderer } from './EChart.types';
 
 /** One reading on a series. */
 export interface ChartPoint {
@@ -43,6 +44,16 @@ export interface SeriesChartProps extends Omit<ComponentPropsWithoutRef<'div'>, 
    * it, and only the caller knows what the data means.
    */
   spoken: string;
+  /**
+   * How the chart is drawn: `svg` (a node per mark, crisp and inspectable) or `canvas` (one
+   * bitmap, far faster with thousands of marks). See `EChartProps.renderer` for the trade.
+   *
+   * Left out, the chart chooses by how much it holds: `svg` up to `LARGE` readings, `canvas` past
+   * it (`planFor`). Give it and the choice is yours whatever the size.
+   *
+   * @default chosen by size - `planFor(pointsIn(series)).renderer`
+   */
+  renderer?: ChartRenderer | undefined;
   /** Pixels. Width always comes from the parent. @default 260 */
   height?: number | undefined;
   /** After every number in the hover and on the value axis: "ms", "%", "MB". */

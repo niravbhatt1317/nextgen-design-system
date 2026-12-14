@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import type { ChartRendererProps } from '../EChart/EChart.types';
 
 /** What a trend means: good, bad, a caution, or no verdict. */
 export type KpiTrendTone = 'good' | 'bad' | 'caution' | 'flat';
@@ -116,7 +117,7 @@ export interface KpiGaugeZone {
   word: string;
 }
 
-export interface KpiGaugeProps {
+export interface KpiGaugeProps extends ChartRendererProps {
   /** 0 to 100. For `shape="zones"`, the value on the `min` to `max` scale. */
   percent: number;
   /**
@@ -152,7 +153,7 @@ export interface KpiGaugeProps {
   max?: number | undefined;
 }
 
-export interface KpiBarsProps {
+export interface KpiBarsProps extends ChartRendererProps {
   /** Six or so recent readings, oldest first. */
   values: number[];
   /** The base line. */

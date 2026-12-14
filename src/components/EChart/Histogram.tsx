@@ -198,7 +198,10 @@ const build =
  * ```
  */
 const Histogram = forwardRef<HTMLDivElement, HistogramProps>(
-  ({ vals, budget, unit, noun = HOSTS, format = formatReading, onPick, className }, ref) => {
+  (
+    { vals, budget, unit, noun = HOSTS, format = formatReading, onPick, renderer, className },
+    ref
+  ) => {
     const bins = binsOf(vals, budget);
     const says = saysOf(bins, unit, format, noun);
     return (
@@ -207,6 +210,7 @@ const Histogram = forwardRef<HTMLDivElement, HistogramProps>(
             collapsing out of it and moving the whole chart up. */}
         <div style={{ display: 'flow-root', height: WORD_ROOM + PLOT + RULE }}>
           <EChart
+            renderer={renderer}
             /* The plot is one gap wider than the bar row and gives it back at the edges. ECharts
                pads HALF a category gap at each end of a plot, where the stylesheet's flex row has
                none, so a plot the width of the row drew every bar a fraction narrow. `width: auto`
