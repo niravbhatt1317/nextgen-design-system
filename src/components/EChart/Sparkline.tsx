@@ -52,6 +52,7 @@ export const Sparkline = forwardRef<HTMLDivElement, SparklineProps>(
       thresholdTone = 'warn',
       scale,
       dot = false,
+      hover = false,
       tip,
       empty = 'No series',
       renderer,
@@ -78,6 +79,9 @@ export const Sparkline = forwardRef<HTMLDivElement, SparklineProps>(
       threshold === undefined
         ? ''
         : `, ${thresholdTone === 'crit' ? 'limit' : 'alert line'} ${said(threshold)}${u}`;
+    /* `tip` alone turns the hover on: a caller who wrote the text wants it shown */
+    const answers = hover || tip !== undefined;
+    const tipText = tip ?? ((v: number) => `${said(v)}${u}`);
     const spoken = `${label}: between ${said(Math.min(...points))}${u} and ${said(Math.max(...points))}${u}, now ${said(last)}${u}${line}`;
     return (
       <EChart
@@ -106,21 +110,20 @@ export const Sparkline = forwardRef<HTMLDivElement, SparklineProps>(
               data: points.map((_, i) => i),
             },
             yAxis: { type: 'value', show: false, min, max },
-            tooltip:
-              tip === undefined
-                ? { show: false }
-                : {
-                    trigger: 'axis',
-                    axisPointer: { type: 'line' },
-                    formatter: (params: unknown) => {
-                      const at = (params as { dataIndex: number }[])[0]?.dataIndex ?? 0;
-                      return tip(points[at] ?? 0, at);
-                    },
+            tooltip: !answers
+              ? { show: false }
+              : {
+                  trigger: 'axis',
+                  axisPointer: { type: 'line' },
+                  formatter: (params: unknown) => {
+                    const at = (params as { dataIndex: number }[])[0]?.dataIndex ?? 0;
+                    return tipText(points[at] ?? 0, at);
                   },
+                },
             series: [
               {
                 type: 'line',
-                silent: tip === undefined,
+                silent: !answers,
                 showSymbol: false,
                 symbol: 'circle',
                 symbolSize: DOT,

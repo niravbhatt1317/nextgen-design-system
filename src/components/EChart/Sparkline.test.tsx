@@ -193,6 +193,23 @@ describe('Sparkline', () => {
   });
 
   describe('hover', () => {
+    it('answers no pointer by default', () => {
+      render(<Sparkline label="CPU" points={PTS} />);
+      expect(sent().tooltip.show).toBe(false);
+    });
+
+    it('shows the reading and its unit when switched on', () => {
+      render(<Sparkline label="CPU" unit="%" points={PTS} hover />);
+      const o = sent();
+      expect(o.tooltip.show).toBeUndefined();
+      expect(o.tooltip.formatter?.([{ dataIndex: 3 }])).toBe('30%');
+    });
+
+    it('spaces a word unit in the hover', () => {
+      render(<Sparkline label="Queue" unit="items" points={[1, 2.25]} hover />);
+      expect(sent().tooltip.formatter?.([{ dataIndex: 1 }])).toBe('2.3 items');
+    });
+
     it('answers the pointer with the caller’s line when given a tip', () => {
       render(<Sparkline label="CPU" points={PTS} tip={(v, i) => `${String(i)}:${String(v)}`} />);
       const o = sent();

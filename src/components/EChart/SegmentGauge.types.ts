@@ -48,6 +48,13 @@ export interface SegmentGaugeProps extends ChartRendererProps {
   ends?: [string, string] | undefined;
   /** What the gauge shows, for a screen reader: "Space in Zone A for its work". */
   label: string;
+  /**
+   * Answer the pointer: hovering a part shows its name, its value and its share of `max`, as in
+   * "Log slice · 230 of 2,048 (11%)". Off by default, because the figure, caption and legend
+   * already print what the gauge says, and a tip competes with whatever the gauge sits inside.
+   * @default false
+   */
+  hover?: boolean | undefined;
   /** @default 'kpi' */
   size?: SegmentGaugeSize | undefined;
   /** A key under the gauge naming every part, and the limit. @default false */

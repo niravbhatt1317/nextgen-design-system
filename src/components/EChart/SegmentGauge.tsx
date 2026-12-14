@@ -1,12 +1,9 @@
 import { forwardRef } from 'react';
 import { cn } from '@/utils';
 import { EChart } from './EChart';
-import { GEOMETRY, partTokens, segmentOption } from './segmentOptions';
+import { GEOMETRY, partTokens, said, segmentOption } from './segmentOptions';
 import type { SegmentGaugeProps } from './SegmentGauge.types';
 import '../Chart/chart.css';
-
-/** A number as the sentence says it: whole numbers plain, others to one decimal. */
-const said = (v: number): string => (Number.isInteger(v) ? v.toLocaleString() : v.toFixed(1));
 
 /**
  * SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from

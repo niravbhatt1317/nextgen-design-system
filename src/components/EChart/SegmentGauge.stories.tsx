@@ -46,7 +46,10 @@ const meta: Meta<typeof SegmentGauge> = {
     figureTone: 'good',
     ends: ['Empty', 'Full'],
   },
-  argTypes: { size: { control: 'inline-radio', options: ['kpi', 'panel'] } },
+  argTypes: {
+    size: { control: 'inline-radio', options: ['kpi', 'panel'] },
+    hover: { control: 'boolean' },
+  },
 };
 export default meta;
 type Story = StoryObj<typeof SegmentGauge>;
@@ -123,6 +126,32 @@ export const Budget: Story = {
         caption="of 2,048 MB"
         captionTone="warn"
         legend
+      />
+    </Row>
+  ),
+};
+
+/** Hover a part for its name, its value and its share. Off by default; `hover` turns it on. */
+export const WithHover: Story = {
+  render: () => (
+    <Row title="hover - off by default, on here">
+      <SegmentGauge
+        label="Space in Zone A for its work"
+        parts={space(52, 14, 'good')}
+        limit={85}
+        figure="Fits"
+        figureTone="good"
+        ends={['Empty', 'Full']}
+        hover
+      />
+      <SegmentGauge
+        size="panel"
+        label="Troubleshooting budget"
+        max={2048}
+        parts={[...BUDGET, { value: 610, label: 'Packet capture' }]}
+        figure="942"
+        caption="of 2,048 MB"
+        hover
       />
     </Row>
   ),

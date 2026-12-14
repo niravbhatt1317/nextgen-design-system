@@ -50,8 +50,15 @@ export interface SparklineProps extends ChartRendererProps {
   /** A dot on the latest reading. @default false */
   dot?: boolean | undefined;
   /**
-   * The hover: handed each reading and its index, returns the one line to show. Left out, the
-   * sparkline answers no pointer — most sit inside something you are about to click.
+   * Answer the pointer: hovering shows the reading under it with its unit, "32%". Off by default,
+   * because most sparklines sit inside something you are about to click, and a tip competes with
+   * it. Passing `tip` turns it on too.
+   * @default false
+   */
+  hover?: boolean | undefined;
+  /**
+   * The hover's text: handed each reading and its index, returns the one line to show. Passing it
+   * turns the hover on, so `hover` is not needed beside it.
    */
   tip?: ((value: number, index: number) => string) | undefined;
   /** Said in place of the line when there is nothing to draw. @default 'No series' */

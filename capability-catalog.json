@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1679,
+  "capabilityCount": 1682,
   "counts": {
-    "story": 1110,
+    "story": 1111,
     "component": 419,
-    "utility": 108,
+    "utility": 110,
     "hook": 42
   },
   "capabilities": [
@@ -10965,6 +10965,16 @@
       "propDocs": ""
     },
     {
+      "name": "said",
+      "kind": "utility",
+      "file": "src/components/EChart/segmentOptions.ts",
+      "area": "EChart",
+      "summary": "A number as the gauge writes it: whole numbers plain, others to one decimal.",
+      "doc": "A number as the gauge writes it: whole numbers plain, others to one decimal.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "sampleUsers",
       "kind": "utility",
       "file": "src/components/Table/sampleUsers.ts",
@@ -11229,8 +11239,8 @@
       "kind": "component",
       "file": "src/components/EChart/SegmentGauge.tsx",
       "area": "EChart",
-      "summary": "SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from the left, with an optional limit tick and the ring past it tinted red.",
-      "doc": "SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from the left, with an optional limit tick and the ring past it tinted red. The question it answers is \"how full, and of what\": a budget split by who spent it, or a collector's load with one more job dropped in on top. A part can stand out from the rest, drawn wider, when the gauge is about that one part. ```tsx <SegmentGauge label=\"Space in Zone A for its work\" limit={85} ends={['Empty', 'Full']} figure=\"Fits\" figureTone=\"good\" parts={[{ value: 52, label: 'In use now', tone: 'quiet' }, { value: 14, label: 'Its work', tone: 'good', stand: true }]} /> <SegmentGauge size=\"panel\" label=\"Troubleshooting budget\" max={2048} figure=\"332\" caption=\"of 2,048 MB\" parts={[{ value: 230, label: 'Log slice' }, { value: 102, label: 'Flare' }]} /> ```",
+      "summary": "SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from the left, with an optional limit tick across the ring.",
+      "doc": "SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from the left, with an optional limit tick across the ring. The question it answers is \"how full, and of what\": a budget split by who spent it, or a collector's load with one more job dropped in on top. A part can stand out from the rest, drawn wider, when the gauge is about that one part. ```tsx <SegmentGauge label=\"Space in Zone A for its work\" limit={85} ends={['Empty', 'Full']} figure=\"Fits\" figureTone=\"good\" parts={[{ value: 52, label: 'In use now', tone: 'quiet' }, { value: 14, label: 'Its work', tone: 'good', stand: true }]} /> <SegmentGauge size=\"panel\" label=\"Troubleshooting budget\" max={2048} figure=\"332\" caption=\"of 2,048 MB\" parts={[{ value: 230, label: 'Log slice' }, { value: 102, label: 'Flare' }]} /> ```",
       "props": [
         "parts",
         "max",
@@ -11241,11 +11251,12 @@
         "captionTone",
         "ends",
         "label",
+        "hover",
         "size",
         "legend",
         "className"
       ],
-      "propDocs": "The parts, in order from the left end. They stack; past `max`, the ring is simply full. What a full ring holds: 100 for a percentage, the budget for a budget. @default 100 A line not to cross: a tick across the ring here, and the ring past it tinted red, so whether the parts reach it is the first thing read. In the hollow of the ring, large: \"Fits\", \"332\". The figure's colour, when it is a verdict. Left out, the text colour. Under the figure, small: \"of 2,048 MB\". Drawn by the `panel` size only. The caption's colour, when it is a warning (\"of 2,048 MB\" once the budget is passed). The words under the ring's two ends: [\"Empty\", \"Full\"]. Drawn by the `kpi` size only. What the gauge shows, for a screen reader: \"Space in Zone A for its work\".  A key under the gauge naming every part, and the limit. @default false"
+      "propDocs": "The parts, in order from the left end. They stack; past `max`, the ring is simply full. What a full ring holds: 100 for a percentage, the budget for a budget. @default 100 A line not to cross: a tick across the ring here, so whether the parts reach it is the first thing read. The ring past it stays the plain track. In the hollow of the ring, large: \"Fits\", \"332\". The figure's colour, when it is a verdict. Left out, the text colour. Under the figure, small: \"of 2,048 MB\". Drawn by the `panel` size only. The caption's colour, when it is a warning (\"of 2,048 MB\" once the budget is passed). The words under the ring's two ends: [\"Empty\", \"Full\"]. Drawn by the `kpi` size only. What the gauge shows, for a screen reader: \"Space in Zone A for its work\". Answer the pointer: hovering a part shows its name, its value and its share of `max`, as in \"Log slice · 230 of 2,048 (11%)\". Off by default, because the figure, caption and legend already print what the gauge says, and a tip competes with whatever the gauge sits inside.  A key under the gauge naming every part, and the limit. @default false"
     },
     {
       "name": "segmentOption",
@@ -12488,11 +12499,12 @@
         "thresholdTone",
         "scale",
         "dot",
+        "hover",
         "tip",
         "empty",
         "className"
       ],
-      "propDocs": "The readings, oldest first, evenly spaced. `null`, or fewer than two, and the sparkline says `empty` instead of drawing — one point is not a line. What the line is of, for a screen reader: \"CPU\". The sentence it hears is built from it — \"CPU: between 12 and 48%, now 31%\", and the threshold when there is one. After every number in that sentence and the hover: \"%\", \"MB\", \"events/s\". The line and its wash. @default 'info'  A dashed line across at this reading: the alert line, the budget, the limit. The scale always stretches to show it, so a line far below the threshold still says how far. The threshold's colour: amber for a line you are warned at, red for one you must not pass. @default 'warn' How the readings are scaled. `fit` draws the line against its OWN range, a little padded: what a 28px line is read for is its shape, and a 20-point rise on a 0–100 scale is flat. `zero` starts the scale at 0, so the height of the line is its level — what a line beside a threshold needs, or the gap to the threshold would lie. A dot on the latest reading. @default false The hover: handed each reading and its index, returns the one line to show. Left out, the sparkline answers no pointer — most si"
+      "propDocs": "The readings, oldest first, evenly spaced. `null`, or fewer than two, and the sparkline says `empty` instead of drawing — one point is not a line. What the line is of, for a screen reader: \"CPU\". The sentence it hears is built from it — \"CPU: between 12 and 48%, now 31%\", and the threshold when there is one. After every number in that sentence and the hover: \"%\", \"MB\", \"events/s\". The line and its wash. @default 'info'  A dashed line across at this reading: the alert line, the budget, the limit. The scale always stretches to show it, so a line far below the threshold still says how far. The threshold's colour: amber for a line you are warned at, red for one you must not pass. @default 'warn' How the readings are scaled. `fit` draws the line against its OWN range, a little padded: what a 28px line is read for is its shape, and a 20-point rise on a 0–100 scale is flat. `zero` starts the scale at 0, so the height of the line is its level — what a line beside a threshold needs, or the gap to the threshold would lie. A dot on the latest reading. @default false Answer the pointer: hovering shows the reading under it with its unit, \"32%\". Off by default, because most sparklines sit inside"
     },
     {
       "name": "sparkScale",
@@ -12591,6 +12603,16 @@
       "area": "Chart",
       "summary": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars.",
       "doc": "StackedBarsOld - one stacked bar per row on a card, on a shared number axis, with a legend whose colours hide or show themselves and an optional column of figures beside the bars. **Superseded by `StackedBars`**, which draws the BARS on the engine and keeps the card, the legend switch, the numbers under the bars and the column beside them as the DOM they always were. Kept for a consumer that has not moved yet (Nirav, 2026-12-13). Ported from the console Health's `ModuleChart` (Module health, both fleets, Pranjal 2026-10-26, the merged Health mock): each row's bar splits into the series' colours (red, amber, grey, green); a click on the row hands back `'all'`, a click on one colour that series' key. The legend is the switch - at least one colour stays on - and the scale follows what is shown. A segment carries its number only when it fits. Every segment has a one-line hover, \"Metrics · Crashing · 40 agents\" (Pranjal 2026-10-28, \"keep them direct to the point\"). Under 640 wide the column goes under the chart and the axis hides. ```tsx <StackedBarsOld title=\"Module health\" series={SERIES} rows={rows} unit={{ one: 'agent', many: 'agents' }} side={(r) => ({ lead: `${r.values.crashing} c",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "stackEnds",
+      "kind": "utility",
+      "file": "src/components/EChart/SeriesChart.tsx",
+      "area": "EChart",
+      "summary": "Which series ends each bar of a stack: the last one with a reading there, one index per category.",
+      "doc": "Which series ends each bar of a stack: the last one with a reading there, one index per category. Only that segment gets rounded corners (Nirav, 2026-12-14): rounding every segment put a notch at each join, so a stack read as separate bars balanced on each other. A series with no reading or a zero at a category draws nothing there, so the segment under it ends that bar instead.",
       "props": [],
       "propDocs": ""
     },
@@ -16828,6 +16850,16 @@
       "area": "EChart",
       "summary": "",
       "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithHover",
+      "kind": "story",
+      "file": "src/components/EChart/SegmentGauge.stories.tsx",
+      "area": "Segment gauge",
+      "summary": "Story: New Components/Chart/Segment gauge / WithHover",
+      "doc": "New Components/Chart/Segment gauge WithHover",
       "props": [],
       "propDocs": ""
     },

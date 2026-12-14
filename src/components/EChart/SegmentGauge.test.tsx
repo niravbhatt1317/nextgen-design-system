@@ -286,6 +286,57 @@ describe('SegmentGauge', () => {
     });
   });
 
+  describe('hover', () => {
+    interface Slice {
+      value: number;
+      name: string;
+      tooltip?: { show?: boolean; formatter?: () => string };
+    }
+    const pie = () =>
+      sent().series.find((x) => (x as unknown as { type: string }).type === 'pie') as unknown as
+        | { data: Slice[]; startAngle: number; endAngle: number; radius: number[] }
+        | undefined;
+
+    it('answers no pointer by default', () => {
+      render(<SegmentGauge label="Space" parts={SPACE} />);
+      expect(pie()).toBeUndefined();
+      expect((setOption.mock.calls[0][0] as { tooltip: { show?: boolean } }).tooltip.show).toBe(
+        false
+      );
+    });
+
+    it('lays an invisible half ring over the band, one slice per part', () => {
+      render(
+        <SegmentGauge
+          label="Budget"
+          max={2048}
+          parts={[
+            { value: 230, label: 'Log slice' },
+            { value: 102, label: 'Flare' },
+          ]}
+          hover
+        />
+      );
+      const ring = pie();
+      expect(ring?.startAngle).toBe(180);
+      expect(ring?.endAngle).toBe(0);
+      expect(ring?.data.map((d) => d.name)).toEqual(['Log slice', 'Flare', '']);
+      expect(ring?.data[0]?.tooltip?.formatter?.()).toBe('Log slice · 230 of 2,048 (11%)');
+      expect(ring?.data[2]?.tooltip?.show).toBe(false);
+    });
+
+    it('sizes each slice to the run it draws, the visible sliver included', () => {
+      render(<SegmentGauge label="Space" parts={[{ value: 0.5, label: 'tiny' }]} hover />);
+      expect(pie()?.data[0]?.value).toBeCloseTo(0.03);
+      expect(pie()?.data[0]?.tooltip?.formatter?.()).toBe('tiny · 0.5 of 100 (1%)');
+    });
+
+    it('leaves no spare slice when the parts fill the ring', () => {
+      render(<SegmentGauge label="Full" parts={[{ value: 100, label: 'all' }]} hover />);
+      expect(pie()?.data).toHaveLength(1);
+    });
+  });
+
   describe('accessibility', () => {
     it('speaks the total, every part, the limit and the figure', () => {
       render(<SegmentGauge label="Space in Zone A" parts={SPACE} limit={85} figure="Fits" />);

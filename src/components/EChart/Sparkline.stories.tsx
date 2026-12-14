@@ -55,6 +55,7 @@ const meta: Meta<typeof Sparkline> = {
     tone: { control: 'inline-radio', options: ['info', 'good', 'warn', 'crit'] },
     thresholdTone: { control: 'inline-radio', options: ['warn', 'crit'] },
     scale: { control: 'inline-radio', options: ['fit', 'zero'] },
+    hover: { control: 'boolean' },
   },
   render: (args) => (
     <div className={args.size === 'kpi' ? undefined : 'mdt-w-72'}>
@@ -183,7 +184,23 @@ export const DotAndFlat: Story = {
 
 /** A hover, when the sparkline is not inside something you are about to click. */
 export const WithHover: Story = {
-  args: { tip: (v: number, i: number) => `${String(47 - i)}h ago · ${String(v)}%` },
+  render: (args) => (
+    <Row title="hover - off by default">
+      <Cell name="hover: the reading and its unit">
+        <Sparkline {...args} size="panel" hover />
+      </Cell>
+      <Cell name="tip: your own line, which turns hover on">
+        <Sparkline
+          {...args}
+          size="panel"
+          tip={(v: number, i: number) => `${String(47 - i)}h ago · ${String(v)}%`}
+        />
+      </Cell>
+      <Cell name="neither: answers no pointer">
+        <Sparkline {...args} size="panel" />
+      </Cell>
+    </Row>
+  ),
 };
 
 /** Nothing to draw: `null`, or one reading, says so instead. */

@@ -58,7 +58,15 @@ interface Run {
   to: number;
   colour: string;
   stand: boolean;
+  /** Which of the caller's parts this is: empty parts draw no run, so it is not the run's own index. */
+  part: number;
 }
+
+/** A number as the gauge writes it: whole numbers plain, others to one decimal. */
+export const said = (v: number): string =>
+  Number.isInteger(v) ? v.toLocaleString() : v.toFixed(1);
+/** A share of the whole, as a hover writes it. */
+const PERCENT = 100;
 
 /** The chart blue: the first untoned part, and every tone the palette cannot name. */
 const INFO = 'chart-info';
@@ -122,7 +130,7 @@ export const runsOf = (
   parts.forEach((part, i) => {
     if (part.value <= 0 || at >= 1) return;
     const to = Math.min(1, at + Math.max(part.value / max, MIN_SWEEP));
-    runs.push({ from: at, to, colour: colours[i] ?? CLEAR, stand: part.stand === true });
+    runs.push({ from: at, to, colour: colours[i] ?? CLEAR, stand: part.stand === true, part: i });
     at = to;
   });
   return runs;
@@ -199,6 +207,54 @@ const ring = (
 };
 
 /**
+ * The hover: an invisible half-ring pie laid exactly over the band, one slice per drawn part.
+ *
+ * A gauge's band is not a data item, so ECharts sends it no pointer at all. A pie slice is, so each
+ * part gets one, sized to the run it draws (the visible sliver of a tiny part included), reaching the
+ * width of the wider "stand" band so the whole drawn part answers. What is left of the half ring, and
+ * the bottom half that closes the pie, are slices that answer nothing.
+ */
+const hoverRing = (
+  runs: Run[],
+  parts: SegmentGaugeProps['parts'],
+  max: number,
+  size: SegmentGaugeSize
+): Record<string, unknown> => {
+  const g = GEOMETRY[size];
+  const end = runs[runs.length - 1]?.to ?? 0;
+  const quiet = { itemStyle: { color: CLEAR }, tooltip: { show: false } };
+  return {
+    type: 'pie',
+    z: 20,
+    center: [g.cx, g.cy],
+    radius: [g.r - g.stand / 2, g.r + g.stand / 2],
+    startAngle: 180,
+    endAngle: 0,
+    clockwise: true,
+    animation: false,
+    label: { show: false },
+    labelLine: { show: false },
+    emphasis: { scale: false, itemStyle: { color: CLEAR } },
+    itemStyle: { color: CLEAR },
+    data: [
+      ...runs.map((run) => {
+        const part = parts[run.part];
+        const value = part?.value ?? 0;
+        return {
+          value: run.to - run.from,
+          name: part?.label ?? '',
+          tooltip: {
+            formatter: () =>
+              `${part?.label ?? ''} · ${said(value)} of ${said(max)} (${said(Math.round((value / max) * PERCENT))}%)`,
+          },
+        };
+      }),
+      ...(end < 1 ? [{ value: 1 - end, name: '', ...quiet }] : []),
+    ],
+  };
+};
+
+/**
  * Build a SegmentGauge's option: the parts as one ring, the part that stands out drawn again
  * wider over it, the limit's tick, the figure and caption in the hollow and the two end words.
  */
@@ -262,5 +318,10 @@ export const segmentOption =
         })
       );
     }
-    return { tooltip: { show: false }, series, graphic: { elements: graphic } } as EChartsOption;
+    if (props.hover === true) series.push(hoverRing(runs, parts, max, size));
+    return {
+      tooltip: props.hover === true ? { trigger: 'item', confine: true } : { show: false },
+      series,
+      graphic: { elements: graphic },
+    } as EChartsOption;
   };
