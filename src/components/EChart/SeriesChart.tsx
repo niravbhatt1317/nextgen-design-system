@@ -39,6 +39,23 @@ const ZOOM_ROOM = 40;
  * dangling separator pointing at nothing, which reads as a bug rather than as missing data.
  */
 const NO_READING = '—';
+
+/**
+ * Which series ends each bar of a stack: the last one with a reading there, one index per category.
+ *
+ * Only that segment gets rounded corners (Nirav, 2026-12-14): rounding every segment put a notch at
+ * each join, so a stack read as separate bars balanced on each other. A series with no reading or a
+ * zero at a category draws nothing there, so the segment under it ends that bar instead.
+ */
+export const stackEnds = (series: ChartSeries[]): number[] =>
+  (series[0]?.points ?? []).map((_, j) => {
+    let end = -1;
+    series.forEach((s, i) => {
+      const y = s.points[j]?.y;
+      if (y !== null && y !== undefined && y !== 0) end = i;
+    });
+    return end;
+  });
 const reading = (v: number | null, unit?: string): string =>
   v === null ? NO_READING : `${String(v)}${unit ?? ''}`;
 
@@ -408,6 +425,9 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
       option={(p: ChartPalette): EChartsOption => {
         const names = nameAxis(p, categories);
         const values = valueAxis(p, unit);
+        const corner =
+          horizontal === true ? [0, END_RADIUS, END_RADIUS, 0] : [END_RADIUS, END_RADIUS, 0, 0];
+        const ends = stacked === true ? stackEnds(series) : [];
         return {
           ...frame(props, 0, chart, BACKDROP),
           ...(onRange === undefined ? {} : rangeBrush(p, side)),
@@ -426,14 +446,11 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
               ...plan.series,
               ...(stacked === true ? { stack: 'all' } : {}),
               barMinHeight: 2,
-              itemStyle: {
-                color: colourOf(s, i, p),
-                borderRadius:
-                  horizontal === true
-                    ? [0, END_RADIUS, END_RADIUS, 0]
-                    : [END_RADIUS, END_RADIUS, 0, 0],
-              },
-              data: s.points.map((pt) => pt.y),
+              /* side by side, every bar is its own end; stacked, only the segment that ends the bar */
+              itemStyle: { color: colourOf(s, i, p), borderRadius: stacked === true ? 0 : corner },
+              data: s.points.map((pt, j) =>
+                ends[j] === i ? { value: pt.y, itemStyle: { borderRadius: corner } } : pt.y
+              ),
             })),
           ],
         } as EChartsOption;

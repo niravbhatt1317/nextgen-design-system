@@ -225,6 +225,39 @@ describe('BarChart', () => {
     expect(bars()[0].stack).toBe('all');
   });
 
+  it('rounds only the segment that ends each stacked bar', () => {
+    /* Identity reads 3, 2, 0: at the last category Ticketing ends the bar */
+    const top: ChartSeries[] = [ONE[0]!, { name: 'Identity', points: points([3, 2, 0]) }];
+    render(<BarChart series={top} spoken="x" stacked />);
+    const [low, high] = bars();
+    expect(low?.itemStyle?.borderRadius).toBe(0);
+    expect(high?.itemStyle?.borderRadius).toBe(0);
+    expect(high?.data).toEqual([
+      { value: 3, itemStyle: { borderRadius: [4, 4, 0, 0] } },
+      { value: 2, itemStyle: { borderRadius: [4, 4, 0, 0] } },
+      0,
+    ]);
+    expect(low?.data).toEqual([1, 2, { value: 3, itemStyle: { borderRadius: [4, 4, 0, 0] } }]);
+  });
+
+  it('rounds the right-hand end of a stacked horizontal bar', () => {
+    render(<BarChart series={TWO} spoken="x" stacked horizontal />);
+    expect(bars()[1]?.data?.[0]).toEqual({ value: 3, itemStyle: { borderRadius: [0, 4, 4, 0] } });
+  });
+
+  it('rounds nothing where no series has a reading', () => {
+    const gaps: ChartSeries[] = [
+      { name: 'a', points: points([null, 1]) },
+      { name: 'b', points: points([null, null]) },
+    ];
+    render(<BarChart series={gaps} spoken="x" stacked />);
+    expect(bars()[0]?.data).toEqual([
+      null,
+      { value: 1, itemStyle: { borderRadius: [4, 4, 0, 0] } },
+    ]);
+    expect(bars()[1]?.data).toEqual([null, null]);
+  });
+
   it('rounds the data end upward when vertical', () => {
     render(<BarChart series={ONE} spoken="x" />);
     expect(bars()[0].itemStyle?.borderRadius).toEqual([4, 4, 0, 0]);
