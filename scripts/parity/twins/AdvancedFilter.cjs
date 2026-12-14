@@ -19,13 +19,26 @@
  *
  * REPAIRED 2026-12-09: since the panel scrolls inside itself (#141) the rows and Add filter sit in the [data-scroll]
  * body, not straight under the dialog. The old paths pointed at the body and at the footer, so the walk pressed
- * Clear all for Add filter and every frame past the door came back missing. BODY, ROWS and ADD name them now. */
+ * Clear all for Add filter and every frame past the door came back missing. BODY, ROWS and ADD name them now.
+ *
+ * REPAIRED 2026-12-11, NOT RUN (no scripts/parity/.local.json on the machine it was written on): the value of a key
+ * with options is the panel's own ValueField now, not the Select. Its door is still the fourth cell's direct button,
+ * and its chips keep the Select's class names; but its list is a header line (a count, Select all and Clear) over
+ * role="option" rows, where the Select had a Select-all button over plain buttons. The console keeps the Select's
+ * list until it takes the release, so OPTIONS, ACTION and MARK name both shapes: the old paths, and the new ones
+ * beside them (ACTION's first match is Select all in both). Expect real differences on the story side until then -
+ * the list is 352 wide, its first line is the header, the panel is 748 (the value column 298), and a `many` key with
+ * two values carries the Any / All switch docked in the front of its value field ([data-match-switch]). */
 const DLG = '[role="dialog"][aria-label="Filters"]';
 const BODY = DLG + ' > [data-scroll]';
 const ROWS = BODY + ' > div:first-child';
 const ADD = BODY + ' > div:last-child > button';
 const ROW = (i) => ROWS + ' > :nth-child(' + (i + 1) + ')';
 const MULTI = '[data-radix-popper-content-wrapper] [role="dialog"]';
+/* the many-value list's rows, its actions (Select all first, then Clear) and a row's tick slot - the Select's shape, then the ValueField's */
+const OPTIONS = MULTI + ' > div > div:last-child button:not([data-value-action]), ' + MULTI + ' [role="option"]';
+const ACTION = MULTI + ' > div > div:first-child > button, ' + MULTI + ' [data-value-action]';
+const MARK = MULTI + ' > div > div:last-child button:not([data-value-action]) > span:last-child, ' + MULTI + ' [role="option"] > span:last-child';
 const STORY = 'new-components-advancedfilter--empty';
 const STORY_DOOR = '#storybook-root span.mdt-relative > button';
 const CONSOLE_DOOR = '[role="toolbar"] span.mdt-relative > button'; // the table's More filters ToolbarButton in its relative span
@@ -35,7 +48,7 @@ const W = (page, ms) => page.waitForTimeout(ms);
 /* the pointer parked before a frame is built: a frame that follows a hover frame must not read under the pointer */
 const park = (page) => page.mouse.move(0, 0);
 const option = (page, text) => page.locator('[role="listbox"] [role="option"]', { hasText: new RegExp('^' + text + '$') }).first();
-const multiRow = (page, text) => page.locator(MULTI + ' button', { hasText: new RegExp('^' + text + '$') }).first();
+const multiRow = (page, text) => page.locator(OPTIONS, { hasText: new RegExp('^' + text + '$') }).first();
 
 /* the stages, in order; reach(n) walks every stage up to n */
 const STAGES = ['open', 'listbox', 'row0', 'multi', 'rows2', 'row1', 'menu', 'group', 'rows3', 'text', 'applied', 'reopened'];
@@ -57,7 +70,7 @@ const reach = (stage) => async (page) => {
     await page.click(ROW(0) + ' > :nth-child(4) > button', { timeout: 10000 }); await W(page, 350);
   });
   await step('multi', async () => {
-    const rows = page.locator(MULTI + ' > div > div:last-child button');
+    const rows = page.locator(OPTIONS);
     await rows.nth(0).click(); await W(page, 200); await rows.nth(1).click(); await W(page, 200);
     await page.keyboard.press('Escape'); await W(page, 250);
   });
@@ -144,10 +157,10 @@ module.exports = {
     { name: 'key option · rest', props: ['rectHeight', 'paddingLeft', 'paddingRight', 'borderTopLeftRadius', 'fontSize', 'fontWeight', 'color', 'backgroundColor'], story: S('[role="listbox"] [role="option"]', 'listbox'), console: C('[role="listbox"] [role="option"]', 'listbox'), mock: M('#rows > .row:last-child > :nth-child(2) .menu > div', mockOpen('#rows > .row:last-child > :nth-child(2)')) },
     { name: 'key option · hover', props: ['backgroundColor', 'color'], state: 'hover', story: S('[role="listbox"] [role="option"]', 'listbox'), console: C('[role="listbox"] [role="option"]', 'listbox'), mock: M('#rows > .row:last-child > :nth-child(2) .menu > div', mockOpen('#rows > .row:last-child > :nth-child(2)')) },
     { name: 'many-value menu · box', props: ['rectWidth', 'borderTopLeftRadius', 'borderTopWidth', 'borderTopColor', 'boxShadow', 'backgroundColor'], story: S(MULTI, 'row0'), console: C(MULTI, 'row0'), mock: M('#rows > .row:first-child .menu', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
-    { name: 'many-value menu · Select all', props: ['rectHeight', 'paddingLeft', 'fontSize', 'fontWeight', 'color', 'backgroundColor'], story: S(MULTI + ' > div > div:first-child > button', 'row0'), console: C(MULTI + ' > div > div:first-child > button', 'row0'), mock: M('#rows > .row:first-child .menu .all', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
-    { name: 'many-value menu · option row', props: ['rectHeight', 'paddingLeft', 'paddingRight', 'borderTopLeftRadius', 'fontSize', 'fontWeight', 'color', 'backgroundColor'], story: S(MULTI + ' > div > div:last-child button', 'row0'), console: C(MULTI + ' > div > div:last-child button', 'row0'), mock: M('#rows > .row:first-child .menu label', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
-    { name: 'many-value menu · option hover', props: ['backgroundColor', 'color'], state: 'hover', story: S(MULTI + ' > div > div:last-child button', 'row0'), console: C(MULTI + ' > div > div:last-child button', 'row0'), mock: M('#rows > .row:first-child .menu label', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
-    { name: 'many-value menu · the mark (the mock draws the table checkbox)', props: ['rectWidth', 'rectHeight', 'borderTopWidth', 'borderTopColor', 'borderTopLeftRadius', 'backgroundColor', 'color'], story: S(MULTI + ' > div > div:last-child button > span:last-child', 'row0'), console: C(MULTI + ' > div > div:last-child button > span:last-child', 'row0'), mock: M('#rows > .row:first-child .menu label i', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
+    { name: 'many-value menu · Select all', props: ['rectHeight', 'paddingLeft', 'fontSize', 'fontWeight', 'color', 'backgroundColor'], story: S(ACTION, 'row0'), console: C(ACTION, 'row0'), mock: M('#rows > .row:first-child .menu .all', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
+    { name: 'many-value menu · option row', props: ['rectHeight', 'paddingLeft', 'paddingRight', 'borderTopLeftRadius', 'fontSize', 'fontWeight', 'color', 'backgroundColor'], story: S(OPTIONS, 'row0'), console: C(OPTIONS, 'row0'), mock: M('#rows > .row:first-child .menu label', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
+    { name: 'many-value menu · option hover', props: ['backgroundColor', 'color'], state: 'hover', story: S(OPTIONS, 'row0'), console: C(OPTIONS, 'row0'), mock: M('#rows > .row:first-child .menu label', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
+    { name: 'many-value menu · the mark (the mock draws the table checkbox)', props: ['rectWidth', 'rectHeight', 'borderTopWidth', 'borderTopColor', 'borderTopLeftRadius', 'backgroundColor', 'color'], story: S(MARK, 'row0'), console: C(MARK, 'row0'), mock: M('#rows > .row:first-child .menu label i', mockOpen('#rows > .row:first-child > :nth-child(4)')) },
     /* ── the And / Or switch and the plain word ── */
     { name: 'And/Or switch · rest', props: [...BTN, 'borderTopLeftRadius'], story: S(ROW(1) + ' [data-join]', 'rows2'), console: C(ROW(1) + ' [data-join]', 'rows2'), mock: M('.gwrap > .join') },
     { name: 'And/Or switch · glyph', props: GLYPH, story: S(ROW(1) + ' [data-join] > svg', 'rows2'), console: C(ROW(1) + ' [data-join] > svg', 'rows2'), mock: M('.gwrap > .join > svg') },

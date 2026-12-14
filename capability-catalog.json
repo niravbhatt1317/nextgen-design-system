@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1650,
+  "capabilityCount": 1654,
   "counts": {
-    "story": 1093,
-    "component": 416,
-    "utility": 99,
+    "story": 1095,
+    "component": 417,
+    "utility": 100,
     "hook": 42
   },
   "capabilities": [
@@ -141,7 +141,7 @@
       "summary": "",
       "doc": "",
       "props": ["open", "onClose", "keys", "value", "onApply", "width", "title", "className"],
-      "propDocs": "Whether the panel shows. The page owns this, so the door can toggle it. Asked for on Apply, Escape and a press outside. The keys this list can be filtered on. Whatever the page already offers as a quick filter is never one of them. What is applied now. Every open starts from it. Apply, Enter, and Clear all (with an empty filter). The panel's width. 656 from the Figma frame. The heading. \"Filters\" unless the page says otherwise. Extra classes on the panel."
+      "propDocs": "Whether the panel shows. The page owns this, so the door can toggle it. Asked for on Apply, Escape and a press outside. The keys this list can be filtered on. Whatever the page already offers as a quick filter is never one of them. What is applied now. Every open starts from it. Apply, Enter, and Clear all (with an empty filter). The panel's width. 748: the Figma frame's 656 and 92 more for the value, which holds the Any / All switch, two chips and a \"+N\" (2026-12-11). The rows' columns are fixed, so a narrower panel clips the row's action. The heading. \"Filters\" unless the page says otherwise. Extra classes on the panel."
     },
     {
       "name": "AdvancedToolbar",
@@ -1456,6 +1456,16 @@
       "area": "Checkbox",
       "summary": "Story: New Components/Checkbox / ChipsDisabled",
       "doc": "New Components/Checkbox ChipsDisabled",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "chipsFor",
+      "kind": "utility",
+      "file": "src/components/AdvancedFilter/ValueField.tsx",
+      "area": "AdvancedFilter",
+      "summary": "How many chips a field with this much room shows: at most two, and the \"+N\" counts the rest.",
+      "doc": "How many chips a field with this much room shows: at most two, and the \"+N\" counts the rest.",
       "props": [],
       "propDocs": ""
     },
@@ -8337,6 +8347,16 @@
       "propDocs": ""
     },
     {
+      "name": "MatchInAGroup",
+      "kind": "story",
+      "file": "src/components/AdvancedFilter/AdvancedFilter.stories.tsx",
+      "area": "AdvancedFilter",
+      "summary": "Story: New Components/AdvancedFilter / MatchInAGroup",
+      "doc": "New Components/AdvancedFilter MatchInAGroup",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "matchRow",
       "kind": "utility",
       "file": "src/components/AdvancedFilter/AdvancedFilter.tsx",
@@ -9079,6 +9099,16 @@
       "area": "Select",
       "summary": "Story: New Components/Select / OneLineSingle",
       "doc": "New Components/Select OneLineSingle",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "OneValueKeys",
+      "kind": "story",
+      "file": "src/components/AdvancedFilter/AdvancedFilter.stories.tsx",
+      "area": "AdvancedFilter",
+      "summary": "Story: New Components/AdvancedFilter / OneValueKeys",
+      "doc": "New Components/AdvancedFilter OneValueKeys",
       "props": [],
       "propDocs": ""
     },
@@ -11622,8 +11652,8 @@
       "kind": "utility",
       "file": "src/components/AdvancedFilter/AdvancedFilter.tsx",
       "area": "AdvancedFilter",
-      "summary": "Does this row show the All / Any field? A key with a list of options, is / is not, two or more picked.",
-      "doc": "Does this row show the All / Any field? A key with a list of options, is / is not, two or more picked.",
+      "summary": "Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes values (is / is not), and two or more are picked.",
+      "doc": "Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes values (is / is not), and two or more are picked. In 2.5.0 this was true of every key with a list of options; a key whose entries hold one value has no match now.",
       "props": [],
       "propDocs": ""
     },
@@ -15482,6 +15512,16 @@
       "area": "Upload",
       "summary": "Check a selection before any of it becomes a row.",
       "doc": "Check a selection before any of it becomes a row. **Every message names the number.** \"That file is 24 MB, the limit is 10 MB\" tells you what to do next; \"Invalid file\" does not. Room is counted first, then each file is judged on its own. A selection is never all-or-nothing: three good files and one that is too big means three files go in and one message comes back, rather than a form that refuses everything because of one mistake.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "ValueField",
+      "kind": "component",
+      "file": "src/components/AdvancedFilter/ValueField.tsx",
+      "area": "AdvancedFilter",
+      "summary": "The value of a filter row whose key has a list of options.",
+      "doc": "The value of a filter row whose key has a list of options. Closed: the chips and a \"+N\", and - once two values are picked on a key that offers it - the Any / All switch docked in the front of the field. Open: one header line (a count, Select all and Clear) over a multi-select listbox. Internal to AdvancedFilter; see the note at the top of this file.",
       "props": [],
       "propDocs": ""
     },

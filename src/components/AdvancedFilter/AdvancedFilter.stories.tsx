@@ -23,8 +23,13 @@ const meta: Meta<typeof AdvancedFilter> = {
     docs: {
       description: {
         component:
-          'Key · operator · value rows that stack; the one And / Or switch on the second row; a key with options takes many values, and once two or more are picked an All / Any field arrives beside them; a key is used once; a row can become a group with its own And / Or. Apply, or Enter, hands the page a filter to run through applyAdvanced().',
+          'Key · operator · value rows that stack; the one And / Or switch on the second row; a key with options takes many values - chips and a "+N" in the field, and a list that opens on one header line: a count, Select all and Clear. A key whose entries hold several values at once (Tags) offers Any / All: once two values are picked, a one-click switch docks in the front of its value field, the And / Or switch without a box of its own. A key is used once; a row can become a group with its own And / Or. Apply, or Enter, hands the page a filter to run through applyAdvanced().',
       },
+      /* EACH STORY IN ITS OWN FRAME on this page (Nikhil, 2026-12-11: "when i reopen the filter it does not open").
+       * An open panel swallows every press outside itself - that is its rule - and this page drew six open panels in
+       * one document, so each took the press meant for another's door. A frame a story gives each panel its own
+       * document, as a page has. */
+      story: { inline: false, iframeHeight: 640 },
     },
   },
 };
@@ -217,6 +222,11 @@ function Demo({
             activeLabel="applied"
             aria-expanded={open}
             onClick={() => {
+              /* IN THE STORYBOOK ONLY, a reopen starts the story again (Nikhil, 2026-12-11: "when i open it after
+               * closing then it should be reseted to default (for storybook)"): the door puts back what the story
+               * was written with, so the same example can be walked again. A page does the opposite - the panel
+               * itself opens on what is applied. */
+              if (!open) setApplied(initial);
               setOpen((v) => !v);
             }}
           >
@@ -317,31 +327,74 @@ export const WorkedExample: Story = {
   ),
 };
 
-/** All / Any on a key whose rows hold several values (Pranjal, 2026-12-09). Two tags are picked, so the field stands
- * beside them and starts on **All**: only the people who carry both tags stay. Switch it to Any and Apply to see
- * everyone who carries either. The panel is one column wider while the field is there. */
+/** Any / All on a key whose entries hold several values at once (Tags). Three tags are picked and the filter carries
+ * **All**, so the switch docked in the front of the value field reads All and only the people who carry every one of
+ * them stay. Press it once: it reads Any, nothing else in the row moves, and Apply shows everyone who carries at least
+ * one. Open the value list: its header is a count, Select all and Clear. */
 export const MatchAll: Story = {
   render: () => (
     <Demo
       initial={{
         join: 'and',
-        rows: [{ key: 'tags', op: 'is', value: ['Contractor', 'Finance'] }],
+        rows: [
+          { key: 'tags', op: 'is', value: ['Contractor', 'Finance', 'On-call'], match: 'all' },
+        ],
       }}
     />
   ),
 };
 
-/** The same field on a key whose rows hold ONE value. Every key with a list of options gets it; here it starts on
- * **Any**, because nobody is in two teams at once - All could only ever return nothing. The second row has one value
- * picked, so it has no field and its value runs across both columns. */
+/** The same key on its default, **Any**, over a row whose key holds one value per person. The first row shows the
+ * switch because three things are true: Tags offers it, the operator is *is*, and two values are picked - take one
+ * chip off and it leaves, tick a second in the list and it is back. Organization never shows it, however many are
+ * picked. The And / Or under it is the same switch in a box of its own. */
 export const MatchAny: Story = {
   render: () => (
     <Demo
       initial={{
         join: 'and',
         rows: [
+          { key: 'tags', op: 'is', value: ['Contractor', 'On-call'] },
+          { key: 'org', op: 'is', value: ['Acme Corp', 'Gamma Ltd'] },
+        ],
+      }}
+    />
+  ),
+};
+
+/** In a group the value field is narrower, and the switch takes its place out of that: the chips count the room that
+ * is left, so one gives way and the "+N" counts it. Nothing runs out of the row. */
+export const MatchInAGroup: Story = {
+  render: () => (
+    <Demo
+      initial={{
+        join: 'and',
+        rows: [
+          {
+            group: true,
+            join: 'or',
+            rows: [
+              { key: 'tags', op: 'isnot', value: ['Contractor', 'Finance', 'On-call'] },
+              { key: 'source', op: 'is', value: ['LDAP', 'SCIM'] },
+            ],
+          },
+        ],
+      }}
+    />
+  ),
+};
+
+/** A key whose entries hold ONE value (nobody is in two teams at once) never shows the switch - All could never be
+ * true of it - however many values are picked. Its list opens on the same header line. The second row asks *is not
+ * empty*, which takes no value, so no value control is drawn. */
+export const OneValueKeys: Story = {
+  render: () => (
+    <Demo
+      initial={{
+        join: 'and',
+        rows: [
           { key: 'team', op: 'is', value: ['UX Designer', 'Developer - Full Stack'] },
-          { key: 'source', op: 'is', value: ['LDAP'] },
+          { key: 'role', op: 'notempty', value: null },
         ],
       }}
     />
