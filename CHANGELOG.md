@@ -1,5 +1,46 @@
 # Changelog
 
+## 2.6.0
+
+### Minor Changes
+
+- 9b3b84c: Every chart takes **`renderer: 'svg' | 'canvas'`**
+
+  `EChart` already had the prop. Now `LineChart`, `BarChart`, `TrendLine`, `ColumnChart`, `BarList`,
+  `StatusBlocks`, `Histogram`, `StackedBars`, `KpiGauge` and `KpiBars` take it as well, and pass it
+  to `echarts.init`, the only place ECharts reads it. Changing it on a chart that has already drawn
+  throws that chart away and draws it again.
+
+  **No default changed.** A chart you leave alone draws exactly as it did in 2.5.0:
+  - `LineChart` and `BarChart` still choose for themselves: `svg` up to `LARGE` readings, `canvas`
+    past it. A `renderer` you name now overrides that. Before this, passing one worked at runtime but
+    the props type did not declare it, so TypeScript rejected it.
+  - Every other chart still draws `svg`.
+
+  **New public names:** the types `ChartRenderer` (`'svg' | 'canvas'`) and `ChartRendererProps`
+  (`{ renderer?: ChartRenderer }`), exported from the package root. `ChartRendererProps` is the one
+  definition the chart props extend, so the prop's documentation lives in one place.
+
+  Storybook: `New Components/Chart/Renderer` draws all ten charts side by side, with a control that
+  switches every one of them between the two renderers.
+
+- a0f1d73: AdvancedFilter (the More filters panel): **Any / All is a one-click switch docked in the front of the value field.** The All / Any field that arrived beside the value once two were picked is gone. The row is Where, key, operator, values and the three-dot action, and no column is added when a second value is picked.
+  - **When the switch shows.** Three things must be true: the key is marked `many` (its rows hold several values at once), the operator is _is_ or _is not_, and two or more values are picked. Otherwise the value field is the plain field.
+  - **What it is.** The And / Or switch of the second row - the word, the exchange glyph, one press to turn it - without a box of its own: the field's border is its edge and a hairline is its right side. It is one width for Any and All, so the glyph and the chips do not move on a press. Enter and Space turn it; no list opens. A hint says what the word means under the operator, and its name says the choice and what a press does. It fades in while the chips slide over, and out while they slide back (200ms; nothing under reduced motion, and nothing on the first paint of a saved filter). It stands between the operator and the value in the tab order.
+  - **The value field** shows at most two chips and a "+N", and only as many chips as the room that is left can hold. Its list opens on one header line: a count ("3 selected", "All 9 selected", "9 values") and two actions that are always there, **Select all** and **Clear**. Select all is disabled when everything is picked, Clear when nothing is. The list stays open, and where it was scrolled, through every pick, through both actions and through a press on the switch.
+  - **Four defaults change from 2.5.0** with it: what `defaultMatch` and `showsMatch` answer, whether a `match` is read on a key whose rows hold one value, and the panel's `width`. They are named in their own changeset.
+  - **What does not change.** `FilterRow.match`, its two values and its place in the filter. The panel still drops it when fewer than two values are left, when the operator stops taking values and when the key changes.
+  - _is empty_ and _is not empty_ draw no value control. A disabled "—" field stood there.
+  - Enter on the value field opens its list; Enter in the list toggles the option it is on; Enter on the switch turns it; Enter on a chip's ✕ removes the chip. None of them applies the panel.
+  - The value field is the panel's own part (`ValueField`, not exported), built from the Select's field, pills and option rows, the ghost Button, the Tooltip and the ScrollArea's bar. Its list is a multi-select listbox: Up and Down walk the two actions and the options. The switch's look is shared with And / Or in `switchLook` (not exported); the And / Or keeps the classes it always had. The Select itself is not changed.
+  - Storybook: each AdvancedFilter story is drawn in its own frame on the Docs page, because six open panels in one document swallowed the press meant for each other's door. A story's door reopens it on the story's default. New stories: `OneValueKeys` and `MatchInAGroup`.
+
+- a0f1d73: AdvancedFilter: **four defaults change from 2.5.0**, with the Any / All switch that replaces the All / Any field. None of them has an opt-out.
+  - **`defaultMatch` is `'any'` for every key and operator** (Nikhil, 2026-12-11: "Default is Any"). In 2.5.0 it was `'all'` for _is_ on a `many` key. A row with two or more values on a `many` key and no `match` of its own was read as All in 2.5.0 and is read as Any now. A row that carries its `match` keeps its meaning.
+  - **`showsMatch` is true only for a `many` key** (is / is not, two or more picked). In 2.5.0 it was true for every key with a list of options.
+  - **A `match` on a key whose rows hold one value is not read**: such a row always means any of the picked values. In 2.5.0 `match: 'all'` was read there, and passed a row only when every picked value was the same one.
+  - **The panel's default `width` is 748.** It was 656, and 748 while the All / Any field showed. The value column is 298, and the width no longer changes with what is picked.
+
 ## 2.5.0
 
 ### Minor Changes
