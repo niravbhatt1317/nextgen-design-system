@@ -295,6 +295,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>((props, ref)
     empty,
     unit,
     legend: _legend,
+    renderer,
     ...rest
   } = props;
   /* every hook before the empty-state return: a component that renders a sentence on some passes
@@ -304,12 +305,12 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>((props, ref)
   warnOnce(series);
   const categories =
     xType === 'category' ? (series[0]?.points.map((pt) => String(pt.x)) ?? []) : undefined;
-  /* the component decides how to draw this much data; the caller can still override `renderer` */
+  /* the component decides how to draw this much data, unless the caller named a `renderer` */
   const plan = planFor(pointsIn(series), true);
   return (
     <EChart
       ref={ref}
-      renderer={plan.renderer}
+      renderer={renderer ?? plan.renderer}
       onReady={(c) => {
         chart.current = c;
         /* Bound here rather than once, because a theme change disposes the instance and makes a
@@ -373,6 +374,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
     legend: _legend,
     tip: _tip,
     onPick: _onPick,
+    renderer,
     ...rest
   } = props;
   const chart = useRef<EChartsInstance | null>(null);
@@ -383,7 +385,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
   return (
     <EChart
       ref={ref}
-      renderer={plan.renderer}
+      renderer={renderer ?? plan.renderer}
       onReady={(c) => {
         chart.current = c;
         /* Bound here rather than once, because a theme change disposes the instance and makes a

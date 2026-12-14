@@ -1,9 +1,9 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1653,
+  "capabilityCount": 1654,
   "counts": {
-    "story": 1094,
+    "story": 1095,
     "component": 417,
     "utility": 100,
     "hook": 42
@@ -5156,6 +5156,16 @@
       "area": "Kbd",
       "summary": "Story: New Components/Kbd / Every",
       "doc": "New Components/Kbd Every",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "EveryChart",
+      "kind": "story",
+      "file": "src/components/EChart/ChartRenderer.stories.tsx",
+      "area": "Renderer",
+      "summary": "Story: New Components/Chart/Renderer / EveryChart",
+      "doc": "New Components/Chart/Renderer EveryChart",
       "props": [],
       "propDocs": ""
     },

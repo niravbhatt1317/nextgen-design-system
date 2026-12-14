@@ -100,7 +100,7 @@ const build =
  * ```
  */
 const StatusBlocks = forwardRef<HTMLDivElement, StatusBlocksProps>(
-  ({ blocks, axis, label, what, good = 98, warn = 96, control, className }, ref) => {
+  ({ blocks, axis, label, what, good = 98, warn = 96, control, renderer, className }, ref) => {
     const last = blocks[blocks.length - 1];
     if (last === undefined) return null;
     const low = blocks.reduce<StatusBlock>((m, b) => (b.value < m.value ? b : m), last);
@@ -130,6 +130,7 @@ const StatusBlocks = forwardRef<HTMLDivElement, StatusBlocksProps>(
             parent they collapse out and move the row instead of shortening it. */}
         <div style={{ display: 'flow-root', height: ROW }}>
           <EChart
+            renderer={renderer}
             /* NOT `.mdt-chart-blocks` — that class is `display: flex` with a gap and a height, to
                lay out block ELEMENTS, and there are none any more. On the chart host its `flex`
                would fight the div ECharts manages inside it and its height would fight the ring's

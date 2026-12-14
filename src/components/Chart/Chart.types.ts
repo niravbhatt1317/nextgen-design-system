@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
+import type { ChartRendererProps } from '../EChart/EChart.types';
 
 /* The charts the console's Health drew by hand (Agent Fleet and Collector Fleet, 2026-10-15 to 2026-10-28), ported
  * as they are. Every mark has a one-line hover (ChartTip): the mark and its value, never a list or a breakdown. */
@@ -32,7 +33,7 @@ export interface ColumnChartColumn {
   onPick?: (() => void) | undefined;
 }
 
-export interface ColumnChartProps {
+export interface ColumnChartProps extends ChartRendererProps {
   /** The columns, left to right. */
   cols: ColumnChartColumn[];
   /** Every column's colour unless the column names its own. @default 'bar' */
@@ -64,7 +65,7 @@ export interface BarListRow {
   onPick?: (() => void) | undefined;
 }
 
-export interface BarListProps {
+export interface BarListProps extends ChartRendererProps {
   rows: BarListRow[];
   /** A pale full-width track under every bar, and 12px bars with round ends. @default false */
   track?: boolean | undefined;
@@ -79,7 +80,7 @@ export interface StatusBlock {
   value: number;
 }
 
-export interface StatusBlocksProps {
+export interface StatusBlocksProps extends ChartRendererProps {
   /** One block per period, oldest first. More than 60 and the gaps close to 2. */
   blocks: StatusBlock[];
   /** The labels under the row, spread evenly: ["24h ago", "12h ago", "Now"]. */
@@ -105,7 +106,7 @@ export interface TrendPoint {
   v: number;
 }
 
-export interface TrendLineProps {
+export interface TrendLineProps extends ChartRendererProps {
   /** The readings, oldest first. */
   points: TrendPoint[];
   /** The bottom of the scale. */
@@ -123,7 +124,7 @@ export interface TrendLineProps {
   className?: string | undefined;
 }
 
-export interface HistogramProps {
+export interface HistogramProps extends ChartRendererProps {
   /** One reading per member (a host), in the budget's unit. */
   vals: number[];
   /**
@@ -215,7 +216,7 @@ export interface StackedBarsSide {
   rest?: string | undefined;
 }
 
-export interface StackedBarsProps {
+export interface StackedBarsProps extends ChartRendererProps {
   /** The card's heading, at the left of its title row (the legend sits at the right): "Module health" with its ⓘ. */
   title: ReactNode;
   /** The colours, in the order each bar draws them and the legend lists them. */

@@ -242,7 +242,7 @@ const build =
  * ```
  */
 const StackedBars = forwardRef<HTMLDivElement, StackedBarsProps>(
-  ({ title, series, rows, unit, side, sideLabel, onPick, children, className }, ref) => {
+  ({ title, series, rows, unit, side, sideLabel, onPick, children, renderer, className }, ref) => {
     const [off, setOff] = useState<string[]>([]);
     const shown = series.filter((g) => !off.includes(g.key));
     /* at least one colour stays on */
@@ -365,6 +365,7 @@ const StackedBars = forwardRef<HTMLDivElement, StackedBarsProps>(
                     ))}
                   </div>
                   <EChart
+                    renderer={renderer}
                     height={rows.length * ROW}
                     /* The rows themselves, nothing added. An earlier draft counted them and
                        called them by the UNIT, which read "2 agents by state" for two modules

@@ -24,7 +24,7 @@ export type { ChartPalette, EChartsTheme } from './chartTheme';
 export { HEADROOM, withHeadroom } from './chartScale';
 export { LARGE, PROGRESSIVE_FROM, planFor, pointsIn } from './chartLoad';
 export type { LoadPlan } from './chartLoad';
-export type { EChartProps } from './EChart.types';
+export type { ChartRenderer, ChartRendererProps, EChartProps } from './EChart.types';
 export type {
   ChartPoint,
   ChartSeries,
