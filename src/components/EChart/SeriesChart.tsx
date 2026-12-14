@@ -20,6 +20,7 @@ import type {
   BarChartProps,
   ChartPoint,
   ChartSeries,
+  HoveredReading,
   LineChartProps,
   SeriesChartProps,
 } from './SeriesChart.types';
@@ -109,16 +110,26 @@ const ROW_RADIUS = 6;
  * see the data or any tooltip and i cant click even").
  *
  * It sits under the real bars, carries the hover wash for its band, and reports every reading in
- * that category rather than its own placeholder value.
+ * that category rather than its own placeholder value. A caller's own `tip` writes this hover too,
+ * handed every series' reading in the band: before 2.7.1 the band kept the house line whatever
+ * `tip` said, so one chart's hover read two ways depending on whether the pointer was on a bar
+ * (Nirav, 2026-12-14, found on the console's Events histogram).
  */
 const bandBackdrop = (
   series: ChartSeries[],
   categories: string[],
   unit: string | undefined,
   p: ChartPalette,
-  horizontal: boolean
+  horizontal: boolean,
+  tip: SeriesChartProps['tip']
 ): Part => {
   const top = Math.max(1, ...series.flatMap((s) => s.points.map((pt) => pt.y ?? 0)));
+  /** Every series' reading in band `i`, in the caller's own `{ name, x, y }`. */
+  const readingsIn = (i: number): HoveredReading[] =>
+    series.flatMap((sr) => {
+      const pt = sr.points[i];
+      return pt === undefined ? [] : [{ name: sr.name, x: pt.x, y: pt.y }];
+    });
   return {
     /* INSTANT, like the CSS hover it stands in for: animating FROM `transparent` interpolates
        through GREY, because `transparent` is rgba(0,0,0,0). Measured at 120ms into the hover. */
@@ -140,6 +151,7 @@ const bandBackdrop = (
     tooltip: {
       formatter: (params: unknown) => {
         const i = (params as { dataIndex?: number }).dataIndex ?? 0;
+        if (typeof tip === 'function') return tip(readingsIn(i));
         const when = categories[i] ?? '';
         const rows = series
           .map((sr) => ({ name: sr.name, y: sr.points[i]?.y ?? null }))
@@ -437,7 +449,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>((props, ref) =
           xAxis: horizontal === true ? [values] : [names, { ...names, show: false }],
           yAxis: horizontal === true ? [names, { ...names, show: false }] : [values],
           series: [
-            bandBackdrop(series, categories, unit, p, horizontal === true),
+            bandBackdrop(series, categories, unit, p, horizontal === true, props.tip),
             ...series.map((s, i) => ({
               name: s.name,
               type: 'bar' as const,

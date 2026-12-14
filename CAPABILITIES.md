@@ -18,7 +18,7 @@ bury the handful of hooks that are the whole point of this file. They are still
 searchable, which is what matters: `npm run find -- selectable rows` finds the
 story that already exists. They are in `capability-catalog.json` in full.
 
-1682 capabilities: 419 components, 42 hooks, 110 utilities, 1111 stories
+1683 capabilities: 419 components, 42 hooks, 110 utilities, 1112 stories
 
 ## Components
 
