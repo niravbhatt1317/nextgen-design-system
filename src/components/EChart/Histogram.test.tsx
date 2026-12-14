@@ -30,6 +30,7 @@ vi.mock('echarts/charts', () => ({
   ScatterChart: {},
 }));
 vi.mock('echarts/components', () => ({
+  BrushComponent: {},
   DataZoomComponent: {},
   GraphicComponent: {},
   GridComponent: {},

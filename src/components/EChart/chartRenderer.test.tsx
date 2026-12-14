@@ -8,6 +8,8 @@ import { BarChart, LineChart } from './SeriesChart';
 import { StackedBars } from './StackedBars';
 import { StatusBlocks } from './StatusBlocks';
 import { TrendLine } from './TrendLine';
+import { Sparkline } from './Sparkline';
+import { SegmentGauge } from './SegmentGauge';
 import { LARGE } from './chartLoad';
 import type { ChartRenderer } from './EChart.types';
 import type { ChartSeries } from './SeriesChart.types';
@@ -43,6 +45,7 @@ vi.mock('echarts/charts', () => ({
   ScatterChart: {},
 }));
 vi.mock('echarts/components', () => ({
+  BrushComponent: {},
   DataZoomComponent: {},
   GraphicComponent: {},
   GridComponent: {},
@@ -150,6 +153,11 @@ const CHARTS: [string, Make][] = [
     ),
   ],
   ['KpiBars', (r) => <KpiBars values={[1, 2]} base={1} threshold={2} renderer={r} />],
+  ['Sparkline', (r) => <Sparkline label="x" points={[1, 2, 3]} renderer={r} />],
+  [
+    'SegmentGauge',
+    (r) => <SegmentGauge label="x" parts={[{ value: 10, label: 'a' }]} renderer={r} />,
+  ],
 ];
 
 describe('every chart takes `renderer`', () => {

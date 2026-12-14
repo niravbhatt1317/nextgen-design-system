@@ -91,7 +91,7 @@ const faint = (colour: string): string =>
   `${colour.replace('hsl(', 'hsla(').replace(/\)$/, '')}, 0.3)`;
 
 /** The same colour at a given alpha. */
-const alpha = (colour: string, a: number): string =>
+export const alpha = (colour: string, a: number): string =>
   `${colour.replace('hsl(', 'hsla(').replace(/\)$/, '')}, ${String(a)})`;
 
 /**
@@ -136,7 +136,7 @@ const onHalf = (f: number, r: number): [number, number] => {
 const radiusPct = (outer: number, box: number): string => `${String((outer / (box / 2)) * 100)}%`;
 
 /** Everything a gauge turns off: it is a band and a number, not an axis. */
-const BARE = {
+export const BARE = {
   pointer: { show: false },
   anchor: { show: false },
   axisTick: { show: false },

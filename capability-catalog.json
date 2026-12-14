@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1654,
+  "capabilityCount": 1679,
   "counts": {
-    "story": 1095,
-    "component": 417,
-    "utility": 100,
+    "story": 1110,
+    "component": 419,
+    "utility": 108,
     "hook": 42
   },
   "capabilities": [
@@ -444,6 +444,16 @@
       "propDocs": ""
     },
     {
+      "name": "alpha",
+      "kind": "utility",
+      "file": "src/components/EChart/kpiOptions.ts",
+      "area": "EChart",
+      "summary": "The same colour at a given alpha.",
+      "doc": "The same colour at a given alpha.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Alphanumeric",
       "kind": "story",
       "file": "src/components/OTPInput/OTPInput.stories.tsx",
@@ -830,8 +840,8 @@
       "area": "EChart",
       "summary": "BarChart - a count or an amount per group, several series side by side or stacked.",
       "doc": "BarChart - a count or an amount per group, several series side by side or stacked. ```tsx <BarChart spoken=\"Open tickets by service, this week and last\" series={[{ name: 'This week', points: byService }]} /> ```",
-      "props": ["stacked", "horizontal"],
-      "propDocs": "Stack the series into one bar per category instead of standing them side by side. Bars run left to right, with the names down the side."
+      "props": ["stacked", "horizontal", "onRange", "range"],
+      "propDocs": "Stack the series into one bar per category instead of standing them side by side. Bars run left to right, with the names down the side. Drag across the bars to pick a run of them: handed the first and last category's index, both included. Given, the pointer becomes a range picker over the whole plot — the way a timeline of events narrows the table under it to the stretch you drew. ```tsx onRange={(from, to) => setWindow([bins[from].t, bins[to].t + binMs])} ``` The run of bars shown as picked: the first and last category's index. `null` clears it. Pass back what `onRange` handed you to keep the pick on screen after the chart redraws."
     },
     {
       "name": "BarList",
@@ -880,6 +890,16 @@
       "area": "Button Old",
       "summary": "Story: Deprecated/Button Old / BetaExample",
       "doc": "Deprecated/Button Old BetaExample",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "bindRange",
+      "kind": "utility",
+      "file": "src/components/EChart/chartRange.ts",
+      "area": "EChart",
+      "summary": "Turn the pointer into a range picker on a live chart, and hand every finished drag to `onRange`.",
+      "doc": "Turn the pointer into a range picker on a live chart, and hand every finished drag to `onRange`. Called on every `onReady`, since a theme change disposes the instance and makes a new one.",
       "props": [],
       "propDocs": ""
     },
@@ -990,6 +1010,16 @@
       "area": "Progress",
       "summary": "Story: New Components/Progress / BreakdownWithoutMax",
       "doc": "New Components/Progress BreakdownWithoutMax",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Budget",
+      "kind": "story",
+      "file": "src/components/EChart/SegmentGauge.stories.tsx",
+      "area": "Segment gauge",
+      "summary": "Story: New Components/Chart/Segment gauge / Budget",
+      "doc": "New Components/Chart/Segment gauge Budget",
       "props": [],
       "propDocs": ""
     },
@@ -3409,10 +3439,30 @@
     {
       "name": "Default",
       "kind": "story",
+      "file": "src/components/EChart/SegmentGauge.stories.tsx",
+      "area": "Segment gauge",
+      "summary": "Story: New Components/Chart/Segment gauge / Default",
+      "doc": "New Components/Chart/Segment gauge Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
       "file": "src/components/EChart/SeriesChart.stories.tsx",
       "area": "Series charts",
       "summary": "Story: New Components/Chart/Series charts / Default",
       "doc": "New Components/Chart/Series charts Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / Default",
+      "doc": "New Components/Chart/Sparkline Default",
       "props": [],
       "propDocs": ""
     },
@@ -4625,6 +4675,16 @@
       "propDocs": ""
     },
     {
+      "name": "DotAndFlat",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / DotAndFlat",
+      "doc": "New Components/Chart/Sparkline DotAndFlat",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "DragToReorder",
       "kind": "story",
       "file": "src/components/TableOld/TableColumnControls.stories.tsx",
@@ -4950,6 +5010,16 @@
       "propDocs": ""
     },
     {
+      "name": "Edges",
+      "kind": "story",
+      "file": "src/components/EChart/SegmentGauge.stories.tsx",
+      "area": "Segment gauge",
+      "summary": "Story: New Components/Chart/Segment gauge / Edges",
+      "doc": "New Components/Chart/Segment gauge Edges",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "EditableStatusTag",
       "kind": "story",
       "file": "src/components/TableOld/TableCellRecipes.stories.tsx",
@@ -5056,6 +5126,16 @@
       "area": "Series charts",
       "summary": "Story: New Components/Chart/Series charts / Empty",
       "doc": "New Components/Chart/Series charts Empty",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Empty",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / Empty",
+      "doc": "New Components/Chart/Sparkline Empty",
       "props": [],
       "propDocs": ""
     },
@@ -6667,6 +6747,16 @@
       "area": "Breadcrumb",
       "summary": "Story: New Components/Breadcrumb / InAHeaderBand",
       "doc": "New Components/Breadcrumb InAHeaderBand",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "InAKpiCard",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / InAKpiCard",
+      "doc": "New Components/Chart/Sparkline InAKpiCard",
       "props": [],
       "propDocs": ""
     },
@@ -9543,6 +9633,16 @@
       "propDocs": ""
     },
     {
+      "name": "partTokens",
+      "kind": "utility",
+      "file": "src/components/EChart/segmentOptions.ts",
+      "area": "EChart",
+      "summary": "The token each part is painted with: its tone's, or the next shade of blue for an untoned one.",
+      "doc": "The token each part is painted with: its tone's, or the next shade of blue for an untoned one. The one place the order is decided, so the ring and its legend cannot disagree.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "PasswordToggle",
       "kind": "story",
       "file": "src/components/InputGroup/InputGroup.stories.tsx",
@@ -9634,6 +9734,16 @@
       "area": "PhoneInput",
       "summary": "The national format the number field hints with for a country.",
       "doc": "The national format the number field hints with for a country.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "PickARange",
+      "kind": "story",
+      "file": "src/components/EChart/SeriesChart.stories.tsx",
+      "area": "Series charts",
+      "summary": "Story: New Components/Chart/Series charts / PickARange",
+      "doc": "New Components/Chart/Series charts PickARange",
       "props": [],
       "propDocs": ""
     },
@@ -10336,6 +10446,16 @@
       "propDocs": ""
     },
     {
+      "name": "rangeBrush",
+      "kind": "utility",
+      "file": "src/components/EChart/chartRange.ts",
+      "area": "EChart",
+      "summary": "The `brush` part of a bar chart's option, when it takes a range.",
+      "doc": "The `brush` part of a bar chart's option, when it takes a range. `outOfBrush` keeps every bar its own colour: the engine's default greys out whatever the range does not cover, which reads as \"these bars are off\" rather than \"this stretch is picked\".",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "ReadOnly",
       "kind": "story",
       "file": "src/components/InputOld2/InputOld2.stories.tsx",
@@ -10835,6 +10955,16 @@
       "propDocs": "The first line, 12/500 in the reading ink. One line, \"…\" when it does not fit, the whole of it on hover. The line under it, 11 in the secondary ink. Left out (or empty), the row is one line. The first line in the monospace face - ids, hosts, keys. Beside the first line: a badge or two."
     },
     {
+      "name": "runsOf",
+      "kind": "utility",
+      "file": "src/components/EChart/segmentOptions.ts",
+      "area": "EChart",
+      "summary": "Lay the parts end to end along the ring.",
+      "doc": "Lay the parts end to end along the ring. Each part with a reading takes at least `MIN_SWEEP`; the run stops at a full ring, so parts past `max` are not drawn at all rather than drawn over each other.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "sampleUsers",
       "kind": "utility",
       "file": "src/components/Table/sampleUsers.ts",
@@ -10881,6 +11011,16 @@
       "area": "Chart",
       "summary": "The scale for what is shown: its end and its numbers, the step widened until they clear.",
       "doc": "The scale for what is shown: its end and its numbers, the step widened until they clear. Only the series still switched ON count towards the top, so hiding the healthy agents rescales the chart around what is left — which is the point of the legend being a switch.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Scales",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / Scales",
+      "doc": "New Components/Chart/Sparkline Scales",
       "props": [],
       "propDocs": ""
     },
@@ -11081,6 +11221,39 @@
       "area": "Radio",
       "summary": "Story: New Components/Radio / SegmentedWidth",
       "doc": "New Components/Radio SegmentedWidth",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "SegmentGauge",
+      "kind": "component",
+      "file": "src/components/EChart/SegmentGauge.tsx",
+      "area": "EChart",
+      "summary": "SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from the left, with an optional limit tick and the ring past it tinted red.",
+      "doc": "SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from the left, with an optional limit tick and the ring past it tinted red. The question it answers is \"how full, and of what\": a budget split by who spent it, or a collector's load with one more job dropped in on top. A part can stand out from the rest, drawn wider, when the gauge is about that one part. ```tsx <SegmentGauge label=\"Space in Zone A for its work\" limit={85} ends={['Empty', 'Full']} figure=\"Fits\" figureTone=\"good\" parts={[{ value: 52, label: 'In use now', tone: 'quiet' }, { value: 14, label: 'Its work', tone: 'good', stand: true }]} /> <SegmentGauge size=\"panel\" label=\"Troubleshooting budget\" max={2048} figure=\"332\" caption=\"of 2,048 MB\" parts={[{ value: 230, label: 'Log slice' }, { value: 102, label: 'Flare' }]} /> ```",
+      "props": [
+        "parts",
+        "max",
+        "limit",
+        "figure",
+        "figureTone",
+        "caption",
+        "captionTone",
+        "ends",
+        "label",
+        "size",
+        "legend",
+        "className"
+      ],
+      "propDocs": "The parts, in order from the left end. They stack; past `max`, the ring is simply full. What a full ring holds: 100 for a percentage, the budget for a budget. @default 100 A line not to cross: a tick across the ring here, and the ring past it tinted red, so whether the parts reach it is the first thing read. In the hollow of the ring, large: \"Fits\", \"332\". The figure's colour, when it is a verdict. Left out, the text colour. Under the figure, small: \"of 2,048 MB\". Drawn by the `panel` size only. The caption's colour, when it is a warning (\"of 2,048 MB\" once the budget is passed). The words under the ring's two ends: [\"Empty\", \"Full\"]. Drawn by the `kpi` size only. What the gauge shows, for a screen reader: \"Space in Zone A for its work\".  A key under the gauge naming every part, and the limit. @default false"
+    },
+    {
+      "name": "segmentOption",
+      "kind": "utility",
+      "file": "src/components/EChart/segmentOptions.ts",
+      "area": "EChart",
+      "summary": "",
+      "doc": "",
       "props": [],
       "propDocs": ""
     },
@@ -11312,6 +11485,16 @@
       "area": "Switch",
       "summary": "Story: New Components/Switch / SettingsPanel",
       "doc": "New Components/Switch SettingsPanel",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Shades",
+      "kind": "story",
+      "file": "src/components/EChart/SegmentGauge.stories.tsx",
+      "area": "Segment gauge",
+      "summary": "Story: New Components/Chart/Segment gauge / Shades",
+      "doc": "New Components/Chart/Segment gauge Shades",
       "props": [],
       "propDocs": ""
     },
@@ -11648,6 +11831,16 @@
       "propDocs": ""
     },
     {
+      "name": "showRange",
+      "kind": "utility",
+      "file": "src/components/EChart/chartRange.ts",
+      "area": "EChart",
+      "summary": "Show a range as picked, or clear it with `null`.",
+      "doc": "Show a range as picked, or clear it with `null`.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "showsMatch",
       "kind": "utility",
       "file": "src/components/AdvancedFilter/AdvancedFilter.tsx",
@@ -11904,6 +12097,16 @@
       "area": "Dialog",
       "summary": "Story: New Components/Dialog / Sizes",
       "doc": "New Components/Dialog Sizes",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Sizes",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / Sizes",
+      "doc": "New Components/Chart/Sparkline Sizes",
       "props": [],
       "propDocs": ""
     },
@@ -12239,6 +12442,16 @@
       "propDocs": ""
     },
     {
+      "name": "SpaceAnswers",
+      "kind": "story",
+      "file": "src/components/EChart/SegmentGauge.stories.tsx",
+      "area": "Segment gauge",
+      "summary": "Story: New Components/Chart/Segment gauge / SpaceAnswers",
+      "doc": "New Components/Chart/Segment gauge SpaceAnswers",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Spacing",
       "kind": "story",
       "file": "src/components/Separator/Separator.stories.tsx",
@@ -12255,6 +12468,39 @@
       "area": "Toolbar Old",
       "summary": "Story: Deprecated/Toolbar Old / Spacious",
       "doc": "Deprecated/Toolbar Old Spacious",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Sparkline",
+      "kind": "component",
+      "file": "src/components/EChart/Sparkline.tsx",
+      "area": "EChart",
+      "summary": "Sparkline - a small line of recent readings, with a pale wash under it, an optional dashed threshold across it and an optional dot on the latest reading.",
+      "doc": "Sparkline - a small line of recent readings, with a pale wash under it, an optional dashed threshold across it and an optional dot on the latest reading. No axis, no labels, no legend: it is read for its shape beside a number that already says the level. Three sizes, one per place the console draws one — a table cell, a `KpiCard`'s chart area, and a drawer panel. ```tsx <Sparkline label=\"CPU\" unit=\"%\" points={last48h} /> <Sparkline label=\"Queue\" unit=\"items\" size=\"kpi\" points={pts} threshold={800} dot tone=\"warn\" /> ```",
+      "props": [
+        "points",
+        "label",
+        "unit",
+        "tone",
+        "size",
+        "threshold",
+        "thresholdTone",
+        "scale",
+        "dot",
+        "tip",
+        "empty",
+        "className"
+      ],
+      "propDocs": "The readings, oldest first, evenly spaced. `null`, or fewer than two, and the sparkline says `empty` instead of drawing — one point is not a line. What the line is of, for a screen reader: \"CPU\". The sentence it hears is built from it — \"CPU: between 12 and 48%, now 31%\", and the threshold when there is one. After every number in that sentence and the hover: \"%\", \"MB\", \"events/s\". The line and its wash. @default 'info'  A dashed line across at this reading: the alert line, the budget, the limit. The scale always stretches to show it, so a line far below the threshold still says how far. The threshold's colour: amber for a line you are warned at, red for one you must not pass. @default 'warn' How the readings are scaled. `fit` draws the line against its OWN range, a little padded: what a 28px line is read for is its shape, and a 20-point rise on a 0–100 scale is flat. `zero` starts the scale at 0, so the height of the line is its level — what a line beside a threshold needs, or the gap to the threshold would lie. A dot on the latest reading. @default false The hover: handed each reading and its index, returns the one line to show. Left out, the sparkline answers no pointer — most si"
+    },
+    {
+      "name": "sparkScale",
+      "kind": "utility",
+      "file": "src/components/EChart/sparkScale.ts",
+      "area": "EChart",
+      "summary": "Work out a sparkline's scale from its readings.",
+      "doc": "Work out a sparkline's scale from its readings. `fit` pads the readings' own range and never goes below zero. `zero` starts at zero and reaches far enough to show both the highest reading and the threshold, with air above each.",
       "props": [],
       "propDocs": ""
     },
@@ -14253,6 +14499,16 @@
       "propDocs": ""
     },
     {
+      "name": "Thresholds",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / Thresholds",
+      "doc": "New Components/Chart/Sparkline Thresholds",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "thumbAt",
       "kind": "utility",
       "file": "src/components/Slider/sliderTicks.ts",
@@ -14568,6 +14824,16 @@
       "area": "Callout",
       "summary": "Story: Deprecated/Callout / Tones",
       "doc": "Deprecated/Callout Tones",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Tones",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / Tones",
+      "doc": "New Components/Chart/Sparkline Tones",
       "props": [],
       "propDocs": ""
     },
@@ -16562,6 +16828,16 @@
       "area": "EChart",
       "summary": "",
       "doc": "",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithHover",
+      "kind": "story",
+      "file": "src/components/EChart/Sparkline.stories.tsx",
+      "area": "Sparkline",
+      "summary": "Story: New Components/Chart/Sparkline / WithHover",
+      "doc": "New Components/Chart/Sparkline WithHover",
       "props": [],
       "propDocs": ""
     },

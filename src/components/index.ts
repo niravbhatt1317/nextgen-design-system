@@ -1343,6 +1343,9 @@ export {
   StackedBars,
   KpiGauge,
   KpiBars,
+  Sparkline,
+  SegmentGauge,
+  sparkScale,
   echarts,
   buildTheme,
   readPalette,
@@ -1371,6 +1374,14 @@ export type {
   LineChartProps,
   BarChartProps,
   LoadPlan,
+  SparkScale,
+  SparklineProps,
+  SparklineSize,
+  SparklineTone,
+  SegmentGaugePart,
+  SegmentGaugeProps,
+  SegmentGaugeSize,
+  SegmentGaugeTone,
 } from './EChart';
 // Chart - the console Health's hand-drawn charts, each with the one-line hover (ChartTip): columns, a bar list, a
 // status history, a trend line, a histogram against a budget, a heat table and the stacked bars of Module health.

@@ -252,3 +252,60 @@ export const QuarterMillion: Story = {
     series: [{ name: 'Ingest latency', points: noisy(250_000, 0) }],
   },
 };
+
+/* A day of events in half-hour bins, two outcomes stacked: the Events page's timeline. */
+const BINS = Array.from(
+  { length: 48 },
+  (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 === 0 ? '00' : '30'}`
+);
+const EVENTS: ChartSeries[] = [
+  {
+    name: 'Created an alert',
+    points: BINS.map((x, i) => ({ x, y: Math.round(18 + 14 * Math.sin(i / 5) + (i % 7)) })),
+  },
+  {
+    name: 'Absorbed',
+    points: BINS.map((x, i) => ({ x, y: Math.round(40 + 22 * Math.cos(i / 6) + (i % 5) * 2) })),
+  },
+];
+
+/**
+ * Drag across the bars to pick a stretch of them — the Events timeline, which narrows the table
+ * under it to the range drawn. `range` keeps the pick on screen; Clear hands back `null`.
+ */
+export const PickARange: Story = {
+  args: { spoken: 'Events over the last day, by outcome', series: EVENTS },
+  render: function Render() {
+    const [range, setRange] = useState<readonly [number, number] | null>([30, 37]);
+    return (
+      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+        <span className="mdt-text-sm mdt-text-muted-foreground" aria-live="polite">
+          {range === null
+            ? 'No range picked: drag across the bars.'
+            : `Picked ${BINS[range[0]] ?? ''} to ${BINS[range[1]] ?? ''}`}{' '}
+          {range !== null && (
+            <button
+              type="button"
+              className="mdt-text-primary mdt-underline"
+              onClick={() => {
+                setRange(null);
+              }}
+            >
+              Clear
+            </button>
+          )}
+        </span>
+        <BarChart
+          spoken="Events over the last day, by outcome"
+          series={EVENTS}
+          stacked
+          height={200}
+          range={range}
+          onRange={(from, to) => {
+            setRange([from, to]);
+          }}
+        />
+      </div>
+    );
+  },
+};
