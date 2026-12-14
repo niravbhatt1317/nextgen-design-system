@@ -202,19 +202,24 @@ describe('SegmentGauge', () => {
   });
 
   describe('limit', () => {
-    it('tints the ring past the limit and ticks it', () => {
+    it('marks the limit with a round-ended tick and leaves the ring past it the plain track', () => {
       const s = paint();
       render(<SegmentGauge label="Space" parts={SPACE} limit={85} />);
       const stops = sent().series[0]?.axisLine.lineStyle.color ?? [];
-      expect(stops.at(-2)).toEqual([0.85, expect.stringContaining('TRACK')]);
-      expect(stops.at(-1)?.[1]).toContain('CRIT');
-      expect(sent().graphic.elements[0]?.type).toBe('line');
+      expect(stops.at(-1)).toEqual([1, expect.stringContaining('TRACK')]);
+      expect(stops.map((c) => c[1]).join(' ')).not.toContain('CRIT');
+      const tick = sent().graphic.elements[0] as { type: string; style: { lineCap: string } };
+      expect(tick.type).toBe('line');
+      expect(tick.style.lineCap).toBe('round');
       s.remove();
     });
 
-    it('tints only the no-go stretch once the parts are past the limit', () => {
-      render(<SegmentGauge label="Space" parts={[{ value: 90, label: 'a' }]} limit={85} />);
-      expect(sent().series[0]?.axisLine.lineStyle.color).toHaveLength(2);
+    it('draws the same ring with or without a limit', () => {
+      render(<SegmentGauge label="Space" parts={SPACE} limit={85} />);
+      const withLimit = sent().series[0]?.axisLine.lineStyle.color;
+      setOption.mockClear();
+      render(<SegmentGauge label="Space" parts={SPACE} />);
+      expect(sent().series[0]?.axisLine.lineStyle.color).toEqual(withLimit);
     });
   });
 

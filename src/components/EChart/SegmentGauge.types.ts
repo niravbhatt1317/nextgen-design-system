@@ -32,8 +32,8 @@ export interface SegmentGaugeProps extends ChartRendererProps {
   /** What a full ring holds: 100 for a percentage, the budget for a budget. @default 100 */
   max?: number | undefined;
   /**
-   * A line not to cross: a tick across the ring here, and the ring past it tinted red, so whether
-   * the parts reach it is the first thing read.
+   * A line not to cross: a tick across the ring here, so whether the parts reach it is the first
+   * thing read. The ring past it stays the plain track.
    */
   limit?: number | undefined;
   /** In the hollow of the ring, large: "Fits", "332". */

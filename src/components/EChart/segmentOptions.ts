@@ -1,5 +1,5 @@
 import type { EChartsOption } from 'echarts';
-import { BARE, alpha, mixedInk, toneColour } from './kpiOptions';
+import { BARE, mixedInk, toneColour } from './kpiOptions';
 import type { ChartPalette } from './chartTheme';
 import type { SegmentGaugeProps, SegmentGaugeSize, SegmentGaugeTone } from './SegmentGauge.types';
 
@@ -47,8 +47,6 @@ const MIN_SWEEP = 0.03;
 const GAP = 2;
 /** How far the limit's tick reaches past the band on each side. */
 const TICK_OVER = 3;
-/** The no-go stretch past the limit: the danger colour at the original's 0.28. */
-const NOGO = 0.28;
 /** What a gauge paints where nothing should be. */
 const CLEAR = 'transparent';
 
@@ -143,25 +141,15 @@ const ringStops = (runs: Run[], gap: number, rest: Stop[], only?: 'stand'): Stop
   );
 };
 
-/** What follows the parts: the free track, then — past a limit — the no-go stretch. */
-const restStops = (
-  end: number,
-  limit: number | undefined,
-  max: number,
-  p: ChartPalette
-): Stop[] => {
-  const nogo = alpha(p.crit, NOGO);
-  /* `track` (neutral-20), not the gauges' `gaugeTrack` (neutral-30): a `quiet` part is neutral-40,
-     and on the darker track the two greys could not be told apart */
-  if (limit === undefined) return [[1, p.track]];
-  const at = Math.min(1, Math.max(0, limit / max));
-  return end < at
-    ? [
-        [at, p.track],
-        [1, nogo],
-      ]
-    : [[1, nogo]];
-};
+/**
+ * What follows the parts: the free track, all the way round.
+ *
+ * The stretch past a limit is the same grey, not tinted (Nirav, 2026-12-14): a pale red there said
+ * nothing a reader could act on, and the tick already marks the line. `track` (neutral-20), not the
+ * gauges' `gaugeTrack` (neutral-30): a `quiet` part is neutral-40, and on the darker track the two
+ * greys could not be told apart.
+ */
+const restStops = (p: ChartPalette): Stop[] => [[1, p.track]];
 
 /** The limit's tick: a short line across the band, at the limit's place on the ring. */
 const tickAt = (
@@ -180,7 +168,8 @@ const tickAt = (
     type: 'line',
     z: 10,
     shape: { x1, y1, x2, y2 },
-    style: { stroke: p.text, lineWidth: 2 },
+    /* round ends, as the console's own ticks have (Nirav, 2026-12-14) */
+    style: { stroke: p.text, lineWidth: 2, lineCap: 'round' },
   };
 };
 
@@ -229,7 +218,6 @@ export const segmentOption =
       max,
       partTokens(parts).map((t) => tokenIn(t, p))
     );
-    const end = runs[runs.length - 1]?.to ?? 0;
     const gap = GAP / (Math.PI * g.r);
     const figureInk =
       figureTone === undefined ? p.text : mixedInk(toneColour(figureTone, p), figureTone, p.text);
@@ -250,7 +238,7 @@ export const segmentOption =
       data: [{ value: 0, name: panel ? (caption ?? '') : '' }],
     };
     const series: Record<string, unknown>[] = [
-      ring(size, g.band, ringStops(runs, gap, restStops(end, limit, max, p)), words),
+      ring(size, g.band, ringStops(runs, gap, restStops(p)), words),
     ];
     if (runs.some((r) => r.stand)) {
       series.push(

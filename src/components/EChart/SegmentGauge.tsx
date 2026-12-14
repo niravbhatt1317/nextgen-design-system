@@ -10,7 +10,7 @@ const said = (v: number): string => (Number.isInteger(v) ? v.toLocaleString() : 
 
 /**
  * SegmentGauge - a half ring of stacked parts: what each one takes of a whole, end to end from
- * the left, with an optional limit tick and the ring past it tinted red.
+ * the left, with an optional limit tick across the ring.
  *
  * The question it answers is "how full, and of what": a budget split by who spent it, or a
  * collector's load with one more job dropped in on top. A part can stand out from the rest, drawn
@@ -66,7 +66,7 @@ export const SegmentGauge = forwardRef<HTMLDivElement, SegmentGaugeProps>((props
           {limit !== undefined && (
             <span>
               {/* inline, because the legend's own `i` rule sets every swatch's size and out-ranks a utility */}
-              <i style={{ width: 2, borderRadius: 0, background: 'hsl(var(--mdt-foreground))' }} />
+              <i style={{ width: 2, borderRadius: 1, background: 'hsl(var(--mdt-foreground))' }} />
               {said(limit)} limit
             </span>
           )}

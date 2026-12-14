@@ -29,7 +29,7 @@ const meta: Meta<typeof SegmentGauge> = {
     docs: {
       description: {
         component: [
-          'A half ring of stacked parts: what each one takes of a whole, end to end from the left. A limit draws a tick across the ring and tints the ring past it red, so whether the parts reach it is the first thing read.',
+          'A half ring of stacked parts: what each one takes of a whole, end to end from the left. A limit draws a round-ended tick across the ring, so whether the parts reach it is the first thing read; the ring past it stays the plain grey track.',
           '',
           "One component for the console's two hand-drawn segmented rings - the collector room check's `SpaceGauge` and both fleet drawers' troubleshooting `BudgetRing` - each now a `size`.",
           '',
