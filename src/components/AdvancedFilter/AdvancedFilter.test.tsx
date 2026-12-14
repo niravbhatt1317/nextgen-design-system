@@ -586,7 +586,10 @@ describe('the panel — a key with a list of options', () => {
 
   it('shows each picked value as a pill you can take off', () => {
     open(['Admin']);
-    expect(screen.getByRole('button', { name: 'Admin' })).toBeInTheDocument();
+    /* the field is a box since 2026-12-11, not a button holding buttons: the list's door is a combobox named for
+     * its key, the pill a sibling of it with a ✕ of its own */
+    const box = screen.getByRole('combobox', { name: 'Role values' }).parentElement as HTMLElement;
+    expect(box.querySelector('.mdt-select-pill')).toHaveTextContent('Admin');
     expect(screen.getByRole('button', { name: 'Remove Admin' })).toBeInTheDocument();
   });
 

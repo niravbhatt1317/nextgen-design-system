@@ -21,6 +21,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/DropdownMenu';
+import { SWITCH_BOXED, SWITCH_GLYPH } from './switchLook';
+import { ValueField } from './ValueField';
 import type {
   AdvancedFilterProps,
   FilterGroup,
@@ -45,16 +47,25 @@ import type {
  * - The first row says **Where**; the second holds the one **And / Or** switch
  *   and every row after it follows. A page's quick filters are never keys in
  *   here.
- * - A key with a list of options always takes **many values**. Its menu opens
- *   with the library's Select all.
- * - **All / Any** (Pranjal, 2026-12-09): once two or more values are picked,
- *   the row grows one more field beside the value saying how they are read -
- *   the row must answer **All** of them, or **Any** one. Every key with a list
- *   of options gets it. A key marked `many` (its rows hold several values at
- *   once: tags, teams) starts on All for *is*; everything else starts on Any,
- *   which is what several values always meant. The field goes when fewer than
- *   two values are left, and comes back on its default. The panel is one
- *   column wider while any row shows it.
+ * - A key with a list of options always takes **many values**. Its value is
+ *   the ValueField: at most two chips and a "+N" closed; open, one header line
+ *   (a count, Select all and Clear) over the options.
+ * - **Any or all is a switch docked in the front of the value field**
+ *   (Nikhil, 2026-12-11: "It moves inside the value field, at the front, the
+ *   way a phone number field holds its country code, and it becomes a
+ *   one-click switch in place of a dropdown"). It shows when three things are
+ *   true: the key is marked `many` (its entries hold several values at once:
+ *   tags, teams), the operator is *is* or *is not*, and two or more values
+ *   are picked. It is the And / Or switch of the second row without a box of
+ *   its own (`switchLook`), it starts on **Any**, and one press turns it.
+ *   Otherwise the value field is the plain field. Nothing is added to the row:
+ *   it is Where · key · operator · values · the three-dot action. (This
+ *   replaces the All / Any field of 2026-12-09, which arrived beside the value
+ *   once two were picked, made the panel a column wider, showed on every key
+ *   with options and started on All for *is* on a `many` key.) The choice is
+ *   the row's `match`, as it was: it is dropped when fewer than two values are
+ *   left, when the operator stops taking values and when the key changes.
+ * - **is empty / is not empty** take no value: the value control is not drawn.
  * - A key is used **once**: a key another row holds is left out of a new row's
  *   key list. Add filter goes quiet when every key is in use, and until the row
  *   above it is complete.
@@ -172,40 +183,34 @@ const listOf = (v: unknown): unknown[] =>
   Array.isArray(v) ? (v as unknown[]) : isNil(v) || v === '' ? [] : [v];
 
 /**
- * The match a row has while nobody has chosen one. **All** for *is* on a key whose rows hold several values (tags):
- * that is the question being asked of them. **Any** everywhere else: a row that holds one value can never be all of
- * two, and *is not* keeps the meaning it always had - none of them.
+ * The match a row has while nobody has chosen one: **Any**, for every key and every operator (Nikhil, 2026-12-11:
+ * "Default is Any", and again in his second brief: "It resets to Any"). In 2.5.0 it was All for *is* on a `many`
+ * key, so a row saved there without a `match` of its own was read as All and is read as Any now; a row that
+ * carries its `match` keeps its meaning. The arguments stay so the name keeps its shape.
  */
-export const defaultMatch = <Row,>(
-  def: FilterKey<Row> | undefined,
-  op: string | null
-): FilterMatch => (def?.many && op === 'is' ? 'all' : 'any');
+export const defaultMatch = <Row,>(_def?: FilterKey<Row>, _op?: string | null): FilterMatch =>
+  'any';
 
-/** Does this row show the All / Any field? A key with a list of options, is / is not, two or more picked. */
-export const showsMatch = <Row,>(r: FilterRow, keys: FilterKey<Row>[]): boolean => {
-  const def = keys.find((k) => k.id === r.key);
-  return def?.type === 'pick' && (r.op === 'is' || r.op === 'isnot') && listOf(r.value).length > 1;
-};
+/** Can this row be asked for All: a key whose entries hold several values at once, under is / is not. */
+const offersMatch = <Row,>(def: FilterKey<Row> | undefined, op: string | null): boolean =>
+  def?.type === 'pick' && !!def.many && (op === 'is' || op === 'isnot');
 
-const MATCH_LINES: Record<'many' | 'one', Record<'is' | 'isnot', Record<FilterMatch, string>>> = {
-  many: {
-    is: { all: 'Has every one of them', any: 'Has at least one of them' },
-    isnot: { all: 'Is missing at least one of them', any: 'Has none of them' },
-  },
-  one: {
-    is: { all: 'Matches every one of them', any: 'Matches at least one of them' },
-    isnot: { all: 'Differs from at least one of them', any: 'Matches none of them' },
-  },
-};
-const matchOptions = <Row,>(def: FilterKey<Row> | undefined, op: string | null) => {
-  const lines = MATCH_LINES[def?.many ? 'many' : 'one'][op === 'isnot' ? 'isnot' : 'is'];
-  return [
-    { value: 'all', label: 'All', description: lines.all },
-    { value: 'any', label: 'Any', description: lines.any },
-  ];
-};
+/**
+ * Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes
+ * values (is / is not), and two or more are picked. In 2.5.0 this was true of every key with a list of
+ * options; a key whose entries hold one value has no match now.
+ */
+export const showsMatch = <Row,>(r: FilterRow, keys: FilterKey<Row>[]): boolean =>
+  offersMatch(
+    keys.find((k) => k.id === r.key),
+    r.op
+  ) && listOf(r.value).length > 1;
 
-/* a key whose rows hold SEVERAL values at once: read the row's list, and answer all or any of the picked ones */
+/* WHAT THE FILTER MEANS on a key whose entries hold SEVERAL values at once (Nikhil, 2026-12-11):
+ *   is + Any      the entry has at least one of the selected values
+ *   is + All      the entry has every one of the selected values
+ *   is not + Any  the entry has none of the selected values
+ *   is not + All  the entry does not have every one of the selected values */
 const matchList = (raw: unknown, r: FilterRow, all: boolean): boolean => {
   const have = listOf(raw).map(text);
   if (r.op === 'empty') return have.length === 0;
@@ -218,13 +223,10 @@ const matchList = (raw: unknown, r: FilterRow, all: boolean): boolean => {
   return r.op === 'is' ? hit : !hit;
 };
 
-/* a row that holds ONE value, against the picked ones: any of them, unless the row asks for all - and one value is
- * all of them only when they are the same value */
-const hitsOne = (low: string, v: unknown, all: boolean): boolean => {
-  if (!Array.isArray(v)) return low === text(v);
-  const picked = (v as unknown[]).map(text);
-  return all && picked.length > 1 ? picked.every((p) => p === low) : picked.includes(low);
-};
+/* an entry that holds ONE value, against the picked ones: always any of them. It has no match - one value could be
+ * all of two only if they were the same - so a `match` such a row carries is not read. */
+const hitsOne = (low: string, v: unknown): boolean =>
+  Array.isArray(v) ? (v as unknown[]).map(text).includes(low) : low === text(v);
 
 /** Does one row of a list pass one condition? */
 export function matchRow<Row>(
@@ -237,8 +239,8 @@ export function matchRow<Row>(
   if (!def || !r.op) return true;
   const raw: unknown = def.get ? def.get(row) : (row as unknown as Record<string, unknown>)[def.id];
   const v = r.value;
-  const all = (r.match ?? defaultMatch(def, r.op)) === 'all';
-  if (def.type === 'pick' && def.many) return matchList(raw, r, all);
+  if (def.type === 'pick' && def.many)
+    return matchList(raw, r, (r.match ?? defaultMatch(def, r.op)) === 'all');
   const s = str(raw);
   const empty = isNil(raw) || s === '';
   if (r.op === 'empty') return empty;
@@ -262,13 +264,13 @@ export function matchRow<Row>(
     return true;
   }
   const low = s.toLowerCase();
-  /* a key with a list of options holds MANY picked values: any of them, unless the row asks for all */
+  /* a key with a list of options holds MANY picked values: any of them */
   const many = Array.isArray(v) ? (v as unknown[]).map(text) : null;
   switch (r.op) {
     case 'is':
-      return hitsOne(low, v, all);
+      return hitsOne(low, v);
     case 'isnot':
-      return !hitsOne(low, v, all);
+      return !hitsOne(low, v);
     case 'contains':
       return low.includes(text(v));
     case 'starts':
@@ -305,20 +307,16 @@ export function applyAdvanced<Row>(
 
 /* ── the panel ── */
 
-/* the outer row: prefix 64 (the switch is 8 in, as the Figma's And Or btn) · key 160 · operator 140 · value 206 · the action 28 */
+/* the outer row: prefix 64 (the switch is 8 in, as the Figma's And Or btn) · key 160 · operator 140 · value 298 · the action 28.
+ * THE VALUE IS 298, NOT THE FIGMA'S 206 (2026-12-11): the closed field holds the Any / All switch, two chips and a
+ * "+N", which 206 cuts to one short chip. 298 is the room the value had while the All / Any field stood beside it
+ * (206 + 8 + 84), so the panel is the 748 it grew to then - and stays there, whatever is picked. (The ValueField
+ * counts its own room, so it also holds at 206: fewer chips, a larger "+N".) */
 const OUTER =
-  'mdt-grid mdt-grid-cols-[64px_160px_140px_206px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+  'mdt-grid mdt-grid-cols-[64px_160px_140px_298px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
 /* a row inside a group, 12 in from a panel that starts at the key column: the widest key and value still read whole */
 const INNER =
-  'mdt-grid mdt-grid-cols-[64px_146px_106px_156px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
-/* with the All / Any field in the panel: the same rows with one more column, 84, between the value and the action;
- * a row without the field lets its value (its fourth child) run across both */
-const MATCH_W = 84;
-const OUTER_WIDE =
-  'mdt-grid mdt-grid-cols-[64px_160px_140px_206px_84px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
-const INNER_WIDE =
-  'mdt-grid mdt-grid-cols-[64px_146px_106px_156px_84px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
-const SPAN_VALUE = '[&>*:nth-child(4)]:mdt-col-span-2';
+  'mdt-grid mdt-grid-cols-[64px_146px_106px_248px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
 /* a group in the outer list: the join outside, the panel from the key column on */
 const GWRAP = 'mdt-grid mdt-grid-cols-[64px_1fr] mdt-items-start mdt-gap-2';
 /* THE PANEL NEVER RUNS OFF THE PAGE (Pranjal, 2026-09-27: "provide a scroll with max length, right now it was going
@@ -334,13 +332,9 @@ const PRE = cn(
   'mdt-inline-flex mdt-h-8 mdt-items-center mdt-px-0.5 mdt-text-[13px] mdt-font-medium',
   LABEL_INK
 );
-/* the And / Or switch: a 32 chip, 8 in, with the exchange glyph */
-const SWITCH = cn(
-  'mdt-inline-flex mdt-h-8 mdt-cursor-pointer mdt-items-center mdt-gap-1.5 mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-2',
-  'mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-border-primary hover:mdt-text-primary',
-  'focus-visible:mdt-border-primary focus-visible:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
-  '[&>svg]:mdt-text-neutral-70 hover:[&>svg]:mdt-text-primary'
-);
+/* the And / Or switch: a 32 chip, 8 in, with the exchange glyph. Its look lives in `switchLook`, which the Any / All
+ * switch docked in a value field shares - the same classes this constant always held, moved, not changed. */
+const SWITCH = SWITCH_BOXED;
 /* the 28 box: the ✕ and the three-dot action share the close button's treatment */
 const BOX = cn(
   'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-p-0',
@@ -359,13 +353,6 @@ const SELECT_FIX = cn(
   VALUE_INK,
   '[&>span:first-child]:mdt-min-w-0 [&>span:first-child]:mdt-flex-1 [&>span:first-child]:mdt-truncate [&>span:first-child]:mdt-text-left',
   '[&>span:first-child_span]:mdt-block [&>span:first-child_span]:mdt-truncate'
-);
-/* the many-value field: its pill row shrinks to the field and stays on one line; a lone pick may take the whole width
- * (the 64 the library keeps is for the +N) */
-const MULTI_FIX = cn(
-  VALUE_INK,
-  'mdt-overflow-hidden [&>div]:mdt-min-w-0 [&>div]:mdt-flex-nowrap',
-  '[&>div:not(:has(.mdt-select-overflow))>.mdt-select-pill]:mdt-max-w-full'
 );
 /* the typed value: text, days, a date */
 const INPUT_FIX = VALUE_INK;
@@ -396,7 +383,7 @@ function Prefix({
         onClick={onToggle}
       >
         {join === 'and' ? 'And' : 'Or'}
-        <Icon name="refresh-cw" size={14} aria-hidden />
+        <Icon name={SWITCH_GLYPH.name} size={SWITCH_GLYPH.size} aria-hidden />
       </button>
     );
   }
@@ -448,33 +435,6 @@ const pickedId = (v: unknown): string | null => {
   }
   return str(v);
 };
-
-/* the All / Any field: one more control beside the value, there only while two or more values are picked */
-function MatchField<Row>({
-  r,
-  def,
-  onPatch,
-}: {
-  r: FilterRow;
-  def: FilterKey<Row> | undefined;
-  onPatch: (patch: Partial<FilterRow>) => void;
-}) {
-  return (
-    <Select
-      mode="single"
-      size="sm"
-      className={cn(SELECT_FIX, 'motion-safe:mdt-animate-in motion-safe:mdt-fade-in-0')}
-      aria-label="Match all or any of the picked values"
-      data-filter-match=""
-      options={matchOptions(def, r.op)}
-      value={r.match ?? defaultMatch(def, r.op)}
-      onChange={(v) => {
-        const id = pickedId(v);
-        if (id === 'all' || id === 'any') onPatch({ match: id });
-      }}
-    />
-  );
-}
 
 interface ControlsProps<Row> {
   r: FilterRow;
@@ -536,6 +496,7 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
             let value: unknown = r.value;
             if (id && NO_VALUE.has(id)) value = null;
             else if (def.type === 'pick' && !Array.isArray(value)) value = value ? [value] : [];
+            /* an operator that takes no value takes the match with the values, as the All / Any field did */
             onPatch(value === null ? { op: id, value, match: undefined } : { op: id, value });
           }}
         />
@@ -545,7 +506,8 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
       {!def || !r.op ? (
         disabledField('Select value')
       ) : NO_VALUE.has(r.op) ? (
-        disabledField('—')
+        /* is empty / is not empty take no value: nothing is drawn, and the cell keeps the row's columns in place */
+        <span aria-hidden data-no-value="" />
       ) : def.type === 'text' ? (
         <Input
           size="sm"
@@ -557,25 +519,22 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
           }}
         />
       ) : def.type === 'pick' ? (
-        <Select
-          mode="multiple"
-          size="sm"
-          className={MULTI_FIX}
-          placeholder="Select one or more"
-          options={optionList.map((o) => ({ value: o, label: o }))}
+        <ValueField
+          className={VALUE_INK}
+          label={def.label}
+          options={optionList}
           value={many}
-          onChange={(v) => {
-            const next = Array.isArray(v) ? v : v === null ? [] : [v];
+          /* fewer than two picked: the match is dropped with the switch, as it was with the All / Any field of
+           * 2026-12-09, so the filter the page is handed carries none. A second value starts on Any again. */
+          onChange={(next) => {
             onPatch(next.length < 2 ? { value: next, match: undefined } : { value: next });
           }}
-          showPills
-          maxPills={1}
-          overflowLabel={(n) => '+' + String(n)}
-          onRemovePill={(val) => {
-            const next = many.filter((x) => x !== val);
-            onPatch(next.length < 2 ? { value: next, match: undefined } : { value: next });
+          matchable={offersMatch(def, r.op)}
+          match={r.match ?? defaultMatch(def, r.op)}
+          onMatch={(next) => {
+            onPatch({ match: next });
           }}
-          selectAll
+          negated={r.op === 'isnot'}
         />
       ) : r.op === 'within' ? (
         <Input
@@ -600,7 +559,6 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
           }}
         />
       )}
-      {showsMatch(r, keys) && <MatchField r={r} def={def} onPatch={onPatch} />}
     </>
   );
 }
@@ -611,7 +569,7 @@ export function AdvancedFilter<Row = unknown>({
   keys,
   value = EMPTY_FILTER,
   onApply,
-  width = 656,
+  width = 748,
   title = 'Filters',
   className,
 }: AdvancedFilterProps<Row>) {
@@ -737,9 +695,8 @@ export function AdvancedFilter<Row = unknown>({
   /* the cap: measured when the panel opens, and again when the window resizes or anything scrolls (the page scrolls
    * under the panel; a scroll inside the panel measures the same number and changes nothing) */
   /* the panel never leaves the window (2026-12-09): hung on its door's left edge, it slides left by whatever would
-   * pass the window's right edge - a door that sits far to the right, or the extra column the All / Any field brings -
-   * and never past the window's own left edge. Read after every render (the width changes with the rows) and again
-   * when the window resizes. */
+   * pass the window's right edge - a door that sits far to the right - and never past the window's own left edge.
+   * Read after every render (the scrollbar's gutter changes the width) and again when the window resizes. */
   const [shift, setShift] = useState(0);
   const placeX = useCallback(() => {
     const el = panel.current;
@@ -835,12 +792,10 @@ export function AdvancedFilter<Row = unknown>({
 
   if (!open) return null;
 
-  /* `width` carries a default of 656, so it is always a number here - the undefined and
+  /* `width` carries a default of 748, so it is always a number here - the undefined and
    * string branches this used to have could not be reached. */
-  /* a row with the All / Any field makes the panel one column wider: the value field keeps its place and its size
-   * (its open menu does not move under the pointer), and the new field arrives beside it */
-  const wide = allRows.some((r) => showsMatch(r, keys));
-  const panelWidth = (wide ? width + MATCH_W + 8 : width) + gutter;
+  /* one width whatever is picked: the Any / All switch is inside the value field, not a column of its own */
+  const panelWidth = width + gutter;
 
   const renderRow = (
     r: FilterRow,
@@ -853,10 +808,7 @@ export function AdvancedFilter<Row = unknown>({
   ) => (
     <div
       key={index}
-      className={cn(
-        wide ? (level === 'outer' ? OUTER_WIDE : INNER_WIDE) : level === 'outer' ? OUTER : INNER,
-        wide && !showsMatch(r, keys) && SPAN_VALUE
-      )}
+      className={level === 'outer' ? OUTER : INNER}
       data-row=""
       data-level={level}
       data-match={
