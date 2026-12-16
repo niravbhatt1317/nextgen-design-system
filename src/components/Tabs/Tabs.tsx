@@ -178,7 +178,7 @@ const LABEL_RESERVE = cn(
 );
 
 /* THE COUNT (K-Tabs-14): the console's CountBadge as it is - 18 high, 11/600 on
- * a line of 1, a muted pill that inverts on the active tab (neutral-90 under
+ * a line of 1, 5 at each side, a muted pill that inverts on the active tab (neutral-90 under
  * white) and fades with a disabled label. On the filled track it sits a step
  * darker (neutral-30) so it still reads against the neutral-20 ground. */
 const COUNT_BASE = cn(

@@ -46,6 +46,7 @@ export const uploadVariants = cva(
     'mdt-relative mdt-w-full mdt-min-w-[180px]',
     'mdt-grid mdt-place-items-center',
     'mdt-rounded-md mdt-border mdt-border-dashed',
+    /* 18 all round; the chosen-file box repeats it so the box does not resize when a file lands */
     'mdt-p-[18px] mdt-text-center',
     'mdt-transition-[background-color,border-color] mdt-duration-150',
   ],
@@ -285,7 +286,7 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
               >
                 <Icon name="rotate-ccw" size="sm" />
               </button>
-              {/* so retry and remove do not read as one pair you might hit by mistake */}
+              {/* 3 each side of the rule, so retry and remove do not read as one pair you might hit by mistake */}
               <span
                 aria-hidden="true"
                 className="mdt-mx-[3px] mdt-my-1 mdt-w-px mdt-self-stretch mdt-bg-border"
@@ -842,7 +843,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(
           />
         ) : null}
 
-        {/* ── one document, chosen: the box keeps its shape and the file moves in ── */}
+        {/* ── one document, chosen: the box keeps its shape - the same 18 inset - and the file moves in ── */}
         {single !== undefined && kind === 'file' ? (
           <div
             data-slot="upload-single"

@@ -147,6 +147,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             ref={ref}
             className={cn(
               textareaVariants({ size, variant, hasError, resize }),
+              /* held: the lock takes the right-hand slot - 34, the same as Input, DateInput and NumberInput */
               held && 'mdt-pr-[34px]',
               className
             )}

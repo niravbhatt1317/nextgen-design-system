@@ -255,7 +255,12 @@ const SheetFields = forwardRef<HTMLDivElement, SheetFieldsProps>(
     <div
       ref={ref}
       data-slot="sheet-fields"
-      className={cn('mdt-flex mdt-flex-col mdt-gap-[18px]', className)}
+      className={cn(
+        /* 18 between fields, from the grants form (2026-09-14). The console's rulebook marks that
+           figure superseded by the field ruling (S-33) - confirm before this moves. */
+        'mdt-flex mdt-flex-col mdt-gap-[18px]',
+        className
+      )}
       {...props}
     >
       {children}

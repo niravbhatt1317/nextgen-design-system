@@ -109,6 +109,7 @@ function KpiBody({
         </span>
         {delta && (
           <Badge size="sm" shape="square" tone={TONE[tone]} aria-label={spoken}>
+            {/* 3, not the badge's own 4: the arrow glyph carries its own side bearing */}
             <span className="mdt-inline-flex mdt-items-center mdt-gap-[3px]">
               {arrow}
               {delta.label}

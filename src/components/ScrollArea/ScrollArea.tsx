@@ -77,6 +77,7 @@ const ScrollBar = forwardRef<
     orientation={orientation}
     className={cn(
       'mdt-flex mdt-touch-none mdt-select-none mdt-transition-colors',
+      /* 1 all round so the thumb never touches the track edge: the track is 10, the thumb rides on 8 */
       orientation === 'vertical' &&
         'mdt-h-full mdt-w-2.5 mdt-border-l mdt-border-l-transparent mdt-p-[1px]',
       orientation === 'horizontal' &&

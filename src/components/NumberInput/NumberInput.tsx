@@ -77,7 +77,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     /* the unit is part of what the field says, so a reader hears "30, Seconds", not a bare number (Nirav's review of
        #188); then the error, or else the helper */
     const lineId = error ? errorId : helperText ? helperId : undefined;
-    const describedBy = [hasUnit ? unitId : undefined, lineId].filter(Boolean).join(' ') || undefined;
+    const describedBy =
+      [hasUnit ? unitId : undefined, lineId].filter(Boolean).join(' ') || undefined;
     const inner = useRef<HTMLInputElement | null>(null);
 
     const setRef = (el: HTMLInputElement | null) => {
@@ -118,6 +119,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             onChange={(e: ChangeEvent<HTMLInputElement>) => onChange?.(e.target.value)}
             className={cn(
               InputVariants({ size, hasError }),
+              /* 30 at the right is the stepper's column; held and hasUnit below replace it */
               'mdt-pr-[30px] mdt-tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:mdt-appearance-none [&::-webkit-outer-spin-button]:mdt-appearance-none',
               /* held: the lock takes the stepper's place - 34 at the right, the value ends in an ellipsis */
               held && 'mdt-text-ellipsis mdt-pr-[34px]',

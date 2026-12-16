@@ -26,6 +26,7 @@ import type { RequiredMarkProps } from './RequiredMark.types';
 const RequiredMark = forwardRef<HTMLSpanElement, RequiredMarkProps>(
   ({ announce = true, className }, ref) => (
     <>
+      {/* 3 from the label: the asterisk is narrow and sits high, so 4 reads as a word gap */}
       <span
         ref={ref}
         className={cn('mdt-ml-[3px] mdt-text-destructive', className)}

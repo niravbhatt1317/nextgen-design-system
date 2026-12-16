@@ -57,6 +57,9 @@ const ALIGN: Record<TableAlign, string> = {
 /**
  * Table cell styles: 54px rows, a 16px inset, 12px type. Frozen cells stay put
  * while the table scrolls sideways.
+ *
+ * The 5 top and bottom is the console's ruled row-density contract (S-70): default
+ * is a 54 floor with cell padding-block 5; compact is 36 with 4.
  */
 export const tableCellVariants = cva(
   [

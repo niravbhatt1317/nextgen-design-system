@@ -74,6 +74,7 @@ const SheetSwitcher = ({
           onKeyDown={onKeyDown}
         >
           <span>{current.label}</span>
+          {/* 3 above and below 11/none lands the pill at 17; the 4 step would make it 19 */}
           {count && (
             <span
               data-slot="sheet-switcher-count"

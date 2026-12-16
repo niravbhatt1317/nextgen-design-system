@@ -99,6 +99,14 @@ jobs:
         run: npm run check:tokens
         continue-on-error: true
 
+      # FAILS the build, and it costs nothing today because the count it guards is
+      # already zero. An off-scale SPACING value is allowed here - a scale that
+      # cannot express an optical correction is a scale people route around - but
+      # it has to say why, in a comment that cites the number. On 2026-12-16 all
+      # 31 of them did, which is the one moment locking a category at zero is free.
+      - name: Off-scale spacing must say why
+        run: npm run check:tokens:spacing
+
       # FAILS the build, and it has already earned its place. Two tokens reached a
       # pull request with their dark values typed straight into the block marked
       # DO NOT EDIT BY HAND. Everything was green - lint, types, 3,600 tests, the

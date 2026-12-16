@@ -1,3 +1,24 @@
 node scripts/parity-gate.cjs
+
+# Keep the generated token report true in the commit that changes the code.
+#
+# It carries "Do not edit by hand" at the top and went from the initial commit of
+# 30 July to 16 December without being regenerated - 157 commits touching
+# src/components in between. A generated file with no trigger is a hand-kept file
+# that lies about being generated, and it rots the same way: the repository has
+# carried 360 published tokens, "297 tokens today" in CLAUDE.md and a third number
+# in TOKENS.md at the same time.
+#
+# This runs BEFORE lint-staged on purpose, so the staged file goes through the
+# prettier step already configured there rather than needing its own.
+#
+# It is deliberately not a CI gate. CLAUDE.md's own rule: "a gate that fails
+# someone's pull request because a generated file is a commit behind is a gate
+# people learn to route around."
+if git diff --cached --name-only | grep -qE '^src/'; then
+  node scripts/check-tokens.mjs --markdown >/dev/null
+  git add TOKEN-REPORT.md
+fi
+
 npx lint-staged
 node scripts/colour-gate.cjs

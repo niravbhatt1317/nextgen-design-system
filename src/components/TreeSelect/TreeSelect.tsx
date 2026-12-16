@@ -18,6 +18,7 @@ import type { TreeSelectGroup, TreeSelectItem, TreeSelectProps } from './TreeSel
  * the top so the chevron, the checkbox and the count sit on the NAME line, and its branch lands there too (16 down). */
 const ROW =
   'mdt-relative mdt-flex mdt-min-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-px-2 mdt-py-0.5 hover:mdt-bg-secondary';
+/* a branch row: 21 in - the 16-wide elbow off the spine, plus 5 before the label */
 const BRANCH =
   "mdt-pl-[21px] before:mdt-absolute before:mdt-left-0 before:mdt-top-1/2 before:mdt-w-4 before:mdt-border-0 before:mdt-border-t before:mdt-border-solid before:mdt-border-divider before:mdt-content-['']";
 const LAST =
@@ -308,6 +309,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
           </button>
           <span
             className={cn(
+              /* 7 down so the count rides the NAME line, as the header note describes */
               'mdt-mt-[7px] mdt-shrink-0 mdt-whitespace-nowrap mdt-text-[11px] mdt-font-medium mdt-leading-normal',
               p.narrowed ? 'mdt-text-blue-60' : 'mdt-text-faint'
             )}

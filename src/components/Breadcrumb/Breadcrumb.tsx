@@ -28,7 +28,7 @@ export const breadcrumbVariants = cva('mdt-flex mdt-items-center', {
 
 /**
  * The gap inside the trail: the page's six, and seven in the drawer - a
- * chevron 14 with seven either side, as the console's drawer crumb is set.
+ * chevron 14 with 7 either side, as the console's drawer crumb is set.
  */
 const TRAIL: Record<BreadcrumbVariant, string> = {
   page: 'mdt-gap-1.5',

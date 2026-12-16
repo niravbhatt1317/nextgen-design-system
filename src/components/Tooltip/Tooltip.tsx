@@ -95,6 +95,7 @@ const TooltipContent = forwardRef<
           style={{ maxWidth, ...style }}
           {...props}
         >
+          {/* 3 between lines: the list reads as one block; the 4 step opens it into separate rows */}
           {items !== undefined ? (
             <ul className="tt-list mdt-m-0 mdt-flex mdt-max-h-[133px] mdt-list-none mdt-flex-col mdt-gap-[3px] mdt-overflow-y-auto mdt-p-0">
               {items.map((item) => (
