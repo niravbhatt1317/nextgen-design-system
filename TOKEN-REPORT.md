@@ -64,8 +64,8 @@ Scanned **442** shipped component files.
 | `src/components/Avatar/Avatar.tsx`                  | 146  | `mdt-right-[0.12px]`                                  | Add a size token rather than writing the value inline |
 | `src/components/Avatar/Avatar.tsx`                  | 147  | `mdt-bottom-[1.21px]`                                 | Add a size token rather than writing the value inline |
 | `src/components/Avatar/Avatar.tsx`                  | 147  | `mdt-right-[1.21px]`                                  | Add a size token rather than writing the value inline |
-| `src/components/Banner/Banner.tsx`                  | 121  | `mdt-h-[1.5em]`                                       | Add a size token rather than writing the value inline |
-| `src/components/Banner/Banner.tsx`                  | 298  | `mdt-h-[1.5em]`                                       | Add a size token rather than writing the value inline |
+| `src/components/Banner/Banner.tsx`                  | 124  | `mdt-h-[1.5em]`                                       | Add a size token rather than writing the value inline |
+| `src/components/Banner/Banner.tsx`                  | 301  | `mdt-h-[1.5em]`                                       | Add a size token rather than writing the value inline |
 | `src/components/Breadcrumb/Breadcrumb.tsx`          | 85   | `mdt-underline-offset-[3px]`                          | Add a size token rather than writing the value inline |
 | `src/components/Button/Button.tsx`                  | 21   | `mdt-text-[13px]`                                     | Add a size token rather than writing the value inline |
 | `src/components/ButtonOld/ButtonOld.tsx`            | 271  | `mdt-min-w-[1.25rem]`                                 | Add a size token rather than writing the value inline |
@@ -279,12 +279,12 @@ Scanned **442** shipped component files.
 | `src/components/Tooltip/Tooltip.tsx`                | 111  | `mdt-text-[10px]`                                     | Add a size token rather than writing the value inline |
 | `src/components/Tooltip/Tooltip.tsx`                | 111  | `mdt-leading-[14px]`                                  | Add a size token rather than writing the value inline |
 | `src/components/TreeSelect/TreeSelect.tsx`          | 25   | `mdt-left-[-1px]`                                     | Add a size token rather than writing the value inline |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 306  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 314  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 372  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 372  | `mdt-tracking-[0.05em]`                               | Add a size token rather than writing the value inline |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 376  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 427  | `mdt-text-[13px]`                                     | Add a size token rather than writing the value inline |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 309  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 317  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 375  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 375  | `mdt-tracking-[0.05em]`                               | Add a size token rather than writing the value inline |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 379  | `mdt-text-[11px]`                                     | Add a size token rather than writing the value inline |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 430  | `mdt-text-[13px]`                                     | Add a size token rather than writing the value inline |
 | `src/components/Upload/Upload.tsx`                  | 46   | `mdt-min-w-[180px]`                                   | Add a size token rather than writing the value inline |
 | `src/components/Upload/Upload.tsx`                  | 223  | `mdt-min-h-[74px]`                                    | Add a size token rather than writing the value inline |
 | `src/components/Upload/Upload.tsx`                  | 500  | `mdt-blur-[5px]`                                      | Add a size token rather than writing the value inline |
@@ -337,7 +337,7 @@ Scanned **442** shipped component files.
 | `src/components/TableOld2/TableStates.tsx`          | 51   | `mdt-text-[#F0C36A]` | Use a semantic colour token, e.g. mdt-bg-primary        |
 | `src/components/TargetBuilder/KeyValuesBuilder.tsx` | 116  | `#188`               | Use a semantic colour token, e.g. mdt-bg-primary        |
 | `src/components/TargetBuilder/KeyValuesBuilder.tsx` | 133  | `#188`               | Use a semantic colour token, e.g. mdt-bg-primary        |
-| `src/components/TreeSelect/TreeSelect.tsx`          | 162  | `#188`               | Use a semantic colour token, e.g. mdt-bg-primary        |
+| `src/components/TreeSelect/TreeSelect.tsx`          | 165  | `#188`               | Use a semantic colour token, e.g. mdt-bg-primary        |
 | `src/components/TreeView/TreeView.tsx`              | 193  | `#188`               | Use a semantic colour token, e.g. mdt-bg-primary        |
 
 ---
@@ -348,37 +348,12 @@ An off-scale spacing value is allowed when the code says why. These are not viol
 
 Grouped by value, so a repeat is visible. **The same value in three or more components is not one person's eye — it is an unnamed concept**, and belongs on the scale or in a tier-3 token rather than here.
 
-### 1px — 2 use(s) in 1 component(s)
-
-| Where                                         | Class         | Reason given                                                                                 |
-| --------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- |
-| `src/components/ScrollArea/ScrollArea.tsx:82` | `mdt-p-[1px]` | 1 all round so the thumb never touches the track edge: the track is 10, the thumb rides on 8 |
-| `src/components/ScrollArea/ScrollArea.tsx:84` | `mdt-p-[1px]` | 1 all round so the thumb never touches the track edge: the track is 10, the thumb rides on 8 |
-
-### 3px — 5 use(s) in 5 component(s) — **repeated across 3+ components**
-
-| Where                                             | Class           | Reason given                                                                                  |
-| ------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------- |
-| `src/components/KpiCard/KpiCard.tsx:113`          | `mdt-gap-[3px]` | 3, not the badge's own 4: the arrow glyph carries its own side bearing                        |
-| `src/components/RequiredMark/RequiredMark.tsx:32` | `mdt-ml-[3px]`  | 3 from the label: the asterisk is narrow and sits high, so 4 reads as a word gap              |
-| `src/components/Sheet/SheetSwitcher.tsx:82`       | `mdt-py-[3px]`  | 3 above and below 11/none lands the pill at 17; the 4 step would make it 19                   |
-| `src/components/Tooltip/Tooltip.tsx:100`          | `mdt-gap-[3px]` | 3 between lines: the list reads as one block; the 4 step opens it into separate rows          |
-| `src/components/Upload/Upload.tsx:292`            | `mdt-mx-[3px]`  | 3 each side of the rule, so retry and remove do not read as one pair you might hit by mistake |
-
-### 5px — 3 use(s) in 3 component(s) — **repeated across 3+ components**
-
-| Where                                       | Class          | Reason given                                                                                                                                                                                                                                                                                                 |
-| ------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/components/Table/Table.tsx:66`         | `mdt-py-[5px]` | Table cell styles: 54px rows, a 16px inset, 12px type. Frozen cells stay put while the table scrolls sideways. The 5 top and bottom is the console's ruled row-density contract (S-70): default is a 54 floor with cell padding-block 5; compact is 36 with 4.                                               |
-| `src/components/TableOld2/TableOld2.tsx:57` | `mdt-py-[5px]` | 5 top and bottom: the ruled row-density contract - 54 floor, cell padding-block 5 (S-70)                                                                                                                                                                                                                     |
-| `src/components/Tabs/Tabs.tsx:186`          | `mdt-px-[5px]` | THE COUNT (K-Tabs-14): the console's CountBadge as it is - 18 high, 11/600 on a line of 1, 5 at each side, a muted pill that inverts on the active tab (neutral-90 under white) and fades with a disabled label. On the filled track it sits a step darker (neutral-30) so it still reads against the neutra |
-
 ### 7px — 2 use(s) in 2 component(s)
 
 | Where                                          | Class           | Reason given                                                                                                                               |
 | ---------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/components/Breadcrumb/Breadcrumb.tsx:35`  | `mdt-gap-[7px]` | The gap inside the trail: the page's six, and seven in the drawer - a chevron 14 with 7 either side, as the console's drawer crumb is set. |
-| `src/components/TreeSelect/TreeSelect.tsx:314` | `mdt-mt-[7px]`  | 7 down so the count rides the NAME line, as the header note describes                                                                      |
+| `src/components/TreeSelect/TreeSelect.tsx:317` | `mdt-mt-[7px]`  | 7 down so the count rides the NAME line, as the header note describes                                                                      |
 
 ### 9px — 1 use(s) in 1 component(s)
 
@@ -393,34 +368,24 @@ Grouped by value, so a repeat is visible. **The same value in three or more comp
 | `src/components/NumberInput/NumberInput.tsx:145` | `mdt-pl-[11px]` | THE UNIT INSIDE (ported from the console's NumberField, Ronak 2026-10-09: "remove the Seconds text at right side of the label and add that in the input field at right side", "the vertical full separator line like we did in the browse field"): a hairline from the field's top border to its bottom one, |
 | `src/components/Tabs/Tabs.tsx:148`               | `mdt-pb-[11px]` | 12 at both sides; 9 above the label, 11 below. The tab keeps a clear 2px bottom border so its box is the same height as before; on a strip with a hairline it is pulled 1 down (-mb-px) so that border sits ON the hairline rather than above it (K-Tabs-06); on the page band there is no hairline and noth |
 
-### 18px — 3 use(s) in 2 component(s)
-
-| Where                                     | Class            | Reason given                                                                              |
-| ----------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------- |
-| `src/components/Sheet/SheetParts.tsx:263` | `mdt-gap-[18px]` | 18 between fields, from the grants form (2026-09-14). The console's rulebook marks that   |
-| `src/components/Upload/Upload.tsx:50`     | `mdt-p-[18px]`   | 18 all round; the chosen-file box repeats it so the box does not resize when a file lands |
-| `src/components/Upload/Upload.tsx:850`    | `mdt-p-[18px]`   | one document, chosen: the box keeps its shape - the same 18 inset - and the file moves in |
-
 ### 21px — 1 use(s) in 1 component(s)
 
 | Where                                         | Class           | Reason given                                                                   |
 | --------------------------------------------- | --------------- | ------------------------------------------------------------------------------ |
 | `src/components/TreeSelect/TreeSelect.tsx:23` | `mdt-pl-[21px]` | a branch row: 21 in - the 16-wide elbow off the spine, plus 5 before the label |
 
-### 22px — 4 use(s) in 3 component(s) — **repeated across 3+ components**
+### 22px — 2 use(s) in 2 component(s)
 
-| Where                                         | Class           | Reason given                                                                                                                                                                                                    |
-| --------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/Banner/Banner.tsx:52`         | `mdt-pl-[22px]` | square, a hairline under it in the tone's own border; at least 44 tall; the glyph starts 22 in, where the // header band's sidebar-collapse icon starts, and the actions end 24 in, on the header band's inset. |
-| `src/components/Sheet/SheetParts.tsx:102`     | `mdt-mt-[22px]` | between two sections: the hairline, 22 above and below it (a profile drawer); or 32 and nothing drawn (an object drawer)                                                                                        |
-| `src/components/Sheet/SheetParts.tsx:102`     | `mdt-pt-[22px]` | between two sections: the hairline, 22 above and below it (a profile drawer); or 32 and nothing drawn (an object drawer)                                                                                        |
-| `src/components/TreeSelect/TreeSelect.tsx:28` | `mdt-ml-[22px]` | the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall                                                                                                         |
+| Where                                         | Class           | Reason given                                                                                                                                                                                                                                                |
+| --------------------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/Banner/Banner.tsx:55`         | `mdt-pl-[22px]` | The 22 stays an arbitrary value even though --mdt-space-550 is 22px: this is ALIGNMENT to // another band's geometry, not an amount of air. If that icon moves, this moves with it and // the spacing scale has no opinion. Same number, different concept. |
+| `src/components/TreeSelect/TreeSelect.tsx:31` | `mdt-ml-[22px]` | the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall.                                                                                                                                                    |
 
 ### 29px — 1 use(s) in 1 component(s)
 
-| Where                                         | Class           | Reason given                                                                                            |
-| --------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
-| `src/components/TreeSelect/TreeSelect.tsx:30` | `mdt-pl-[29px]` | the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall |
+| Where                                         | Class           | Reason given                                                                                             |
+| --------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
+| `src/components/TreeSelect/TreeSelect.tsx:33` | `mdt-pl-[29px]` | the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall. |
 
 ### 30px — 1 use(s) in 1 component(s)
 
@@ -439,9 +404,9 @@ Grouped by value, so a repeat is visible. **The same value in three or more comp
 
 ### 35px — 1 use(s) in 1 component(s)
 
-| Where                                         | Class           | Reason given                                                                                            |
-| --------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
-| `src/components/TreeSelect/TreeSelect.tsx:29` | `mdt-ml-[35px]` | the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall |
+| Where                                         | Class           | Reason given                                                                                             |
+| --------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------- |
+| `src/components/TreeSelect/TreeSelect.tsx:32` | `mdt-ml-[35px]` | the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall. |
 
 ### 84px — 1 use(s) in 1 component(s)
 
@@ -809,12 +774,12 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/ToggleGroup/ToggleGroup.tsx`                       | 104  | `mdt-text-base` |
 | `src/components/Tooltip/Tooltip.tsx`                               | 91   | `mdt-text-xs`   |
 | `src/components/TooltipOld/TooltipOld.tsx`                         | 85   | `mdt-text-xs`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 252  | `mdt-text-xs`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 302  | `mdt-text-xs`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 411  | `mdt-text-xs`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 485  | `mdt-text-xs`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 509  | `mdt-text-xs`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 521  | `mdt-text-xs`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 255  | `mdt-text-xs`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 305  | `mdt-text-xs`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 414  | `mdt-text-xs`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 488  | `mdt-text-xs`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 512  | `mdt-text-xs`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 524  | `mdt-text-xs`   |
 | `src/components/Upload/Upload.tsx`                                 | 91   | `mdt-text-sm`   |
 | `src/components/Upload/Upload.tsx`                                 | 113  | `mdt-text-sm`   |
 | `src/components/Upload/Upload.tsx`                                 | 237  | `mdt-text-sm`   |
@@ -852,7 +817,7 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/AvatarOld2/AvatarOld2.tsx`                         | 42   | `mdt-font-semibold` |
 | `src/components/Badge/Badge.tsx`                                   | 23   | `mdt-font-medium`   |
 | `src/components/BadgeOld/BadgeOld.tsx`                             | 31   | `mdt-font-medium`   |
-| `src/components/Banner/Banner.tsx`                                 | 263  | `mdt-font-semibold` |
+| `src/components/Banner/Banner.tsx`                                 | 266  | `mdt-font-semibold` |
 | `src/components/Breadcrumb/Breadcrumb.tsx`                         | 22   | `mdt-font-medium`   |
 | `src/components/Breadcrumb/Breadcrumb.tsx`                         | 50   | `mdt-font-normal`   |
 | `src/components/Breadcrumb/Breadcrumb.tsx`                         | 60   | `mdt-font-semibold` |
@@ -1071,13 +1036,13 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/Toggle/Toggle.tsx`                                 | 15   | `mdt-font-medium`   |
 | `src/components/ToggleGroup/ToggleGroup.tsx`                       | 75   | `mdt-font-medium`   |
 | `src/components/Toolbar/ToolbarButton.tsx`                         | 28   | `mdt-font-medium`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 302  | `mdt-font-medium`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 314  | `mdt-font-medium`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 372  | `mdt-font-semibold` |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 404  | `mdt-font-normal`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 411  | `mdt-font-medium`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 427  | `mdt-font-medium`   |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 485  | `mdt-font-medium`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 305  | `mdt-font-medium`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 317  | `mdt-font-medium`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 375  | `mdt-font-semibold` |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 407  | `mdt-font-normal`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 414  | `mdt-font-medium`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 430  | `mdt-font-medium`   |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 488  | `mdt-font-medium`   |
 | `src/components/Upload/Upload.tsx`                                 | 91   | `mdt-font-medium`   |
 | `src/components/Upload/Upload.tsx`                                 | 113  | `mdt-font-medium`   |
 | `src/components/Upload/Upload.tsx`                                 | 237  | `mdt-font-medium`   |
@@ -1159,9 +1124,9 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/Toast/ToastPromo.tsx`              | 86   | `mdt-leading-relaxed` |
 | `src/components/Toolbar/ToolbarButton.tsx`         | 28   | `mdt-leading-none`    |
 | `src/components/Tooltip/Tooltip.tsx`               | 91   | `mdt-leading-4`       |
-| `src/components/TreeSelect/TreeSelect.tsx`         | 252  | `mdt-leading-normal`  |
-| `src/components/TreeSelect/TreeSelect.tsx`         | 314  | `mdt-leading-normal`  |
-| `src/components/TreeSelect/TreeSelect.tsx`         | 376  | `mdt-leading-normal`  |
+| `src/components/TreeSelect/TreeSelect.tsx`         | 255  | `mdt-leading-normal`  |
+| `src/components/TreeSelect/TreeSelect.tsx`         | 317  | `mdt-leading-normal`  |
+| `src/components/TreeSelect/TreeSelect.tsx`         | 379  | `mdt-leading-normal`  |
 
 ### Opacity
 
@@ -1293,7 +1258,7 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/Toggle/Toggle.tsx`                 | 18   | `mdt-opacity-50`  |
 | `src/components/ToggleGroup/ToggleGroup.tsx`       | 78   | `mdt-opacity-50`  |
 | `src/components/Toolbar/ToolbarButton.tsx`         | 36   | `mdt-opacity-50`  |
-| `src/components/TreeSelect/TreeSelect.tsx`         | 455  | `mdt-opacity-50`  |
+| `src/components/TreeSelect/TreeSelect.tsx`         | 458  | `mdt-opacity-50`  |
 | `src/components/Upload/Upload.tsx`                 | 69   | `mdt-opacity-45`  |
 | `src/components/Upload/Upload.tsx`                 | 363  | `mdt-opacity-80`  |
 | `src/components/Upload/Upload.tsx`                 | 427  | `mdt-opacity-100` |
@@ -1356,7 +1321,7 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/AdvancedFilter/ValueField.tsx`                     | 378  | `mdt-border-0` |
 | `src/components/AdvancedFilter/ValueField.tsx`                     | 404  | `mdt-border-0` |
 | `src/components/AdvancedFilter/switchLook.ts`                      | 50   | `mdt-border-0` |
-| `src/components/Banner/Banner.tsx`                                 | 52   | `mdt-border-0` |
+| `src/components/Banner/Banner.tsx`                                 | 55   | `mdt-border-0` |
 | `src/components/Breadcrumb/Breadcrumb.tsx`                         | 83   | `mdt-border-0` |
 | `src/components/Button/Button.tsx`                                 | 73   | `mdt-border-0` |
 | `src/components/Card/Card.tsx`                                     | 423  | `mdt-border-0` |
@@ -1429,9 +1394,9 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/TagPill/TagPill.tsx`                               | 116  | `mdt-border-0` |
 | `src/components/TagPillOld/TagPillOld.tsx`                         | 102  | `mdt-border-0` |
 | `src/components/TreeSelect/TreeSelect.tsx`                         | 23   | `mdt-border-0` |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 28   | `mdt-border-0` |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 33   | `mdt-border-0` |
-| `src/components/TreeSelect/TreeSelect.tsx`                         | 464  | `mdt-border-0` |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 31   | `mdt-border-0` |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 36   | `mdt-border-0` |
+| `src/components/TreeSelect/TreeSelect.tsx`                         | 467  | `mdt-border-0` |
 | `src/components/_internal/DeprecationBanner/DeprecationBanner.tsx` | 16   | `mdt-border-2` |
 
 ### Elevation / shadow

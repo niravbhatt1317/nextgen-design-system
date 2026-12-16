@@ -24,7 +24,10 @@ const BRANCH =
 const LAST =
   "after:mdt-absolute after:mdt-bottom-0 after:mdt-left-[-1px] after:mdt-top-1/2 after:mdt-w-px after:mdt-bg-popover after:mdt-content-['']";
 const TWO_LINE = 'mdt-items-start before:mdt-top-4 after:mdt-top-4';
-/* the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall */
+/* the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall.
+   These four are one ladder measured off the chevron and the checkbox, so none of them is a step on the
+   spacing scale - 22 stays arbitrary even though --mdt-space-550 is 22px, because the set has to move
+   together when the glyphs do. */
 const KIDS = 'mdt-ml-[22px] mdt-border-0 mdt-border-l mdt-border-solid mdt-border-divider';
 const LEAF_KIDS = 'mdt-ml-[35px]';
 const LEAF_ROW = 'mdt-min-h-7 mdt-pl-[29px]';

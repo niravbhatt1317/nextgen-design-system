@@ -97,7 +97,7 @@ const TooltipContent = forwardRef<
         >
           {/* 3 between lines: the list reads as one block; the 4 step opens it into separate rows */}
           {items !== undefined ? (
-            <ul className="tt-list mdt-m-space-0 mdt-flex mdt-max-h-[133px] mdt-list-none mdt-flex-col mdt-gap-[3px] mdt-overflow-y-auto mdt-p-space-0">
+            <ul className="tt-list mdt-m-space-0 mdt-flex mdt-max-h-[133px] mdt-list-none mdt-flex-col mdt-gap-space-075 mdt-overflow-y-auto mdt-p-space-0">
               {items.map((item) => (
                 <li key={item} className="tt-li mdt-shrink-0 mdt-truncate">
                   {item}

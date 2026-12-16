@@ -63,7 +63,7 @@ const ALIGN: Record<TableAlign, string> = {
  */
 export const tableCellVariants = cva(
   [
-    'tbl-cell mdt-h-[54px] mdt-px-space-400 mdt-py-[5px] mdt-align-middle',
+    'tbl-cell mdt-h-[54px] mdt-px-space-400 mdt-py-space-125 mdt-align-middle',
     'mdt-overflow-hidden mdt-text-ellipsis mdt-whitespace-nowrap',
     /* the card's ground, not the page's (2026-09-24): a table sits on the raised step - white in light, elevation.surface.raised in the colour map - and its frozen cells must match the card they cover */
     'mdt-bg-card mdt-text-neutral-130',

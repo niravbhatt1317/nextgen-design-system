@@ -58,10 +58,10 @@ describe('SheetSection - the console drawer section', () => {
   it('splits a following section off by the divider hairline, 22 above and below it (the profile drawer, the default)', () => {
     render(<SheetSection title="Health" />);
     const el = section();
-    expect(el?.className).toContain('[&+&]:mdt-mt-[22px]');
+    expect(el?.className).toContain('[&+&]:mdt-mt-space-550');
     expect(el?.className).toContain('[&+&]:mdt-border-t');
     expect(el?.className).toContain('[&+&]:mdt-border-divider');
-    expect(el?.className).toContain('[&+&]:mdt-pt-[22px]');
+    expect(el?.className).toContain('[&+&]:mdt-pt-space-550');
     expect(el?.className).not.toContain('[&+&]:mdt-mt-space-800');
   });
 
@@ -83,7 +83,7 @@ describe('SheetSection - the console drawer section', () => {
     const el = section();
     expect(el?.className).toContain('[&+&]:mdt-mt-space-800');
     expect(el?.className).not.toContain('[&+&]:mdt-border-t');
-    expect(el?.className).not.toContain('[&+&]:mdt-pt-[22px]');
+    expect(el?.className).not.toContain('[&+&]:mdt-pt-space-550');
   });
 
   it('draws no hint and no content box when given none', () => {

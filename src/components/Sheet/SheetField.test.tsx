@@ -105,7 +105,7 @@ describe('SheetFields - the stack', () => {
     const stack = screen.getByLabelText('Overview');
     expect(ref.current).toBe(stack);
     expect(stack).toHaveAttribute('data-slot', 'sheet-fields');
-    expect(stack).toHaveClass('mdt-flex', 'mdt-flex-col', 'mdt-gap-[18px]', 'mine');
+    expect(stack).toHaveClass('mdt-flex', 'mdt-flex-col', 'mdt-gap-space-450', 'mine');
     expect(stack.querySelectorAll('[data-slot="sheet-field"]')).toHaveLength(2);
   });
 });

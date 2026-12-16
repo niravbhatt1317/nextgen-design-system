@@ -99,7 +99,7 @@ SheetIdentity.displayName = 'SheetIdentity';
 
 /* between two sections: the hairline, 22 above and below it (a profile drawer); or 32 and nothing drawn (an object drawer) */
 const SECTION_HAIRLINE =
-  '[&+&]:mdt-mt-[22px] [&+&]:mdt-border-t [&+&]:mdt-border-divider [&+&]:mdt-pt-[22px]';
+  '[&+&]:mdt-mt-space-550 [&+&]:mdt-border-t [&+&]:mdt-border-divider [&+&]:mdt-pt-space-550';
 const SECTION_APART = '[&+&]:mdt-mt-space-800';
 
 /**
@@ -260,7 +260,7 @@ const SheetFields = forwardRef<HTMLDivElement, SheetFieldsProps>(
       className={cn(
         /* 18 between fields, from the grants form (2026-09-14). The console's rulebook marks that
            figure superseded by the field ruling (S-33) - confirm before this moves. */
-        'mdt-flex mdt-flex-col mdt-gap-[18px]',
+        'mdt-flex mdt-flex-col mdt-gap-space-450',
         className
       )}
       {...props}

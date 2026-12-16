@@ -48,6 +48,9 @@ export const bannerVariants = cva(['mdt-flex mdt-w-full mdt-text-sm mdt-leading-
       // strip.css, the Collector Fleet and Organization detail notices). Edge to edge across the top of a page,
       // square, a hairline under it in the tone's own border; at least 44 tall; the glyph starts 22 in, where the
       // header band's sidebar-collapse icon starts, and the actions end 24 in, on the header band's inset.
+      // The 22 stays an arbitrary value even though --mdt-space-550 is 22px: this is ALIGNMENT to
+      // another band's geometry, not an amount of air. If that icon moves, this moves with it and
+      // the spacing scale has no opinion. Same number, different concept.
       strip:
         'mdt-box-border mdt-min-h-11 mdt-gap-space-250 mdt-rounded-none mdt-border-0 mdt-border-b mdt-border-solid mdt-py-space-300 mdt-pl-[22px] mdt-pr-space-600',
     },

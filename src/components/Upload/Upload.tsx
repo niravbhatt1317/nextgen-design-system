@@ -47,7 +47,7 @@ export const uploadVariants = cva(
     'mdt-grid mdt-place-items-center',
     'mdt-rounded-md mdt-border mdt-border-dashed',
     /* 18 all round; the chosen-file box repeats it so the box does not resize when a file lands */
-    'mdt-p-[18px] mdt-text-center',
+    'mdt-p-space-450 mdt-text-center',
     'mdt-transition-[background-color,border-color] mdt-duration-150',
   ],
   {
@@ -289,7 +289,7 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
               {/* 3 each side of the rule, so retry and remove do not read as one pair you might hit by mistake */}
               <span
                 aria-hidden="true"
-                className="mdt-mx-[3px] mdt-my-space-100 mdt-w-px mdt-self-stretch mdt-bg-border"
+                className="mdt-mx-space-075 mdt-my-space-100 mdt-w-px mdt-self-stretch mdt-bg-border"
               />
             </>
           ) : null}
@@ -847,7 +847,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(
         {single !== undefined && kind === 'file' ? (
           <div
             data-slot="upload-single"
-            className="mdt-grid mdt-w-full mdt-place-items-center mdt-rounded-md mdt-border mdt-border-border mdt-bg-background mdt-p-[18px]"
+            className="mdt-grid mdt-w-full mdt-place-items-center mdt-rounded-md mdt-border mdt-border-border mdt-bg-background mdt-p-space-450"
             style={{ minHeight }}
           >
             <UploadFileRow item={single} {...rowHandlers} />

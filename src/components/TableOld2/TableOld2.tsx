@@ -54,7 +54,7 @@ const ALIGN: Record<TableAlignOld2, string> = {
 export const tableCellOld2Variants = cva(
   [
     /* 5 top and bottom: the ruled row-density contract - 54 floor, cell padding-block 5 (S-70) */
-    'tbl-old2-cell mdt-h-[54px] mdt-px-space-400 mdt-py-[5px] mdt-align-middle',
+    'tbl-old2-cell mdt-h-[54px] mdt-px-space-400 mdt-py-space-125 mdt-align-middle',
     'mdt-overflow-hidden mdt-text-ellipsis mdt-whitespace-nowrap',
     'mdt-bg-background mdt-text-neutral-130 dark:mdt-text-neutral-10',
   ],
