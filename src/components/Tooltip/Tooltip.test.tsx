@@ -52,7 +52,7 @@ describe('Tooltip', () => {
     expect(el).toHaveClass(
       'mdt-bg-inverse',
       'mdt-text-inverse-foreground',
-      'mdt-p-3',
+      'mdt-p-space-300',
       'mdt-rounded-lg',
       'mdt-text-center'
     );

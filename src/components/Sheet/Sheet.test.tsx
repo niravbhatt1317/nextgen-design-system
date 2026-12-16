@@ -618,11 +618,11 @@ describe('Sheet', () => {
       expect(dialog).toHaveClass(
         'mdt-flex',
         'mdt-flex-col',
-        'mdt-gap-0',
-        'mdt-p-0',
+        'mdt-gap-space-0',
+        'mdt-p-space-0',
         'mdt-border-0'
       );
-      expect(dialog).not.toHaveClass('mdt-p-6', 'mdt-border-l');
+      expect(dialog).not.toHaveClass('mdt-p-space-600', 'mdt-border-l');
     });
 
     it('puts the one close in the header row, not the corner', () => {
@@ -681,15 +681,15 @@ describe('Sheet', () => {
     it('gives header, band, body and footer the 24 inset by default', () => {
       renderDrawer();
       for (const id of ['header', 'band', 'body', 'footer']) {
-        expect(screen.getByTestId(id)).toHaveClass('mdt-px-6');
+        expect(screen.getByTestId(id)).toHaveClass('mdt-px-space-600');
       }
     });
 
     it('takes the 20 inset', () => {
       renderDrawer({ inset: 20 });
       for (const id of ['header', 'band', 'body', 'footer']) {
-        expect(screen.getByTestId(id)).toHaveClass('mdt-px-5');
-        expect(screen.getByTestId(id)).not.toHaveClass('mdt-px-6');
+        expect(screen.getByTestId(id)).toHaveClass('mdt-px-space-500');
+        expect(screen.getByTestId(id)).not.toHaveClass('mdt-px-space-600');
       }
     });
 
@@ -699,7 +699,7 @@ describe('Sheet', () => {
         'mdt-flex-1',
         'mdt-min-h-0',
         'mdt-overflow-y-auto',
-        'mdt-py-5'
+        'mdt-py-space-500'
       );
     });
 
@@ -709,7 +709,7 @@ describe('Sheet', () => {
         'mdt-shrink-0',
         'mdt-border-t',
         'mdt-border-divider',
-        'mdt-py-4'
+        'mdt-py-space-400'
       );
     });
 
@@ -762,7 +762,7 @@ describe('Sheet', () => {
         </Sheet>
       );
       const header = screen.getByTestId('header');
-      expect(header).toHaveClass('mdt-flex-col', 'mdt-space-y-2');
+      expect(header).toHaveClass('mdt-flex-col', 'mdt-space-y-space-200');
       expect(screen.queryByText('More')).not.toBeInTheDocument();
       expect(screen.getByText('Plain')).toHaveClass('mdt-text-lg', 'mdt-text-foreground');
       const close = screen.getByRole('button', { name: 'Close' });
@@ -788,7 +788,7 @@ describe('Sheet', () => {
         'mdt-border-divider',
         'has-[[data-slot="stepper"][data-layout="underline"]]:mdt-border-b-0',
         'has-[[data-hairline="true"]]:mdt-border-neutral-30',
-        'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-px'
+        'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-space-025'
       );
     });
 
@@ -814,7 +814,7 @@ describe('Sheet', () => {
           <SheetContent layout="drawer" aria-describedby={undefined}>
             <SheetTitle>Steps</SheetTitle>
             <SheetBand data-testid="band">
-              <div className="mdt-py-3">
+              <div className="mdt-py-space-300">
                 <Stepper
                   layout="underline"
                   current={0}
@@ -868,14 +868,14 @@ describe('Sheet', () => {
         </Sheet>
       );
       const footer = screen.getByTestId('footer');
-      expect(footer).toHaveClass('mdt-flex-row', 'mdt-items-center', 'mdt-gap-2');
+      expect(footer).toHaveClass('mdt-flex-row', 'mdt-items-center', 'mdt-gap-space-200');
       const slots = Array.from(footer.children).map(
         (el) => el.getAttribute('data-slot') ?? el.className
       );
       expect(slots).toEqual(['sheet-footer-start', 'mdt-flex-1', 'sheet-footer-end']);
       const end = footer.querySelector('[data-slot="sheet-footer-end"]');
       expect(end).toHaveTextContent('CancelSave');
-      expect(end).toHaveClass('mdt-gap-2');
+      expect(end).toHaveClass('mdt-gap-space-200');
     });
 
     it('renders start alone with no end group', () => {
@@ -904,7 +904,11 @@ describe('Sheet', () => {
         </Sheet>
       );
       const footer = screen.getByTestId('footer');
-      expect(footer).toHaveClass('mdt-flex-col-reverse', 'sm:mdt-justify-end', 'sm:mdt-space-x-2');
+      expect(footer).toHaveClass(
+        'mdt-flex-col-reverse',
+        'sm:mdt-justify-end',
+        'sm:mdt-space-x-space-200'
+      );
       expect(footer).not.toHaveClass('mdt-border-t');
       expect(footer.querySelector('[data-slot="sheet-footer-start"]')).toBeNull();
     });

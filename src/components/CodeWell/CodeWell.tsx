@@ -44,8 +44,8 @@ export const codeWellVariants = cva(
         dark: 'mdt-border mdt-border-neutral-130 mdt-bg-neutral-160 mdt-text-neutral-20 dark:mdt-border-neutral-120 dark:mdt-bg-neutral-150',
       },
       padded: {
-        true: 'mdt-p-3',
-        false: 'mdt-px-3 mdt-py-2',
+        true: 'mdt-p-space-300',
+        false: 'mdt-px-space-300 mdt-py-space-200',
       },
       /**
        * Controls sit on the well's vertical centre line, which is exactly where
@@ -55,7 +55,7 @@ export const codeWellVariants = cva(
        */
       controls: {
         none: '',
-        one: 'mdt-pr-16',
+        one: 'mdt-pr-space-1600',
         two: 'mdt-pr-32',
       },
     },
@@ -114,7 +114,7 @@ export interface CodeWellProps extends Omit<
 }
 
 const CONTROL =
-  'mdt-rounded-sm mdt-px-2 mdt-py-1 mdt-text-xs mdt-font-medium mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring';
+  'mdt-rounded-sm mdt-px-space-200 mdt-py-space-100 mdt-text-xs mdt-font-medium mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring';
 
 const CONTROL_SURFACE: Record<CodeWellSurface, string> = {
   light: 'mdt-text-muted-foreground hover:mdt-bg-background hover:mdt-text-foreground',
@@ -211,7 +211,7 @@ const CodeWell = forwardRef<HTMLDivElement, CodeWellProps>(
     );
 
     return (
-      <div ref={ref} className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', className)} {...rest}>
+      <div ref={ref} className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', className)} {...rest}>
         {label !== undefined ? <Label>{label}</Label> : null}
 
         <div className="mdt-relative">
@@ -238,7 +238,7 @@ const CodeWell = forwardRef<HTMLDivElement, CodeWellProps>(
             // A well is usually one line tall, and a top-pinned control reads as
             // slightly off in that case. Centring holds for every variant, so
             // there is one rule rather than one per height.
-            <div className="mdt-absolute mdt-right-1.5 mdt-top-1/2 mdt-flex -mdt-translate-y-1/2 mdt-gap-1">
+            <div className="mdt-absolute mdt-right-1.5 mdt-top-1/2 mdt-flex -mdt-translate-y-1/2 mdt-gap-space-100">
               {maskable ? (
                 <button
                   type="button"

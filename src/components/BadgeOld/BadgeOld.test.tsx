@@ -35,8 +35,8 @@ describe('BadgeOld', () => {
     });
 
     it('merges a custom className', () => {
-      render(<BadgeOld className="mdt-ml-2">{TEXT}</BadgeOld>);
-      expect(getBadge()).toHaveClass('mdt-ml-2');
+      render(<BadgeOld className="mdt-ml-space-200">{TEXT}</BadgeOld>);
+      expect(getBadge()).toHaveClass('mdt-ml-space-200');
     });
 
     it('forwards a ref', () => {
@@ -281,8 +281,8 @@ describe('BadgeOld', () => {
     });
 
     it('accepts a custom className', () => {
-      render(<BadgeOld dot aria-label="Offline" className="mdt-ml-2" />);
-      expect(screen.getByTestId(DOT)).toHaveClass('mdt-ml-2');
+      render(<BadgeOld dot aria-label="Offline" className="mdt-ml-space-200" />);
+      expect(screen.getByTestId(DOT)).toHaveClass('mdt-ml-space-200');
     });
 
     it('still renders a chip when a dot is paired with a label', () => {
@@ -318,13 +318,13 @@ describe('BadgeOld', () => {
       (size, expected) => {
         render(<BadgeOld size={size} icon={<span data-testid={ICON} />} aria-label="Failed" />);
         expect(getBadge()).toHaveClass(expected);
-        expect(getBadge()).toHaveClass('mdt-px-0');
+        expect(getBadge()).toHaveClass('mdt-px-space-0');
       }
     );
 
     it('keeps its padding when there is a label', () => {
       render(<BadgeOld icon={<span data-testid={ICON} />}>{TEXT}</BadgeOld>);
-      expect(getBadge()).not.toHaveClass('mdt-px-0');
+      expect(getBadge()).not.toHaveClass('mdt-px-space-0');
     });
 
     it('can carry both a dot and an icon, though it should not', () => {

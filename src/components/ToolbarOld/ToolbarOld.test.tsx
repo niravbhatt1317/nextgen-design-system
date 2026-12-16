@@ -20,19 +20,19 @@ describe('ToolbarOld', () => {
   it('applies default variant classes', () => {
     render(<ToolbarOld>Content</ToolbarOld>);
     const toolbar = screen.getByRole('toolbar');
-    expect(toolbar).toHaveClass('mdt-flex', 'mdt-items-center', 'mdt-p-3');
+    expect(toolbar).toHaveClass('mdt-flex', 'mdt-items-center', 'mdt-p-space-300');
   });
 
   it('applies compact variant classes', () => {
     render(<ToolbarOld variant="compact">Content</ToolbarOld>);
     const toolbar = screen.getByRole('toolbar');
-    expect(toolbar).toHaveClass('mdt-p-2');
+    expect(toolbar).toHaveClass('mdt-p-space-200');
   });
 
   it('applies spacious variant classes', () => {
     render(<ToolbarOld variant="spacious">Content</ToolbarOld>);
     const toolbar = screen.getByRole('toolbar');
-    expect(toolbar).toHaveClass('mdt-p-4');
+    expect(toolbar).toHaveClass('mdt-p-space-400');
   });
 
   it('accepts custom className', () => {
@@ -61,7 +61,7 @@ describe('ToolbarOldSection', () => {
   it('applies flex classes', () => {
     const { container } = render(<ToolbarOldSection>Section</ToolbarOldSection>);
     const section = container.firstChild;
-    expect(section).toHaveClass('mdt-flex', 'mdt-items-center', 'mdt-gap-2');
+    expect(section).toHaveClass('mdt-flex', 'mdt-items-center', 'mdt-gap-space-200');
   });
 
   it('accepts custom className', () => {

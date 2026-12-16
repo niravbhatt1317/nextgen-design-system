@@ -38,8 +38,8 @@ describe('CopyField', () => {
         'mdt-h-9',
         'mdt-rounded-lg',
         'mdt-bg-secondary',
-        'mdt-pl-3',
-        'mdt-pr-1'
+        'mdt-pl-space-300',
+        'mdt-pr-space-100'
       );
     });
 
@@ -69,7 +69,7 @@ describe('CopyField', () => {
     it('leaves the button out when copyable is off, and keeps 12 on the right', () => {
       render(<CopyField value={URL} copyable={false} />);
       expect(screen.queryByRole('button')).toBeNull();
-      expect(screen.getByTestId('copyfield-line')).toHaveClass('mdt-pr-3');
+      expect(screen.getByTestId('copyfield-line')).toHaveClass('mdt-pr-space-300');
     });
 
     it('forwards the ref and the className', () => {

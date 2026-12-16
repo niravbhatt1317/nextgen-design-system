@@ -65,7 +65,7 @@ describe('ButtonGroup', () => {
       </ButtonGroup>
     );
     const group = screen.getByTestId('button-group');
-    expect(group).toHaveClass('mdt-gap-2');
+    expect(group).toHaveClass('mdt-gap-space-200');
   });
 
   it('draws the seam on the second half of a split button', () => {

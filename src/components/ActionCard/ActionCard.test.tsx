@@ -22,7 +22,7 @@ describe('ActionCard', () => {
       <ActionCard title="Acme" description={['SAML 2.0', '2,104 sign-ins']} />
     );
     expect(screen.getByText('2,104 sign-ins')).toBeInTheDocument();
-    expect(container.querySelectorAll('.mdt-mx-2')).toHaveLength(1);
+    expect(container.querySelectorAll('.mdt-mx-space-200')).toHaveLength(1);
   });
 
   it('becomes one button named by its title when given onClick', async () => {
@@ -118,7 +118,12 @@ describe('ActionCard', () => {
       />
     );
     const card = container.querySelector('[data-slot=action-card]');
-    expect(card).toHaveClass('mdt-bg-neutral-10', 'mdt-rounded-lg', 'mdt-px-3', 'mdt-py-2.5');
+    expect(card).toHaveClass(
+      'mdt-bg-neutral-10',
+      'mdt-rounded-lg',
+      'mdt-px-space-300',
+      'mdt-py-space-250'
+    );
     expect(card).not.toHaveClass('mdt-rounded-xl');
     expect(container.querySelector('.mdt-size-9')).toBeNull();
     expect(screen.getByText('https://vault.acme.io/v1/secret/metadata').parentElement).toHaveClass(

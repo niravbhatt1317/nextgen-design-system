@@ -39,17 +39,20 @@ export const bannerVariants = cva(['mdt-flex mdt-w-full mdt-text-sm mdt-leading-
       neutral: 'mdt-bg-feedback-neutral-bg',
     },
     placement: {
-      inline: 'mdt-gap-2.5 mdt-rounded-lg mdt-py-3 mdt-pl-3.5 mdt-pr-3',
+      inline: 'mdt-gap-space-250 mdt-rounded-lg mdt-py-space-300 mdt-pl-space-350 mdt-pr-space-300',
       // Edge to edge: no rounding, because there is nothing beside it to be
       // rounded against. A touch more room at the sides, since the banner is
       // now as wide as the view.
-      page: 'mdt-gap-2.5 mdt-rounded-none mdt-py-3 mdt-pl-5 mdt-pr-4',
+      page: 'mdt-gap-space-250 mdt-rounded-none mdt-py-space-300 mdt-pl-space-500 mdt-pr-space-400',
       // THE PAGE'S NOTICE STRIP (ported from the console, Pranjal 2026-10-28: organizations/Strip.jsx +
       // strip.css, the Collector Fleet and Organization detail notices). Edge to edge across the top of a page,
       // square, a hairline under it in the tone's own border; at least 44 tall; the glyph starts 22 in, where the
       // header band's sidebar-collapse icon starts, and the actions end 24 in, on the header band's inset.
+      // The 22 stays an arbitrary value even though --mdt-space-550 is 22px: this is ALIGNMENT to
+      // another band's geometry, not an amount of air. If that icon moves, this moves with it and
+      // the spacing scale has no opinion. Same number, different concept.
       strip:
-        'mdt-box-border mdt-min-h-11 mdt-gap-2.5 mdt-rounded-none mdt-border-0 mdt-border-b mdt-border-solid mdt-py-3 mdt-pl-[22px] mdt-pr-6',
+        'mdt-box-border mdt-min-h-11 mdt-gap-space-250 mdt-rounded-none mdt-border-0 mdt-border-b mdt-border-solid mdt-py-space-300 mdt-pl-[22px] mdt-pr-space-600',
     },
     /**
      * A single row of content - everything centres on it together. Once the
@@ -268,14 +271,14 @@ export const Banner = ({
         ) : null}
 
         {description !== undefined && description !== null && description !== '' ? (
-          <p className={cn(hasTitle && 'mdt-mt-0.5')} data-slot="banner-description">
+          <p className={cn(hasTitle && 'mdt-mt-space-050')} data-slot="banner-description">
             {description}
           </p>
         ) : null}
 
         {below ? (
           <div
-            className="mdt-mt-2.5 mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2"
+            className="mdt-mt-space-250 mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200"
             data-slot="banner-actions"
           >
             {actions}
@@ -286,7 +289,7 @@ export const Banner = ({
       {beside || onDismiss ? (
         <div
           className={cn(
-            'mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-2',
+            'mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-200',
             // Whatever is in here sits on the banner's own centre line, however
             // many lines of text are beside it. A control is not part of the
             // sentence, so pinning it to the first line leaves it stranded in
@@ -300,7 +303,7 @@ export const Banner = ({
           data-slot="banner-end"
         >
           {beside ? (
-            <div className="mdt-flex mdt-items-center mdt-gap-2" data-slot="banner-actions">
+            <div className="mdt-flex mdt-items-center mdt-gap-space-200" data-slot="banner-actions">
               {actions}
             </div>
           ) : null}

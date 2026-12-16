@@ -17,7 +17,7 @@ import type {
 const paginationLinkVariants = cva(
   [
     'mdt-inline-flex mdt-items-center mdt-justify-center',
-    'mdt-h-9 mdt-min-w-9 mdt-px-3',
+    'mdt-h-9 mdt-min-w-9 mdt-px-space-300',
     'mdt-rounded-md mdt-text-sm mdt-font-medium',
     'mdt-transition-colors',
     'focus-visible:mdt-outline-none focus-visible:mdt-ring-2',
@@ -33,9 +33,9 @@ const paginationLinkVariants = cva(
         active: 'mdt-bg-primary mdt-text-primary-foreground hover:mdt-bg-primary/90',
       },
       size: {
-        sm: 'mdt-h-8 mdt-min-w-8 mdt-px-2 mdt-text-xs',
-        md: 'mdt-h-9 mdt-min-w-9 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-min-w-10 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-min-w-8 mdt-px-space-200 mdt-text-xs',
+        md: 'mdt-h-9 mdt-min-w-9 mdt-px-space-300 mdt-text-sm',
+        lg: 'mdt-h-10 mdt-min-w-10 mdt-px-space-400 mdt-text-base',
       },
     },
     defaultVariants: {
@@ -77,7 +77,7 @@ const PaginationContent = forwardRef<HTMLUListElement, PaginationContentProps>(
   ({ className, ...props }, ref) => (
     <ul
       ref={ref}
-      className={cn('mdt-flex mdt-flex-row mdt-items-center mdt-gap-1', className)}
+      className={cn('mdt-flex mdt-flex-row mdt-items-center mdt-gap-space-100', className)}
       {...props}
     />
   )
@@ -167,7 +167,7 @@ const PaginationPrevious = forwardRef<
   <PaginationLink
     ref={ref}
     aria-label="Go to previous page"
-    className={cn('mdt-gap-1 mdt-pl-2.5', className)}
+    className={cn('mdt-gap-space-100 mdt-pl-space-250', className)}
     {...props}
   >
     <Icon name="chevron-left" size="sm" aria-hidden />
@@ -186,7 +186,7 @@ const PaginationNext = forwardRef<
   <PaginationLink
     ref={ref}
     aria-label="Go to next page"
-    className={cn('mdt-gap-1 mdt-pr-2.5', className)}
+    className={cn('mdt-gap-space-100 mdt-pr-space-250', className)}
     {...props}
   >
     <span>{label}</span>

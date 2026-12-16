@@ -29,17 +29,17 @@ type AcrossLayout = Exclude<StepperLayout, 'vertical'>;
  * only once you are past it. `inline` is one wrapping row: disc beside label,
  * chevrons doing the ordering, so no line has to be drawn at all.
  */
-export const stepperVariants = cva('mdt-flex mdt-w-full mdt-list-none mdt-p-0', {
+export const stepperVariants = cva('mdt-flex mdt-w-full mdt-list-none mdt-p-space-0', {
   variants: {
     layout: {
       stacked: 'mdt-items-start',
       // Wraps rather than clipping. Nothing is hidden; the strip gets taller.
       // 12 between a label and the next chevron, 8 between rows.
-      inline: 'mdt-flex-wrap mdt-items-center mdt-gap-x-3 mdt-gap-y-2',
+      inline: 'mdt-flex-wrap mdt-items-center mdt-gap-x-space-300 mdt-gap-y-space-200',
       // Equal columns, so the bars read as one track cut into parts rather than
       // as labels that happen to be underlined.
-      underline: 'mdt-items-stretch mdt-gap-3',
-      vertical: 'mdt-m-0 mdt-flex-col',
+      underline: 'mdt-items-stretch mdt-gap-space-300',
+      vertical: 'mdt-m-space-0 mdt-flex-col',
     },
   },
   defaultVariants: { layout: 'stacked' },
@@ -105,7 +105,7 @@ const LABEL_FLOW: Record<AcrossLayout, ClassValue> = {
   // under the words - below the 20px line. 6px of room under the words to paint
   // in, handed straight back as a negative margin, so the line shows and
   // nothing in the row moves.
-  underline: 'mdt-truncate mdt-text-sm mdt-pb-1.5 -mdt-mb-1.5',
+  underline: 'mdt-truncate mdt-text-sm mdt-pb-space-150 -mdt-mb-space-150',
 };
 
 /**
@@ -115,11 +115,11 @@ const LABEL_FLOW: Record<AcrossLayout, ClassValue> = {
  * label has to start where the bar under it starts.
  */
 const HIT_FLOW: Record<AcrossLayout, string> = {
-  stacked: 'mdt-flex-col mdt-items-center mdt-gap-2 mdt-text-center',
-  inline: 'mdt-items-center mdt-gap-2 mdt-text-left',
+  stacked: 'mdt-flex-col mdt-items-center mdt-gap-space-200 mdt-text-center',
+  inline: 'mdt-items-center mdt-gap-space-200 mdt-text-left',
   // Only as wide as its disc and label, so the hover marks those and not the
   // empty end of the column.
-  underline: 'mdt-items-center mdt-gap-2 mdt-self-start mdt-text-left',
+  underline: 'mdt-items-center mdt-gap-space-200 mdt-self-start mdt-text-left',
 };
 
 /** How one step's own column or cell behaves in the row, per layout. */
@@ -127,11 +127,11 @@ const STEP_FLOW: Record<AcrossLayout, string> = {
   stacked:
     'mdt-relative mdt-min-w-[92px] mdt-flex-1 mdt-basis-0 mdt-flex-col mdt-items-center mdt-text-center',
   // 12 between the chevron and the disc after it.
-  inline: 'mdt-items-center mdt-gap-3',
+  inline: 'mdt-items-center mdt-gap-space-300',
   // Equal columns, so the bars read as one track cut into parts. `min-w-0`
   // lets a long label truncate instead of widening its column past its
   // neighbours.
-  underline: 'mdt-min-w-0 mdt-flex-1 mdt-basis-0 mdt-flex-col mdt-gap-2',
+  underline: 'mdt-min-w-0 mdt-flex-1 mdt-basis-0 mdt-flex-col mdt-gap-space-200',
 };
 
 /**

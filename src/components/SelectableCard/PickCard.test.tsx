@@ -134,7 +134,7 @@ describe('PickCard', () => {
       render(<PickCard icon={<Icon name="cloud" />} title={TITLE} />);
       const cls = screen.getByRole('button').className;
       for (const c of [
-        'mdt-p-3.5',
+        'mdt-p-space-350',
         'mdt-rounded-xl',
         'mdt-border-divider',
         'hover:mdt-border-input',

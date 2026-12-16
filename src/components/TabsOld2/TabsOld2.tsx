@@ -49,15 +49,15 @@ const TabsListOld2 = forwardRef<React.ElementRef<typeof TabsPrimitive.List>, Tab
     <TabsPrimitive.List
       ref={ref}
       className={cn(
-        'mdt-inline-flex mdt-items-center mdt-gap-1',
+        'mdt-inline-flex mdt-items-center mdt-gap-space-100',
         // Variant styles
         variant === 'default' &&
-          'mdt-h-10 mdt-rounded-md mdt-bg-muted mdt-p-1 mdt-text-muted-foreground',
+          'mdt-h-10 mdt-rounded-md mdt-bg-muted mdt-p-space-100 mdt-text-muted-foreground',
         variant === 'underline' &&
-          'mdt-h-10 mdt-gap-6 mdt-border-b mdt-border-border mdt-bg-transparent',
+          'mdt-h-10 mdt-gap-space-600 mdt-border-b mdt-border-border mdt-bg-transparent',
         variant === 'card' &&
-          'mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-1 mdt-shadow-sm',
-        variant === 'pills' && 'mdt-h-10 mdt-gap-2 mdt-bg-transparent',
+          'mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-space-100 mdt-shadow-sm',
+        variant === 'pills' && 'mdt-h-10 mdt-gap-space-200 mdt-bg-transparent',
         // Full width modifier
         fullWidth && 'mdt-w-full mdt-justify-stretch',
         className
@@ -102,10 +102,10 @@ const TabsTriggerOld2 = forwardRef<
           // Only when there is something to space. A label on its own has one
           // child and no gap to close, and adding one anyway would nudge every
           // tab bar already in the product.
-          (icon !== undefined || badge !== undefined) && 'mdt-gap-2',
+          (icon !== undefined || badge !== undefined) && 'mdt-gap-space-200',
           // Base styles
           'mdt-inline-flex mdt-items-center mdt-justify-center mdt-whitespace-nowrap',
-          'mdt-px-3 mdt-py-1.5 mdt-text-sm mdt-font-medium mdt-ring-offset-background',
+          'mdt-px-space-300 mdt-py-space-150 mdt-text-sm mdt-font-medium mdt-ring-offset-background',
           'mdt-transition-all',
           'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
           'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
@@ -117,7 +117,7 @@ const TabsTriggerOld2 = forwardRef<
             ),
           variant === 'underline' &&
             cn(
-              'mdt-relative mdt-border-b-2 mdt-border-transparent mdt-bg-transparent mdt-pb-3',
+              'mdt-relative mdt-border-b-2 mdt-border-transparent mdt-bg-transparent mdt-pb-space-300',
               'data-[state=active]:mdt-border-primary data-[state=active]:mdt-text-foreground',
               'hover:mdt-text-foreground'
             ),
@@ -146,7 +146,7 @@ const TabsTriggerOld2 = forwardRef<
           // leaves exactly 12px between the label and the cross. The padding
           // stays whether the cross is showing or not, so the tab does not
           // change width when you hover it.
-          closable && 'mdt-pr-9',
+          closable && 'mdt-pr-space-900',
           className
         )}
         {...props}
@@ -256,7 +256,7 @@ const TabsContentOld2 = forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'mdt-mt-2 mdt-ring-offset-background',
+      'mdt-mt-space-200 mdt-ring-offset-background',
       'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
       className
     )}

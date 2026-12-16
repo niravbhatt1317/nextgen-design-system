@@ -49,7 +49,7 @@ const RadioGroupContext = createContext<RadioGroupContextValue>({
 export const radioGroupVariants = cva('', {
   variants: {
     variant: {
-      default: 'mdt-grid mdt-gap-2',
+      default: 'mdt-grid mdt-gap-space-200',
       segmented: [
         'mdt-inline-flex mdt-max-w-full',
         'mdt-rounded-md mdt-border mdt-border-input mdt-bg-background',
@@ -114,8 +114,8 @@ const RadioGroup = forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Root>,
 RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
 
 const SEGMENT_SIZES: Record<RadioSize, string> = {
-  sm: 'mdt-h-8 mdt-px-3 mdt-text-[13px]',
-  md: 'mdt-h-9 mdt-px-3.5 mdt-text-sm',
+  sm: 'mdt-h-8 mdt-px-space-300 mdt-text-[13px]',
+  md: 'mdt-h-9 mdt-px-space-350 mdt-text-sm',
 };
 
 /**
@@ -135,7 +135,7 @@ export const radioGroupItemVariants = cva([], {
       ],
       card: [
         'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
-        'mdt-p-4 mdt-transition-all',
+        'mdt-p-space-400 mdt-transition-all',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
         CARD_CHECKED_CLASSES,
@@ -143,8 +143,8 @@ export const radioGroupItemVariants = cva([], {
       ],
       'card-with-radio': [
         'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
-        'mdt-p-4 mdt-transition-all',
-        'mdt-flex mdt-items-start mdt-gap-3',
+        'mdt-p-space-400 mdt-transition-all',
+        'mdt-flex mdt-items-start mdt-gap-space-300',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
         CARD_CHECKED_CLASSES,
@@ -178,7 +178,7 @@ export const radioGroupItemVariants = cva([], {
       // so there is no room outside for a ring. It is on the segment itself,
       // the edge on the pseudo-element, so both show at once.
       segmented: [
-        'mdt-relative mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-2',
+        'mdt-relative mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-space-200',
         'mdt-whitespace-nowrap mdt-font-medium mdt-text-muted-foreground',
         'mdt-cursor-pointer mdt-transition-colors',
         'hover:mdt-bg-secondary hover:mdt-text-foreground',
@@ -273,7 +273,7 @@ const RadioGroupItem = forwardRef<
         className={cn(radioGroupItemVariants({ variant: resolved }), className)}
         {...props}
       >
-        <div className="mdt-mt-0.5 mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-primary mdt-text-primary">
+        <div className="mdt-mt-space-050 mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-primary mdt-text-primary">
           <RadioGroupPrimitive.Indicator className="mdt-flex mdt-items-center mdt-justify-center">
             <div className="mdt-h-2 mdt-w-2 mdt-rounded-full mdt-bg-primary" />
           </RadioGroupPrimitive.Indicator>

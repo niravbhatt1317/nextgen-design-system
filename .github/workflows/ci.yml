@@ -99,6 +99,14 @@ jobs:
         run: npm run check:tokens
         continue-on-error: true
 
+      # FAILS the build, and it costs nothing today because the count it guards is
+      # already zero. An off-scale SPACING value is allowed here - a scale that
+      # cannot express an optical correction is a scale people route around - but
+      # it has to say why, in a comment that cites the number. On 2026-12-16 all
+      # 31 of them did, which is the one moment locking a category at zero is free.
+      - name: Off-scale spacing must say why
+        run: npm run check:tokens:spacing
+
       # FAILS the build, and it has already earned its place. Two tokens reached a
       # pull request with their dark values typed straight into the block marked
       # DO NOT EDIT BY HAND. Everything was green - lint, types, 3,600 tests, the
@@ -108,6 +116,16 @@ jobs:
       # check, so nothing could have caught it.
       - name: The dark theme matches its map
         run: npm run check:theme
+
+      # Same shape as the check above, for the same reason. TOKENS.md and tokens.json
+      # are generated from globals.css and the component stylesheets; this fails if
+      # either is behind. It costs nothing to keep green - the pre-commit hook
+      # regenerates them whenever a token source is staged - and what it catches is a
+      # reference that lies. On 2026-12-16 this repository carried 360 shipped tokens,
+      # "297 tokens today" in CLAUDE.md and a third number in TOKENS.md, whose own
+      # census had gone 74 tokens out of date without anything noticing.
+      - name: The token index matches its sources
+        run: npm run tokens:check
 
       # Unlike the token check above, this one FAILS the build. There are no
       # known violations to grandfather - every component is reachable today -

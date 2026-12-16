@@ -77,7 +77,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     /* the unit is part of what the field says, so a reader hears "30, Seconds", not a bare number (Nirav's review of
        #188); then the error, or else the helper */
     const lineId = error ? errorId : helperText ? helperId : undefined;
-    const describedBy = [hasUnit ? unitId : undefined, lineId].filter(Boolean).join(' ') || undefined;
+    const describedBy =
+      [hasUnit ? unitId : undefined, lineId].filter(Boolean).join(' ') || undefined;
     const inner = useRef<HTMLInputElement | null>(null);
 
     const setRef = (el: HTMLInputElement | null) => {
@@ -96,10 +97,10 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     };
 
     const stepButton =
-      'mdt-flex mdt-h-[11px] mdt-w-[18px] mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[3px] mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 disabled:mdt-pointer-events-none disabled:mdt-text-neutral-40';
+      'mdt-flex mdt-h-[11px] mdt-w-[18px] mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[3px] mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 disabled:mdt-pointer-events-none disabled:mdt-text-neutral-40';
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
           <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
             {label}
@@ -118,6 +119,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             onChange={(e: ChangeEvent<HTMLInputElement>) => onChange?.(e.target.value)}
             className={cn(
               InputVariants({ size, hasError }),
+              /* 30 at the right is the stepper's column; held and hasUnit below replace it */
               'mdt-pr-[30px] mdt-tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:mdt-appearance-none [&::-webkit-outer-spin-button]:mdt-appearance-none',
               /* held: the lock takes the stepper's place - 34 at the right, the value ends in an ellipsis */
               held && 'mdt-text-ellipsis mdt-pr-[34px]',
@@ -145,7 +147,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
               {unit}
             </span>
           ) : (
-            <span className="mdt-absolute mdt-right-1 mdt-top-1/2 mdt-flex -mdt-translate-y-1/2 mdt-flex-col mdt-gap-px">
+            <span className="mdt-absolute mdt-right-1 mdt-top-1/2 mdt-flex -mdt-translate-y-1/2 mdt-flex-col mdt-gap-space-025">
               <button
                 type="button"
                 tabIndex={-1}
@@ -176,11 +178,16 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10) */}
-            <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+            <Icon
+              name="alert-circle"
+              size={12}
+              className="mdt-mt-space-050 mdt-shrink-0"
+              aria-hidden
+            />
             {error}
           </p>
         )}

@@ -47,7 +47,7 @@ export const StatusBadge = ({ status, message }: StatusBadgeProps) => {
 
   return (
     <output
-      className={`mdt-inline-flex mdt-items-center mdt-gap-1 mdt-rounded-full mdt-border mdt-px-2.5 mdt-py-0.5 mdt-text-xs mdt-font-semibold ${config.bgColor} ${config.textColor} ${config.borderColor}`}
+      className={`mdt-inline-flex mdt-items-center mdt-gap-space-100 mdt-rounded-full mdt-border mdt-px-space-250 mdt-py-space-050 mdt-text-xs mdt-font-semibold ${config.bgColor} ${config.textColor} ${config.borderColor}`}
       title={message ?? `This component is ${status}`}
       aria-label={`Component status: ${config.label}`}
     >

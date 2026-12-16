@@ -83,11 +83,11 @@ const KeyValuesBuilder = forwardRef<HTMLDivElement, KeyValuesBuilderProps>(
         ref={ref}
         role="group"
         aria-labelledby={label ? labelId : undefined}
-        className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1.5', className)}
+        className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-150', className)}
         {...rest}
       >
         {label && (
-          <span className="mdt-inline-flex mdt-items-center mdt-gap-1">
+          <span className="mdt-inline-flex mdt-items-center mdt-gap-space-100">
             <span
               id={labelId}
               className="mdt-text-[13px] mdt-font-medium mdt-leading-[1.4] mdt-text-neutral-90"
@@ -102,7 +102,7 @@ const KeyValuesBuilder = forwardRef<HTMLDivElement, KeyValuesBuilderProps>(
           </span>
         )}
 
-        <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-divider mdt-bg-secondary mdt-p-2.5">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-divider mdt-bg-secondary mdt-p-space-250">
           {shown.map((r, i) => {
             const choices = options
               .filter((o) => o.value === r.key || !used.includes(o.value))
@@ -116,7 +116,7 @@ const KeyValuesBuilder = forwardRef<HTMLDivElement, KeyValuesBuilderProps>(
                  (Nirav's review of #188) */
               <div
                 key={r.key || `blank-${String(i)}`}
-                className="mdt-flex mdt-items-start mdt-gap-2"
+                className="mdt-flex mdt-items-start mdt-gap-space-200"
               >
                 <div className="mdt-w-56 mdt-shrink-0">
                   <Select

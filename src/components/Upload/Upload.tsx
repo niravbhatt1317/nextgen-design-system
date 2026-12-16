@@ -46,7 +46,8 @@ export const uploadVariants = cva(
     'mdt-relative mdt-w-full mdt-min-w-[180px]',
     'mdt-grid mdt-place-items-center',
     'mdt-rounded-md mdt-border mdt-border-dashed',
-    'mdt-p-[18px] mdt-text-center',
+    /* 18 all round; the chosen-file box repeats it so the box does not resize when a file lands */
+    'mdt-p-space-450 mdt-text-center',
     'mdt-transition-[background-color,border-color] mdt-duration-150',
   ],
   {
@@ -85,7 +86,7 @@ const LAYER = 'mdt-col-start-1 mdt-row-start-1 mdt-flex mdt-flex-col mdt-items-c
  * not the loudest thing on a settings page.
  */
 const ACTION_LOOK = cn(
-  'mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-px-4',
+  'mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-space-200 mdt-px-space-400',
   'mdt-rounded-md mdt-border mdt-border-input mdt-bg-background',
   'mdt-text-sm mdt-font-medium mdt-text-foreground',
   // `hover:`, never `group-hover:`. The group is the whole box, so a group hover
@@ -107,7 +108,7 @@ const ACTION_LOOK = cn(
  * of them is competing with whatever the picture happens to be.
  */
 const OVERLAY_ACTION = cn(
-  'mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-px-4',
+  'mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-space-200 mdt-px-space-400',
   'mdt-rounded-md mdt-border mdt-border-input mdt-bg-background',
   'mdt-text-sm mdt-font-medium mdt-text-foreground mdt-shadow-sm',
   'mdt-transition-[background-color,border-color,box-shadow] mdt-duration-150',
@@ -218,8 +219,8 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
         data-slot="upload-file"
         data-status={status}
         className={cn(
-          'mdt-flex mdt-w-full mdt-items-center mdt-gap-3.5',
-          'mdt-min-h-[74px] mdt-rounded-md mdt-border mdt-py-3 mdt-pl-3.5 mdt-pr-3',
+          'mdt-flex mdt-w-full mdt-items-center mdt-gap-space-350',
+          'mdt-min-h-[74px] mdt-rounded-md mdt-border mdt-py-space-300 mdt-pl-space-350 mdt-pr-space-300',
           'mdt-bg-card mdt-text-card-foreground',
           failed ? 'mdt-border-destructive' : 'mdt-border-border',
           className
@@ -232,7 +233,7 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
           <FileMark name={item.name} />
         )}
 
-        <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-1">
+        <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100">
           <span className="mdt-truncate mdt-text-sm mdt-font-medium">{item.name}</span>
 
           {failed ? (
@@ -247,7 +248,7 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
           {status === 'uploading' ? (
             // The bar sits where the size will be, so the row is exactly as tall
             // as a finished one and nothing shifts when it lands.
-            <span className="mdt-flex mdt-items-center mdt-gap-3">
+            <span className="mdt-flex mdt-items-center mdt-gap-space-300">
               <span
                 role="progressbar"
                 aria-label={`Uploading ${item.name}`}
@@ -285,10 +286,10 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
               >
                 <Icon name="rotate-ccw" size="sm" />
               </button>
-              {/* so retry and remove do not read as one pair you might hit by mistake */}
+              {/* 3 each side of the rule, so retry and remove do not read as one pair you might hit by mistake */}
               <span
                 aria-hidden="true"
-                className="mdt-mx-[3px] mdt-my-1 mdt-w-px mdt-self-stretch mdt-bg-border"
+                className="mdt-mx-space-075 mdt-my-space-100 mdt-w-px mdt-self-stretch mdt-bg-border"
               />
             </>
           ) : null}
@@ -383,7 +384,7 @@ function UploadBox({
       onDrop={onDrop}
     >
       {locked ? (
-        <span className={cn(LAYER, 'mdt-gap-3')}>{resting}</span>
+        <span className={cn(LAYER, 'mdt-gap-space-300')}>{resting}</span>
       ) : (
         <>
           {/*
@@ -422,7 +423,7 @@ function UploadBox({
             aria-hidden="true"
             className={cn(
               LAYER,
-              'mdt-pointer-events-none mdt-z-20 mdt-gap-3 mdt-transition-opacity mdt-duration-150',
+              'mdt-pointer-events-none mdt-z-20 mdt-gap-space-300 mdt-transition-opacity mdt-duration-150',
               dragging ? 'mdt-opacity-100' : 'group-hover:mdt-opacity-0'
             )}
           >
@@ -503,7 +504,7 @@ function UploadImagePreview({ item, minHeight, onChange, onRemove }: UploadImage
         cannot see still cover the middle of the picture and swallow the click
         that was meant for it.
       */}
-      <div className="mdt-pointer-events-none mdt-absolute mdt-inset-0 mdt-z-10 mdt-flex mdt-items-center mdt-justify-center mdt-gap-3 mdt-opacity-0 mdt-transition-opacity mdt-duration-150 focus-within:mdt-pointer-events-auto focus-within:mdt-opacity-100 group-hover:mdt-pointer-events-auto group-hover:mdt-opacity-100">
+      <div className="mdt-pointer-events-none mdt-absolute mdt-inset-0 mdt-z-10 mdt-flex mdt-items-center mdt-justify-center mdt-gap-space-300 mdt-opacity-0 mdt-transition-opacity mdt-duration-150 focus-within:mdt-pointer-events-auto focus-within:mdt-opacity-100 group-hover:mdt-pointer-events-auto group-hover:mdt-opacity-100">
         <button type="button" onClick={onChange} className={OVERLAY_ACTION}>
           <Icon name="upload" size="sm" />
           Change image
@@ -585,7 +586,7 @@ interface UploadListProps {
 function UploadList({ items, listLabel, full, maxFiles, rowHandlers }: UploadListProps) {
   return (
     <>
-      <div className="mdt-mt-2 mdt-flex mdt-items-baseline mdt-justify-between mdt-gap-3">
+      <div className="mdt-mt-space-200 mdt-flex mdt-items-baseline mdt-justify-between mdt-gap-space-300">
         <span className="mdt-text-[13px] mdt-font-medium mdt-text-foreground">{listLabel}</span>
         {maxFiles !== undefined ? (
           <span
@@ -598,7 +599,7 @@ function UploadList({ items, listLabel, full, maxFiles, rowHandlers }: UploadLis
           </span>
         ) : null}
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         {items.map((item) => (
           <UploadFileRow key={item.id} item={item} {...rowHandlers} />
         ))}
@@ -634,7 +635,7 @@ function UploadHint({
       id={id}
       {...(isError ? { role: 'alert' as const } : {})}
       className={cn(
-        'mdt-m-0 mdt-flex mdt-min-h-[18px] mdt-items-start mdt-gap-1.5 mdt-text-xs',
+        'mdt-m-space-0 mdt-flex mdt-min-h-[18px] mdt-items-start mdt-gap-space-150 mdt-text-xs',
         isError ? 'mdt-text-destructive' : 'mdt-text-muted-foreground'
       )}
     >
@@ -783,7 +784,7 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(
     return (
       <div
         ref={ref}
-        className={cn('mdt-flex mdt-w-full mdt-flex-col mdt-gap-2', className)}
+        className={cn('mdt-flex mdt-w-full mdt-flex-col mdt-gap-space-200', className)}
         {...rest}
       >
         <input
@@ -842,11 +843,11 @@ const Upload = forwardRef<HTMLDivElement, UploadProps>(
           />
         ) : null}
 
-        {/* ── one document, chosen: the box keeps its shape and the file moves in ── */}
+        {/* ── one document, chosen: the box keeps its shape - the same 18 inset - and the file moves in ── */}
         {single !== undefined && kind === 'file' ? (
           <div
             data-slot="upload-single"
-            className="mdt-grid mdt-w-full mdt-place-items-center mdt-rounded-md mdt-border mdt-border-border mdt-bg-background mdt-p-[18px]"
+            className="mdt-grid mdt-w-full mdt-place-items-center mdt-rounded-md mdt-border mdt-border-border mdt-bg-background mdt-p-space-450"
             style={{ minHeight }}
           >
             <UploadFileRow item={single} {...rowHandlers} />

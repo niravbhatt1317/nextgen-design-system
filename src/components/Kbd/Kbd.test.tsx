@@ -118,7 +118,7 @@ describe('Kbd', () => {
 
     it('pulls the caps together when told to', () => {
       const { container } = render(<Kbd keys={['mod', 'k']} tight />);
-      expect(kbd(container).className).toContain('mdt-gap-0.5');
+      expect(kbd(container).className).toContain('mdt-gap-space-050');
     });
   });
 

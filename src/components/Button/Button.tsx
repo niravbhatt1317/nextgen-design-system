@@ -16,7 +16,7 @@ import './button.css';
  */
 export const buttonVariants = cva(
   [
-    'mdt-btn mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-1.5',
+    'mdt-btn mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-space-150',
     'mdt-whitespace-nowrap mdt-rounded-lg mdt-border mdt-border-transparent',
     'mdt-text-[13px] mdt-font-medium mdt-leading-5',
     'mdt-transition-colors mdt-duration-150',
@@ -70,7 +70,7 @@ export const buttonVariants = cva(
           'hover:mdt-bg-red-10 hover:mdt-text-red-70 active:mdt-bg-red-20',
         ].join(' '),
         link: [
-          'mdt-h-auto mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0',
+          'mdt-h-auto mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0',
           'mdt-text-blue-60 mdt-underline-offset-4 hover:mdt-underline',
         ].join(' '),
       },
@@ -92,13 +92,18 @@ export const buttonVariants = cva(
  * same button is 12 on the left and 16 on the right when a glyph leads it, and
  * the two figures simply swap when the glyph trails.
  */
-const EDGE = { text: 'mdt-pl-4', textR: 'mdt-pr-4', icon: 'mdt-pl-3', iconR: 'mdt-pr-3' } as const;
+const EDGE = {
+  text: 'mdt-pl-space-400',
+  textR: 'mdt-pr-space-400',
+  icon: 'mdt-pl-space-300',
+  iconR: 'mdt-pr-space-300',
+} as const;
 
 /** Icon-only is a square the height of its size, so its padding falls out of the box. */
 const SQUARE: Record<ButtonSize, string> = {
-  sm: 'mdt-w-7 mdt-p-0',
-  md: 'mdt-w-8 mdt-p-0',
-  lg: 'mdt-w-9 mdt-p-0',
+  sm: 'mdt-w-7 mdt-p-space-0',
+  md: 'mdt-w-8 mdt-p-space-0',
+  lg: 'mdt-w-9 mdt-p-space-0',
 };
 
 /**

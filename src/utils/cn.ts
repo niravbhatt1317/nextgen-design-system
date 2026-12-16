@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
+import { SPACE_STEPS } from '@/styles/spacing';
+
 /**
  * Every class in this library carries the `mdt-` prefix, and the merger has to
  * be told that or it cannot tell two classes apart.
@@ -12,7 +14,24 @@ import { extendTailwindMerge } from 'tailwind-merge';
  * `color="success"` rendered green: `destructive` sorts before `primary` and
  * `success` sorts after it. Nothing to do with either being right.
  */
-const twMerge = extendTailwindMerge({ prefix: 'mdt-' });
+/**
+ * The spacing scale has to be declared here as well as in `tailwind.config.ts`,
+ * because the merger does not read the Tailwind config. Without it,
+ * `mdt-p-space-200` is not a length it recognises, so `cn('mdt-p-space-100',
+ * 'mdt-p-space-400')` keeps BOTH classes and the browser applies whichever
+ * Tailwind emitted later - alphabetically, not the one written last. That is the
+ * same defect as the `color="error"` button, arriving by a different door, and
+ * it was measured here rather than assumed: before this line both survived every
+ * pair tested, and after it every pair collapses to the last one written.
+ *
+ * `extend`, not `override`: Tailwind's own steps stay valid lengths too, so
+ * `cn('mdt-p-2', 'mdt-p-space-200')` also resolves, which it must while the
+ * components hold both vocabularies.
+ */
+const twMerge = extendTailwindMerge({
+  prefix: 'mdt-',
+  extend: { theme: { spacing: [...SPACE_STEPS] } },
+});
 
 /**
  * Utility function for merging Tailwind CSS classes with proper conflict resolution.

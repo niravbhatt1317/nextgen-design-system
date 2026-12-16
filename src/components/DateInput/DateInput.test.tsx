@@ -182,7 +182,7 @@ describe('DateInput', () => {
 
     it('keeps 36 at the right for the calendar glyph when not held', () => {
       render(<DateInput aria-label="Expires on" />);
-      expect(field()).toHaveClass('mdt-pr-9');
+      expect(field()).toHaveClass('mdt-pr-space-900');
     });
   });
 

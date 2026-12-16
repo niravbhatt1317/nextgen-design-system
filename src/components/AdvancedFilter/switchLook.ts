@@ -14,7 +14,7 @@ import { cn } from '@/utils';
 /* the word at 13 / 500 in the label ink, the glyph one step quieter and 6 after it; under the pointer both take the
  * primary ink */
 const SWITCH_INK = cn(
-  'mdt-inline-flex mdt-cursor-pointer mdt-items-center mdt-gap-1.5',
+  'mdt-inline-flex mdt-cursor-pointer mdt-items-center mdt-gap-space-150',
   'mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-text-primary',
   '[&>svg]:mdt-text-neutral-70 hover:[&>svg]:mdt-text-primary',
   'focus-visible:mdt-outline-none'
@@ -26,7 +26,7 @@ export const SWITCH_GLYPH = { name: 'refresh-cw', size: 14 } as const;
 /** And / Or: a 32 box with corners 8, 8 in. Its edge goes primary under the pointer; the keyboard adds the halo. */
 export const SWITCH_BOXED = cn(
   SWITCH_INK,
-  'mdt-h-8 mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-2',
+  'mdt-h-8 mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-space-200',
   'hover:mdt-border-primary',
   'focus-visible:mdt-border-primary focus-visible:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]'
 );
@@ -47,7 +47,7 @@ export const SWITCH_DOCKED_WIDTH = 62;
 export const SWITCH_DOCKED = cn(
   SWITCH_INK,
   'mdt-h-full mdt-w-[62px] mdt-shrink-0 mdt-justify-between mdt-rounded-l-[7px] mdt-rounded-r-none',
-  'mdt-border-0 mdt-border-r mdt-border-solid mdt-border-neutral-30 mdt-bg-transparent mdt-px-2',
+  'mdt-border-0 mdt-border-r mdt-border-solid mdt-border-neutral-30 mdt-bg-transparent mdt-px-space-200',
   'hover:mdt-bg-neutral-10',
   'focus-visible:mdt-shadow-[inset_0_0_0_1px_hsl(var(--mdt-primary))]'
 );

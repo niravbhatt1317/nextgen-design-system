@@ -17,7 +17,7 @@ import type { FormFieldProps } from './Form.types';
 const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
   ({ className, children, ...props }, ref) => {
     return (
-      <div ref={ref} className={cn('mdt-space-y-2', className)} {...props}>
+      <div ref={ref} className={cn('mdt-space-y-space-200', className)} {...props}>
         {children}
       </div>
     );

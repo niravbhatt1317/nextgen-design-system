@@ -59,10 +59,22 @@ export const badgeVariants = cva(
        * one TagPill's icon wears; the 4px gap is small's own.
        */
       size: {
-        sm: 'mdt-h-5 mdt-min-w-5 mdt-gap-1 mdt-px-2 mdt-text-xs [&_svg]:mdt-size-3',
-        md: 'mdt-h-6 mdt-min-w-6 mdt-gap-1.5 mdt-px-2.5 mdt-text-xs [&_svg]:mdt-size-3.5',
-        lg: 'mdt-h-7 mdt-min-w-7 mdt-gap-1.5 mdt-px-3 mdt-text-sm [&_svg]:mdt-size-4',
+        sm: 'mdt-h-5 mdt-min-w-5 mdt-gap-space-100 mdt-px-space-200 mdt-text-xs [&_svg]:mdt-size-3',
+        md: 'mdt-h-6 mdt-min-w-6 mdt-gap-space-150 mdt-px-space-250 mdt-text-xs [&_svg]:mdt-size-3.5',
+        lg: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-150 mdt-px-space-300 mdt-text-sm [&_svg]:mdt-size-4',
       },
+      /* THE SPACING STEPS ARE TOKENS (2026-12-16) - gap and padding read
+       * --mdt-space-*, the first components to do so. Every value is the one
+       * that was there: gap-1 was 4px and space-100 is 4px, px-2.5 was 10px and
+       * space-250 is 10px. Nothing moves; the point is that the scale now has
+       * names a consumer can read out of the published stylesheet.
+       *
+       * THE HEIGHTS AND ICON SIZES DID NOT CHANGE, and should not. `h-5` and
+       * `size-3` read Tailwind's spacing key too, but a chip's height is not a
+       * spacing decision - it is the chip's size, and it belongs to whatever
+       * sizing scale gets ruled, not to this one. Tokenising it here would have
+       * been the easy half of the work and the wrong half.
+       */
       /** Set by the component when there is an icon but no label. */
       iconOnly: {
         true: '',
@@ -73,9 +85,9 @@ export const badgeVariants = cva(
       // An icon with no label: drop the side padding so the chip is a true
       // circle or square. Compounds apply last, so these beat the size padding.
       // Small joined with its icon (ported from the console, Pranjal, 2026-10-13).
-      { iconOnly: true, size: 'sm', class: 'mdt-w-5 mdt-px-0' },
-      { iconOnly: true, size: 'md', class: 'mdt-w-6 mdt-px-0' },
-      { iconOnly: true, size: 'lg', class: 'mdt-w-7 mdt-px-0' },
+      { iconOnly: true, size: 'sm', class: 'mdt-w-5 mdt-px-space-0' },
+      { iconOnly: true, size: 'md', class: 'mdt-w-6 mdt-px-space-0' },
+      { iconOnly: true, size: 'lg', class: 'mdt-w-7 mdt-px-space-0' },
     ],
     defaultVariants: {
       tone: 'neutral',

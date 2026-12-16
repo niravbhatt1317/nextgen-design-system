@@ -8,8 +8,8 @@ import type { ItemProps } from './Item.types';
  */
 export const itemVariants = cva(
   [
-    'mdt-flex mdt-items-center mdt-gap-3',
-    'mdt-rounded-md mdt-px-3 mdt-py-2',
+    'mdt-flex mdt-items-center mdt-gap-space-300',
+    'mdt-rounded-md mdt-px-space-300 mdt-py-space-200',
     'mdt-text-sm mdt-font-medium',
     'mdt-transition-colors',
     'focus-visible:mdt-outline-none focus-visible:mdt-ring-2',
@@ -24,9 +24,9 @@ export const itemVariants = cva(
         destructive: 'mdt-text-destructive hover:mdt-bg-destructive/10',
       },
       size: {
-        sm: 'mdt-gap-2 mdt-px-2 mdt-py-1 mdt-text-xs',
-        md: 'mdt-gap-3 mdt-px-3 mdt-py-2 mdt-text-sm',
-        lg: 'mdt-gap-3 mdt-px-4 mdt-py-3 mdt-text-base',
+        sm: 'mdt-gap-space-200 mdt-px-space-200 mdt-py-space-100 mdt-text-xs',
+        md: 'mdt-gap-space-300 mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
+        lg: 'mdt-gap-space-300 mdt-px-space-400 mdt-py-space-300 mdt-text-base',
       },
       clickable: {
         true: 'mdt-cursor-pointer',
@@ -102,7 +102,7 @@ const Item = forwardRef<HTMLDivElement, ItemProps>(
         >
           {icon && <span className="mdt-flex-shrink-0">{icon}</span>}
           {label || description ? (
-            <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-0.5">
+            <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-050">
               {label && <span className="mdt-leading-none">{label}</span>}
               {description && (
                 <span className="mdt-text-xs mdt-leading-none mdt-text-muted-foreground">
@@ -133,7 +133,7 @@ const Item = forwardRef<HTMLDivElement, ItemProps>(
       >
         {icon && <span className="mdt-flex-shrink-0">{icon}</span>}
         {label || description ? (
-          <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-0.5">
+          <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-050">
             {label && <span className="mdt-leading-none">{label}</span>}
             {description && (
               <span className="mdt-text-xs mdt-leading-none mdt-text-muted-foreground">

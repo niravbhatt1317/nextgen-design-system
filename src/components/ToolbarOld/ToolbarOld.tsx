@@ -7,32 +7,32 @@ import type { ToolbarOldProps } from './ToolbarOld.types';
  * ToolbarOld variants using Class Variance Authority (CVA)
  */
 export const toolbarOldVariants = cva(
-  ['mdt-flex mdt-items-center mdt-gap-2', 'mdt-p-3', 'mdt-bg-background'],
+  ['mdt-flex mdt-items-center mdt-gap-space-200', 'mdt-p-space-300', 'mdt-bg-background'],
   {
     variants: {
       variant: {
         default: '',
-        compact: 'mdt-p-2',
-        spacious: 'mdt-p-4',
+        compact: 'mdt-p-space-200',
+        spacious: 'mdt-p-space-400',
       },
       border: {
         true: 'mdt-border-b mdt-border-border',
         false: '',
       },
       noPaddingLeft: {
-        true: 'mdt-pl-0',
+        true: 'mdt-pl-space-0',
         false: '',
       },
       noPaddingRight: {
-        true: 'mdt-pr-0',
+        true: 'mdt-pr-space-0',
         false: '',
       },
       noPaddingTop: {
-        true: 'mdt-pt-0',
+        true: 'mdt-pt-space-0',
         false: '',
       },
       noPaddingBottom: {
-        true: 'mdt-pb-0',
+        true: 'mdt-pb-space-0',
         false: '',
       },
     },
@@ -121,7 +121,11 @@ ToolbarOld.displayName = 'ToolbarOld';
 const ToolbarOldSection = forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
   ({ className, children, ...props }, ref) => {
     return (
-      <div ref={ref} className={cn('mdt-flex mdt-items-center mdt-gap-2', className)} {...props}>
+      <div
+        ref={ref}
+        className={cn('mdt-flex mdt-items-center mdt-gap-space-200', className)}
+        {...props}
+      >
         {children}
       </div>
     );

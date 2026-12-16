@@ -24,7 +24,7 @@ function PersonCell({ name, avatar, owner = false, muted = false, className }: P
   return (
     <span
       className={cn(
-        'mdt-inline-flex mdt-min-w-0 mdt-max-w-full mdt-items-center mdt-gap-3',
+        'mdt-inline-flex mdt-min-w-0 mdt-max-w-full mdt-items-center mdt-gap-space-300',
         className
       )}
     >
@@ -116,7 +116,7 @@ function TagList({ items, max = 2 }: TagListProps) {
   const shown = items.slice(0, max);
   const rest = items.slice(max);
   return (
-    <span className="mdt-inline-flex mdt-items-center mdt-gap-1">
+    <span className="mdt-inline-flex mdt-items-center mdt-gap-space-100">
       {shown.map((t) => (
         <Badge key={t} size="sm" shape="square">
           {t}

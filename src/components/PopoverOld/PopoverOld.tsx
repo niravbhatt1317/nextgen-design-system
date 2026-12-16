@@ -49,7 +49,7 @@ const PopoverOldContent = forwardRef<
       sideOffset={sideOffset}
       className={cn(
         'mdt-z-50 mdt-w-72 mdt-rounded-md mdt-border mdt-border-neutral-30',
-        'mdt-bg-popover mdt-p-4 mdt-text-popover-foreground mdt-shadow-lg',
+        'mdt-bg-popover mdt-p-space-400 mdt-text-popover-foreground mdt-shadow-lg',
         'mdt-outline-none',
         'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
         'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',

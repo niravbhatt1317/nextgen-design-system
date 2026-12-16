@@ -18,11 +18,11 @@ const DEFAULT_MAX = 4;
  *   lg 40px -> 10px   xl 56px -> 14px
  */
 const OVERLAP: Record<AvatarSize, string> = {
-  xs: '-mdt-ml-1',
-  sm: '-mdt-ml-1.5',
-  md: '-mdt-ml-2',
-  lg: '-mdt-ml-2.5',
-  xl: '-mdt-ml-3.5',
+  xs: '-mdt-ml-space-100',
+  sm: '-mdt-ml-space-150',
+  md: '-mdt-ml-space-200',
+  lg: '-mdt-ml-space-250',
+  xl: '-mdt-ml-space-350',
 };
 
 /**

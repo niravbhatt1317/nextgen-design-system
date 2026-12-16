@@ -31,9 +31,9 @@ export const comboboxTriggerVariants = cva(
         outline: 'mdt-border mdt-border-input',
       },
       size: {
-        sm: 'mdt-h-8 mdt-gap-1 mdt-px-3 mdt-text-xs',
-        md: 'mdt-h-9 mdt-gap-2 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-gap-2 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-xs',
+        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-sm',
+        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-base',
       },
       hasError: {
         true: 'mdt-border-destructive',
@@ -234,7 +234,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
     }
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
           <label htmlFor={comboboxId} className="mdt-text-sm mdt-font-medium mdt-text-foreground">
             {label}
@@ -275,12 +275,12 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                 >
                   {displayValue}
                 </span>
-                <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-1">
+                <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-100">
                   {clearable && currentValue && (
                     <button
                       type="button"
                       onClick={handleClear}
-                      className="mdt-flex mdt-h-4 mdt-w-4 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-opacity-50 hover:mdt-opacity-100 focus:mdt-opacity-100 focus:mdt-outline-none"
+                      className="mdt-flex mdt-h-4 mdt-w-4 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-opacity-50 hover:mdt-opacity-100 focus:mdt-opacity-100 focus:mdt-outline-none"
                       aria-label="Clear selection"
                     >
                       <Icon name="x" size="xs" aria-hidden />
@@ -304,7 +304,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
               }}
               className={cn(
                 'mdt-z-50 mdt-w-[var(--radix-popover-trigger-width)] mdt-rounded-md',
-                'mdt-border mdt-bg-popover mdt-p-0 mdt-text-popover-foreground mdt-shadow-md',
+                'mdt-border mdt-bg-popover mdt-p-space-0 mdt-text-popover-foreground mdt-shadow-md',
                 'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
                 'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
                 'data-[state=closed]:mdt-zoom-out-95 data-[state=open]:mdt-zoom-in-95',
@@ -316,22 +316,22 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                 className="mdt-flex mdt-h-full mdt-w-full mdt-flex-col mdt-overflow-hidden mdt-rounded-md mdt-bg-popover mdt-text-popover-foreground"
                 shouldFilter={false}
               >
-                <div className="mdt-flex mdt-items-center mdt-border-b mdt-px-3">
+                <div className="mdt-flex mdt-items-center mdt-border-b mdt-px-space-300">
                   <CommandPrimitive.Input
                     value={search}
                     onValueChange={handleSearchChange}
                     placeholder={searchPlaceholder}
                     className={cn(
-                      'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-3',
+                      'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300',
                       'mdt-text-sm mdt-outline-none',
                       'placeholder:mdt-text-muted-foreground',
                       'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50'
                     )}
                   />
                 </div>
-                <CommandPrimitive.List className="mdt-max-h-[300px] mdt-overflow-y-auto mdt-overflow-x-hidden mdt-p-1">
+                <CommandPrimitive.List className="mdt-max-h-[300px] mdt-overflow-y-auto mdt-overflow-x-hidden mdt-p-space-100">
                   {filteredOptions.length === 0 && (
-                    <CommandPrimitive.Empty className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                    <CommandPrimitive.Empty className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
                       {typeof emptyMessage === 'function'
                         ? emptyMessage(search.trim())
                         : emptyMessage}
@@ -357,7 +357,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                         {...(option.disabled ? { disabled: true } : {})}
                         className={cn(
                           'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm',
-                          'mdt-px-2 mdt-py-1.5 mdt-text-sm mdt-outline-none',
+                          'mdt-px-space-200 mdt-py-space-150 mdt-text-sm mdt-outline-none',
                           'mdt-text-foreground',
                           'hover:mdt-bg-neutral-10',
                           "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-50",
@@ -385,7 +385,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                               name="check"
                               size="sm"
                               className={cn(
-                                'mdt-ml-2 mdt-shrink-0',
+                                'mdt-ml-space-200 mdt-shrink-0',
                                 isSelected ? 'mdt-opacity-100' : 'mdt-opacity-0'
                               )}
                               aria-hidden

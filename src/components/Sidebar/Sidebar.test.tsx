@@ -68,9 +68,9 @@ describe('SidebarHeader', () => {
     expect(header).toHaveClass(
       'mdt-flex',
       'mdt-items-center',
-      'mdt-gap-2',
-      'mdt-px-4',
-      'mdt-py-3',
+      'mdt-gap-space-200',
+      'mdt-px-space-400',
+      'mdt-py-space-300',
       'mdt-border-b'
     );
   });
@@ -91,7 +91,12 @@ describe('SidebarContent', () => {
   it('applies content classes', () => {
     const { container } = render(<SidebarContent>Content</SidebarContent>);
     const content = container.firstChild;
-    expect(content).toHaveClass('mdt-flex-1', 'mdt-overflow-y-auto', 'mdt-px-2', 'mdt-py-2');
+    expect(content).toHaveClass(
+      'mdt-flex-1',
+      'mdt-overflow-y-auto',
+      'mdt-px-space-200',
+      'mdt-py-space-200'
+    );
   });
 
   it('forwards ref correctly', () => {
@@ -110,7 +115,7 @@ describe('SidebarSection', () => {
   it('applies section classes', () => {
     const { container } = render(<SidebarSection>Section</SidebarSection>);
     const section = container.firstChild;
-    expect(section).toHaveClass('mdt-mb-4');
+    expect(section).toHaveClass('mdt-mb-space-400');
   });
 
   it('forwards ref correctly', () => {
@@ -130,12 +135,12 @@ describe('SidebarLabel', () => {
     const { container } = render(<SidebarLabel>Label</SidebarLabel>);
     const label = container.firstChild;
     expect(label).toHaveClass(
-      'mdt-mb-1',
+      'mdt-mb-space-100',
       'mdt-flex',
       'mdt-items-center',
       'mdt-justify-between',
-      'mdt-px-2',
-      'mdt-py-1',
+      'mdt-px-space-200',
+      'mdt-py-space-100',
       'mdt-text-xs',
       'mdt-font-medium',
       'mdt-text-muted-foreground'
@@ -163,10 +168,10 @@ describe('SidebarItem', () => {
       'mdt-flex',
       'mdt-w-full',
       'mdt-items-center',
-      'mdt-gap-2',
+      'mdt-gap-space-200',
       'mdt-rounded-md',
-      'mdt-px-2',
-      'mdt-py-1.5'
+      'mdt-px-space-200',
+      'mdt-py-space-150'
     );
   });
 

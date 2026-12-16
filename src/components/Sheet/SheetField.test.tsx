@@ -14,7 +14,7 @@ describe('SheetField - the fact row', () => {
   it('splits the row in halves, centred, with no floor on its height', () => {
     render(<SheetField label="Email">sarah@company.com</SheetField>);
     const row = rowOf('Email');
-    expect(row).toHaveClass('mdt-grid', 'mdt-grid-cols-2', 'mdt-items-center', 'mdt-gap-0');
+    expect(row).toHaveClass('mdt-grid', 'mdt-grid-cols-2', 'mdt-items-center', 'mdt-gap-space-0');
     expect(row).not.toHaveClass('mdt-min-h-8');
   });
 
@@ -26,7 +26,7 @@ describe('SheetField - the fact row', () => {
     expect(value).toHaveClass(
       'mdt-flex',
       'mdt-flex-wrap',
-      'mdt-gap-1.5',
+      'mdt-gap-space-150',
       'mdt-font-medium',
       'mdt-leading-normal',
       'mdt-text-neutral-150'
@@ -105,7 +105,7 @@ describe('SheetFields - the stack', () => {
     const stack = screen.getByLabelText('Overview');
     expect(ref.current).toBe(stack);
     expect(stack).toHaveAttribute('data-slot', 'sheet-fields');
-    expect(stack).toHaveClass('mdt-flex', 'mdt-flex-col', 'mdt-gap-[18px]', 'mine');
+    expect(stack).toHaveClass('mdt-flex', 'mdt-flex-col', 'mdt-gap-space-450', 'mine');
     expect(stack.querySelectorAll('[data-slot="sheet-field"]')).toHaveLength(2);
   });
 });

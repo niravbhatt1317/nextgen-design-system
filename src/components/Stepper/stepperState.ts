@@ -170,6 +170,6 @@ export const HIT_BOX = 'mdt-flex mdt-min-w-0 mdt-max-w-full';
  * the resets that make a button draw nothing of its own. The focus ring is on the disc, so the button draws none.
  */
 export const TRIGGER = [
-  'mdt-group/stepper-hit mdt-m-0 mdt-cursor-pointer mdt-appearance-none',
-  'mdt-border-0 mdt-bg-transparent mdt-p-0 focus-visible:mdt-outline-none',
+  'mdt-group/stepper-hit mdt-m-space-0 mdt-cursor-pointer mdt-appearance-none',
+  'mdt-border-0 mdt-bg-transparent mdt-p-space-0 focus-visible:mdt-outline-none',
 ];

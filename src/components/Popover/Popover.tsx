@@ -85,7 +85,11 @@ const VariantContext = createContext<PopoverVariant>('card');
 /** The root: holds the open state and says which variant the parts inside draw. */
 const Popover = ({ variant = 'card', ...props }: PopoverProps) => (
   <VariantContext.Provider value={variant}>
-    {isMenu(variant) ? <DropdownMenuPrimitive.Root {...props} /> : <PopoverPrimitive.Root {...props} />}
+    {isMenu(variant) ? (
+      <DropdownMenuPrimitive.Root {...props} />
+    ) : (
+      <PopoverPrimitive.Root {...props} />
+    )}
   </VariantContext.Provider>
 );
 Popover.displayName = 'Popover';
@@ -130,7 +134,7 @@ const PopoverContent = forwardRef<
       sideOffset={sideOffset}
       data-surface="overlay"
       className={cn(
-        'mdt-z-50 mdt-w-72 mdt-p-4 mdt-outline-none',
+        'mdt-z-50 mdt-w-72 mdt-p-space-400 mdt-outline-none',
         popoverSurface,
         'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
         'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
@@ -159,7 +163,9 @@ const ActionItem = ({ action, danger = false }: { action: PopoverAction; danger?
     onSelect={action.onSelect}
   >
     {action.icon}
-    <span className="mdt-min-w-0 mdt-flex-1 mdt-truncate">{action.label.replace(TRAILING_ELLIPSIS, '')}</span>
+    <span className="mdt-min-w-0 mdt-flex-1 mdt-truncate">
+      {action.label.replace(TRAILING_ELLIPSIS, '')}
+    </span>
   </DropdownMenuItem>
 );
 
@@ -168,28 +174,29 @@ const ActionItem = ({ action, danger = false }: { action: PopoverAction; danger?
  * dividers are the component's: each group in the order given with a divider between groups, then - when there is one
  * - the one red action, last, under its own divider. A group that comes out empty is dropped with its divider.
  */
-const PopoverActionMenu = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Content>, PopoverActionMenuProps>(
-  ({ groups, danger, align = 'end', className, ...props }, ref) => {
-    const filled = groups.filter((g) => g.length > 0);
-    return (
-      <DropdownMenuContent
-        ref={ref}
-        align={align}
-        data-popover-variant="action-menu"
-        /* at least 224 wide, a floor and not a width (Pranjal, 2026-10-27): a longer item widens the menu */
-        className={cn('mdt-min-w-56', className)}
-        {...props}
-      >
-        {filled.flatMap((group, i) => [
-          ...(i > 0 ? [<DropdownMenuSeparator key={`divider-${String(i)}`} />] : []),
-          ...group.map((a) => <ActionItem key={`${String(i)}-${a.label}`} action={a} />),
-        ])}
-        {danger && filled.length > 0 && <DropdownMenuSeparator data-before="danger" />}
-        {danger && <ActionItem action={danger} danger />}
-      </DropdownMenuContent>
-    );
-  }
-);
+const PopoverActionMenu = forwardRef<
+  ElementRef<typeof DropdownMenuPrimitive.Content>,
+  PopoverActionMenuProps
+>(({ groups, danger, align = 'end', className, ...props }, ref) => {
+  const filled = groups.filter((g) => g.length > 0);
+  return (
+    <DropdownMenuContent
+      ref={ref}
+      align={align}
+      data-popover-variant="action-menu"
+      /* at least 224 wide, a floor and not a width (Pranjal, 2026-10-27): a longer item widens the menu */
+      className={cn('mdt-min-w-56', className)}
+      {...props}
+    >
+      {filled.flatMap((group, i) => [
+        ...(i > 0 ? [<DropdownMenuSeparator key={`divider-${String(i)}`} />] : []),
+        ...group.map((a) => <ActionItem key={`${String(i)}-${a.label}`} action={a} />),
+      ])}
+      {danger && filled.length > 0 && <DropdownMenuSeparator data-before="danger" />}
+      {danger && <ActionItem action={danger} danger />}
+    </DropdownMenuContent>
+  );
+});
 PopoverActionMenu.displayName = 'PopoverActionMenu';
 
 /** keys typed in the search stay in the box - the menu's own type-ahead and arrows would otherwise take them */
@@ -203,7 +210,10 @@ const stopMenuKeys = (e: KeyboardEvent) => {
  * tick does not close it. As wide as its longest value, up to 380; past that a value ends in an ellipsis and carries
  * its full text as a title. A list with a search starts at 240 so the box has room; one without keeps 192.
  */
-const PopoverQuickFilter = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Content>, PopoverQuickFilterProps>(
+const PopoverQuickFilter = forwardRef<
+  ElementRef<typeof DropdownMenuPrimitive.Content>,
+  PopoverQuickFilterProps
+>(
   (
     {
       heading,
@@ -239,13 +249,17 @@ const PopoverQuickFilter = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Co
         ref={ref}
         align={align}
         data-popover-variant="quick-filter"
-        className={cn('mdt-w-max mdt-max-w-[380px]', searchable ? 'mdt-min-w-[240px]' : 'mdt-min-w-48', className)}
+        className={cn(
+          'mdt-w-max mdt-max-w-[380px]',
+          searchable ? 'mdt-min-w-[240px]' : 'mdt-min-w-48',
+          className
+        )}
         onFocus={handOn}
         {...props}
       >
         {heading && <DropdownMenuLabel>{heading}</DropdownMenuLabel>}
         {searchable && (
-          <div className="mdt-p-1 mdt-pb-2">
+          <div className="mdt-p-space-100 mdt-pb-space-200">
             <Input
               ref={searchRef}
               onKeyDown={stopMenuKeys}
@@ -266,14 +280,16 @@ const PopoverQuickFilter = forwardRef<ElementRef<typeof DropdownMenuPrimitive.Co
           </div>
         )}
         {shown.length === 0 ? (
-          <div className="mdt-px-2.5 mdt-py-2 mdt-text-[13px] mdt-text-neutral-60">No matches</div>
+          <div className="mdt-px-space-250 mdt-py-space-200 mdt-text-[13px] mdt-text-neutral-60">
+            No matches
+          </div>
         ) : (
           shown.map((o) => (
             <DropdownMenuCheckboxItem
               key={o.value}
               /* THE ROW CARRIES A CHECKBOX (Pranjal, 2026-09-12: "i need checkboxes here"): which values are on, and
                  that several can be, at a glance. The menu's own tick is hidden in favour of the box. */
-              className="mdt-min-h-[34px] mdt-gap-2.5 mdt-pl-2 mdt-pr-2 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
+              className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
               checked={picked.has(o.value)}
               onSelect={(e) => {
                 e.preventDefault();

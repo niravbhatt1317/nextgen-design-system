@@ -667,6 +667,72 @@ everyday case. That is why `dropdown`, `popover` and `tooltip` all sit above `mo
 
 ---
 
+## 3c · Spacing
+
+Twenty steps. **The number is a ratio to the 4px base, not a position in a list** — `space-100` is
+4px, `space-050` is half of it, `space-200` is twice. That is the one kind of number the naming
+ruling lets a consumer see: a position-number means a different thing in every family it appears
+in and cannot take a new step without renaming its neighbours; a ratio means the same thing
+everywhere and can.
+
+| Token              | Tailwind utility   | Value      | px  | Uses | Replaces |
+| ------------------ | ------------------ | ---------- | --- | ---- | -------- |
+| `--mdt-space-0`    | `mdt-p-space-0`    | `0rem`     | 0   | 243  | `p-0`    |
+| `--mdt-space-050`  | `mdt-p-space-050`  | `0.125rem` | 2   | 107  | `p-0.5`  |
+| `--mdt-space-100`  | `mdt-p-space-100`  | `0.25rem`  | 4   | 256  | `p-1`    |
+| `--mdt-space-150`  | `mdt-p-space-150`  | `0.375rem` | 6   | 176  | `p-1.5`  |
+| `--mdt-space-200`  | `mdt-p-space-200`  | `0.5rem`   | 8   | 868  | `p-2`    |
+| `--mdt-space-250`  | `mdt-p-space-250`  | `0.625rem` | 10  | 137  | `p-2.5`  |
+| `--mdt-space-300`  | `mdt-p-space-300`  | `0.75rem`  | 12  | 470  | `p-3`    |
+| `--mdt-space-350`  | `mdt-p-space-350`  | `0.875rem` | 14  | 36   | `p-3.5`  |
+| `--mdt-space-400`  | `mdt-p-space-400`  | `1rem`     | 16  | 623  | `p-4`    |
+| `--mdt-space-500`  | `mdt-p-space-500`  | `1.25rem`  | 20  | 77   | `p-5`    |
+| `--mdt-space-600`  | `mdt-p-space-600`  | `1.5rem`   | 24  | 231  | `p-6`    |
+| `--mdt-space-800`  | `mdt-p-space-800`  | `2rem`     | 32  | 95   | `p-8`    |
+| `--mdt-space-1000` | `mdt-p-space-1000` | `2.5rem`   | 40  | 11   | `p-10`   |
+| `--mdt-space-1200` | `mdt-p-space-1200` | `3rem`     | 48  | 13   | `p-12`   |
+| `--mdt-space-1600` | `mdt-p-space-1600` | `4rem`     | 64  | 12   | `p-16`   |
+| `--mdt-space-2000` | `mdt-p-space-2000` | `5rem`     | 80  | 3    | `p-20`   |
+
+The **Uses** column is what the components actually do, counted on padding, margin and gap across
+every `.tsx` under `src/components`. Sixteen steps cover 3,358 of 3,387. The step was not designed;
+it was already there without a name.
+
+**Every value is byte-for-byte what the Tailwind step it replaces compiles to**, which is what
+makes converting a component a no-op. Verified against the published `dist/styles.css` — old
+classes beside new, light, dark, and at a 20px root font size — because rem is the load-bearing
+part: a px scale would pass a pixel comparison at the default font size and then pin every gap in
+the library while an enlarged reader's text grew around it.
+
+**The utility carries the `space-` namespace on purpose.** Tailwind's own numbers are a ratio to
+4px and these are a ratio to 8px, so a bare `mdt-p-100` would read as 400px to anyone who knows
+Tailwind and as 8px to anyone who knows this scale. Four extra characters buy a name with one
+meaning.
+
+**Tailwind's own steps are kept, not replaced.** `mdt-p-2` still works and still means 8px. 3,387
+uses are not a migration for one change, and since both vocabularies name the same pixels they
+cannot disagree.
+
+**Not themed.** 8px is 8px in light, in dark, and under any brand theme that arrives, so these sit
+in `:root` and the generated dark block does not touch them — a test asserts that it does not. What
+they buy instead is **discoverability**: before them, a consumer reading the published stylesheet
+found 344 colour tokens and nothing else, and would have correctly concluded there was no spacing
+system.
+
+**Sizing is not spacing and is not in here.** `h-5`, `w-6` and `size-3` read Tailwind's spacing key
+too, but a control's height belongs to a sizing scale nobody has ruled yet.
+
+**Three files have to agree and none can import the others** — the CSS declarations, the Tailwind
+key, and the class merger's length list. `src/styles/spacing.ts` is the one list they are all
+generated from, and `src/styles/spacing.test.ts` fails when `globals.css` drifts from it. Without
+the merger entry, `cn('mdt-p-space-100', 'mdt-p-space-400')` would keep **both** classes and the
+browser would apply the alphabetical winner — the same defect that rendered a `color="error"`
+button black, arriving by a different door. Measured before and after, not assumed.
+
+**Migrated so far:** Badge (gap and padding, all three sizes plus the icon-only reset).
+
+---
+
 ## 4 · Typography
 
 | Token             | Tailwind        | Stack                                               |
@@ -732,68 +798,471 @@ A hardcoded value is invisible debt. A missing token is a five-minute conversati
 
 ## Token count
 
-**336 tokens.** `globals.css` is the source — this table is maintained by hand and a hand-kept count
-drifts, so re-derive it rather than quote it. It read "92 primitive, 25 semantic" until 2026-10-15,
-when the five category families, the avatar tones and the `--mdt-fixed-*` set had already landed and
-gone uncounted: **74 tokens absent from a reference whose job is to list them.**
+**Everything below this line is generated** by `npm run tokens`, which parses `globals.css` and the
+component stylesheets. Do not edit it by hand; edit the source and run the command.
 
-| Primitives          | Count   |
-| ------------------- | ------- |
-| Core                | 2       |
-| Neutral             | 16      |
-| Red                 | 12      |
-| Orange              | 12      |
-| Yellow              | 11      |
-| Green               | 11      |
-| Blue                | 13      |
-| Purple              | 11      |
-| Indigo (category)   | 11      |
-| Teal (category)     | 11      |
-| Magenta (category)  | 11      |
-| Cyan (category)     | 11      |
-| Lime (category)     | 11      |
-| Ink (console)       | 2       |
-| Azure (console)     | 1       |
-| Emerald (console)   | 1       |
-| **Primitive total** | **147** |
+This section is the reason the generator exists. It used to be hand-kept, and on 16 December 2026
+the repository carried three different answers to "how many tokens are there" at the same time:
+**360** shipped (measured from `dist/` by `check:api`), **297** in `CLAUDE.md`, and a third number
+here. Its own text admitted "this table is maintained by hand and a hand-kept count drifts", and it
+carried three paragraphs of corrections about its own past errors — including **74 tokens absent
+from a reference whose entire job is to list them**. A hand-kept index aimed at a machine is worse
+than none, because a machine cannot smell that it is stale.
 
-| Semantic and per-component | Count   |
-| -------------------------- | ------- |
-| Semantic                   | 39      |
-| Badge tones                | 24      |
-| Feedback surface           | 20      |
-| Avatar tones               | 12      |
-| Nav                        | 11      |
-| Fixed (theme-invariant)    | 7       |
-| Destructive fill           | 4       |
-| Chart palette              | 10      |
-| Chart series palette       | 20      |
-| Chart Calm theme           | 18      |
-| **Subtotal**               | **165** |
+`tokens.json` beside this file is the same data, machine-readable. That is the one an agent should
+read.
 
-| Scales and other | Count  |
-| ---------------- | ------ |
-| Layering (`z`)   | 10     |
-| Elevation        | 6      |
-| AI gradient      | 4      |
-| Typography       | 2      |
-| Radius           | 1      |
-| Sizes            | 1      |
-| **Subtotal**     | **24** |
+<!-- generated:census:start -->
 
-**147 + 165 + 24 = 336.** (286 until 2026-10-28, when the chart palette's ten arrived; 306 on
-2026-12-10 with the Default theme's twenty; 335 the same day with Calm's eighteen; 336 when
-`--mdt-divider` came in from main.)
+**367 tokens**, counted by parsing the sources rather than by hand.
 
-**Two numbers in this table were wrong before Calm touched it, and re-deriving found them** —
-which is the reason the paragraph above says to re-derive rather than quote. The series palette is
-**20** names, not the 25 it claimed (`categorical-1`…`8`, two greys, `seq-a-1`…`5`, `seq-b-1`…`5`),
-and its 25 was never added into the subtotal either, so the two errors partly hid each other.
-Semantic is **38**, not 37. Counted by parsing the `:root` block of `globals.css` for
-`--mdt-*:` declarations and bucketing them by prefix.
+| Tier                                        | Families | Tokens  |
+| ------------------------------------------- | -------- | ------- |
+| Tier 1 · primitive ramps                    | 17       | **147** |
+| Tier 2 · semantic                           | 32       | **172** |
+| Tier 2 · non-colour scales                  | 4        | **40**  |
+| Tier 3 · declared in a component stylesheet | 4        | **8**   |
+|                                             |          | **367** |
 
-**Semantic went to 39 by two corrections landing at once (2026-12-13).** This branch re-derived it
-from 37 to 38 — a miscount — while `main` took it from 37 to 38 by adding `--mdt-divider`, a real
-new token. Both wrote 38 for different reasons, and merging them without looking would have lost
-the divider from the count. Verified by diffing the `--mdt-*` names in each `:root`: `main` adds
-exactly one, this branch adds thirty-eight.
+**Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
+
+**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `font` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
+
+**Tier 2 · non-colour scales** — `space` 23 · `z` 10 · `shadow` 6 · `radius` 1
+
+**Tier 3 · declared in a component stylesheet** — `band` 3 · `chart` 3 · `slider` 1 · `thead` 1
+
+<!-- generated:census:end -->
+
+---
+
+## Every token
+
+<!-- generated:index:start -->
+
+Every token the package declares. Generated, so it cannot drift from the source.
+
+### Non-colour scales — 40
+
+| Token                              | Light                                                                 | Dark                                                                   | Note                                |
+| ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- |
+| `--mdt-radius`                     | `0.5rem`                                                              | _same_                                                                 |                                     |
+| `--mdt-shadow-lg`                  | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`  | `0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 15px -3px rgb(0 0 0 / 0.5), |
+| 0 4px 6px -4px rgb(0 0 0 / 0.5)`   |                                                                       |
+| `--mdt-shadow-md`                  | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`    | `0 0 0 1px rgb(255 255 255 / 0.08), 0 4px 6px -1px rgb(0 0 0 / 0.45),  |
+| 0 2px 4px -2px rgb(0 0 0 / 0.45)`  |                                                                       |
+| `--mdt-shadow-none`                | `none`                                                                | _same_                                                                 |                                     |
+| `--mdt-shadow-sm`                  | `0 1px 2px 0 rgb(0 0 0 / 0.05)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.35)`     |                                     |
+| `--mdt-shadow-xl`                  | `0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)` | `0 0 0 1px rgb(255 255 255 / 0.1), 0 20px 25px -5px rgb(0 0 0 / 0.55), |
+| 0 8px 10px -6px rgb(0 0 0 / 0.55)` |                                                                       |
+| `--mdt-shadow-xs`                  | `0 1px 1px 0 rgb(0 0 0 / 0.04)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 1px 0 rgb(0 0 0 / 0.3)`      |                                     |
+| `--mdt-space-0`                    | `0rem`                                                                | _same_                                                                 | 0px                                 |
+| `--mdt-space-025`                  | `1px`                                                                 | _same_                                                                 | 1px - the hairline, the one px step |
+| `--mdt-space-050`                  | `0.125rem`                                                            | _same_                                                                 | 2px                                 |
+| `--mdt-space-075`                  | `0.1875rem`                                                           | _same_                                                                 | 3px                                 |
+| `--mdt-space-100`                  | `0.25rem`                                                             | _same_                                                                 | 4px                                 |
+| `--mdt-space-1000`                 | `2.5rem`                                                              | _same_                                                                 | 40px                                |
+| `--mdt-space-1200`                 | `3rem`                                                                | _same_                                                                 | 48px                                |
+| `--mdt-space-125`                  | `0.3125rem`                                                           | _same_                                                                 | 5px                                 |
+| `--mdt-space-150`                  | `0.375rem`                                                            | _same_                                                                 | 6px                                 |
+| `--mdt-space-1600`                 | `4rem`                                                                | _same_                                                                 | 64px                                |
+| `--mdt-space-200`                  | `0.5rem`                                                              | _same_                                                                 | 8px - the base                      |
+| `--mdt-space-2000`                 | `5rem`                                                                | _same_                                                                 | 80px                                |
+| `--mdt-space-250`                  | `0.625rem`                                                            | _same_                                                                 | 10px                                |
+| `--mdt-space-300`                  | `0.75rem`                                                             | _same_                                                                 | 12px                                |
+| `--mdt-space-350`                  | `0.875rem`                                                            | _same_                                                                 | 14px                                |
+| `--mdt-space-400`                  | `1rem`                                                                | _same_                                                                 | 16px                                |
+| `--mdt-space-450`                  | `1.125rem`                                                            | _same_                                                                 | 18px                                |
+| `--mdt-space-500`                  | `1.25rem`                                                             | _same_                                                                 | 20px                                |
+| `--mdt-space-550`                  | `1.375rem`                                                            | _same_                                                                 | 22px                                |
+| `--mdt-space-600`                  | `1.5rem`                                                              | _same_                                                                 | 24px                                |
+| `--mdt-space-700`                  | `1.75rem`                                                             | _same_                                                                 | 28px                                |
+| `--mdt-space-800`                  | `2rem`                                                                | _same_                                                                 | 32px                                |
+| `--mdt-space-900`                  | `2.25rem`                                                             | _same_                                                                 | 36px                                |
+| `--mdt-z-base`                     | `0`                                                                   | _same_                                                                 |                                     |
+| `--mdt-z-dropdown`                 | `1020`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-modal`                    | `1010`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-overlay`                  | `1000`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-popover`                  | `1030`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-sticky`                   | `10`                                                                  | _same_                                                                 |                                     |
+| `--mdt-z-sticky-corner`            | `12`                                                                  | _same_                                                                 |                                     |
+| `--mdt-z-sticky-header`            | `11`                                                                  | _same_                                                                 |                                     |
+| `--mdt-z-toast`                    | `1050`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-tooltip`                  | `1040`                                                                | _same_                                                                 |                                     |
+
+### Semantic — 172
+
+| Token                               | Light                                                                                  | Dark                            | Note                                  |
+| ----------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
+| `--mdt-accent`                      | `var(--mdt-blue-10)`                                                                   | `211.64 48.67% 22.16%`          |                                       |
+| `--mdt-accent-foreground`           | `var(--mdt-blue-50)`                                                                   | `207.06 100% 50%`               |                                       |
+| `--mdt-ai-gradient-from`            | `206 99% 65%`                                                                          | _same_                          |                                       |
+| `--mdt-ai-gradient-to`              | `306 95% 52%`                                                                          | _same_                          |                                       |
+| `--mdt-ai-gradient-via`             | `263 97% 55%`                                                                          | _same_                          |                                       |
+| `--mdt-ai-gradient-via-position`    | `25%`                                                                                  | _same_                          |                                       |
+| `--mdt-avatar-amber-fill`           | `37.06 89.47% 92.55%`                                                                  | `10.59 12.41% 26.86%`           | #FDF0DB                               |
+| `--mdt-avatar-amber-ink`            | `37.99 84.92% 39.02%`                                                                  | `35.29 73.21% 59.02%`           | #B87A0F                               |
+| `--mdt-avatar-blue-fill`            | `216 76.92% 94.9%`                                                                     | `209.65 71.43% 23.33%`          | #E8F0FC                               |
+| `--mdt-avatar-blue-ink`             | `216.61 71.08% 51.18%`                                                                 | `208.45 61.01% 68.82%`          | #2A6FDB                               |
+| `--mdt-avatar-green-fill`           | `150 41.18% 93.33%`                                                                    | `168.75 44.44% 21.18%`          | #E7F5EE                               |
+| `--mdt-avatar-green-ink`            | `152.9 61.59% 29.61%`                                                                  | `157 59.41% 60.39%`             | #1D7A50                               |
+| `--mdt-avatar-purple-fill`          | `285 57.14% 94.51%`                                                                    | `252.45 36.05% 28.82%`          | #F5E9F9                               |
+| `--mdt-avatar-purple-ink`           | `277.44 49.41% 50.39%`                                                                 | `261.29 85.32% 78.63%`          | #9042BF                               |
+| `--mdt-avatar-rose-fill`            | `349.09 84.62% 94.9%`                                                                  | `325.38 21.31% 23.92%`          | #FDE7EB                               |
+| `--mdt-avatar-rose-ink`             | `347.56 59.47% 55.49%`                                                                 | `3.33 81.82% 69.8%`             | #D14A66                               |
+| `--mdt-avatar-slate-fill`           | `220 21.43% 94.51%`                                                                    | `216.77 40.26% 15.1%`           | #EEF0F4                               |
+| `--mdt-avatar-slate-ink`            | `217.5 22.86% 41.18%`                                                                  | `0 0% 100%`                     | #516381                               |
+| `--mdt-background`                  | `var(--mdt-white)`                                                                     | `217.5 63.16% 7.45%`            |                                       |
+| `--mdt-badge-ai-dot`                | `hsl(var(--mdt-purple-80))`                                                            | `#e6ccff`                       |                                       |
+| `--mdt-badge-ai-fill`               | `hsl(var(--mdt-purple-10))`                                                            | `#2e2b55`                       |                                       |
+| `--mdt-badge-ai-ink`                | `hsl(var(--mdt-purple-90))`                                                            | `#e6ccff`                       |                                       |
+| `--mdt-badge-danger-dot`            | `hsl(var(--mdt-red-60))`                                                               | `#ec5b5b`                       |                                       |
+| `--mdt-badge-danger-fill`           | `hsl(353 82% 94%)`                                                                     | `#402833`                       | NEW #FCE1E4 - the console's red-10    |
+| `--mdt-badge-danger-ink`            | `hsl(353 82% 39%)`                                                                     | `#f17a73`                       | NEW #B41226 - the console's red-70    |
+| `--mdt-badge-info-dot`              | `hsl(var(--mdt-azure-60))`                                                             | `#008cff`                       |                                       |
+| `--mdt-badge-info-fill`             | `color-mix(in srgb, hsl(var(--mdt-azure-60)) 6%, hsl(var(--mdt-white)))`               | `#1d3754`                       |                                       |
+| `--mdt-badge-info-ink`              | `hsl(var(--mdt-azure-60))`                                                             | `#7fb2e0`                       |                                       |
+| `--mdt-badge-inverse-dot`           | `hsl(var(--mdt-white) / 0.7)`                                                          | `#07101f`                       |                                       |
+| `--mdt-badge-inverse-fill`          | `hsl(var(--mdt-neutral-130))`                                                          | `#e3e8f2`                       |                                       |
+| `--mdt-badge-inverse-ink`           | `hsl(var(--mdt-white))`                                                                | `#07101f`                       |                                       |
+| `--mdt-badge-neutral-dot`           | `hsl(var(--mdt-neutral-50))`                                                           | `#6a7fa0`                       |                                       |
+| `--mdt-badge-neutral-fill`          | `hsl(var(--mdt-neutral-10))`                                                           | `#2a3546`                       |                                       |
+| `--mdt-badge-neutral-ink`           | `hsl(var(--mdt-neutral-130))`                                                          | `#cad3e2`                       |                                       |
+| `--mdt-badge-slate-dot`             | `hsl(var(--mdt-neutral-50))`                                                           | `#8e9fbc`                       |                                       |
+| `--mdt-badge-slate-fill`            | `hsl(var(--mdt-neutral-20))`                                                           | `#2b394f`                       |                                       |
+| `--mdt-badge-slate-ink`             | `hsl(var(--mdt-neutral-90))`                                                           | `#a6b0c0`                       |                                       |
+| `--mdt-badge-success-dot`           | `hsl(var(--mdt-emerald-60))`                                                           | `#36d576`                       |                                       |
+| `--mdt-badge-success-fill`          | `hsl(140 52% 91%)`                                                                     | `#154748`                       |                                       |
+| `--mdt-badge-success-ink`           | `hsl(135 59% 32%)`                                                                     | `#5ed6a8`                       |                                       |
+| `--mdt-badge-warning-dot`           | `hsl(36 98% 62%)`                                                                      | `#fad100`                       | NEW #FDB241 - the console's warning   |
+| `--mdt-badge-warning-fill`          | `hsl(var(--mdt-yellow-05))`                                                            | `#40352c`                       |                                       |
+| `--mdt-badge-warning-ink`           | `hsl(37 95% 32%)`                                                                      | `#e3a44a`                       | NEW #A06304 - the console's orange-80 |
+| `--mdt-border`                      | `var(--mdt-neutral-40)`                                                                | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-card`                        | `var(--mdt-white)`                                                                     | `217.5 63.16% 7.45%`            |                                       |
+| `--mdt-card-foreground`             | `var(--mdt-black)`                                                                     | `220 36.59% 91.96%`             |                                       |
+| `--mdt-chart-bar`                   | `217.4 71.1% 63.3%`                                                                    | `213.9 75.49% 60%`              | #5F91E4                               |
+| `--mdt-chart-calm-1`                | `345.57 30.98% 50%`                                                                    | `346.43 50% 67.06%`             | #A7586B clay                          |
+| `--mdt-chart-calm-2`                | `92.66 78.22% 19.8%`                                                                   | `97.3 39.36% 36.86%`            | #2F5A0B fern                          |
+| `--mdt-chart-calm-3`                | `20.51 54.93% 58.24%`                                                                  | `20.16 98.39% 75.69%`           | #CF825A sand                          |
+| `--mdt-chart-calm-4`                | `203.31 98.58% 27.65%`                                                                 | `206.93 52.7% 47.25%`           | #01568C steel                         |
+| `--mdt-chart-calm-5`                | `178.3 49.07% 42.35%`                                                                  | `177.62 50.25% 60.59%`          | #37A19E teal                          |
+| `--mdt-chart-calm-6`                | `323.39 35.76% 32.35%`                                                                 | `324.76 25.51% 48.43%`          | #703559 mauve                         |
+| `--mdt-chart-calm-7`                | `58.46 93.6% 24.51%`                                                                   | `58.76 42.73% 44.51%`           | #797604 olive                         |
+| `--mdt-chart-calm-8`                | `242.61 33.99% 60.2%`                                                                  | `241.64 63.48% 77.45%`          | #7A77BC iris                          |
+| `--mdt-chart-calm-seq-a-1`          | `349.09 73.33% 97.06%`                                                                 | `345 42.42% 12.94%`             | #FDF2F4                               |
+| `--mdt-chart-calm-seq-a-2`          | `350.77 72.22% 92.94%`                                                                 | `343.26 46.24% 18.24%`          | #FAE0E4                               |
+| `--mdt-chart-calm-seq-a-3`          | `348.98 69.01% 86.08%`                                                                 | `343.45 45.31% 25.1%`           | #F4C3CC                               |
+| `--mdt-chart-calm-seq-a-4`          | `346.92 61.9% 75.29%`                                                                  | `343.42 44.71% 33.33%`          | #E799AA                               |
+| `--mdt-chart-calm-seq-a-5`          | `345.28 55.79% 62.75%`                                                                 | `343.4 43.12% 42.75%`           | #D56B85                               |
+| `--mdt-chart-calm-seq-b-1`          | `180 44% 95.1%`                                                                        | `178.29 100% 6.86%`             | #EDF8F8                               |
+| `--mdt-chart-calm-seq-b-2`          | `175.71 45.16% 87.84%`                                                                 | `178.78 100% 9.61%`             | #D2EEEC                               |
+| `--mdt-chart-calm-seq-b-3`          | `177.86 45.9% 76.08%`                                                                  | `178.24 100% 13.33%`            | #A6DEDC                               |
+| `--mdt-chart-calm-seq-b-4`          | `178.24 47.22% 57.65%`                                                                 | `178.65 100% 17.45%`            | #60C6C3                               |
+| `--mdt-chart-calm-seq-b-5`          | `178.92 100% 32.75%`                                                                   | `178.42 100% 22.35%`            | #00A7A4                               |
+| `--mdt-chart-categorical-1`         | `var(--mdt-indigo-60)`                                                                 | `var(--mdt-chart-calm-1)`       | #4F5BC4                               |
+| `--mdt-chart-categorical-2`         | `var(--mdt-magenta-50)`                                                                | `var(--mdt-chart-calm-2)`       | #E354A7                               |
+| `--mdt-chart-categorical-3`         | `var(--mdt-lime-60)`                                                                   | `var(--mdt-chart-calm-3)`       | #659D25                               |
+| `--mdt-chart-categorical-4`         | `24.75 98.77% 31.76%`                                                                  | `var(--mdt-chart-calm-4)`       | #A14301 rust                          |
+| `--mdt-chart-categorical-5`         | `259.85 97.14% 72.55%`                                                                 | `var(--mdt-chart-calm-5)`       | #A275FD violet                        |
+| `--mdt-chart-categorical-6`         | `169.8 100% 19.61%`                                                                    | `var(--mdt-chart-calm-6)`       | #006453 teal                          |
+| `--mdt-chart-categorical-7`         | `196.79 90.61% 41.76%`                                                                 | `var(--mdt-chart-calm-7)`       | #0A95CB cyan                          |
+| `--mdt-chart-categorical-8`         | `322.78 50% 42.35%`                                                                    | `var(--mdt-chart-calm-8)`       | #A23679 plum                          |
+| `--mdt-chart-crit`                  | `354.1 64% 46.9%`                                                                      | `344.7 71.29% 59.02%`           | #C42B3A                               |
+| `--mdt-chart-good`                  | `150 73% 29%`                                                                          | `164.48 52.73% 43.14%`          | #14804A                               |
+| `--mdt-chart-info`                  | `214.4 67.6% 50.4%`                                                                    | `213.9 75.49% 60%`              | #2B74D6                               |
+| `--mdt-chart-neutral`               | `var(--mdt-neutral-50)`                                                                | _same_                          | #8FA0BD light · #6A7FA0 dark          |
+| `--mdt-chart-quiet`                 | `var(--mdt-neutral-40)`                                                                | _same_                          | #CAD3E2 light · #485975 dark          |
+| `--mdt-chart-s1`                    | `216.9 86.7% 97.1%`                                                                    | `216.67 54.55% 12.94%`          | #F1F6FE                               |
+| `--mdt-chart-s2`                    | `217.5 84.2% 92.5%`                                                                    | `217.36 55.79% 18.63%`          | #DCE8FC                               |
+| `--mdt-chart-s3`                    | `217 81.1% 85.5%`                                                                      | `216.49 56.92% 25.49%`          | #BCD3F8                               |
+| `--mdt-chart-s4`                    | `217.1 76.4% 75.1%`                                                                    | `215.88 56.73% 33.53%`          | #8FB4F0                               |
+| `--mdt-chart-s5`                    | `217.4 71.1% 63.3%`                                                                    | `215.12 56.68% 42.55%`          | #5F91E4                               |
+| `--mdt-chart-seq-a-1`               | `var(--mdt-chart-s1)`                                                                  | `var(--mdt-chart-calm-seq-a-1)` |                                       |
+| `--mdt-chart-seq-a-2`               | `var(--mdt-chart-s2)`                                                                  | `var(--mdt-chart-calm-seq-a-2)` |                                       |
+| `--mdt-chart-seq-a-3`               | `var(--mdt-chart-s3)`                                                                  | `var(--mdt-chart-calm-seq-a-3)` |                                       |
+| `--mdt-chart-seq-a-4`               | `var(--mdt-chart-s4)`                                                                  | `var(--mdt-chart-calm-seq-a-4)` |                                       |
+| `--mdt-chart-seq-a-5`               | `var(--mdt-chart-s5)`                                                                  | `var(--mdt-chart-calm-seq-a-5)` |                                       |
+| `--mdt-chart-seq-b-1`               | `17.14 77.78% 96.47%`                                                                  | `var(--mdt-chart-calm-seq-b-1)` | #FDF3EF                               |
+| `--mdt-chart-seq-b-2`               | `19.41 73.91% 90.98%`                                                                  | `var(--mdt-chart-calm-seq-b-2)` | #F9E2D7                               |
+| `--mdt-chart-seq-b-3`               | `18.75 72.73% 82.75%`                                                                  | `var(--mdt-chart-calm-seq-b-3)` | #F3C7B3                               |
+| `--mdt-chart-seq-b-4`               | `19.22 67.32% 70%`                                                                     | `var(--mdt-chart-calm-seq-b-4)` | #E6A07F                               |
+| `--mdt-chart-seq-b-5`               | `20 62.61% 54.9%`                                                                      | `var(--mdt-chart-calm-seq-b-5)` | #D47444                               |
+| `--mdt-chart-warn`                  | `42.1 76.1% 49.2%`                                                                     | `36 63.03% 46.67%`              | #DDA41E                               |
+| `--mdt-destructive`                 | `var(--mdt-red-60)`                                                                    | `0 79.23% 64.12%`               |                                       |
+| `--mdt-destructive-fill`            | `var(--mdt-red-60)`                                                                    | `353.1 84.03% 46.67%`           |                                       |
+| `--mdt-destructive-fill-active`     | `var(--mdt-red-80)`                                                                    | `0 81.4% 25.29%`                |                                       |
+| `--mdt-destructive-fill-foreground` | `var(--mdt-white)`                                                                     | `0 0% 100%`                     |                                       |
+| `--mdt-destructive-fill-hover`      | `var(--mdt-red-70)`                                                                    | `0 82.11% 37.25%`               |                                       |
+| `--mdt-destructive-foreground`      | `var(--mdt-white)`                                                                     | `217.24 56.86% 10%`             |                                       |
+| `--mdt-divider`                     | `var(--mdt-neutral-20)`                                                                | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-faint`                       | `var(--mdt-neutral-50)`                                                                | `216.67 22.13% 52.16%`          |                                       |
+| `--mdt-feedback-ai-bg`              | `var(--mdt-purple-05)`                                                                 | `244.29 32.81% 25.1%`           |                                       |
+| `--mdt-feedback-ai-border`          | `var(--mdt-purple-20)`                                                                 | `258.26 39.43% 34.31%`          |                                       |
+| `--mdt-feedback-ai-icon`            | `var(--mdt-purple-80)`                                                                 | `270.74 91.01% 65.1%`           |                                       |
+| `--mdt-feedback-danger-bg`          | `var(--mdt-red-05)`                                                                    | `332.5 23.08% 20.39%`           |                                       |
+| `--mdt-feedback-danger-border`      | `var(--mdt-red-20)`                                                                    | `355.56 37.5% 28.24%`           |                                       |
+| `--mdt-feedback-danger-icon`        | `var(--mdt-red-70)`                                                                    | `3.33 81.82% 69.8%`             |                                       |
+| `--mdt-feedback-info-bg`            | `var(--mdt-blue-05)`                                                                   | `211.64 48.67% 22.16%`          |                                       |
+| `--mdt-feedback-info-border`        | `var(--mdt-blue-20)`                                                                   | `210 52.17% 27.06%`             |                                       |
+| `--mdt-feedback-info-icon`          | `var(--mdt-blue-60)`                                                                   | `208.45 61.01% 68.82%`          |                                       |
+| `--mdt-feedback-neutral-bg`         | `var(--mdt-neutral-10)`                                                                | `216.43 25% 21.96%`             |                                       |
+| `--mdt-feedback-neutral-border`     | `var(--mdt-neutral-30)`                                                                | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-feedback-neutral-icon`       | `var(--mdt-neutral-130)`                                                               | `216.67 22.13% 52.16%`          |                                       |
+| `--mdt-feedback-success-bg`         | `var(--mdt-green-05)`                                                                  | `181.18 54.84% 18.24%`          |                                       |
+| `--mdt-feedback-success-border`     | `var(--mdt-green-20)`                                                                  | `169.16 67.48% 24.12%`          |                                       |
+| `--mdt-feedback-success-icon`       | `var(--mdt-green-70)`                                                                  | `157 59.41% 60.39%`             |                                       |
+| `--mdt-feedback-text`               | `var(--mdt-neutral-130)`                                                               | `217.5 29.27% 83.92%`           |                                       |
+| `--mdt-feedback-title`              | `var(--mdt-neutral-150)`                                                               | `217.5 29.27% 83.92%`           |                                       |
+| `--mdt-feedback-warning-bg`         | `var(--mdt-yellow-05)`                                                                 | `27 18.52% 21.18%`              |                                       |
+| `--mdt-feedback-warning-border`     | `var(--mdt-orange-20)`                                                                 | `32.07 44.62% 25.49%`           |                                       |
+| `--mdt-feedback-warning-icon`       | `var(--mdt-orange-80)`                                                                 | `35.29 73.21% 59.02%`           |                                       |
+| `--mdt-fixed-border`                | `var(--mdt-neutral-30)`                                                                | `220 36.59% 91.96%`             |                                       |
+| `--mdt-fixed-border-hover`          | `var(--mdt-neutral-40)`                                                                | `217.5 29.27% 83.92%`           |                                       |
+| `--mdt-fixed-fill`                  | `var(--mdt-white)`                                                                     | `0 0% 100%`                     |                                       |
+| `--mdt-fixed-fill-active`           | `var(--mdt-neutral-20)`                                                                | `216.92 52% 95.1%`              |                                       |
+| `--mdt-fixed-fill-hover`            | `var(--mdt-neutral-10)`                                                                | `210 50% 97.65%`                |                                       |
+| `--mdt-fixed-foreground`            | `var(--mdt-neutral-90)`                                                                | `217.5 22.86% 41.18%`           |                                       |
+| `--mdt-fixed-foreground-hover`      | `var(--mdt-neutral-130)`                                                               | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-font-mono`                   | `ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace`                     | _same_                          |                                       |
+| `--mdt-font-sans`                   | `ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', |
+
+      'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol', 'Noto Color Emoji'` | _same_ |  |
+
+| `--mdt-foreground` | `var(--mdt-black)` | `220 36.59% 91.96%` | |
+| `--mdt-info` | `var(--mdt-azure-60)` | `207.06 100% 50%` | 2026-09-03: the console's interactive blue; was blue-50 |
+| `--mdt-info-foreground` | `var(--mdt-white)` | `217.24 56.86% 10%` | |
+| `--mdt-input` | `var(--mdt-neutral-40)` | `216.77 40.26% 15.1%` | |
+| `--mdt-inverse` | `var(--mdt-neutral-130)` | `216.67 30.51% 23.14%` | |
+| `--mdt-inverse-foreground` | `var(--mdt-white)` | `217.5 29.27% 83.92%` | |
+| `--mdt-muted` | `var(--mdt-neutral-30)` | `216.36 36.26% 17.84%` | |
+| `--mdt-muted-foreground` | `var(
+      --mdt-ink-500
+    )` | `216.67 22.13% 52.16%` | 2026-09-03: the console's muted text; was neutral-100 |
+| `--mdt-muted-foreground-subtle` | `var(
+      --mdt-ink-400
+    )` | `216.67 22.13% 52.16%` | quiet headings (the nav's "Collections" / "Favorite"); 2.67:1 by design |
+| `--mdt-nav-background` | `var(--mdt-neutral-10)` | `216.43 56% 9.8%` | |
+| `--mdt-nav-danger` | `var(--mdt-destructive)` | `0 79.23% 64.12%` | |
+| `--mdt-nav-door-bg` | `var(--mdt-blue-10)` | `211.64 48.67% 22.16%` | |
+| `--mdt-nav-hover` | `var(--mdt-neutral-20)` | `216.36 36.26% 17.84%` | |
+| `--mdt-nav-label` | `var(
+      --mdt-muted-foreground-subtle
+    )` | `217.83 25.56% 64.71%` | #9B9EAA, the accepted contrast exception |
+| `--mdt-nav-line` | `var(--mdt-neutral-20)` | `216.77 40.26% 15.1%` | |
+| `--mdt-nav-rest-alpha` | `0.72` | `0.84` | a row at rest: the ink at reduced strength |
+| `--mdt-nav-selected` | `var(
+      --mdt-neutral-20
+    )` | `216.36 36.26% 17.84%` | component.nav.selected - light = hover, as the console shipped |
+| `--mdt-nav-soon-bg` | `var(--mdt-neutral-30)` | `216.67 29.51% 23.92%` | |
+| `--mdt-nav-text` | `var(--mdt-foreground)` | `217.5 29.27% 83.92%` | |
+| `--mdt-nav-well` | `var(
+      --mdt-neutral-20
+    )` | `216.67 29.51% 23.92%` | the theme tabs' inset track: one step under the panel |
+| `--mdt-nudge` | `var(--mdt-azure-60)` | `216.92 52% 95.1%` | |
+| `--mdt-option-subtext` | `var(--mdt-neutral-80)` | `217.09 24.02% 55.1%` | |
+| `--mdt-overlay-hover` | `var(--mdt-neutral-10)` | `216.77 40.26% 15.1%` | |
+| `--mdt-popover` | `var(--mdt-white)` | `215.56 44.26% 11.96%` | |
+| `--mdt-popover-foreground` | `var(--mdt-black)` | `220 36.59% 91.96%` | |
+| `--mdt-primary` | `var(--mdt-black)` | `216.92 52% 95.1%` | |
+| `--mdt-primary-active` | `var(--mdt-neutral-100)` | `217.5 29.27% 83.92%` | |
+| `--mdt-primary-foreground` | `var(--mdt-white)` | `217.24 56.86% 10%` | |
+| `--mdt-primary-foreground-muted` | `var(--mdt-neutral-30)` | `217.33 23.81% 37.06%` | |
+| `--mdt-primary-foreground-subtle` | `var(--mdt-neutral-100)` | `216.67 22.13% 52.16%` | |
+| `--mdt-primary-hover` | `var(--mdt-neutral-110)` | `210 50% 97.65%` | |
+| `--mdt-ring` | `var(
+      --mdt-azure-60
+    )` | `217.09 24.02% 55.1%` | 2026-09-03: focus rings in the interactive blue; were near-black |
+| `--mdt-secondary` | `var(--mdt-neutral-10)` | `216.43 56% 9.8%` | |
+| `--mdt-secondary-foreground` | `var(--mdt-black)` | `220 36.59% 91.96%` | |
+| `--mdt-success` | `var(
+      --mdt-emerald-60
+    )` | `144.15 65.43% 52.35%` | 2026-09-03: the console's success green; was green-70. 3.06:1 as text on white, flagged |
+| `--mdt-success-foreground` | `var(--mdt-white)` | `217.24 56.86% 10%` | |
+| `--mdt-surface-raised` | `var(--mdt-white)` | `216.77 40.26% 15.1%` | |
+| `--mdt-tile-blue-ink` | `var(--mdt-blue-60)` | `208.45 61.01% 68.82%` | |
+| `--mdt-toast-width` | `356px` | _same_ | |
+| `--mdt-warning` | `var(--mdt-orange-50)` | `50.16 100% 49.02%` | |
+| `--mdt-warning-foreground` | `var(--mdt-black)` | `217.24 56.86% 10%` | |
+
+### Component (tier 3) — 8
+
+| Token                    | Light                                                      | Dark   | Note |
+| ------------------------ | ---------------------------------------------------------- | ------ | ---- |
+| `--mdt-band-b1-h`        | `60px`                                                     | _same_ |      |
+| `--mdt-band-b2t-h`       | `60px`                                                     | _same_ |      |
+| `--mdt-band-top`         | `calc(var(--mdt-band-b1-h) - 2px)`                         | _same_ |      |
+| `--mdt-chart-share-col`  | `44px`                                                     | _same_ |      |
+| `--mdt-chart-stack-gap`  | `16px`                                                     | _same_ |      |
+| `--mdt-chart-stack-name` | `150px`                                                    | _same_ |      |
+| `--mdt-slider-fill`      | `hsl(var(--mdt-primary))`                                  | _same_ |      |
+| `--mdt-thead-top`        | `calc(var(--mdt-band-b1-h) + var(--mdt-band-b2t-h) - 2px)` | _same_ |      |
+
+### Primitive ramps — ruled to become private — 147
+
+| Token               | Light                 | Dark                   | Note                                                                                                               |
+| ------------------- | --------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `--mdt-azure-60`    | `214 98% 44%`         | `207.06 100% 50%`      | #0262DE interactive blue                                                                                           |
+| `--mdt-black`       | `218 63% 7%`          | `0 0% 0%`              |                                                                                                                    |
+| `--mdt-blue-05`     | `217 100% 98%`        | `211.64 48.67% 22.16%` | #f0f6ff                                                                                                            |
+| `--mdt-blue-10`     | `213 100% 96%`        | `211.64 48.67% 22.16%` | #e8f1ff                                                                                                            |
+| `--mdt-blue-100`    | `218 100% 10%`        | `212.61 100% 81.96%`   | #000f33                                                                                                            |
+| `--mdt-blue-20`     | `213 100% 82%`        | `210 52.17% 27.06%`    | #a8c8ff                                                                                                            |
+| `--mdt-blue-30`     | `214 100% 76%`        | `217.5 54.55% 25.88%`  | #85b3ff                                                                                                            |
+| `--mdt-blue-40`     | `215 100% 69%`        | `214.94 100% 69.02%`   | #619eff                                                                                                            |
+| `--mdt-blue-50`     | `218 100% 60%`        | `207.06 100% 50%`      | #3d7dff - Primary blue                                                                                             |
+| `--mdt-blue-55`     | `218 100% 57%`        | `213.93 100% 76.08%`   | #2970ff                                                                                                            |
+| `--mdt-blue-60`     | `218 100% 50%`        | `207.06 100% 50%`      | #0052ff                                                                                                            |
+| `--mdt-blue-65`     | `218 100% 45%`        | `213.93 100% 76.08%`   | #0047e6                                                                                                            |
+| `--mdt-blue-70`     | `218 100% 40%`        | `213.93 100% 76.08%`   | #003dcc                                                                                                            |
+| `--mdt-blue-80`     | `218 100% 30%`        | `212.61 100% 81.96%`   | #002e99                                                                                                            |
+| `--mdt-blue-90`     | `218 100% 20%`        | `212.61 100% 81.96%`   | #001f66                                                                                                            |
+| `--mdt-cyan-05`     | `195 80% 98.04%`      | `202.94 54.84% 24.31%` | #f6fcfe                                                                                                            |
+| `--mdt-cyan-10`     | `195.7 74.19% 93.92%` | `202.94 54.84% 24.31%` | #e4f5fb                                                                                                            |
+| `--mdt-cyan-100`    | `194.8 75.82% 17.84%` | `195 72.73% 87.06%`    | #0b3f50                                                                                                            |
+| `--mdt-cyan-20`     | `195 72.73% 87.06%`   | `202.94 54.84% 24.31%` | #c6eaf6                                                                                                            |
+| `--mdt-cyan-30`     | `195.2 70.94% 77.06%` | `202.94 54.84% 24.31%` | #9bd9ee                                                                                                            |
+| `--mdt-cyan-40`     | `194.9 69.94% 66.08%` | `194.88 69.94% 66.08%` | #6cc7e5                                                                                                            |
+| `--mdt-cyan-50`     | `195 76.67% 52.94%`   | `194.88 69.94% 66.08%` | #2bb5e3                                                                                                            |
+| `--mdt-cyan-60`     | `195.2 85.29% 40%`    | `195.18 70.94% 77.06%` | #0f91bd                                                                                                            |
+| `--mdt-cyan-70`     | `194.7 84.97% 33.92%` | `195.18 70.94% 77.06%` | #0d7ca0                                                                                                            |
+| `--mdt-cyan-80`     | `195.2 82.43% 29.02%` | `195 72.73% 87.06%`    | #0d6887                                                                                                            |
+| `--mdt-cyan-90`     | `195 78.69% 23.92%`   | `195 72.73% 87.06%`    | #0d556d                                                                                                            |
+| `--mdt-emerald-60`  | `136 53% 43%`         | `144.15 65.43% 52.35%` | #34A853 success green                                                                                              |
+| `--mdt-green-05`    | `150 55% 95%`         | `181.18 54.84% 18.24%` | #e6f7f0                                                                                                            |
+| `--mdt-green-10`    | `150 55% 89%`         | `181.18 54.84% 18.24%` | #ccefe0                                                                                                            |
+| `--mdt-green-100`   | `150 56% 9%`          | `149.54 55.56% 77.06%` | #092015                                                                                                            |
+| `--mdt-green-20`    | `150 55% 77%`         | `169.16 67.48% 24.12%` | #99dfc2                                                                                                            |
+| `--mdt-green-30`    | `150 55% 66%`         | `178.57 40.38% 20.39%` | #66cfa3                                                                                                            |
+| `--mdt-green-40`    | `151 56% 55%`         | `150.7 56.33% 55.1%`   | #33bf85                                                                                                            |
+| `--mdt-green-50`    | `151 56% 49%`         | `150.7 56.33% 55.1%`   | #37b97d - Primary green                                                                                            |
+| `--mdt-green-60`    | `151 59% 41%`         | `144.15 65.43% 52.35%` | #2b9a69                                                                                                            |
+| `--mdt-green-70`    | `151 60% 33%`         | `157 59.41% 60.39%`    | #248055                                                                                                            |
+| `--mdt-green-80`    | `150 58% 25%`         | `157 59.41% 60.39%`    | #1b6040                                                                                                            |
+| `--mdt-green-90`    | `150 59% 17%`         | `149.54 55.56% 77.06%` | #12402b                                                                                                            |
+| `--mdt-indigo-05`   | `231.4 63.64% 97.84%` | `225 31.88% 27.06%`    | #f6f7fd                                                                                                            |
+| `--mdt-indigo-10`   | `234.5 73.33% 97.06%` | `225 31.88% 27.06%`    | #f2f3fd                                                                                                            |
+| `--mdt-indigo-100`  | `234 43.48% 18.04%`   | `235.86 64.44% 91.18%` | #1a1e42                                                                                                            |
+| `--mdt-indigo-20`   | `235.9 64.44% 91.18%` | `225 31.88% 27.06%`    | #dadcf7                                                                                                            |
+| `--mdt-indigo-30`   | `233.5 56.1% 83.92%`  | `225 31.88% 27.06%`    | #bfc4ed                                                                                                            |
+| `--mdt-indigo-40`   | `233.4 50% 74.9%`     | `233.44 50% 74.9%`     | #9fa6df                                                                                                            |
+| `--mdt-indigo-50`   | `233.8 48.6% 64.9%`   | `233.44 50% 74.9%`     | #7a83d1                                                                                                            |
+| `--mdt-indigo-60`   | `233.8 49.79% 53.92%` | `233.48 56.1% 83.92%`  | #4f5bc4                                                                                                            |
+| `--mdt-indigo-70`   | `233.7 50.22% 44.9%`  | `233.48 56.1% 83.92%`  | #3945ac                                                                                                            |
+| `--mdt-indigo-80`   | `233.9 47.83% 36.08%` | `235.86 64.44% 91.18%` | #303988                                                                                                            |
+| `--mdt-indigo-90`   | `233.5 45.45% 28.04%` | `235.86 64.44% 91.18%` | #272e68                                                                                                            |
+| `--mdt-ink-400`     | `228 8.1% 63.7%`      | `216.67 22.13% 52.16%` | #9B9EAA quiet heading grey (decimals so the value lands exactly)                                                   |
+| `--mdt-ink-500`     | `240 7% 48%`          | `217.83 25.56% 64.71%` | #727283 muted text                                                                                                 |
+| `--mdt-lime-05`     | `90 60% 98.04%`       | `132 20% 24.51%`       | #fafdf7                                                                                                            |
+| `--mdt-lime-10`     | `88.2 54.84% 93.92%`  | `132 20% 24.51%`       | #f0f8e7                                                                                                            |
+| `--mdt-lime-100`    | `87.6 54.35% 18.04%`  | `86.84 52.78% 85.88%`  | #304715                                                                                                            |
+| `--mdt-lime-20`     | `86.8 52.78% 85.88%`  | `132 20% 24.51%`       | #ddeec8                                                                                                            |
+| `--mdt-lime-30`     | `88.1 52.46% 76.08%`  | `132 20% 24.51%`       | #c4e2a2                                                                                                            |
+| `--mdt-lime-40`     | `87.7 50.84% 64.9%`   | `87.69 50.84% 64.9%`   | #a9d378                                                                                                            |
+| `--mdt-lime-50`     | `87.9 56% 50.98%`     | `87.69 50.84% 64.9%`   | #87c83c                                                                                                            |
+| `--mdt-lime-60`     | `88 61.86% 38.04%`    | `88.12 52.46% 76.08%`  | #659d25                                                                                                            |
+| `--mdt-lime-70`     | `87.7 61.9% 32.94%`   | `88.12 52.46% 76.08%`  | #588820                                                                                                            |
+| `--mdt-lime-80`     | `88.2 59.44% 28.04%`  | `86.84 52.78% 85.88%`  | #4a721d                                                                                                            |
+| `--mdt-lime-90`     | `87.4 57.38% 23.92%`  | `86.84 52.78% 85.88%`  | #40601a                                                                                                            |
+| `--mdt-magenta-05`  | `330 80% 98.04%`      | `284.12 26.56% 25.1%`  | #fef6fa                                                                                                            |
+| `--mdt-magenta-10`  | `331.1 87.1% 93.92%`  | `284.12 26.56% 25.1%`  | #fde2ef                                                                                                            |
+| `--mdt-magenta-100` | `321.7 63.04% 18.04%` | `330 80.65% 87.84%`    | #4b1136                                                                                                            |
+| `--mdt-magenta-20`  | `330 80.65% 87.84%`   | `284.12 26.56% 25.1%`  | #f9c7e0                                                                                                            |
+| `--mdt-magenta-30`  | `328 77.32% 80.98%`   | `284.12 26.56% 25.1%`  | #f4a9d1                                                                                                            |
+| `--mdt-magenta-40`  | `326.7 70.63% 71.96%` | `326.73 70.63% 71.96%` | #ea85bd                                                                                                            |
+| `--mdt-magenta-50`  | `325.2 71.86% 60.98%` | `326.73 70.63% 71.96%` | #e354a7                                                                                                            |
+| `--mdt-magenta-60`  | `323.9 75.2% 50.98%`  | `328 77.32% 80.98%`    | #e02495                                                                                                            |
+| `--mdt-magenta-70`  | `322.1 70.59% 40%`    | `328 77.32% 80.98%`    | #ae1e79                                                                                                            |
+| `--mdt-magenta-80`  | `321.7 69.05% 32.94%` | `330 80.65% 87.84%`    | #8e1a64                                                                                                            |
+| `--mdt-magenta-90`  | `321.6 65.15% 25.88%` | `330 80.65% 87.84%`    | #6d174e                                                                                                            |
+| `--mdt-neutral-10`  | `210 50% 98%`         | `216.43 56% 9.8%`      | #F6F9FC - Lightest                                                                                                 |
+| `--mdt-neutral-100` | `218 24% 37%`         | `217.83 25.56% 64.71%` | #485975                                                                                                            |
+| `--mdt-neutral-110` | `217 30% 24%`         | `217.5 29.27% 83.92%`  | #2B394F                                                                                                            |
+| `--mdt-neutral-120` | `218 33% 21%`         | `217.5 29.27% 83.92%`  | #243147                                                                                                            |
+| `--mdt-neutral-130` | `216 36% 18%`         | `217.5 29.27% 83.92%`  | #1D2A3E                                                                                                            |
+| `--mdt-neutral-140` | `217 40% 15%`         | `220 36.59% 91.96%`    | #172336                                                                                                            |
+| `--mdt-neutral-150` | `216 44% 12%`         | `217.5 29.27% 83.92%`  | #111C2C                                                                                                            |
+| `--mdt-neutral-160` | `217 57% 10%`         | `220 36.59% 91.96%`    | #0B1628 - Darkest                                                                                                  |
+| `--mdt-neutral-20`  | `217 52% 95%`         | `216.36 36.26% 17.84%` | #ECF1F9                                                                                                            |
+| `--mdt-neutral-30`  | `220 34.7% 91.9%`     | `216.77 40.26% 15.1%`  | #E3E8F2 - decimals so it lands exactly; 30%/92% rendered #E4E9F1, one unit off the ruled field border (2026-09-22) |
+| `--mdt-neutral-40`  | `218 29% 84%`         | `217.33 23.81% 37.06%` | #CAD3E2 - 27% rendered #CBD3E1, a unit off its own hex (C-115, 2026-09-22)                                         |
+| `--mdt-neutral-50`  | `218 26% 65%`         | `216.67 22.13% 52.16%` | #8FA0BD - the comment read #8E9FBC; 218 26% 65% has always rendered #8FA0BD                                        |
+| `--mdt-neutral-60`  | `217 24% 55%`         | `217.09 24.02% 55.1%`  | #7186A8                                                                                                            |
+| `--mdt-neutral-70`  | `216 24% 52%`         | `216.67 22.13% 52.16%` | #697FA0                                                                                                            |
+| `--mdt-neutral-80`  | `217 22% 45%`         | `217.83 25.56% 64.71%` | #5A6D8C                                                                                                            |
+| `--mdt-neutral-90`  | `218 23% 41%`         | `217.83 25.56% 64.71%` | #516381                                                                                                            |
+| `--mdt-orange-05`   | `20 60% 97%`          | `27 18.52% 21.18%`     | #fdf7f4                                                                                                            |
+| `--mdt-orange-10`   | `26 84% 96%`          | `27 18.52% 21.18%`     | #fef5ee                                                                                                            |
+| `--mdt-orange-100`  | `26 100% 10%`         | `27.06 100% 90%`       | #331400                                                                                                            |
+| `--mdt-orange-20`   | `27 100% 90%`         | `10.59 12.41% 26.86%`  | #ffe8cc                                                                                                            |
+| `--mdt-orange-30`   | `27 100% 82%`         | `17.14 21.54% 25.49%`  | #ffd199                                                                                                            |
+| `--mdt-orange-40`   | `27 100% 74%`         | `27.07 100% 73.92%`    | #ffbb66                                                                                                            |
+| `--mdt-orange-50`   | `26 100% 58%`         | `27.07 100% 73.92%`    | #ff8329 - Primary orange                                                                                           |
+| `--mdt-orange-60`   | `26 100% 50%`         | `50.16 100% 49.02%`    | #ff6600                                                                                                            |
+| `--mdt-orange-65`   | `26 100% 45%`         | `27.39 100% 81.96%`    | #e65c00                                                                                                            |
+| `--mdt-orange-70`   | `26 100% 40%`         | `35.29 73.21% 59.02%`  | #cc5200                                                                                                            |
+| `--mdt-orange-80`   | `26 100% 30%`         | `35.29 73.21% 59.02%`  | #993d00                                                                                                            |
+| `--mdt-orange-90`   | `26 100% 20%`         | `35.29 73.21% 59.02%`  | #662900                                                                                                            |
+| `--mdt-purple-05`   | `270 100% 98%`        | `244.29 32.81% 25.1%`  | #f8f3ff                                                                                                            |
+| `--mdt-purple-10`   | `270 100% 95%`        | `244.29 32.81% 25.1%`  | #f0e6ff                                                                                                            |
+| `--mdt-purple-100`  | `270 50% 25%`         | `270.59 100% 90%`      | #221166                                                                                                            |
+| `--mdt-purple-20`   | `270 100% 90%`        | `248 28.3% 31.18%`     | #e1ccff                                                                                                            |
+| `--mdt-purple-30`   | `270 100% 85%`        | `248 28.3% 31.18%`     | #d1b3ff                                                                                                            |
+| `--mdt-purple-40`   | `270 100% 80%`        | _same_                 | #c299ff                                                                                                            |
+| `--mdt-purple-50`   | `270 100% 75%`        | `270 100% 80%`         | #b380ff                                                                                                            |
+| `--mdt-purple-60`   | `270 100% 70%`        | `270.74 91.01% 65.1%`  | #a366ff                                                                                                            |
+| `--mdt-purple-70`   | `270 100% 65%`        | `270 100% 85.1%`       | #8a4dff                                                                                                            |
+| `--mdt-purple-80`   | `270 60% 50%`         | `270.59 100% 90%`      | #6633cc                                                                                                            |
+| `--mdt-purple-90`   | `270 63% 40%`         | `270.59 100% 90%`      | #442299                                                                                                            |
+| `--mdt-red-05`      | `0 75% 98%`           | `332.5 23.08% 20.39%`  | #fef5f5                                                                                                            |
+| `--mdt-red-10`      | `0 82% 96%`           | `332.5 23.08% 20.39%`  | #feecec                                                                                                            |
+| `--mdt-red-100`     | `0 61% 12%`           | `0 88.24% 90%`         | #310c0c                                                                                                            |
+| `--mdt-red-20`      | `0 88% 90%`           | `355.56 37.5% 28.24%`  | #fccfcf                                                                                                            |
+| `--mdt-red-30`      | `0 80% 83%`           | `325.38 21.31% 23.92%` | #f6b1b1                                                                                                            |
+| `--mdt-red-40`      | `0 84% 75%`           | `0 84.25% 75.1%`       | #f58a8a                                                                                                            |
+| `--mdt-red-50`      | `0 79% 64%`           | `0 84.25% 75.1%`       | #ec5b5b - Primary red                                                                                              |
+| `--mdt-red-60`      | `353 84% 46.7%`       | `0 79.23% 64.12%`      | #db132a - one decimal so the value lands exactly; at 47% it rendered #DD132B                                       |
+| `--mdt-red-65`      | `0 70% 46%`           | `5.31 58.1% 49.61%`    | #c72323                                                                                                            |
+| `--mdt-red-70`      | `0 82% 37%`           | `3.33 81.82% 69.8%`    | #ad1111                                                                                                            |
+| `--mdt-red-80`      | `0 81% 25%`           | `0 88.24% 90%`         | #750c0c                                                                                                            |
+| `--mdt-red-90`      | `0 74% 17%`           | `0 88.24% 90%`         | #4a090b                                                                                                            |
+| `--mdt-teal-05`     | `180 40% 98.04%`      | `195.32 36.43% 25.29%` | #f8fcfc                                                                                                            |
+| `--mdt-teal-10`     | `171.4 46.67% 97.06%` | `195.32 36.43% 25.29%` | #f4fbfa                                                                                                            |
+| `--mdt-teal-100`    | `174 54.35% 18.04%`   | `174.55 44% 95.1%`     | #154742                                                                                                            |
+| `--mdt-teal-20`     | `174.5 44% 95.1%`     | `195.32 36.43% 25.29%` | #edf8f7                                                                                                            |
+| `--mdt-teal-30`     | `174.7 44.74% 85.1%`  | `195.32 36.43% 25.29%` | #c8eae7                                                                                                            |
+| `--mdt-teal-40`     | `174.1 45.86% 73.92%` | _same_                 | #9edbd5                                                                                                            |
+| `--mdt-teal-50`     | `173.8 51.96% 60%`    | `174.1 45.86% 73.92%`  | #64cec3                                                                                                            |
+| `--mdt-teal-60`     | `173.7 59.17% 47.06%` | `174.71 44.74% 85.1%`  | #31bfb0                                                                                                            |
+| `--mdt-teal-70`     | `173.7 59.77% 34.12%` | `174.71 44.74% 85.1%`  | #238b80                                                                                                            |
+| `--mdt-teal-80`     | `174.1 59.48% 30%`    | `174.55 44% 95.1%`     | #1f7a71                                                                                                            |
+| `--mdt-teal-90`     | `174.2 57.48% 24.9%`  | `174.55 44% 95.1%`     | #1b645d                                                                                                            |
+| `--mdt-white`       | `0 0% 100%`           | _same_                 |                                                                                                                    |
+| `--mdt-yellow-05`   | `46 100% 97%`         | `54.55 16.18% 26.67%`  | #fffbf0                                                                                                            |
+| `--mdt-yellow-10`   | `48 100% 93%`         | `54.55 16.18% 26.67%`  | #fff6d9                                                                                                            |
+| `--mdt-yellow-100`  | `50 100% 10%`         | `45.79 100% 85.1%`     | #332b00                                                                                                            |
+| `--mdt-yellow-20`   | `46 100% 85%`         | `54.55 16.18% 26.67%`  | #ffecb3                                                                                                            |
+| `--mdt-yellow-30`   | `46 100% 77%`         | `54.55 16.18% 26.67%`  | #ffe28c                                                                                                            |
+| `--mdt-yellow-40`   | `45 100% 70%`         | `45.1 100% 70%`        | #ffd866                                                                                                            |
+| `--mdt-yellow-50`   | `45 100% 63%`         | `45.1 100% 70%`        | #ffce40                                                                                                            |
+| `--mdt-yellow-60`   | `45 89% 53%`          | `46.15 100% 77.06%`    | #f5c71a                                                                                                            |
+| `--mdt-yellow-70`   | `50 100% 40%`         | `46.15 100% 77.06%`    | #ccab00                                                                                                            |
+| `--mdt-yellow-80`   | `50 100% 30%`         | `45.79 100% 85.1%`     | #998000                                                                                                            |
+| `--mdt-yellow-90`   | `50 100% 20%`         | `45.79 100% 85.1%`     | #665600                                                                                                            |
+
+### Scoped overrides — 2
+
+A component stylesheet re-pointing a token for its own subtree. These are **not** new tokens and are not counted above; they are listed because a re-point is invisible from the token name alone.
+
+| Token          | Re-pointed in                         | To    |
+| -------------- | ------------------------------------- | ----- |
+| `--mdt-border` | `src/components/LeftNav/left-nav.css` | `var( |
+
+    --mdt-neutral-20
+
+)`|
+|`--mdt-destructive`|`src/components/LeftNav/left-nav.css`|`var(
+--mdt-red-60
+)` |
+
+<!-- generated:index:end -->

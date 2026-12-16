@@ -65,7 +65,7 @@ const TableFilterMenuOld = ({
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="mdt-w-64 mdt-p-0">
+      <PopoverContent align="start" className="mdt-w-64 mdt-p-space-0">
         {current === null ? (
           <Command>
             <CommandInput placeholder="Search" />
@@ -100,11 +100,11 @@ const TableFilterMenuOld = ({
           </Command>
         ) : (
           <>
-            <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-px-2 mdt-pt-2">
+            <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-px-space-200 mdt-pt-space-200">
               <Button
                 variant="ghost"
                 size="sm"
-                className="mdt-w-8 mdt-px-0"
+                className="mdt-w-8 mdt-px-space-0"
                 aria-label="Back to attributes"
                 onClick={() => {
                   setAttribute(null);
@@ -142,7 +142,7 @@ const TableFilterMenuOld = ({
         )}
 
         {count > 0 && onClear !== undefined && (
-          <div className="mdt-border-t mdt-border-border mdt-p-2">
+          <div className="mdt-border-t mdt-border-border mdt-p-space-200">
             <Button variant="ghost" size="sm" className="mdt-w-full" onClick={onClear}>
               <Icon name="filter-x" size="sm" aria-hidden />
               Clear all filters

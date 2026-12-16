@@ -50,6 +50,9 @@ const SPLIT_ROW = [
  * ButtonGroup variants using Class Variance Authority (CVA)
  * Provides consistent styling for grouped buttons
  */
+/** A group's buttons sit edge to edge at every size: the seam is the border, not a gap. */
+const NO_GAP = 'mdt-gap-space-0';
+
 export const buttonGroupVariants = cva(
   // Base styles for button group container
   ['mdt-inline-flex'],
@@ -74,11 +77,11 @@ export const buttonGroupVariants = cva(
        * Size variant - affects spacing
        */
       size: {
-        xs: 'mdt-gap-0',
-        sm: 'mdt-gap-0',
-        md: 'mdt-gap-0',
-        lg: 'mdt-gap-0',
-        xl: 'mdt-gap-0',
+        xs: NO_GAP,
+        sm: NO_GAP,
+        md: NO_GAP,
+        lg: NO_GAP,
+        xl: NO_GAP,
       },
       /**
        * Full width button group
@@ -140,12 +143,12 @@ export const buttonGroupVariants = cva(
       {
         variant: 'default',
         orientation: 'horizontal',
-        className: 'mdt-gap-2',
+        className: 'mdt-gap-space-200',
       },
       {
         variant: 'default',
         orientation: 'vertical',
-        className: 'mdt-gap-2',
+        className: 'mdt-gap-space-200',
       },
       // Full width buttons in group
       {

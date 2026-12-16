@@ -241,8 +241,8 @@ describe('Banner', () => {
         'mdt-rounded-none',
         'mdt-min-h-11',
         'mdt-pl-[22px]',
-        'mdt-pr-6',
-        'mdt-py-3',
+        'mdt-pr-space-600',
+        'mdt-py-space-300',
         'mdt-border-b',
       ])
         expect(cls).toContain(c);

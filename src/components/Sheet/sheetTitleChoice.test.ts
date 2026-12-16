@@ -55,9 +55,9 @@ describe('TITLE_CHOICE', () => {
     expect(classes).toEqual(
       expect.arrayContaining([
         'mdt-h-8',
-        'mdt-px-2',
-        '-mdt-ml-2',
-        'mdt-gap-1.5',
+        'mdt-px-space-200',
+        '-mdt-ml-space-200',
+        'mdt-gap-space-150',
         'mdt-border-0',
         'mdt-bg-transparent',
       ])

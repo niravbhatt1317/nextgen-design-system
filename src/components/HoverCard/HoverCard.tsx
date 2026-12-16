@@ -40,7 +40,7 @@ const HoverCardPortal = HoverCardPrimitive.Portal;
  *     <Button variant="link">@username</Button>
  *   </HoverCardTrigger>
  *   <HoverCardContent>
- *     <div className="mdt-flex mdt-gap-4">
+ *     <div className="mdt-flex mdt-gap-space-400">
  *       <img src="avatar.jpg" className="mdt-h-12 mdt-w-12 mdt-rounded-full" />
  *       <div>
  *         <h4 className="mdt-font-semibold">Username</h4>
@@ -63,7 +63,7 @@ const HoverCardContent = forwardRef<
       side={side}
       className={cn(
         'mdt-z-50 mdt-w-64 mdt-rounded-md mdt-border mdt-border-border',
-        'mdt-bg-popover mdt-p-4 mdt-text-popover-foreground mdt-shadow-md mdt-outline-none',
+        'mdt-bg-popover mdt-p-space-400 mdt-text-popover-foreground mdt-shadow-md mdt-outline-none',
         'mdt-duration-200 mdt-ease-in-out',
         'data-[state=closed]:mdt-animate-zoom-out data-[state=open]:mdt-animate-zoom-in',
         className

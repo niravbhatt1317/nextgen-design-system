@@ -72,7 +72,7 @@ const DialogSteps = ({
       useDialogGutter(),
       // 20px to whatever follows, against the 16 between everything else: the
       // content's grid gap plus this. The reading starts below the steps.
-      'mdt-mb-1',
+      'mdt-mb-space-100',
       // Never squeezed to make room for a scrolling body.
       'mdt-shrink-0',
       className

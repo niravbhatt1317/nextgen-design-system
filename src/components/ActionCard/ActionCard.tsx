@@ -20,8 +20,8 @@ import type { ActionCardProps, ActionCardVariant } from './ActionCard.types';
  */
 export const actionCardVariants = cva(
   [
-    'mdt-group mdt-relative mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-3.5',
-    'mdt-rounded-xl mdt-border mdt-px-4 mdt-py-3.5',
+    'mdt-group mdt-relative mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-350',
+    'mdt-rounded-xl mdt-border mdt-px-space-400 mdt-py-space-350',
     'mdt-transition-colors mdt-duration-150',
   ].join(' '),
   {
@@ -30,11 +30,11 @@ export const actionCardVariants = cva(
         default: 'mdt-border-divider mdt-bg-background',
         add: 'mdt-border-dashed mdt-border-azure-60/45 mdt-bg-transparent',
         /* the field is 32 tall, so the card gives back 8 down to stay the height of its neighbours */
-        edit: 'mdt-border-divider mdt-bg-background mdt-py-2.5',
+        edit: 'mdt-border-divider mdt-bg-background mdt-py-space-250',
         /* the Browse popup's endpoint card (console CredentialForm.jsx PathBrowserModal, Ronak 2026-10-09): the quiet
          * ground, an 8 corner, 12 across and 10 down, 12 to the control */
         compact:
-          'mdt-gap-3 mdt-rounded-lg mdt-border-divider mdt-bg-neutral-10 mdt-px-3 mdt-py-2.5',
+          'mdt-gap-space-300 mdt-rounded-lg mdt-border-divider mdt-bg-neutral-10 mdt-px-space-300 mdt-py-space-250',
       },
       interactive: {
         true: 'hover:mdt-bg-secondary',
@@ -158,10 +158,15 @@ const ActionCard = forwardRef<HTMLDivElement, ActionCardProps>(function ActionCa
     variant === 'edit' ? (
       <div className="mdt-min-w-0 mdt-max-w-sm mdt-flex-1">{children}</div>
     ) : (
-      <div className={cn('mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col', compact && 'mdt-gap-0.5')}>
+      <div
+        className={cn(
+          'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col',
+          compact && 'mdt-gap-space-050'
+        )}
+      >
         <div
           className={cn(
-            'mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-2',
+            'mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200',
             compact
               ? 'mdt-text-xs mdt-font-medium mdt-leading-normal mdt-text-neutral-130'
               : cn('mdt-text-sm mdt-font-medium mdt-leading-5', titleTone)
@@ -187,10 +192,10 @@ const ActionCard = forwardRef<HTMLDivElement, ActionCardProps>(function ActionCa
     >
       {compact ? (
         /* the glyph leads the two lines, 2 down so it sits on the title's line; 6 to the words */
-        <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-start mdt-gap-1.5">
+        <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-start mdt-gap-space-150">
           {icon !== undefined && (
             <span
-              className="mdt-mt-0.5 mdt-inline-flex mdt-shrink-0 mdt-text-faint [&_svg]:mdt-size-3.5"
+              className="mdt-mt-space-050 mdt-inline-flex mdt-shrink-0 mdt-text-faint [&_svg]:mdt-size-3.5"
               aria-hidden
             >
               {iconAtDrawnSize(icon, 14)}
@@ -215,7 +220,7 @@ const ActionCard = forwardRef<HTMLDivElement, ActionCardProps>(function ActionCa
       {compact ? null : body}
       {(Boolean(actions) || Boolean(menu)) && (
         /* above the stretched target, so these stay their own controls */
-        <div className="mdt-relative mdt-z-10 mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-2.5">
+        <div className="mdt-relative mdt-z-10 mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-250">
           {actions}
           {actions && menu && <span className="mdt-h-4 mdt-w-px mdt-bg-neutral-20" aria-hidden />}
           {menu}

@@ -17,18 +17,23 @@ import type { TreeSelectGroup, TreeSelectItem, TreeSelectProps } from './TreeSel
  * the popover's own ground covering the rest. A two-line row (an item: its name over its line) starts its parts at
  * the top so the chevron, the checkbox and the count sit on the NAME line, and its branch lands there too (16 down). */
 const ROW =
-  'mdt-relative mdt-flex mdt-min-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-px-2 mdt-py-0.5 hover:mdt-bg-secondary';
+  'mdt-relative mdt-flex mdt-min-h-9 mdt-items-center mdt-gap-space-200 mdt-rounded-md mdt-px-space-200 mdt-py-space-050 hover:mdt-bg-secondary';
+/* a branch row: 21 in - the 16-wide elbow off the spine, plus 5 before the label */
 const BRANCH =
   "mdt-pl-[21px] before:mdt-absolute before:mdt-left-0 before:mdt-top-1/2 before:mdt-w-4 before:mdt-border-0 before:mdt-border-t before:mdt-border-solid before:mdt-border-divider before:mdt-content-['']";
 const LAST =
   "after:mdt-absolute after:mdt-bottom-0 after:mdt-left-[-1px] after:mdt-top-1/2 after:mdt-w-px after:mdt-bg-popover after:mdt-content-['']";
 const TWO_LINE = 'mdt-items-start before:mdt-top-4 after:mdt-top-4';
-/* the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall */
+/* the children's box: 22 in, the spine down its left edge; a leaf's box 35 in, its rows 29 in and 28 tall.
+   These four are one ladder measured off the chevron and the checkbox, so none of them is a step on the
+   spacing scale - 22 stays arbitrary even though --mdt-space-550 is 22px, because the set has to move
+   together when the glyphs do. */
 const KIDS = 'mdt-ml-[22px] mdt-border-0 mdt-border-l mdt-border-solid mdt-border-divider';
 const LEAF_KIDS = 'mdt-ml-[35px]';
 const LEAF_ROW = 'mdt-min-h-7 mdt-pl-[29px]';
 /* the words of a row are a button with nothing of its own: they pick, or they fold */
-const PLAIN = 'mdt-m-0 mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-left';
+const PLAIN =
+  'mdt-m-space-0 mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-left';
 /* an unpicked box wears the neutral-40 hairline, as the console's does, not the primary edge */
 const CHECK = 'data-[state=unchecked]:mdt-border-neutral-40';
 
@@ -277,7 +282,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
       >
         <div className={cn(ROW, BRANCH, TWO_LINE, last && LAST)}>
           {has ? fold(item.id, isOpen, item.label) : <span className="mdt-w-7 mdt-shrink-0" />}
-          <span className="mdt-mt-1.5 mdt-inline-flex">
+          <span className="mdt-mt-space-150 mdt-inline-flex">
             <Checkbox
               className={CHECK}
               checked={p.on}
@@ -294,7 +299,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
             }}
             className={cn(
               PLAIN,
-              'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-px mdt-pt-1.5'
+              'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-025 mdt-pt-space-150'
             )}
           >
             <span className="mdt-max-w-full mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[1.3] mdt-text-neutral-130">
@@ -308,6 +313,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
           </button>
           <span
             className={cn(
+              /* 7 down so the count rides the NAME line, as the header note describes */
               'mdt-mt-[7px] mdt-shrink-0 mdt-whitespace-nowrap mdt-text-[11px] mdt-font-medium mdt-leading-normal',
               p.narrowed ? 'mdt-text-blue-60' : 'mdt-text-faint'
             )}
@@ -356,7 +362,10 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
             onClick={() => {
               flip(group.id);
             }}
-            className={cn(PLAIN, 'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-2')}
+            className={cn(
+              PLAIN,
+              'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-space-200'
+            )}
           >
             {group.icon && (
               <span className="mdt-flex mdt-shrink-0 mdt-text-faint [&_svg]:mdt-size-3.5">
@@ -416,11 +425,11 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
       : (emptyText ?? `No ${itemNoun[1]} selected`);
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {label && (
         <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
           {label}
-          {required && <span className="mdt-ml-1 mdt-text-destructive">*</span>}
+          {required && <span className="mdt-ml-space-100 mdt-text-destructive">*</span>}
         </label>
       )}
       <Popover open={open} onOpenChange={onOpenChange}>
@@ -439,7 +448,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
             )}
             {...rest}
           >
-            <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-1 mdt-overflow-hidden">
+            <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-space-100 mdt-overflow-hidden">
               {fieldText}
             </span>
             <Icon
@@ -453,9 +462,9 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
         <PopoverContent
           align="start"
           sideOffset={4}
-          className="mdt-w-[var(--radix-popover-trigger-width)] mdt-min-w-80 mdt-overflow-hidden mdt-p-0"
+          className="mdt-w-[var(--radix-popover-trigger-width)] mdt-min-w-80 mdt-overflow-hidden mdt-p-space-0"
         >
-          <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-p-2">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-p-space-200">
             <Input
               size="sm"
               value={q}
@@ -474,7 +483,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
                   }
                 : {})}
             />
-            <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-2 mdt-px-0.5">
+            <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-px-space-050">
               <span
                 className="mdt-text-xs mdt-font-medium mdt-leading-[1.4] mdt-text-faint"
                 aria-live="polite"
@@ -497,10 +506,10 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
           <div
             role="tree"
             aria-label={itemNoun[1]}
-            className="mdt-max-h-80 mdt-overflow-auto mdt-p-1.5"
+            className="mdt-max-h-80 mdt-overflow-auto mdt-p-space-150"
           >
             {shown.length === 0 && (
-              <div className="mdt-px-2.5 mdt-py-3.5 mdt-text-center mdt-text-xs mdt-text-faint">
+              <div className="mdt-px-space-250 mdt-py-space-350 mdt-text-center mdt-text-xs mdt-text-faint">
                 No {itemNoun[1]} match “{q}”.
               </div>
             )}
@@ -512,7 +521,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
         <p
           id={errorId}
           role="alert"
-          className="mdt-flex mdt-items-center mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+          className="mdt-flex mdt-items-center mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
         >
           <Icon name="alert-circle" size={12} aria-hidden />
           {error}

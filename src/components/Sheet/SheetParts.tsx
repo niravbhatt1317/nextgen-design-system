@@ -46,19 +46,19 @@ const SheetIdentity = forwardRef<HTMLDivElement, SheetIdentityProps>(
         ref={ref}
         data-slot="sheet-identity"
         data-folded={folded ? 'true' : undefined}
-        className={cn('mdt-flex mdt-flex-col mdt-gap-4', className)}
+        className={cn('mdt-flex mdt-flex-col mdt-gap-space-400', className)}
         {...props}
       >
         <div
           className={cn(
             folded
-              ? 'mdt-grid mdt-grid-cols-[auto_minmax(0,1fr)] mdt-items-center mdt-gap-x-3.5 mdt-gap-y-3'
-              : 'mdt-flex mdt-items-center mdt-gap-3.5'
+              ? 'mdt-grid mdt-grid-cols-[auto_minmax(0,1fr)] mdt-items-center mdt-gap-x-space-350 mdt-gap-y-space-300'
+              : 'mdt-flex mdt-items-center mdt-gap-space-350'
           )}
         >
           {mark}
-          <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-1">
-            <div className="mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-2">
+          <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100">
+            <div className="mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200">
               {/* the name 16/600 in the heading ink, as the drawer's title and its section heads */}
               <span className="mdt-truncate mdt-text-base mdt-font-semibold mdt-leading-6 mdt-text-neutral-150">
                 {name}
@@ -82,7 +82,7 @@ const SheetIdentity = forwardRef<HTMLDivElement, SheetIdentityProps>(
             <div
               data-slot="sheet-identity-actions"
               className={cn(
-                'mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-2',
+                'mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-200',
                 folded ? 'mdt-col-start-2' : 'mdt-self-start'
               )}
             >
@@ -99,8 +99,8 @@ SheetIdentity.displayName = 'SheetIdentity';
 
 /* between two sections: the hairline, 22 above and below it (a profile drawer); or 32 and nothing drawn (an object drawer) */
 const SECTION_HAIRLINE =
-  '[&+&]:mdt-mt-[22px] [&+&]:mdt-border-t [&+&]:mdt-border-divider [&+&]:mdt-pt-[22px]';
-const SECTION_APART = '[&+&]:mdt-mt-8';
+  '[&+&]:mdt-mt-space-550 [&+&]:mdt-border-t [&+&]:mdt-border-divider [&+&]:mdt-pt-space-550';
+const SECTION_APART = '[&+&]:mdt-mt-space-800';
 
 /**
  * SheetSection - a titled section of a drawer's body: a 14/600 heading with an
@@ -139,7 +139,7 @@ const SheetSection = forwardRef<HTMLElement, SheetSectionProps>(
       >
         <div
           data-slot="sheet-section-head"
-          className="mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-gap-3"
+          className="mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-gap-space-300"
         >
           <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-normal mdt-text-neutral-150">
             {title}
@@ -147,12 +147,14 @@ const SheetSection = forwardRef<HTMLElement, SheetSectionProps>(
           {action}
         </div>
         {hint !== undefined && (
-          <p className="mdt-mt-1 mdt-text-xs mdt-leading-normal mdt-text-neutral-70">{hint}</p>
+          <p className="mdt-mt-space-100 mdt-text-xs mdt-leading-normal mdt-text-neutral-70">
+            {hint}
+          </p>
         )}
         {children !== undefined && (
           <div
             data-slot="sheet-section-content"
-            className="mdt-mt-4 mdt-flex mdt-flex-col mdt-gap-3"
+            className="mdt-mt-space-400 mdt-flex mdt-flex-col mdt-gap-space-300"
           >
             {children}
           </div>
@@ -216,20 +218,20 @@ const SheetField = forwardRef<HTMLDivElement, SheetFieldProps>(
         className={cn(
           /* no gap between the label and the value: the Users profile's rows (Pranjal, 2026-10-28: "Users'"), not
            * Agent Fleet's 12 - both fleets' About rows follow Users' too */
-          'mdt-grid mdt-gap-0',
+          'mdt-grid mdt-gap-space-0',
           RATIO_COLUMNS[ratio],
           align === 'top' ? 'mdt-items-start' : 'mdt-items-center',
           className
         )}
         {...props}
       >
-        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-1 mdt-text-[13px] mdt-leading-normal mdt-text-neutral-90">
+        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-100 mdt-text-[13px] mdt-leading-normal mdt-text-neutral-90">
           {htmlFor === undefined ? label : <label htmlFor={htmlFor}>{label}</label>}
           {info !== undefined && info !== null ? (
             <InfoTip label={infoLabel ?? named}>{info}</InfoTip>
           ) : null}
         </span>
-        <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-1.5 mdt-text-[13px] mdt-font-medium mdt-leading-normal mdt-text-neutral-150">
+        <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-150 mdt-text-[13px] mdt-font-medium mdt-leading-normal mdt-text-neutral-150">
           {children ?? '-'}
         </div>
       </div>
@@ -255,7 +257,12 @@ const SheetFields = forwardRef<HTMLDivElement, SheetFieldsProps>(
     <div
       ref={ref}
       data-slot="sheet-fields"
-      className={cn('mdt-flex mdt-flex-col mdt-gap-[18px]', className)}
+      className={cn(
+        /* 18 between fields, from the grants form (2026-09-14). The console's rulebook marks that
+           figure superseded by the field ruling (S-33) - confirm before this moves. */
+        'mdt-flex mdt-flex-col mdt-gap-space-450',
+        className
+      )}
       {...props}
     >
       {children}

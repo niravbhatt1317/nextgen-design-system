@@ -35,9 +35,9 @@ export const textareaVariants = cva(
        */
       size: {
         /* 14, not 13: the ladder's reading text (2026-09-17). */
-        sm: 'mdt-min-h-[80px] mdt-px-3 mdt-py-2 mdt-text-sm',
-        md: 'mdt-min-h-[100px] mdt-px-3 mdt-py-2 mdt-text-sm',
-        lg: 'mdt-min-h-[120px] mdt-px-4 mdt-py-3 mdt-text-base',
+        sm: 'mdt-min-h-[80px] mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
+        md: 'mdt-min-h-[100px] mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
+        lg: 'mdt-min-h-[120px] mdt-px-space-400 mdt-py-space-300 mdt-text-base',
       },
       /**
        * Visual style variant of the textarea
@@ -132,7 +132,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     }
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
           <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
             {label}
@@ -147,6 +147,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
             ref={ref}
             className={cn(
               textareaVariants({ size, variant, hasError, resize }),
+              /* held: the lock takes the right-hand slot - 34, the same as Input, DateInput and NumberInput */
               held && 'mdt-pr-[34px]',
               className
             )}
@@ -165,11 +166,16 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10) */}
-            <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+            <Icon
+              name="alert-circle"
+              size={12}
+              className="mdt-mt-space-050 mdt-shrink-0"
+              aria-hidden
+            />
             {error}
           </p>
         )}

@@ -86,7 +86,7 @@ const SEGS: { key: Seg; word: string }[] = [
    reading from the left, as a column dropped alone under a field does (the select lists read so). The plain and the
    picked looks share no class the other must beat. */
 const ROW =
-  'mdt-flex mdt-h-8 mdt-w-full mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-px-2 mdt-py-0 mdt-text-[13px] mdt-leading-none mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
+  'mdt-flex mdt-h-8 mdt-w-full mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-px-space-200 mdt-py-space-0 mdt-text-[13px] mdt-leading-none mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
 const ROW_PLAIN =
   'mdt-bg-transparent mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-[color:hsl(var(--mdt-overlay-hover))]';
 const ROW_PICKED =
@@ -120,14 +120,14 @@ function Column({
   };
   return (
     <div className="mdt-flex mdt-h-60 mdt-w-28 mdt-flex-col">
-      <div className="mdt-px-5 mdt-pb-1 mdt-pt-2.5 mdt-text-left mdt-text-xs mdt-text-faint">
+      <div className="mdt-px-space-500 mdt-pb-space-100 mdt-pt-space-250 mdt-text-left mdt-text-xs mdt-text-faint">
         {label}
       </div>
       <div
         ref={ref}
         role="listbox"
         aria-label={label}
-        className="mdt-relative mdt-flex mdt-min-h-0 mdt-flex-1 mdt-flex-col mdt-gap-0.5 mdt-overflow-y-auto mdt-p-3 mdt-pt-0"
+        className="mdt-relative mdt-flex mdt-min-h-0 mdt-flex-1 mdt-flex-col mdt-gap-space-050 mdt-overflow-y-auto mdt-p-space-300 mdt-pt-space-0"
       >
         {items.map((t) => (
           <button
@@ -283,7 +283,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
   };
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {label && (
         <label
           id={labelId}
@@ -301,7 +301,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
         className={cn(
           InputVariants({ size, hasError }),
           /* the frame's padding given up to the segments; the focus look while any of them holds the caret */
-          'mdt-cursor-text mdt-items-stretch mdt-overflow-hidden mdt-p-0',
+          'mdt-cursor-text mdt-items-stretch mdt-overflow-hidden mdt-p-space-0',
           'focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
           hasError &&
             'focus-within:mdt-border-destructive focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-destructive)/0.14)]',
@@ -321,7 +321,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
                 anchors.current[k] = el;
               }}
               className={cn(
-                'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-cursor-text mdt-items-center mdt-gap-1.5 mdt-px-2.5',
+                'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-cursor-text mdt-items-center mdt-gap-space-150 mdt-px-space-250',
                 i > 0 && 'mdt-border-0 mdt-border-l mdt-border-solid mdt-border-neutral-30',
                 off && 'mdt-cursor-not-allowed'
               )}
@@ -365,7 +365,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
                   }
                 }}
                 /* a bare number: no box of its own, the spin arrows hidden, 13 in the frame's ink and weight */
-                className="mdt-w-full mdt-min-w-0 mdt-flex-auto mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-[13px] mdt-tabular-nums mdt-text-inherit mdt-outline-none [appearance:textfield] placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed [&::-webkit-inner-spin-button]:mdt-appearance-none [&::-webkit-outer-spin-button]:mdt-appearance-none"
+                className="mdt-w-full mdt-min-w-0 mdt-flex-auto mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-[13px] mdt-tabular-nums mdt-text-inherit mdt-outline-none [appearance:textfield] placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed [&::-webkit-inner-spin-button]:mdt-appearance-none [&::-webkit-outer-spin-button]:mdt-appearance-none"
               />
               <span className="mdt-shrink-0 mdt-select-none mdt-whitespace-nowrap mdt-text-[13px] mdt-leading-none mdt-text-faint">
                 {word}
@@ -387,7 +387,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
                 align="start"
                 sideOffset={6}
                 collisionPadding={8}
-                className="mdt-w-auto mdt-rounded-xl mdt-p-0"
+                className="mdt-w-auto mdt-rounded-xl mdt-p-space-0"
                 /* a press back on the segment is not "outside" - the list stays up while the number is typed */
                 onInteractOutside={(e) => {
                   const a = anchors.current[k];
@@ -422,20 +422,25 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       {error && (
         <p
           id={errorId}
-          className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+          className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
           role="alert"
         >
           {/* the alert mark, 12, on the first line (K-Field-10) */}
-          <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+          <Icon
+            name="alert-circle"
+            size={12}
+            className="mdt-mt-space-050 mdt-shrink-0"
+            aria-hidden
+          />
           {error}
         </p>
       )}
       {!error && carried && (
         <p
-          className="mdt-flex mdt-animate-fade-in mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-neutral-60"
+          className="mdt-flex mdt-animate-fade-in mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-neutral-60"
           role="status"
         >
-          <Icon name="info" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+          <Icon name="info" size={12} className="mdt-mt-space-050 mdt-shrink-0" aria-hidden />
           {carried}
         </p>
       )}

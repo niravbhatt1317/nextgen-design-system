@@ -116,8 +116,8 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(
         ref={ref}
         className={cn(
           'mdt-page-header',
-          'mdt-sticky mdt-z-[36] mdt-flex mdt-flex-none mdt-items-center mdt-gap-2.5',
-          'mdt-border-b mdt-border-border mdt-bg-card mdt-pl-4 mdt-pr-6',
+          'mdt-sticky mdt-z-[36] mdt-flex mdt-flex-none mdt-items-center mdt-gap-space-250',
+          'mdt-border-b mdt-border-border mdt-bg-card mdt-pl-space-400 mdt-pr-space-600',
           className
         )}
         {...props}
@@ -126,7 +126,7 @@ const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(
         {children}
         {docked !== null && docked !== undefined && docked !== false ? (
           <div
-            className="mdt-page-docked mdt-ml-auto mdt-flex mdt-flex-none mdt-items-center mdt-gap-2"
+            className="mdt-page-docked mdt-ml-auto mdt-flex mdt-flex-none mdt-items-center mdt-gap-space-200"
             data-testid="page-docked-actions"
           >
             {docked}
@@ -193,15 +193,18 @@ const PageHero = forwardRef<HTMLDivElement, PageHeroProps>(
       <div
         ref={ref}
         className={cn(
-          'mdt-flex mdt-flex-none mdt-flex-col mdt-gap-4',
-          'mdt-bg-card mdt-px-6 mdt-pb-1.5 mdt-pt-5',
+          'mdt-flex mdt-flex-none mdt-flex-col mdt-gap-space-400',
+          'mdt-bg-card mdt-px-space-600 mdt-pb-space-150 mdt-pt-space-500',
           className
         )}
         {...props}
       >
-        <div ref={headRef} className="mdt-flex mdt-items-start mdt-justify-between mdt-gap-4">
+        <div
+          ref={headRef}
+          className="mdt-flex mdt-items-start mdt-justify-between mdt-gap-space-400"
+        >
           <div className="mdt-min-w-0">
-            <div className="mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-2.5">
+            <div className="mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-250">
               {icon !== undefined && icon !== null ? (
                 <span className="mdt-inline-flex mdt-flex-none mdt-text-muted-foreground">
                   {icon}
@@ -213,13 +216,15 @@ const PageHero = forwardRef<HTMLDivElement, PageHeroProps>(
               {badge}
             </div>
             {subtitle !== undefined && subtitle !== null ? (
-              <div className="mdt-mt-1 mdt-max-w-[720px] mdt-text-xs mdt-leading-normal mdt-text-muted-foreground">
+              <div className="mdt-mt-space-100 mdt-max-w-[720px] mdt-text-xs mdt-leading-normal mdt-text-muted-foreground">
                 {subtitle}
               </div>
             ) : null}
           </div>
           {actions !== undefined && actions !== null ? (
-            <div className="mdt-flex mdt-flex-none mdt-items-center mdt-gap-2">{actions}</div>
+            <div className="mdt-flex mdt-flex-none mdt-items-center mdt-gap-space-200">
+              {actions}
+            </div>
           ) : null}
         </div>
         {children}
@@ -246,22 +251,22 @@ const PageBand = forwardRef<HTMLDivElement, PageBandProps>(
       data-band={variant}
       className={cn(
         'mdt-page-band',
-        'mdt-sticky mdt-z-[35] mdt-flex mdt-flex-none mdt-items-stretch mdt-bg-card mdt-px-6',
-        variant === 'tabs' ? 'mdt-gap-6' : 'mdt-items-center mdt-gap-2.5',
+        'mdt-sticky mdt-z-[35] mdt-flex mdt-flex-none mdt-items-stretch mdt-bg-card mdt-px-space-600',
+        variant === 'tabs' ? 'mdt-gap-space-600' : 'mdt-items-center mdt-gap-space-250',
         className
       )}
       {...props}
     >
       <div
         className={cn(
-          'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-gap-2.5',
-          variant === 'tabs' ? 'mdt-items-stretch mdt-gap-6' : 'mdt-items-center'
+          'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-gap-space-250',
+          variant === 'tabs' ? 'mdt-items-stretch mdt-gap-space-600' : 'mdt-items-center'
         )}
       >
         {children}
       </div>
       {end !== undefined && end !== null ? (
-        <div className="mdt-flex mdt-flex-none mdt-items-center mdt-gap-2">{end}</div>
+        <div className="mdt-flex mdt-flex-none mdt-items-center mdt-gap-space-200">{end}</div>
       ) : null}
     </div>
   )
@@ -283,7 +288,7 @@ const PageSurface = forwardRef<HTMLDivElement, PageSurfaceProps>(
       {...(under === undefined ? {} : { 'data-under': under })}
       className={cn(
         'mdt-page-surface',
-        'mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-3 mdt-px-6',
+        'mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-300 mdt-px-space-600',
         className
       )}
       {...props}

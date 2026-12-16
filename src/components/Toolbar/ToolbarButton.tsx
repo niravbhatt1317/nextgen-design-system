@@ -22,7 +22,7 @@ const ICON_PX = 14;
  */
 export const toolbarButtonVariants = cva(
   [
-    'mdt-relative mdt-inline-flex mdt-h-8 mdt-shrink-0 mdt-items-center mdt-gap-1.5',
+    'mdt-relative mdt-inline-flex mdt-h-8 mdt-shrink-0 mdt-items-center mdt-gap-space-150',
     'mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background',
     // 13px is the console's toolbar type: between the library's 12 and 14.
     'mdt-whitespace-nowrap mdt-text-[13px] mdt-font-medium mdt-leading-none mdt-text-neutral-90',
@@ -39,8 +39,8 @@ export const toolbarButtonVariants = cva(
     variants: {
       /** Set by the component: a label gets 10px before the glyph and 12px after the text; no label makes a square. */
       shape: {
-        label: 'mdt-pl-2.5 mdt-pr-3',
-        square: 'mdt-w-8 mdt-justify-center mdt-px-0',
+        label: 'mdt-pl-space-250 mdt-pr-space-300',
+        square: 'mdt-w-8 mdt-justify-center mdt-px-space-0',
       },
       /** The menu or drawer is showing: the hover look, held. */
       open: {
@@ -125,7 +125,7 @@ const ToolbarButton = forwardRef<HTMLButtonElement, ToolbarButtonProps>(function
             emphasis="solid"
             palette={COUNT_PALETTE}
             max={9}
-            className="mdt-ml-1.5"
+            className="mdt-ml-space-150"
             aria-hidden="true"
             data-testid="toolbar-button-count"
           >

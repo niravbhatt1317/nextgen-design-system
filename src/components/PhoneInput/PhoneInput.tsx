@@ -171,7 +171,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
           <Combobox
             id={`${id}-cc`}
             /* the trigger sits 6 from the field's edge, not the adornment's 12 */
-            wrapperClassName="-mdt-ml-1.5"
+            wrapperClassName="-mdt-ml-space-150"
             options={options}
             value={current.country || null}
             disabled={held}
@@ -188,7 +188,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                 data-phone-cc=""
                 disabled={off}
                 title={sel ? `${sel.name} +${sel.dial}` : countryLabel}
-                className="mdt-inline-flex mdt-h-6 mdt-cursor-pointer mdt-items-center mdt-gap-1 mdt-rounded mdt-border-0 mdt-bg-transparent mdt-px-1 mdt-text-muted-foreground hover:mdt-bg-neutral-10 focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:mdt-outline-offset-1 focus-visible:mdt-outline-ring disabled:mdt-cursor-not-allowed disabled:hover:mdt-bg-transparent data-[state=open]:mdt-bg-neutral-10"
+                className="mdt-inline-flex mdt-h-6 mdt-cursor-pointer mdt-items-center mdt-gap-space-100 mdt-rounded mdt-border-0 mdt-bg-transparent mdt-px-space-100 mdt-text-muted-foreground hover:mdt-bg-neutral-10 focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:mdt-outline-offset-1 focus-visible:mdt-outline-ring disabled:mdt-cursor-not-allowed disabled:hover:mdt-bg-transparent data-[state=open]:mdt-bg-neutral-10"
               >
                 <FlagMark code={current.country} renderFlag={renderFlag} />
                 {sel && (
@@ -208,7 +208,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             renderOption={({ option, selected }) => (
               <span
                 data-selected={selected || undefined}
-                className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-2.5 mdt-text-[13px] mdt-leading-[1.4]"
+                className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-space-250 mdt-text-[13px] mdt-leading-[1.4]"
               >
                 <FlagMark code={option.value} renderFlag={renderFlag} />
                 <span className="mdt-min-w-0 mdt-flex-auto mdt-truncate mdt-text-foreground">
