@@ -18,6 +18,57 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ## 2026-12-17
 
+### 1px, 3px and 5px join the scale, and the hairline is quoted in px
+
+**Nirav**, once the base change made them nameable: _"the uses are more so it makes a lot of sense,
+and it also goes with the rule we decided."_ Both halves are right, and the second is the one worth
+recording.
+
+These three were called **local optical corrections** on 16 December and ruled to stay as commented
+escapes. That classification was made from this repository alone, where `ScrollArea`'s 1px is two
+uses in one component. Measured across the platform they are the three **most** repeated off-scale
+values in the system:
+
+|                   | Platform uses | Library | Console |
+| ----------------- | ------------- | ------- | ------- |
+| 1px → `space-025` | **44**        | 13      | 31      |
+| 5px → `space-125` | **35**        | 3       | 32      |
+| 3px → `space-075` | **32**        | 5       | 27      |
+
+The rule's first row — _repeated across components means an unnamed concept, so fix the scale_ —
+always covered them. Only the measurement was too narrow, and the 8px base made the right answer
+unreachable anyway. Twenty-three steps.
+
+**`--mdt-space-025` is quoted in `1px`, not `0.0625rem`, and it is the only step not in rem.**
+
+Every 1px use in this library aligns to a **border**: `-mdt-mb-px` pulls a tab down so its own
+border sits ON the strip's hairline (K-Tabs-06), `py-px` sets a table head, `p-[1px]` insets a
+scrollbar thumb inside a 10px track. A border is one device pixel and does not grow with the
+reader's font size, so a hairline in rem would drift to 1.25px at a 20px root while the line it
+aligns to stayed at 1 — and a sub-pixel gap renders as 1 or 2 unpredictably.
+
+Tailwind makes the same call: `px` is the only one of its spacing steps that is not rem. Matching it
+keeps the promise the scale already made, that our values are byte-for-byte Tailwind's own.
+
+Measured in the built `dist/styles.css`, which is the whole argument in one table:
+
+| root | `space-025` (1px) | `space-075` (3px) | `space-100` (4px) |
+| ---- | ----------------- | ----------------- | ----------------- |
+| 16px | 1px               | 3px               | 4px               |
+| 20px | **1px**           | 3.75px            | 5px               |
+| 24px | **1px**           | 4.5px             | 6px               |
+
+The hairline holds while every rhythm step grows. **3px and 5px are rem** for exactly that reason:
+they space a mark from its label and should grow with the text beside it.
+
+A test asserts that **exactly one** step is quoted in px, so a second one cannot arrive quietly.
+
+**Not added: 7px (18 uses), 9px (13), 11px (9).** Nameable now, but each is thinner than the three
+above and none has been looked at. The scale is 23 steps and growing it further wants evidence per
+step, not a sweep.
+
+---
+
 ### The spacing base moves to 4px, and the first ruling on it was wrong
 
 **Nirav**, after asking what a switch would cost in both codebases. This **reverses the ruling of

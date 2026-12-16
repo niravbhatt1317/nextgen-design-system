@@ -40,3 +40,15 @@ sizes deliberately did not change: a chip's height is a sizing decision, not a s
 
 Also marks spacing done in `MISSING-TOKENS.md`, retiring the superseded 4px-base proposal there, and
 documents the scale in `TOKENS.md`, whose census goes 336 → 352.
+
+**Three more on 17 December: `--mdt-space-025` (1px), `--mdt-space-075` (3px) and
+`--mdt-space-125` (5px).** Twenty-three steps. These are the three values with the most platform
+demand — 44, 32 and 35 uses — and the 8px base could never have named any of them; the move to a
+4px base is what made them expressible.
+
+**`--mdt-space-025` is the one step quoted in px rather than rem.** Every 1px use in the library
+aligns to a border — a tab pulled down so its own edge sits on a strip's hairline, a table head's
+vertical padding, a scrollbar thumb inset in a 10px track. A border is one device pixel and does not
+grow with the reader's font size, so a hairline in rem would drift to 1.25px at a 20px root while
+the line it aligns to stayed at 1. Tailwind makes the same call: `px` is the only one of its spacing
+steps that is not rem. 3px and 5px **are** rem, because they are rhythm rather than alignment.

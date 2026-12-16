@@ -25,7 +25,7 @@ decision we made on purpose.
 | Typography — family                  | ✅ Complete   | —                                  |
 | Elevation / shadow                   | ✅ Complete   | —                                  |
 | Layering / z-index                   | ✅ Complete   | —                                  |
-| Spacing                              | ✅ Complete   | 16 steps, Badge migrated           |
+| Spacing                              | ✅ Complete   | 23 steps, 4px base, Badge migrated |
 | **Type scale (size)**                | ❌ Missing    | Every component                    |
 | **Font weight**                      | ❌ Missing    | Most components                    |
 | **Letter spacing**                   | ❌ Missing    | Command                            |
@@ -325,7 +325,18 @@ change.
 
 ---
 
-## 3 · Spacing — ✅ DONE (2026-12-16)
+## 3 · Spacing — ✅ DONE (2026-12-16, settled 2026-12-17)
+
+**Settled on 17 December after measuring the console as well as this library.** Four steps were
+added that the library alone could not see — 18px, 22px, 28px and 36px, each about 31 platform uses
+against three or four here — and the base moved from 8px to 4px, which changed no value and renamed
+every one. That move is what then allowed the three values with the _most_ demand to be named at
+all: **1px (44 uses), 3px (32) and 5px (35)**, impossible on an 8px base because a step can only be
+named when its ratio to the base is a whole percent. Twenty-three steps.
+
+`--mdt-space-025` (1px) is the one step quoted in px rather than rem, because every use of it aligns
+to a border that does not scale with the reader's font size. Measured in the built stylesheet: at a
+24px root it still computes to 1px, while 3px becomes 4.5px and 4px becomes 6px.
 
 Sixteen tokens, `--mdt-space-0` through `--mdt-space-2000`. Defined in `globals.css`, wired into
 `tailwind.config.ts`, declared to the class merger in `src/utils/cn.ts`, and generated from the one

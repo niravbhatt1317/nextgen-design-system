@@ -67,7 +67,21 @@
  * base, and stay as commented escapes. That split is the rule, not a convenience:
  * see DECISIONS.md, 2026-12-16.
  *
- * The scale's increment widens in regular bands - 2px from 0 to 24, 4px from 24 to
+ * THE HAIRLINE IS THE ONE STEP QUOTED IN PX. `space-025` is `1px`, not
+ * `0.0625rem`, and that is deliberate. Every 1px use in this library is aligned
+ * to a BORDER: `-mdt-mb-px` pulls a tab down so its own border sits ON the
+ * strip's hairline, `py-px` sets a table head, `p-[1px]` insets a scrollbar
+ * thumb inside a 10px track. A border is one device pixel and does not grow with
+ * the reader's font size, so a hairline quoted in rem would drift to 1.25px at a
+ * 20px root while the line it aligns to stayed at 1, and a sub-pixel gap renders
+ * as 1 or 2 unpredictably. Tailwind makes the same call: `px` is the only one of
+ * its spacing steps that is not rem, and matching it keeps the promise made
+ * above that our values are byte-for-byte Tailwind's own.
+ *
+ * 3px and 5px ARE rem, because they are rhythm rather than alignment - they space
+ * a mark from its label, and that should grow with the text beside it.
+ *
+ * The scale's increment widens in regular bands - 1px from 0 to 6, 2px to 24, 4px from 24 to
  * 40, 8px to 48, 16px to 80 - which is what adding 225, 275, 350 and 450 made
  * regular. 450 (36px) joined a day later on the same evidence: 11 uses across 9
  * separate console files, all of them rhythm (`padding: 32px 36px 28px`), where
@@ -78,10 +92,13 @@
  */
 export const SPACE_SCALE = {
   'space-0': '0rem', //      0px
+  'space-025': '1px', //      1px  <- the hairline; the one px step, see below
   'space-050': '0.125rem', // 2px
-  'space-100': '0.25rem', //  4px
+  'space-075': '0.1875rem', // 3px <- no Tailwind twin
+  'space-100': '0.25rem', //  4px  <- THE BASE
+  'space-125': '0.3125rem', // 5px <- no Tailwind twin
   'space-150': '0.375rem', // 6px
-  'space-200': '0.5rem', //   8px  <- the base
+  'space-200': '0.5rem', //   8px  <- the busiest value in the library
   'space-250': '0.625rem', // 10px
   'space-300': '0.75rem', //  12px
   'space-350': '0.875rem', // 14px

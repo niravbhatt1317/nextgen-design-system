@@ -859,7 +859,7 @@ implementation detail to work around.
 before this rule existed, so blocking on them would stop every push. Switch CI to
 `check:tokens:strict` once that count reaches zero.
 
-**Spacing is tokenised; the type scale is not yet.** Nineteen spacing steps, first shipped 2026-12-16
+**Spacing is tokenised; the type scale is not yet.** Twenty-three spacing steps, first shipped 2026-12-16
 (`--mdt-space-0` … `--mdt-space-2000`, 4px base, rem) and the utilities are namespaced:
 `mdt-p-space-300`, not `mdt-p-150`, because Tailwind's numbers are a ratio to 4px and ours to 8px.
 Most components still write the old `mdt-p-3` form, which resolves to the same pixels and is a

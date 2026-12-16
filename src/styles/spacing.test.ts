@@ -7,8 +7,18 @@ import { cn } from '@/utils';
 
 import { ROOT_FONT_PX, SPACE_SCALE, SPACE_STEPS, SPACE_UTILITIES } from './spacing';
 
-/** `0.625rem` -> 10. The scale is quoted in rem; every assertion below reasons in px. */
-const toPx = (rem: string) => Number.parseFloat(rem) * ROOT_FONT_PX;
+/**
+ * `0.625rem` -> 10, `1px` -> 1. Every assertion below reasons in px.
+ *
+ * One step is quoted in px rather than rem - `space-025`, the hairline - because
+ * all of its uses align to a 1px border, which does not grow with the reader's
+ * font size. See the note in spacing.ts.
+ */
+const toPx = (value: string) =>
+  value.endsWith('rem') ? Number.parseFloat(value) * ROOT_FONT_PX : Number.parseFloat(value);
+
+/** The steps NOT quoted in rem, and there is exactly one. */
+const PX_STEPS: readonly string[] = ['space-025'];
 
 const GLOBALS = readFileSync(join(__dirname, 'globals.css'), 'utf-8');
 
@@ -89,6 +99,7 @@ describe('the spacing scale', () => {
   describe('each step equals the Tailwind step it replaces, in rem', () => {
     const TAILWIND_EQUIVALENT: Partial<Record<keyof typeof SPACE_SCALE, string>> = {
       'space-0': '0rem', //     mdt-p-0
+      'space-025': '1px', //    mdt-p-px — Tailwind's only non-rem spacing step
       'space-050': '0.125rem', // mdt-p-0.5
       'space-100': '0.25rem', //  mdt-p-1
       'space-150': '0.375rem', // mdt-p-1.5
@@ -120,6 +131,8 @@ describe('the spacing scale', () => {
      */
     const NO_TAILWIND_TWIN: Partial<Record<keyof typeof SPACE_SCALE, string>> = {
       'space-450': '18px: ~31 platform uses, 28 of them in the console. Tailwind jumps 16 -> 20.',
+      'space-075': '3px: 32 platform uses, 27 in the console. Tailwind jumps 2 -> 4.',
+      'space-125': '5px: 35 platform uses, 32 in the console. Tailwind jumps 4 -> 6.',
       'space-900': '36px: 11 console uses across 9 files, all rhythm. Tailwind jumps 32 -> 40.',
       'space-550': '22px: ~31 platform uses, 27 of them in the console. Tailwind jumps 20 -> 24.',
     };
@@ -139,8 +152,17 @@ describe('the spacing scale', () => {
       expect(NO_TAILWIND_TWIN[step as keyof typeof SPACE_SCALE]).toMatch(/\d/);
     });
 
-    it.each(SPACE_STEPS)('%s is declared in rem', (step) => {
+    it.each(SPACE_STEPS)('%s is declared in rem, or is the one declared px step', (step) => {
+      if (PX_STEPS.includes(step)) {
+        expect(SPACE_SCALE[step]).toMatch(/^\d+px$/);
+        return;
+      }
       expect(SPACE_SCALE[step]).toMatch(/rem$/);
+    });
+
+    it('only the hairline is quoted in px', () => {
+      const inPx = SPACE_STEPS.filter((step) => /^\d+px$/.test(SPACE_SCALE[step]));
+      expect(inPx).toEqual(PX_STEPS);
     });
 
     it.each(Object.keys(TAILWIND_EQUIVALENT))('%s matches its Tailwind twin exactly', (step) => {

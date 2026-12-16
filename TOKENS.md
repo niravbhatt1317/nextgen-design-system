@@ -814,21 +814,21 @@ read.
 
 <!-- generated:census:start -->
 
-**364 tokens**, counted by parsing the sources rather than by hand.
+**367 tokens**, counted by parsing the sources rather than by hand.
 
 | Tier                                        | Families | Tokens  |
 | ------------------------------------------- | -------- | ------- |
 | Tier 1 · primitive ramps                    | 17       | **147** |
 | Tier 2 · semantic                           | 32       | **172** |
-| Tier 2 · non-colour scales                  | 4        | **37**  |
+| Tier 2 · non-colour scales                  | 4        | **40**  |
 | Tier 3 · declared in a component stylesheet | 4        | **8**   |
-|                                             |          | **364** |
+|                                             |          | **367** |
 
 **Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
 
 **Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `font` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
 
-**Tier 2 · non-colour scales** — `space` 20 · `z` 10 · `shadow` 6 · `radius` 1
+**Tier 2 · non-colour scales** — `space` 23 · `z` 10 · `shadow` 6 · `radius` 1
 
 **Tier 3 · declared in a component stylesheet** — `band` 3 · `chart` 3 · `slider` 1 · `thead` 1
 
@@ -842,50 +842,53 @@ read.
 
 Every token the package declares. Generated, so it cannot drift from the source.
 
-### Non-colour scales — 37
+### Non-colour scales — 40
 
-| Token                              | Light                                                                 | Dark                                                                   | Note           |
-| ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------- |
-| `--mdt-radius`                     | `0.5rem`                                                              | _same_                                                                 |                |
+| Token                              | Light                                                                 | Dark                                                                   | Note                                |
+| ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- |
+| `--mdt-radius`                     | `0.5rem`                                                              | _same_                                                                 |                                     |
 | `--mdt-shadow-lg`                  | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`  | `0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 15px -3px rgb(0 0 0 / 0.5), |
 | 0 4px 6px -4px rgb(0 0 0 / 0.5)`   |                                                                       |
 | `--mdt-shadow-md`                  | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`    | `0 0 0 1px rgb(255 255 255 / 0.08), 0 4px 6px -1px rgb(0 0 0 / 0.45),  |
 | 0 2px 4px -2px rgb(0 0 0 / 0.45)`  |                                                                       |
-| `--mdt-shadow-none`                | `none`                                                                | _same_                                                                 |                |
-| `--mdt-shadow-sm`                  | `0 1px 2px 0 rgb(0 0 0 / 0.05)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.35)`     |                |
+| `--mdt-shadow-none`                | `none`                                                                | _same_                                                                 |                                     |
+| `--mdt-shadow-sm`                  | `0 1px 2px 0 rgb(0 0 0 / 0.05)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 2px 0 rgb(0 0 0 / 0.35)`     |                                     |
 | `--mdt-shadow-xl`                  | `0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)` | `0 0 0 1px rgb(255 255 255 / 0.1), 0 20px 25px -5px rgb(0 0 0 / 0.55), |
 | 0 8px 10px -6px rgb(0 0 0 / 0.55)` |                                                                       |
-| `--mdt-shadow-xs`                  | `0 1px 1px 0 rgb(0 0 0 / 0.04)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 1px 0 rgb(0 0 0 / 0.3)`      |                |
-| `--mdt-space-0`                    | `0rem`                                                                | _same_                                                                 | 0px            |
-| `--mdt-space-050`                  | `0.125rem`                                                            | _same_                                                                 | 2px            |
-| `--mdt-space-100`                  | `0.25rem`                                                             | _same_                                                                 | 4px            |
-| `--mdt-space-1000`                 | `2.5rem`                                                              | _same_                                                                 | 40px           |
-| `--mdt-space-1200`                 | `3rem`                                                                | _same_                                                                 | 48px           |
-| `--mdt-space-150`                  | `0.375rem`                                                            | _same_                                                                 | 6px            |
-| `--mdt-space-1600`                 | `4rem`                                                                | _same_                                                                 | 64px           |
-| `--mdt-space-200`                  | `0.5rem`                                                              | _same_                                                                 | 8px - the base |
-| `--mdt-space-2000`                 | `5rem`                                                                | _same_                                                                 | 80px           |
-| `--mdt-space-250`                  | `0.625rem`                                                            | _same_                                                                 | 10px           |
-| `--mdt-space-300`                  | `0.75rem`                                                             | _same_                                                                 | 12px           |
-| `--mdt-space-350`                  | `0.875rem`                                                            | _same_                                                                 | 14px           |
-| `--mdt-space-400`                  | `1rem`                                                                | _same_                                                                 | 16px           |
-| `--mdt-space-450`                  | `1.125rem`                                                            | _same_                                                                 | 18px           |
-| `--mdt-space-500`                  | `1.25rem`                                                             | _same_                                                                 | 20px           |
-| `--mdt-space-550`                  | `1.375rem`                                                            | _same_                                                                 | 22px           |
-| `--mdt-space-600`                  | `1.5rem`                                                              | _same_                                                                 | 24px           |
-| `--mdt-space-700`                  | `1.75rem`                                                             | _same_                                                                 | 28px           |
-| `--mdt-space-800`                  | `2rem`                                                                | _same_                                                                 | 32px           |
-| `--mdt-space-900`                  | `2.25rem`                                                             | _same_                                                                 | 36px           |
-| `--mdt-z-base`                     | `0`                                                                   | _same_                                                                 |                |
-| `--mdt-z-dropdown`                 | `1020`                                                                | _same_                                                                 |                |
-| `--mdt-z-modal`                    | `1010`                                                                | _same_                                                                 |                |
-| `--mdt-z-overlay`                  | `1000`                                                                | _same_                                                                 |                |
-| `--mdt-z-popover`                  | `1030`                                                                | _same_                                                                 |                |
-| `--mdt-z-sticky`                   | `10`                                                                  | _same_                                                                 |                |
-| `--mdt-z-sticky-corner`            | `12`                                                                  | _same_                                                                 |                |
-| `--mdt-z-sticky-header`            | `11`                                                                  | _same_                                                                 |                |
-| `--mdt-z-toast`                    | `1050`                                                                | _same_                                                                 |                |
-| `--mdt-z-tooltip`                  | `1040`                                                                | _same_                                                                 |                |
+| `--mdt-shadow-xs`                  | `0 1px 1px 0 rgb(0 0 0 / 0.04)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 1px 0 rgb(0 0 0 / 0.3)`      |                                     |
+| `--mdt-space-0`                    | `0rem`                                                                | _same_                                                                 | 0px                                 |
+| `--mdt-space-025`                  | `1px`                                                                 | _same_                                                                 | 1px - the hairline, the one px step |
+| `--mdt-space-050`                  | `0.125rem`                                                            | _same_                                                                 | 2px                                 |
+| `--mdt-space-075`                  | `0.1875rem`                                                           | _same_                                                                 | 3px                                 |
+| `--mdt-space-100`                  | `0.25rem`                                                             | _same_                                                                 | 4px                                 |
+| `--mdt-space-1000`                 | `2.5rem`                                                              | _same_                                                                 | 40px                                |
+| `--mdt-space-1200`                 | `3rem`                                                                | _same_                                                                 | 48px                                |
+| `--mdt-space-125`                  | `0.3125rem`                                                           | _same_                                                                 | 5px                                 |
+| `--mdt-space-150`                  | `0.375rem`                                                            | _same_                                                                 | 6px                                 |
+| `--mdt-space-1600`                 | `4rem`                                                                | _same_                                                                 | 64px                                |
+| `--mdt-space-200`                  | `0.5rem`                                                              | _same_                                                                 | 8px - the base                      |
+| `--mdt-space-2000`                 | `5rem`                                                                | _same_                                                                 | 80px                                |
+| `--mdt-space-250`                  | `0.625rem`                                                            | _same_                                                                 | 10px                                |
+| `--mdt-space-300`                  | `0.75rem`                                                             | _same_                                                                 | 12px                                |
+| `--mdt-space-350`                  | `0.875rem`                                                            | _same_                                                                 | 14px                                |
+| `--mdt-space-400`                  | `1rem`                                                                | _same_                                                                 | 16px                                |
+| `--mdt-space-450`                  | `1.125rem`                                                            | _same_                                                                 | 18px                                |
+| `--mdt-space-500`                  | `1.25rem`                                                             | _same_                                                                 | 20px                                |
+| `--mdt-space-550`                  | `1.375rem`                                                            | _same_                                                                 | 22px                                |
+| `--mdt-space-600`                  | `1.5rem`                                                              | _same_                                                                 | 24px                                |
+| `--mdt-space-700`                  | `1.75rem`                                                             | _same_                                                                 | 28px                                |
+| `--mdt-space-800`                  | `2rem`                                                                | _same_                                                                 | 32px                                |
+| `--mdt-space-900`                  | `2.25rem`                                                             | _same_                                                                 | 36px                                |
+| `--mdt-z-base`                     | `0`                                                                   | _same_                                                                 |                                     |
+| `--mdt-z-dropdown`                 | `1020`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-modal`                    | `1010`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-overlay`                  | `1000`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-popover`                  | `1030`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-sticky`                   | `10`                                                                  | _same_                                                                 |                                     |
+| `--mdt-z-sticky-corner`            | `12`                                                                  | _same_                                                                 |                                     |
+| `--mdt-z-sticky-header`            | `11`                                                                  | _same_                                                                 |                                     |
+| `--mdt-z-toast`                    | `1050`                                                                | _same_                                                                 |                                     |
+| `--mdt-z-tooltip`                  | `1040`                                                                | _same_                                                                 |                                     |
 
 ### Semantic — 172
 
