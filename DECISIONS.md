@@ -16,6 +16,86 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-15
+
+### Tokens: three tiers, uniform format, and primitives stop being public
+
+**Nirav.** Four questions settled at once, after reading Atlassian, IBM Carbon, Uber Base Web
+and the W3C DTCG format from their published packages.
+
+**The model is Atlassian's**, adapted. Two things decided it: its tokens are CSS custom
+properties, which is structurally what `globals.css` already is; and it keeps 156 palette
+primitives in the build that are **never exposed as variables**, so reaching past the semantic
+tier is impossible rather than discouraged. Base Web was ruled out as unusable here — it ships
+zero CSS custom properties and its theme is a JavaScript object behind Styletron. Carbon was
+ruled out on evidence from its own tracker. DTCG and Style Dictionary buy cross-platform export
+we have no use for, and the format has been dormant since it went stable in October 2025.
+
+**Primitives become private.** `--mdt-blue-50`, `--mdt-neutral-90` and the rest stay in the
+build and leave the published stylesheet. The console uses primitives 780+ times, so this is a
+major. It is also the only thing that makes a second brand theme possible, and the reason the
+console types `#cad3e2` by hand nine times is that no semantic name exists for what it means.
+
+**Components get their own tokens — tier 3 — under one stopping rule:**
+
+> A component token must resolve to a semantic token, never to a raw value. It exists only to
+> name a relationship a checker must verify, or a value no semantic token can express.
+
+The rule is the whole ruling. Base Web allowed this tier without one and reached 349 component
+colour tokens, **131 owned by `Tag` alone**, because every variant × state × part got a name.
+Resolving to a semantic token means a component can never smuggle in a colour, and a script can
+check it. Variants do not earn tokens; a `fill` and its `ink`, which must hold contrast against
+each other, do. This also legitimises the eight tokens currently declared in `chart.css`,
+`slider.css` and `pageFrame.css` — today an accident, now tier 3.
+
+**We tokenise spacing, type, motion, radius, border width, opacity and elevation.** Roughly 95%
+of the 344 published tokens are colour today; the rest of the system runs on Tailwind defaults
+with 916 arbitrary-value escapes where they do not reach.
+
+**The format becomes uniform**, with the boundary stated in one sentence: _every colour token
+is a bare HSL triplet; every non-colour token is a finished value with its unit._ Colour stays
+a triplet because Tailwind's alpha modifier depends on it and we use that 243 times across 18
+tokens. The 24 badge tokens convert from finished colours to triplets; their `fill`/`ink`/`dot`
+naming does not change. Seven value shapes with two opposite wrapping rules is what shipped
+`--mdt-nudge` as a token that silently painted nothing.
+
+**And the rule that governs all of it:** a token is named for the job it does, never for the
+value it holds. `--mdt-border-dark` is unusable because in dark mode the strong border is
+lighter than its surface; `--mdt-border-strong` is true in both. This is what retires the
+numbered names at the tier a consumer can see — Carbon's own design principal wrote that
+`text-01` "only uses numbers to distinguish between roles", and three unfixed off-by-one
+defects followed. Numbers stay on primitive ramps, which are ordered scales, and on the spacing
+scale, where `space-100` is a ratio to the 8px base rather than a position.
+
+The worked specification is in the **NextGen Token Spec** design-system artifact: the grammar,
+the three tiers, the value format, the measured scales and the migration order.
+
+---
+
+### The token system must survive a brand-theme axis
+
+**Nirav.** The platform has one theme today — neutral/monochrome — in two modes. Real themes
+are coming (a green, a red, a customer's brand), each with its own light and dark. The
+tokenisation has to be ready before the tokens are minted, because retrofitting a theme axis
+across 200 tokens is far more expensive than deciding it once per token.
+
+Three axes, not two: **theme** selects which ramp values are in force, **mode** selects light or
+dark within them, and the semantic names never change. A new theme should be one generated file
+of ramp values and **zero component changes** — which holds only if no component ever names a
+primitive, so this and the ruling above are the same ruling seen from two sides.
+
+**Status colours are theme-fixed.** Success, warning and danger vary by mode only, never by
+theme: if the brand theme is red, `danger` must still read as danger. Every colour token is
+marked theme-varying or theme-fixed as it is minted, and that marking is the generator's input
+rather than a note.
+
+Proposed, not yet ruled: splitting `data-theme="dark"` into `data-theme` for the brand and
+`data-mode` for light/dark, since "dark" is a mode and the single attribute cannot hold both
+once a second theme exists. That is a coordinated change with the console, which owns the
+switch, and it is cheap now and expensive later.
+
+---
+
 ## 2026-12-13
 
 ### Every chart on the engine — and the thing that is not a chart stays what it is
