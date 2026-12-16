@@ -814,21 +814,21 @@ read.
 
 <!-- generated:census:start -->
 
-**360 tokens**, counted by parsing the sources rather than by hand.
+**363 tokens**, counted by parsing the sources rather than by hand.
 
 | Tier                                        | Families | Tokens  |
 | ------------------------------------------- | -------- | ------- |
 | Tier 1 · primitive ramps                    | 17       | **147** |
 | Tier 2 · semantic                           | 32       | **172** |
-| Tier 2 · non-colour scales                  | 4        | **33**  |
+| Tier 2 · non-colour scales                  | 4        | **36**  |
 | Tier 3 · declared in a component stylesheet | 4        | **8**   |
-|                                             |          | **360** |
+|                                             |          | **363** |
 
 **Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
 
 **Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `font` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
 
-**Tier 2 · non-colour scales** — `space` 16 · `z` 10 · `shadow` 6 · `radius` 1
+**Tier 2 · non-colour scales** — `space` 19 · `z` 10 · `shadow` 6 · `radius` 1
 
 **Tier 3 · declared in a component stylesheet** — `band` 3 · `chart` 3 · `slider` 1 · `thead` 1
 
@@ -842,7 +842,7 @@ read.
 
 Every token the package declares. Generated, so it cannot drift from the source.
 
-### Non-colour scales — 33
+### Non-colour scales — 36
 
 | Token                              | Light                                                                 | Dark                                                                   | Note           |
 | ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------- |
@@ -866,8 +866,11 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-space-150`                  | `0.75rem`                                                             | _same_                                                                 | 12px           |
 | `--mdt-space-175`                  | `0.875rem`                                                            | _same_                                                                 | 14px           |
 | `--mdt-space-200`                  | `1rem`                                                                | _same_                                                                 | 16px           |
+| `--mdt-space-225`                  | `1.125rem`                                                            | _same_                                                                 | 18px           |
 | `--mdt-space-250`                  | `1.25rem`                                                             | _same_                                                                 | 20px           |
+| `--mdt-space-275`                  | `1.375rem`                                                            | _same_                                                                 | 22px           |
 | `--mdt-space-300`                  | `1.5rem`                                                              | _same_                                                                 | 24px           |
+| `--mdt-space-350`                  | `1.75rem`                                                             | _same_                                                                 | 28px           |
 | `--mdt-space-400`                  | `2rem`                                                                | _same_                                                                 | 32px           |
 | `--mdt-space-500`                  | `2.5rem`                                                              | _same_                                                                 | 40px           |
 | `--mdt-space-600`                  | `3rem`                                                                | _same_                                                                 | 48px           |

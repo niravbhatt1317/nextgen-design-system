@@ -16,9 +16,16 @@ const GLOBALS = readFileSync(join(__dirname, 'globals.css'), 'utf-8');
  * Three files have to agree about this scale and none of them can import the
  * others: a CSS declaration block, a Tailwind config key, and a class-merger
  * length list. A name present in two of them and missing from the third fails
- * silently - `mdt-p-space-350` would compile to `padding: var(--mdt-space-350)`,
- * resolve to nothing, and paint no padding while every other test passed. That
- * is exactly how `--mdt-nudge` shipped as a token that painted nothing.
+ * silently: a utility would compile to `padding: var(--mdt-space-NNN)`, resolve to
+ * nothing, and paint no padding while every other test passed. That is exactly how
+ * `--mdt-nudge` shipped as a token that painted nothing.
+ *
+ * This comment used to name a padding utility on step 350 as the hypothetical
+ * missing step. That step now exists, so the example had become wrong - and worse,
+ * Tailwind scans this file for class names and cannot tell a comment from code, so
+ * the phantom example was emitting a real rule into the published stylesheet. A
+ * class name written anywhere under `src/` ships, prose included, which is why no
+ * utility is spelled out in full here.
  */
 describe('the spacing scale', () => {
   describe('globals.css agrees with the list', () => {
@@ -85,6 +92,7 @@ describe('the spacing scale', () => {
       'space-200': '1rem', //     mdt-p-4
       'space-250': '1.25rem', //  mdt-p-5
       'space-300': '1.5rem', //   mdt-p-6
+      'space-350': '1.75rem', //  mdt-p-7
       'space-400': '2rem', //     mdt-p-8
       'space-500': '2.5rem', //   mdt-p-10
       'space-600': '3rem', //     mdt-p-12
@@ -92,16 +100,44 @@ describe('the spacing scale', () => {
       'space-1000': '5rem', //    mdt-p-20
     };
 
-    it('covers every step', () => {
-      expect(Object.keys(TAILWIND_EQUIVALENT).sort()).toEqual([...SPACE_STEPS].sort());
+    /**
+     * Steps that Tailwind has no equivalent for, and why each one exists anyway.
+     *
+     * Until 2026-12-17 every step named a value Tailwind already had, so the test
+     * below could simply assert a twin for all of them. These three name values
+     * the PRODUCT had and neither Tailwind nor this library could express; they
+     * became visible only by measuring the console alongside this repository.
+     * Listing them explicitly keeps the original protection - a step WITH a twin
+     * still has to match it exactly - while making a deliberate new step a thing
+     * someone has to write down rather than a silent drift.
+     */
+    const NO_TAILWIND_TWIN: Partial<Record<keyof typeof SPACE_SCALE, string>> = {
+      'space-225': '18px: ~31 platform uses, 28 of them in the console. Tailwind jumps 16 -> 20.',
+      'space-275': '22px: ~31 platform uses, 27 of them in the console. Tailwind jumps 20 -> 24.',
+    };
+
+    it('covers every step, as a twin or as a declared exception', () => {
+      expect(
+        [...Object.keys(TAILWIND_EQUIVALENT), ...Object.keys(NO_TAILWIND_TWIN)].sort()
+      ).toEqual([...SPACE_STEPS].sort());
+    });
+
+    it('no step is both a twin and an exception', () => {
+      const both = Object.keys(TAILWIND_EQUIVALENT).filter((k) => k in NO_TAILWIND_TWIN);
+      expect(both).toEqual([]);
+    });
+
+    it.each(Object.keys(NO_TAILWIND_TWIN))('%s records why it has no twin', (step) => {
+      expect(NO_TAILWIND_TWIN[step as keyof typeof SPACE_SCALE]).toMatch(/\d/);
     });
 
     it.each(SPACE_STEPS)('%s is declared in rem', (step) => {
       expect(SPACE_SCALE[step]).toMatch(/rem$/);
     });
 
-    it.each(SPACE_STEPS)('%s matches its Tailwind twin exactly', (step) => {
-      expect(SPACE_SCALE[step]).toBe(TAILWIND_EQUIVALENT[step]);
+    it.each(Object.keys(TAILWIND_EQUIVALENT))('%s matches its Tailwind twin exactly', (step) => {
+      const key = step as keyof typeof SPACE_SCALE;
+      expect(SPACE_SCALE[key]).toBe(TAILWIND_EQUIVALENT[key]);
     });
   });
 

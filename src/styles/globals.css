@@ -792,8 +792,11 @@
     --mdt-space-150: 0.75rem; /* 12px */
     --mdt-space-175: 0.875rem; /* 14px */
     --mdt-space-200: 1rem; /* 16px */
+    --mdt-space-225: 1.125rem; /* 18px */
     --mdt-space-250: 1.25rem; /* 20px */
+    --mdt-space-275: 1.375rem; /* 22px */
     --mdt-space-300: 1.5rem; /* 24px */
+    --mdt-space-350: 1.75rem; /* 28px */
     --mdt-space-400: 2rem; /* 32px */
     --mdt-space-500: 2.5rem; /* 40px */
     --mdt-space-600: 3rem; /* 48px */

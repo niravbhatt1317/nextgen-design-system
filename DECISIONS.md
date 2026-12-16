@@ -16,6 +16,84 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-17
+
+### No token decision is made from this repository alone
+
+**Nirav.** Raised as a challenge to the spacing work: _"compare everything, like Storybook and the
+product's code, then you make better decisions about the tokenisation every time. Because in
+Storybook you might tokenise on the component and whatever has been added at that level, but in the
+product you see actual usage and maybe many missing things."_
+
+That is the correct reading and the spacing scale is the evidence for it. Every decision up to
+16 December was measured from `src/components` only, and three of them were wrong:
+
+|          | What this repository showed | What the platform showed |
+| -------- | --------------------------- | ------------------------ |
+| **28px** | invisible                   | **31 uses**              |
+| **18px** | 3 uses — a tail             | **31 uses**              |
+| **22px** | 4 uses — a tail             | **31 uses**              |
+
+**28px was invisible twice over.** The library writes it as `mdt-p-7`, a real Tailwind step, so no
+escape scan ever flagged it — and the scale jumped 24 → 32 straight past it. A value can be missing
+from a scale and still be invisible to every check the scale has.
+
+Two structural reasons the library is the wrong place to look:
+
+- **Storybook shows what a component author reached for.** The product shows what someone building
+  a screen actually needed, which is a different and larger set.
+- **The console writes about eleven times more spacing in hand-authored CSS than in our
+  utilities** — 4,896 raw declarations against 434 classes. A scan that reads only `mdt-` classes
+  sees almost none of its real demand.
+
+**The rule: before minting, retiring or renaming a token, measure both.** `npm run census:consumer`
+does it for spacing — this library beside `Functional/next-gen-ui` at a git ref, read-only, never
+checking out or staging, per the rule about that repository. It is local-only and nothing in CI
+depends on it, because CI has no console checkout.
+
+The same run also corrected a claim this repository had been repeating: the console is **not** on a
+vendored 2.3.0 fork. `origin/staging` depends on `^2.7.1` from the registry. The vendored tarballs
+belong to a different application.
+
+---
+
+### Three steps join the spacing scale, and the filter that let them in
+
+**Nirav**, on the evidence above. `--mdt-space-225` (18px), `--mdt-space-275` (22px) and
+`--mdt-space-350` (28px). Nineteen steps.
+
+These are **the first steps that name a value Tailwind does not have**. Every earlier step named a
+value Tailwind already had, which is what made the original migration a true no-op; these name
+values the _product_ had and neither Tailwind nor this library could express.
+
+**The filter is nameability, and it is not a convenience.** A step may join only if its ratio to the
+8px base is a whole percent:
+
+|      | Platform uses | Ratio |                 |
+| ---- | ------------- | ----- | --------------- |
+| 18px | 31            | 225%  | **added**       |
+| 22px | 31            | 275%  | **added**       |
+| 28px | 31            | 350%  | **added**       |
+| 1px  | 44            | 12.5% | stays an escape |
+| 5px  | 35            | 62.5% | stays an escape |
+| 3px  | 32            | 37.5% | stays an escape |
+
+The three values with the **most** platform demand are the three that cannot be named. That is the
+8px base doing its job rather than a result to be worked around: a scale whose names stop meaning
+anything is worth less than a scale with gaps, and the gaps already have a mechanism — a comment
+that cites the number, enforced by `check:tokens:spacing`.
+
+A side effect worth recording: the scale's increment now widens in regular bands — **2px from 0 to
+24, 4px from 24 to 40, 8px to 48, 16px to 80**. Adding 225, 275 and 350 is what made it regular.
+
+**Open: 36px.** Nineteen platform uses, nameable as `space-450`, and the two codebases disagree
+about what it means — in the console it is rhythm (`padding-left: 36px`, `padding: 32px 36px 28px`),
+in this library it is clearance derived from a control's width (`mdt-pr-9` beside the close button,
+the addon, the calendar glyph). Same number, two concepts, which is the test that stopped the 36px
+token last time. Not minted; Nirav's call.
+
+---
+
 ## 2026-12-16
 
 ### An off-scale spacing value is allowed. Saying nothing about it is not

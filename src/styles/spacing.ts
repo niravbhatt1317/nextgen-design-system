@@ -37,10 +37,31 @@
  * space tokens are rem for this reason. The px figure stays in the comment beside
  * each step, because that is the number a designer says out loud.
  *
- * Tailwind's default steps are NOT removed. `mdt-p-2` keeps working, because
- * 3,387 uses of it across the components are not a migration anyone should do
- * in one change - and because every value it names is a value this scale also
+ * Tailwind's default steps are NOT removed. `mdt-p-2` keeps working, because the
+ * 1,318 uses of that form across the components are not a migration anyone should
+ * do in one change - and because every value it names is a value this scale also
  * names, so the two cannot disagree about pixels.
+ *
+ * THREE STEPS HAVE NO TAILWIND TWIN: 225 (18px), 275 (22px) and 350 (28px). Every
+ * other step names a value Tailwind already had; these three name values the
+ * PRODUCT already had and neither Tailwind nor this library could express.
+ *
+ * They were added on 2026-12-17 after measuring the console as well as this
+ * repository, which is the only way they became visible. Each is used about 31
+ * times across the platform, and the library alone showed 3 or 4 - a tail. The
+ * console's own CSS carries the rest: `padding-left: 18px`, `margin: 22px 0 0`,
+ * `padding-left: 28px`. 28px was invisible from here for a second reason: the
+ * library writes it as `p-7`, a real Tailwind step, so no escape scan ever
+ * flagged it, while this scale jumped 24 -> 32 straight past it.
+ *
+ * They are nameable because the ratio to the 8px base is a whole percent: 18 is
+ * 225%, 22 is 275%, 28 is 350%. The values with MORE platform demand - 1px (44
+ * uses), 5px (35), 3px (32) - are 12.5%, 62.5% and 37.5%, cannot be named on this
+ * base, and stay as commented escapes. That split is the rule, not a convenience:
+ * see DECISIONS.md, 2026-12-16.
+ *
+ * The scale's increment now widens in bands - 2px from 0 to 24, 4px from 24 to 40,
+ * 8px to 48, 16px to 80 - which is what adding 225, 275 and 350 made regular.
  */
 export const SPACE_SCALE = {
   'space-0': '0rem', //      0px
@@ -52,8 +73,11 @@ export const SPACE_SCALE = {
   'space-150': '0.75rem', //  12px
   'space-175': '0.875rem', // 14px
   'space-200': '1rem', //     16px
+  'space-225': '1.125rem', // 18px <- no Tailwind twin; see the note below
   'space-250': '1.25rem', //  20px
+  'space-275': '1.375rem', // 22px <- no Tailwind twin
   'space-300': '1.5rem', //   24px
+  'space-350': '1.75rem', //  28px
   'space-400': '2rem', //     32px
   'space-500': '2.5rem', //   40px
   'space-600': '3rem', //     48px

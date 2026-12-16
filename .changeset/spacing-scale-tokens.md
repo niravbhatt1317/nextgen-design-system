@@ -6,6 +6,13 @@
 the first non-colour scale minted under the token rulings of 15 December. Added names only; nothing
 removed and nothing renamed.
 
+**Three more steps on 17 December: `--mdt-space-225` (18px), `--mdt-space-275` (22px) and
+`--mdt-space-350` (28px).** Nineteen steps in all. These are the first that name a value Tailwind
+does not have, and they exist because the scale was measured against the console as well as this
+library: each is used about 31 times across the platform, where the library alone showed 3 or 4.
+28px was invisible from here twice over - the library writes it as `p-7`, a real Tailwind step that
+no escape scan flags, and the scale jumped 24 to 32 straight past it. Added names only.
+
 **No pixels move.** Every value is byte-for-byte what the Tailwind step it replaces compiles to, and
 Tailwind's own steps are kept rather than replaced, so `mdt-p-2` still works and still means 8px.
 Verified against the published `dist/styles.css` with old classes beside new, in light, in dark, and
