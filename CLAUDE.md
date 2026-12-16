@@ -859,14 +859,26 @@ implementation detail to work around.
 before this rule existed, so blocking on them would stop every push. Switch CI to
 `check:tokens:strict` once that count reaches zero.
 
-**Spacing and type scale have no tokens at all** - the whole library uses Tailwind's default steps
-for both, and that is logged in `MISSING-TOKENS.md` as two of the missing categories. So `px-3` is
-not a violation; it is what every component does. A raw `p-[13px]` is.
+**Spacing is tokenised; the type scale is not yet.** Sixteen spacing steps shipped on 2026-12-16
+(`--mdt-space-0` … `--mdt-space-1000`, 8px base, rem) and the utilities are namespaced:
+`mdt-p-space-150`, not `mdt-p-150`, because Tailwind's numbers are a ratio to 4px and ours to 8px.
+Most components still write the old `mdt-p-3` form, which resolves to the same pixels and is a
+rename backlog, not a violation. The type scale still runs on Tailwind's defaults and is logged in
+`MISSING-TOKENS.md`.
 
-**Do not add colours.** **297 tokens today — 147 primitive steps and 38 semantic names**
-(`TOKENS.md` carries the full census; `globals.css` is the source). Do not quote a palette size from
-memory, this line included: it said "88 primitives and 25 semantic pairs" until 2026-10-15, by which
-point it was wrong by 59, and the console's rulebook caught the drift before we did (open item O-83).
+**An off-scale spacing value is allowed, but it has to say why.** A scale that cannot express an
+optical correction is one people route around, so `mdt-p-[18px]` is legitimate when a comment within
+reach cites the number and gives the reason. `npm run check:tokens:spacing` FAILS the build on a
+bare one, and `TOKEN-REPORT.md` lists every recorded exception with its reason. See the ruling of
+2026-12-16 in `DECISIONS.md`.
+
+**Do not add colours.** The count lives in `TOKENS.md` and `tokens.json`, both **generated** from
+`globals.css` by `npm run tokens` and verified in CI by `npm run tokens:check`. Read it there, and
+never quote a palette size from memory — this line used to do exactly that. It said "88 primitives
+and 25 semantic pairs" until 2026-10-15, by which point it was wrong by 59, and the console's
+rulebook caught the drift before we did (open item O-83). It then said "297 tokens today" until
+2026-12-16, against 360 actually shipped. That is twice, which is why the number is generated now
+and this sentence carries a pointer instead.
 
 **The size was never the rule. The rule is that the palette grows only when the design owner says
 so** — and it has, twice: the five category families on 2026-09-10 (`indigo`, `teal`, `magenta`,
@@ -971,38 +983,38 @@ Your role: implement solutions, run tests/builds/lint, create code changes.
 
 ## Important Files
 
-| File                                     | Purpose                                                               |
-| ---------------------------------------- | --------------------------------------------------------------------- |
-| `src/components/index.ts`                | Component exports                                                     |
-| `src/utils/cn.ts`                        | Class merger - **see the class order note below**                     |
-| `src/components/Icon/icons/`             | 1209 generated icon files - **never edit by hand**                    |
-| `src/components/Icon/icons/index.ts`     | Generated registry: every name, and the `IconName` type               |
-| `src/components/Toast/ToastBody.tsx`     | The toast surface: six tones, one calm text colour                    |
-| `src/components/Toast/ToastPromo.tsx`    | The promotional toast: picture, paragraph, one action                 |
-| `src/components/Toast/promoStore.ts`     | Holds the one promotional toast, outside the library                  |
-| `src/components/Tabs/useEditableTabs.ts` | The rules for adding and closing tabs                                 |
-| `tailwind.config.ts`                     | Tailwind config - **see the dark mode note below**                    |
-| `src/styles/globals.css`                 | All design tokens, light and the generated dark block                 |
-| `scripts/theme-dark.cjs`                 | Generates the dark block from the colour map - **never hand-edit it** |
-| `scripts/colour-gate.cjs`                | Refuses a new typed-in colour or `dark:` rule; ratchets the rest down |
-| `vitest.config.ts`                       | Test config                                                           |
-| `eslint.config.js`                       | ESLint + sonarjs                                                      |
-| `.github/workflows/ci.yml`               | Tests, lint, typecheck, build, token check, and both Pages publishes  |
-| `.github/workflows/preview-cleanup.yml`  | Takes a pull request's preview down when it closes                    |
-| `TOKENS.md`                              | Every token that exists, grouped by category                          |
-| `MISSING-TOKENS.md`                      | Every token category that does **not** exist yet                      |
-| `TOKEN-REPORT.md`                        | Generated: hardcoded values, with file and line                       |
-| `COMPONENT-GAP.md`                       | This library vs the four product design systems                       |
-| `component-catalog.json`                 | Generated: every component and variant, machine-readable              |
-| `CAPABILITIES.md`                        | Generated: every component, hook and utility - **search this first**  |
-| `capability-catalog.json`                | The same list, machine-readable                                       |
-| `scripts/check-tokens.mjs`               | Finds values that should be tokens                                    |
-| `scripts/check-exports.mjs`              | Finds components that exist but cannot be imported                    |
-| `scripts/check-api.mjs`                  | Refuses to drop a name the package has published - **see below**      |
-| `scripts/api-baseline.json`              | Every published name. Generated by `--record`; never edit by hand     |
-| `scripts/extract-variants.mjs`           | Builds `component-catalog.json` from the CVA definitions              |
-| `scripts/extract-capabilities.mjs`       | Builds the capability catalogue, and answers `npm run find`           |
-| `scripts/generate-icons.mjs`             | Rebuilds the icon set from Lucide - **see the icon rule below**       |
+| File                                     | Purpose                                                                                |
+| ---------------------------------------- | -------------------------------------------------------------------------------------- |
+| `src/components/index.ts`                | Component exports                                                                      |
+| `src/utils/cn.ts`                        | Class merger - **see the class order note below**                                      |
+| `src/components/Icon/icons/`             | 1209 generated icon files - **never edit by hand**                                     |
+| `src/components/Icon/icons/index.ts`     | Generated registry: every name, and the `IconName` type                                |
+| `src/components/Toast/ToastBody.tsx`     | The toast surface: six tones, one calm text colour                                     |
+| `src/components/Toast/ToastPromo.tsx`    | The promotional toast: picture, paragraph, one action                                  |
+| `src/components/Toast/promoStore.ts`     | Holds the one promotional toast, outside the library                                   |
+| `src/components/Tabs/useEditableTabs.ts` | The rules for adding and closing tabs                                                  |
+| `tailwind.config.ts`                     | Tailwind config - **see the dark mode note below**                                     |
+| `src/styles/globals.css`                 | All design tokens, light and the generated dark block                                  |
+| `scripts/theme-dark.cjs`                 | Generates the dark block from the colour map - **never hand-edit it**                  |
+| `scripts/colour-gate.cjs`                | Refuses a new typed-in colour or `dark:` rule; ratchets the rest down                  |
+| `vitest.config.ts`                       | Test config                                                                            |
+| `eslint.config.js`                       | ESLint + sonarjs                                                                       |
+| `.github/workflows/ci.yml`               | Tests, lint, typecheck, build, token check, and both Pages publishes                   |
+| `.github/workflows/preview-cleanup.yml`  | Takes a pull request's preview down when it closes                                     |
+| `TOKENS.md`                              | Every token that exists, grouped by category                                           |
+| `MISSING-TOKENS.md`                      | Every token category that does **not** exist yet                                       |
+| `TOKEN-REPORT.md`                        | Generated: hardcoded values, **and every off-scale spacing exception with its reason** |
+| `COMPONENT-GAP.md`                       | This library vs the four product design systems                                        |
+| `component-catalog.json`                 | Generated: every component and variant, machine-readable                               |
+| `CAPABILITIES.md`                        | Generated: every component, hook and utility - **search this first**                   |
+| `capability-catalog.json`                | The same list, machine-readable                                                        |
+| `scripts/check-tokens.mjs`               | Finds values that should be tokens                                                     |
+| `scripts/check-exports.mjs`              | Finds components that exist but cannot be imported                                     |
+| `scripts/check-api.mjs`                  | Refuses to drop a name the package has published - **see below**                       |
+| `scripts/api-baseline.json`              | Every published name. Generated by `--record`; never edit by hand                      |
+| `scripts/extract-variants.mjs`           | Builds `component-catalog.json` from the CVA definitions                               |
+| `scripts/extract-capabilities.mjs`       | Builds the capability catalogue, and answers `npm run find`                            |
+| `scripts/generate-icons.mjs`             | Rebuilds the icon set from Lucide - **see the icon rule below**                        |
 
 ### Extra commands
 

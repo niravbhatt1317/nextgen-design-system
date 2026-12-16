@@ -16,6 +16,147 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-16
+
+### An off-scale spacing value is allowed. Saying nothing about it is not
+
+**Nirav.** Raised while deciding what to do with the 31 arbitrary spacing values left in shipped
+components after the scale was minted: _"sometimes to make the element visually better or balanced
+I have to add some odd spacing, and that's why those 31 are not following the standard one."_
+
+That is the honest description of what a scale is for, and a system that cannot express it is a
+system people route around. So the ruling is not "no arbitrary values". It is:
+
+> **An off-scale value is legitimate. Silence about it is not.** Keep the value, and say in one
+> line why it is off scale, citing the number.
+
+Two tests decide which kind of off-scale a value is, and only the second is an optical choice:
+
+|                                                    | What it means                             | What it gets                                                      |
+| -------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| **Repeated** — the same odd value in 3+ components | Not one person's eye. An unnamed concept. | Fix the scale, or name the concept as a tier-3 token              |
+| **Local** — one or two uses in one component       | An optical correction, which is real work | The value stays. A comment carries the reason. **Never a token.** |
+
+The measurement that made the split obvious: `3px` appears **5 times across 5 components**, four of
+them the gap between a small mark and its text. That is not five judgement calls; it is one missing
+name. Against that, `ScrollArea`'s `p-[1px]` — 2 uses, one component, inset so the thumb never
+touches the track edge — is exactly the case the first row must not swallow.
+
+**Seven of the fourteen distinct off-scale values land on the exact midpoint between two adjacent
+steps** (1, 3, 5, 7, 9, 11, 18, 22). That is the same request made repeatedly by different people:
+_a step between the two you gave me._ Granting it would double the scale. It is recorded here so the
+next person reads it as evidence rather than as drift.
+
+**Why a comment and not a token.** A published token is permanent — `check:api` is a one-way ratchet
+and a name never leaves by accident. A 1px optical nudge does not deserve permanence; a comment does
+the same job at zero API surface. This also settles a contradiction in the tier-3 stopping rule of
+15 December, which said both _"must resolve to a semantic token, never to a raw value"_ and _"or a
+value no semantic token can express"_ — a 1px inset was banned by the first half and permitted by the
+second. **Optical corrections never become tokens**, so "never a raw value" stays absolutely true,
+and therefore stays checkable.
+
+**This is enforced, not hoped for.** `npm run check:tokens:spacing` fails when an off-scale spacing
+value has no comment within reach that cites its number, and it runs in CI. It could be switched on
+the day it was written because the count it guards was already zero: all 31 carry their reason as of
+today. The day a category reaches zero is the only day locking it is free.
+
+The gate grades _attachment_, never prose. Its first draft only asked whether a comment was nearby,
+which in a codebase this commented is not a gate but a formality — a planted `mdt-mt-[13px]` passed
+it. Requiring the comment to cite the number is satisfiable in one honest sentence and awkward to
+satisfy by accident.
+
+---
+
+### Negative space gets no tokens, because Tailwind already generates them
+
+**Nirav**, who asked for negatives to ship _"so the user knows why we have used that, to give better
+context."_ The goal is right; a new set of names is not how to reach it.
+
+Extending Tailwind's `spacing` key already produces the negative utilities from the same token:
+
+```css
+.-mdt-ml-space-050 {
+  margin-left: calc(var(--mdt-space-050) * -1);
+}
+```
+
+So `-mdt-ml-space-050` reads _"pull back by the 4px step"_ — the step is named and the minus sign is
+the intent. Minting `--mdt-space-negative-050` beside it would be a second name for one value, which
+is the defect the reuse rule exists to prevent.
+
+The 40 negative-margin uses in shipped components therefore join the ordinary rename backlog rather
+than waiting on a decision. **The context Nirav asked for is a documentation job:** `TOKENS.md` does
+not mention negatives at all today, and that is the actual gap.
+
+---
+
+### Spacing migration: the 1,318 come before the 31
+
+**Nirav.** Measured while answering "what should we do about the 31": the escapes are the last 2% and
+were never the job.
+
+|                                      | Shipped uses |                                        |
+| ------------------------------------ | ------------ | -------------------------------------- |
+| Mechanical rename, zero pixels moved | **1,318**    | `mdt-p-3` → `mdt-p-space-150`          |
+| Off-scale escapes                    | 31           | 16 real spacing, 15 not spacing at all |
+
+Order: the rename first, component by component; then the 16 genuinely off-scale ones in **one**
+review sitting, because they are all midpoints and have no mechanical answer; the other 15 never.
+
+A half-migrated library is safe, which is what makes this incremental. Measured, not assumed:
+`cn('mdt-p-3', 'mdt-p-space-150')` resolves to the second, and `mdt-w-3` is not confused with
+`mdt-p-space-150`. A consumer passing an old class still correctly overrides a migrated base.
+
+**Fifteen of the 31 are not spacing and must not be tokenised as spacing.** `mdt-pr-[34px]` is the
+width of the lock icon that replaces the stepper when a field is `held`; name it with a spacing token
+and the name becomes a lie the moment the icon resizes. The same holds for `TreeSelect`'s 21/22/29/35
+ladder, which places a spine against a chevron.
+
+**And a correction, because reading the comments disproved the first version of this entry.** It
+said 36px was "an unnamed constant used six times for exactly one idea" and the first tier-3 token to
+mint. The components say otherwise, in their own words:
+
+|                    | Its 36 is                                                                        |
+| ------------------ | -------------------------------------------------------------------------------- |
+| `Tabs`, `TabsOld2` | `4` from the edge + the `20` cross + `12` to the label                           |
+| `DateInput`        | `12` + the `16` calendar glyph + `8` — and held, `12` + the `14` lock + `8` = 34 |
+
+**Two different derivations that happen to land on the same number.** Welding them to one
+`--mdt-control-clearance: 36px` would be a bug waiting for the day the tab cross stops being 20.
+
+So the test before minting a token for any repeated odd value is: **do the repeats share a
+derivation, or only a number?** Same number is not same concept, and a token asserts that it is.
+
+What `DateInput` writes in prose is also the right shape in CSS — two steps and a glyph:
+
+```css
+padding-right: calc(var(--mdt-space-150) + var(--mdt-icon-md) + var(--mdt-space-100));
+```
+
+Which is why none of these is minted today: `--mdt-icon-md` does not exist. **A measurement becomes
+expressible when the thing measured gets a token**, not when someone names the total. Sizing tokens
+unblock 13 of the 31 escapes without adding one spacing name.
+
+---
+
+### Three things in the console's rulebook that our shipped scale contradicts
+
+**Raised by Claude, for Nirav to carry to the developers.** `rulebook/design-language.json` is the
+book of record, this repository must never write to it, and these three now disagree with what we
+shipped on 16 December:
+
+| Rule              | Says                                                                        | Now                                                   |
+| ----------------- | --------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **S-01** BUILT    | "it has no spacing tokens and no custom spacing scale"                      | False since 16 Dec — 16 tokens                        |
+| **S-03** OPEN     | proposes `--mdt-space-0…9` on a **4px** base                                | Superseded: we shipped an **8px** base, 868 uses deep |
+| **S-33** READ OFF | the grants form's "18 between fields" is **superseded by the field ruling** | `SheetFields` still ships `gap-[18px]`                |
+
+The first two need a line in `DESIGN-LANGUAGE.md` recording that the scale shipped and on what base;
+the third is a live question about a component we own. The `SheetFields` comment names S-33 so the
+question is visible at the value rather than only here.
+
+---
+
 ## 2026-12-15
 
 ### Tokens: three tiers, uniform format, and primitives stop being public
