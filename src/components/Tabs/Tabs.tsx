@@ -80,12 +80,12 @@ const FIRST_TAB_ON_EDGE = cn(
  * 2026-10-23), 2 between chips. */
 const listClass = (type: TabsType, hairline: boolean): string => {
   if (type === 'filled') {
-    return 'mdt-inline-flex mdt-h-10 mdt-items-center mdt-gap-0.5 mdt-rounded-[8px] mdt-bg-neutral-20 mdt-px-1 mdt-py-0';
+    return 'mdt-inline-flex mdt-h-10 mdt-items-center mdt-gap-space-050 mdt-rounded-[8px] mdt-bg-neutral-20 mdt-px-space-100 mdt-py-space-0';
   }
   return cn(
     hairline
-      ? 'mdt-flex mdt-w-full mdt-items-end mdt-gap-0 mdt-border-b mdt-border-neutral-30'
-      : 'mdt-flex mdt-w-full mdt-items-stretch mdt-gap-0',
+      ? 'mdt-flex mdt-w-full mdt-items-end mdt-gap-space-0 mdt-border-b mdt-border-neutral-30'
+      : 'mdt-flex mdt-w-full mdt-items-stretch mdt-gap-space-0',
     FIRST_TAB_ON_EDGE
   );
 };
@@ -96,7 +96,7 @@ const listClass = (type: TabsType, hairline: boolean): string => {
  * (not pointer-events-none, or the cursor never shows). 6 between the icon, the
  * label and the count (K-Tabs-13). Colour moves in 120ms (K-Tabs-23). */
 const TRIGGER_BASE = cn(
-  'mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-1.5 mdt-whitespace-nowrap',
+  'mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-whitespace-nowrap',
   'mdt-text-[13px] mdt-font-medium mdt-leading-[18px] mdt-text-faint',
   'mdt-transition-colors mdt-duration-[120ms] mdt-ease-[ease]',
   'hover:mdt-text-neutral-90',
@@ -130,7 +130,7 @@ const triggerClass = (type: TabsType, hairline: boolean): string => {
      * (K-Tabs-11). Hover: primary at 4% (K-Tabs-04); the active chip stays
      * the paper. */
     return cn(
-      'mdt-h-8 mdt-rounded-[5px] mdt-bg-transparent mdt-px-2.5',
+      'mdt-h-8 mdt-rounded-[5px] mdt-bg-transparent mdt-px-space-250',
       'hover:mdt-bg-primary/[0.04]',
       'data-[state=active]:mdt-bg-background data-[state=active]:mdt-font-medium data-[state=active]:hover:mdt-bg-background',
       'data-[state=active]:mdt-shadow-[0_1px_2px_rgba(29,43,62,0.10),0_0_0_1px_rgba(29,43,62,0.04)]',
@@ -144,8 +144,8 @@ const triggerClass = (type: TabsType, hairline: boolean): string => {
    * nothing to pull onto. The active label is 600 (K-Tabs-07, the console's
    * value). */
   return cn(
-    hairline ? '-mdt-mb-px' : 'mdt-mb-0',
-    'mdt-relative mdt-px-3 mdt-pb-[11px] mdt-pt-[9px]',
+    hairline ? '-mdt-mb-space-025' : 'mdt-mb-space-0',
+    'mdt-relative mdt-px-space-300 mdt-pb-[11px] mdt-pt-[9px]',
     'mdt-border-b-2 mdt-border-transparent mdt-bg-transparent',
     'data-[state=active]:mdt-font-semibold',
     ACTIVE_LINE
@@ -312,7 +312,7 @@ const TabsTrigger = forwardRef<ElementRef<typeof TabsPrimitive.Trigger>, TabsTri
           // label and the cross, held whether or not the cross is showing so
           // the tab never changes width (K-Tabs-21). On underline the active
           // line ends there too, under the label and never under the cross.
-          closable && 'mdt-pr-9',
+          closable && 'mdt-pr-space-900',
           closable && type === 'underline' && 'after:mdt-right-9',
           className
         )}

@@ -81,7 +81,7 @@ const TooltipContentOld = forwardRef<
         align={align}
         className={cn(
           'mdt-z-50 mdt-overflow-hidden mdt-rounded-md',
-          'mdt-bg-primary mdt-px-3 mdt-py-1.5',
+          'mdt-bg-primary mdt-px-space-300 mdt-py-space-150',
           'mdt-text-xs mdt-text-primary-foreground',
           'mdt-animate-in mdt-fade-in-0 mdt-zoom-in-95',
           'data-[state=closed]:mdt-animate-out data-[state=closed]:mdt-fade-out-0 data-[state=closed]:mdt-zoom-out-95',

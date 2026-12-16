@@ -148,7 +148,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
       ref={ref}
       role="group"
       aria-labelledby={label ? labelId : undefined}
-      className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1.5', className)}
+      className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-150', className)}
       {...rest}
     >
       {label && (
@@ -162,7 +162,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
 
       {entries.length > 0 && (
         /* four columns - badge, value, pencil, bin - each row a subgrid, so the values start on one line */
-        <ul className="mdt-m-0 mdt-mb-2.5 mdt-grid mdt-list-none mdt-grid-cols-[max-content_minmax(0,1fr)_auto_auto] mdt-overflow-hidden mdt-rounded-lg mdt-border mdt-border-divider mdt-p-0">
+        <ul className="mdt-m-space-0 mdt-mb-space-250 mdt-grid mdt-list-none mdt-grid-cols-[max-content_minmax(0,1fr)_auto_auto] mdt-overflow-hidden mdt-rounded-lg mdt-border mdt-border-divider mdt-p-space-0">
           {entries.map((entry, i) => {
             const k = kindOf(entry.kind);
             const last = i === entries.length - 1;
@@ -178,7 +178,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
                   // eslint-disable-next-line react/no-array-index-key -- an entry has no identity beyond its place; the same value may be added twice
                   key={i}
                   className={cn(
-                    'mdt-col-span-full mdt-flex mdt-flex-col mdt-gap-2 mdt-bg-secondary mdt-px-3 mdt-py-2.5',
+                    'mdt-col-span-full mdt-flex mdt-flex-col mdt-gap-space-200 mdt-bg-secondary mdt-px-space-300 mdt-py-space-250',
                     !last && ROW_LINE
                   )}
                 >
@@ -198,7 +198,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
                     onKeyDown={onBlockKey}
                     {...(editTried && editError ? { error: editError } : {})}
                   />
-                  <div className="mdt-flex mdt-justify-end mdt-gap-2">
+                  <div className="mdt-flex mdt-justify-end mdt-gap-space-200">
                     <Button variant="ghost" size="sm" onClick={cancelEdit}>
                       Cancel
                     </Button>
@@ -214,7 +214,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
                 // eslint-disable-next-line react/no-array-index-key -- an entry has no identity beyond its place; the same value may be added twice
                 key={i}
                 className={cn(
-                  'mdt-col-span-full mdt-grid mdt-grid-cols-subgrid mdt-items-center mdt-justify-items-start mdt-gap-x-2.5 mdt-py-1.5 mdt-pl-3 mdt-pr-2',
+                  'mdt-col-span-full mdt-grid mdt-grid-cols-subgrid mdt-items-center mdt-justify-items-start mdt-gap-x-space-250 mdt-py-space-150 mdt-pl-space-300 mdt-pr-space-200',
                   editing === i && 'mdt-bg-secondary',
                   !last && ROW_LINE
                 )}
@@ -287,9 +287,9 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
       )}
 
       {/* the add row: dashed, on the sunken ground */}
-      <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-input mdt-bg-secondary mdt-p-2.5">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-input mdt-bg-secondary mdt-p-space-250">
         {/* items-start: the value's error line grows under it, the type and Add stay on the field's row */}
-        <div className="mdt-flex mdt-items-start mdt-gap-2">
+        <div className="mdt-flex mdt-items-start mdt-gap-space-200">
           <div className="mdt-w-60 mdt-shrink-0">
             <Select
               mode="single"

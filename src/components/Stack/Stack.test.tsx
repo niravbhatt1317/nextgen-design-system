@@ -40,20 +40,20 @@ describe('Stack', () => {
       </Stack>
     );
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-4');
+    expect(element).toHaveClass('mdt-gap-space-400');
   });
 
   it('applies custom gap sizes', () => {
     const gaps = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
     const expectedClasses = [
-      'mdt-gap-0',
-      'mdt-gap-1',
-      'mdt-gap-2',
-      'mdt-gap-4',
-      'mdt-gap-6',
-      'mdt-gap-8',
-      'mdt-gap-12',
-      'mdt-gap-16',
+      'mdt-gap-space-0',
+      'mdt-gap-space-100',
+      'mdt-gap-space-200',
+      'mdt-gap-space-400',
+      'mdt-gap-space-600',
+      'mdt-gap-space-800',
+      'mdt-gap-space-1200',
+      'mdt-gap-space-1600',
     ];
 
     gaps.forEach((gap, index) => {
@@ -276,7 +276,7 @@ describe('Stack', () => {
     );
     const element = container.firstChild as HTMLElement;
     expect(element).toHaveClass('mdt-flex-row');
-    expect(element).toHaveClass('mdt-gap-6');
+    expect(element).toHaveClass('mdt-gap-space-600');
     expect(element).toHaveClass('mdt-justify-between');
     expect(element).toHaveClass('mdt-items-center');
     expect(element).toHaveClass('mdt-flex-wrap');

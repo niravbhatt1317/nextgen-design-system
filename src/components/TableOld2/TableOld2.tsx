@@ -54,7 +54,7 @@ const ALIGN: Record<TableAlignOld2, string> = {
 export const tableCellOld2Variants = cva(
   [
     /* 5 top and bottom: the ruled row-density contract - 54 floor, cell padding-block 5 (S-70) */
-    'tbl-old2-cell mdt-h-[54px] mdt-px-4 mdt-py-[5px] mdt-align-middle',
+    'tbl-old2-cell mdt-h-[54px] mdt-px-space-400 mdt-py-[5px] mdt-align-middle',
     'mdt-overflow-hidden mdt-text-ellipsis mdt-whitespace-nowrap',
     'mdt-bg-background mdt-text-neutral-130 dark:mdt-text-neutral-10',
   ],
@@ -73,7 +73,7 @@ export const tableCellOld2Variants = cva(
  */
 export const tableHeadOld2Variants = cva(
   [
-    'tbl-old2-head mdt-relative mdt-h-10 mdt-px-4 mdt-py-px mdt-align-middle',
+    'tbl-old2-head mdt-relative mdt-h-10 mdt-px-space-400 mdt-py-space-025 mdt-align-middle',
     'mdt-text-[11px] mdt-font-normal mdt-leading-[1.5] mdt-text-neutral-90 dark:mdt-text-neutral-40',
     'mdt-select-none mdt-whitespace-nowrap mdt-bg-background',
     'mdt-sticky mdt-top-0 mdt-z-[3]',
@@ -612,7 +612,7 @@ const TableHeadOld2 = forwardRef<HTMLTableCellElement, TableHeadOld2Props>(funct
       {movable && (
         <button
           type="button"
-          className="tbl-old2-grip mdt-absolute mdt-left-4 mdt-top-3 mdt-h-4 mdt-w-3.5 mdt-cursor-grab mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-neutral-40 active:mdt-cursor-grabbing dark:mdt-text-neutral-90"
+          className="tbl-old2-grip mdt-absolute mdt-left-4 mdt-top-3 mdt-h-4 mdt-w-3.5 mdt-cursor-grab mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-neutral-40 active:mdt-cursor-grabbing dark:mdt-text-neutral-90"
           aria-label={`Move column ${label}. Arrow keys move it one place`}
           onPointerDown={onGripPointerDown}
           onKeyDown={gripKey}
@@ -636,14 +636,14 @@ const TableHeadOld2 = forwardRef<HTMLTableCellElement, TableHeadOld2Props>(funct
           : {})}
       >
         {glyph && (
-          <span className="tbl-old2-glyph mdt-mr-2 mdt-inline-flex mdt-w-3.5 mdt-justify-center mdt-text-neutral-90 dark:mdt-text-neutral-40 [&_svg]:mdt-size-3.5">
+          <span className="tbl-old2-glyph mdt-mr-space-200 mdt-inline-flex mdt-w-3.5 mdt-justify-center mdt-text-neutral-90 dark:mdt-text-neutral-40 [&_svg]:mdt-size-3.5">
             {glyph}
           </span>
         )}
         <span className="mdt-overflow-hidden mdt-text-ellipsis">{children ?? label}</span>
         {sortable && (
           <span
-            className="tbl-old2-sortmark mdt-ml-2 mdt-text-azure-60 [&_svg]:mdt-size-3"
+            className="tbl-old2-sortmark mdt-ml-space-200 mdt-text-azure-60 [&_svg]:mdt-size-3"
             aria-hidden="true"
           >
             <Icon name="arrow-up" size={12} />
@@ -655,7 +655,7 @@ const TableHeadOld2 = forwardRef<HTMLTableCellElement, TableHeadOld2Props>(funct
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="tbl-old2-more mdt-absolute mdt-right-2 mdt-top-2.5 mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-neutral-90 dark:mdt-text-neutral-40"
+              className="tbl-old2-more mdt-absolute mdt-right-2 mdt-top-2.5 mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-neutral-90 dark:mdt-text-neutral-40"
               aria-label={`Options for ${label}`}
             >
               <Icon name="more-horizontal" size={14} />
@@ -711,7 +711,7 @@ function TableSelectionCellOld2({
     <td
       className={cn(
         tableCellOld2Variants({ frozen: true, align: 'center' }),
-        'tbl-old2-sel mdt-w-[60px] !mdt-px-0'
+        'tbl-old2-sel mdt-w-[60px] !mdt-px-space-0'
       )}
       style={{ left: frozen }}
     >
@@ -746,7 +746,7 @@ function TableNumberCellOld2({ index, inert = false, frozen = 0 }: TableNumberCe
     <td
       className={cn(
         tableCellOld2Variants({ frozen: true, align: 'center' }),
-        'tbl-old2-sel mdt-w-[60px] !mdt-px-0'
+        'tbl-old2-sel mdt-w-[60px] !mdt-px-space-0'
       )}
       style={{ left: frozen }}
     >
@@ -794,7 +794,7 @@ function TableNumberHeadOld2({ frozen = 0 }: TableNumberHeadOld2Props) {
       aria-label="Row number"
       className={cn(
         tableHeadOld2Variants({ frozen: true, align: 'center' }),
-        'mdt-w-[60px] !mdt-px-0'
+        'mdt-w-[60px] !mdt-px-space-0'
       )}
       style={{ left: frozen, width: TABLE_GUTTER_OLD2 }}
     >
@@ -811,7 +811,7 @@ function TableSelectAllOld2({ state, onToggle, onScope, frozen = 0 }: TableSelec
       scope="col"
       className={cn(
         tableHeadOld2Variants({ frozen: true, align: 'center' }),
-        'mdt-w-[60px] !mdt-px-0'
+        'mdt-w-[60px] !mdt-px-space-0'
       )}
       style={{ left: frozen, width: TABLE_GUTTER_OLD2 }}
     >
@@ -824,7 +824,7 @@ function TableSelectAllOld2({ state, onToggle, onScope, frozen = 0 }: TableSelec
         />
         <button
           type="button"
-          className="tbl-old2-scope mdt-absolute mdt-left-[calc(100%+2px)] mdt-inline-flex mdt-h-4 mdt-w-4 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-muted-foreground hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 dark:hover:mdt-bg-neutral-120 dark:hover:mdt-text-neutral-40"
+          className="tbl-old2-scope mdt-absolute mdt-left-[calc(100%+2px)] mdt-inline-flex mdt-h-4 mdt-w-4 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 dark:hover:mdt-bg-neutral-120 dark:hover:mdt-text-neutral-40"
           aria-label="Choose what to select"
           aria-haspopup="dialog"
           onClick={(e) => {
@@ -910,12 +910,12 @@ function TableTailCellOld2({ head = false }: { head?: boolean }) {
   return head ? (
     <th
       scope="col"
-      className={cn(tableHeadOld2Variants({}), '!mdt-px-0')}
+      className={cn(tableHeadOld2Variants({}), '!mdt-px-space-0')}
       style={{ width: TABLE_GUTTER_OLD2 }}
       aria-hidden="true"
     />
   ) : (
-    <td className={cn(tableCellOld2Variants({}), '!mdt-px-0')} aria-hidden="true" />
+    <td className={cn(tableCellOld2Variants({}), '!mdt-px-space-0')} aria-hidden="true" />
   );
 }
 

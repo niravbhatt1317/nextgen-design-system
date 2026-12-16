@@ -297,8 +297,8 @@ describe('RadioGroup · segmented', () => {
     expect(group).toHaveClass('[&>*:first-child]:mdt-rounded-l-[5px]');
     expect(group).toHaveClass('[&>*:last-child]:mdt-rounded-r-[5px]');
     // no tray and no gaps - the joint is the shape
-    expect(group).not.toHaveClass('mdt-gap-2');
-    expect(group).not.toHaveClass('mdt-p-1');
+    expect(group).not.toHaveClass('mdt-gap-space-200');
+    expect(group).not.toHaveClass('mdt-p-space-100');
   });
 
   it('shares the dividing line rather than drawing two', () => {
@@ -418,7 +418,7 @@ describe('RadioGroup · segmented', () => {
       </RadioGroup>
     );
     expect(strip(container)).toHaveClass('mdt-grid');
-    expect(strip(container)).toHaveClass('mdt-gap-2');
+    expect(strip(container)).toHaveClass('mdt-gap-space-200');
     expect(container.querySelectorAll('[data-slot="radio-segment"]')).toHaveLength(0);
     expect(container.querySelector('#pa')).toHaveClass('mdt-rounded-full');
   });

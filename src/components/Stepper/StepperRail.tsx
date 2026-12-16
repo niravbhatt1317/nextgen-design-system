@@ -44,7 +44,7 @@ const LABEL_INK: Record<StepLook, string> = {
 const DISC_SIZE = 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-xs';
 
 /** The row: disc, then the text, 12px apart - the same box whether or not it is a button. */
-const ROW = 'mdt-w-full mdt-items-start mdt-gap-3 mdt-text-left';
+const ROW = 'mdt-w-full mdt-items-start mdt-gap-space-300 mdt-text-left';
 
 type StepperRailProps = Omit<StepperProps, 'layout' | 'responsive'>;
 
@@ -52,7 +52,7 @@ type StepperRailProps = Omit<StepperProps, 'layout' | 'responsive'>;
 const railBody = (step: StepperStep, index: number, model: StepModel): ReactNode => (
   <>
     <StepDisc index={index} model={model} className={DISC_SIZE} markSize="xs" />
-    <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-0.5 mdt-pt-0.5">
+    <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-050 mdt-pt-space-050">
       <StepLabel
         label={step.label}
         model={model}
@@ -92,7 +92,7 @@ export const StepperRail = ({
   return (
     <nav className={cn('mdt-w-full', className)} {...props}>
       <ol
-        className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-p-0"
+        className="mdt-m-space-0 mdt-flex mdt-list-none mdt-flex-col mdt-p-space-0"
         data-slot="stepper"
         data-layout="vertical"
       >
@@ -139,7 +139,7 @@ export const StepperRail = ({
               title={lockedTitle}
               className={cn(
                 'mdt-relative',
-                index < steps.length - 1 && 'mdt-pb-5',
+                index < steps.length - 1 && 'mdt-pb-space-500',
                 model.state === 'disabled' && 'mdt-opacity-45'
               )}
             >

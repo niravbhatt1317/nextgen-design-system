@@ -209,7 +209,7 @@ describe('Slider', () => {
           aside={<span>Include</span>}
         />
       );
-      expect(screen.getByText('Edited').parentElement).toHaveClass('mdt-ml-1');
+      expect(screen.getByText('Edited').parentElement).toHaveClass('mdt-ml-space-100');
       expect(screen.getByText('Include').parentElement).toHaveClass('mdt-ml-auto');
       expect(track()).toHaveAttribute('aria-label', 'Restart attempts');
     });
@@ -226,10 +226,10 @@ describe('Slider', () => {
       expect(root).not.toHaveClass('mdt-border-t');
       rerender(<Slider label="A" min={1} max={9} value={3} divided className="extra" />);
       expect(root).toHaveClass(
-        'mdt-mt-5',
+        'mdt-mt-space-500',
         'mdt-border-t',
         'mdt-border-border',
-        'mdt-pt-5',
+        'mdt-pt-space-500',
         'extra'
       );
     });

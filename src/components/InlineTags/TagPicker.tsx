@@ -229,11 +229,11 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 const ROW = [
-  'mdt-relative mdt-mx-1.5 mdt-flex mdt-h-[34px] mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-2.5',
-  'mdt-rounded-md mdt-px-2 mdt-text-sm mdt-text-neutral-130',
+  'mdt-relative mdt-mx-space-150 mdt-flex mdt-h-[34px] mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-250',
+  'mdt-rounded-md mdt-px-space-200 mdt-text-sm mdt-text-neutral-130',
 ];
 const GROUP =
-  'mdt-flex mdt-justify-between mdt-px-3.5 mdt-pb-1 mdt-pt-2 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.05em] mdt-text-muted-foreground';
+  'mdt-flex mdt-justify-between mdt-px-space-350 mdt-pb-space-100 mdt-pt-space-200 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.05em] mdt-text-muted-foreground';
 
 export interface TagPickerProps {
   draft: TagDraft;
@@ -329,7 +329,7 @@ export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(
           role="listbox"
           aria-multiselectable="true"
           aria-label={label}
-          className="mdt-flex-1 mdt-overflow-y-auto mdt-overscroll-contain mdt-pb-1.5 mdt-pt-1"
+          className="mdt-flex-1 mdt-overflow-y-auto mdt-overscroll-contain mdt-pb-space-150 mdt-pt-space-100"
         >
           {d.canCreate ? (
             <div
@@ -388,22 +388,22 @@ export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(
         {d.picks.length === 0 ? (
           <div
             data-slot="tag-picker-empty"
-            className="mdt-px-4 mdt-pb-6 mdt-pt-5 mdt-text-center mdt-text-[13px] mdt-leading-normal mdt-text-muted-foreground"
+            className="mdt-px-space-400 mdt-pb-space-600 mdt-pt-space-500 mdt-text-center mdt-text-[13px] mdt-leading-normal mdt-text-muted-foreground"
           >
-            <b className="mdt-mb-0.5 mdt-block mdt-text-sm mdt-font-semibold mdt-text-neutral-130">
+            <b className="mdt-mb-space-050 mdt-block mdt-text-sm mdt-font-semibold mdt-text-neutral-130">
               No tags yet
             </b>
             Type a word to create the first one.
           </div>
         ) : null}
-        <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-justify-between mdt-gap-2 mdt-border-t mdt-border-neutral-30 mdt-py-2 mdt-pl-3.5 mdt-pr-2">
+        <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-border-t mdt-border-neutral-30 mdt-py-space-200 mdt-pl-space-350 mdt-pr-space-200">
           <span
             className="mdt-text-xs mdt-tabular-nums mdt-text-muted-foreground"
             data-slot="tag-picker-diff"
           >
             {diff}
           </span>
-          <span className="mdt-inline-flex mdt-gap-1.5">
+          <span className="mdt-inline-flex mdt-gap-space-150">
             <Button variant="ghost" size="sm" onClick={onCancel}>
               Cancel
             </Button>

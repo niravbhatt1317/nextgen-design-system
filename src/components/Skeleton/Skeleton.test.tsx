@@ -96,8 +96,8 @@ describe('Skeleton', () => {
     it('renders as card skeleton', () => {
       render(
         <div>
-          <Skeleton className="mdt-mb-4 mdt-h-48 mdt-w-full" data-testid="card-image" />
-          <Skeleton className="mdt-mb-2 mdt-h-4 mdt-w-3/4" data-testid="card-title" />
+          <Skeleton className="mdt-mb-space-400 mdt-h-48 mdt-w-full" data-testid="card-image" />
+          <Skeleton className="mdt-mb-space-200 mdt-h-4 mdt-w-3/4" data-testid="card-title" />
           <Skeleton className="mdt-h-4 mdt-w-1/2" data-testid="card-subtitle" />
         </div>
       );

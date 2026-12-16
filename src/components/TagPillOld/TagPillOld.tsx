@@ -26,7 +26,7 @@ import type { TagPillOldProps } from './TagPillOld.types';
 export const tagPillOldVariants = cva(
   [
     'mdt-inline-flex mdt-shrink-0 mdt-items-center',
-    'mdt-h-6 mdt-gap-2',
+    'mdt-h-6 mdt-gap-space-200',
     'mdt-whitespace-nowrap mdt-text-xs mdt-font-medium',
     // No border. The edge sat a full step darker than the fill, which made the
     // chip read as a dark-edged object rather than a soft one - and on a white
@@ -44,16 +44,16 @@ export const tagPillOldVariants = cva(
       },
       /** An avatar hugs the edge; anything else sits back. */
       hasAvatar: {
-        true: 'mdt-pl-0.5',
-        false: 'mdt-pl-2.5',
+        true: 'mdt-pl-space-050',
+        false: 'mdt-pl-space-250',
       },
       /**
        * With a cross, the right inset is only 2px - the cross's own 24px well
        * supplies the rest, and its glyph lands 12px from the edge either way.
        */
       removable: {
-        true: 'mdt-pr-0.5',
-        false: 'mdt-pr-2.5',
+        true: 'mdt-pr-space-050',
+        false: 'mdt-pr-space-250',
       },
       /**
        * The chip lifts on hover. It does not change width; a tag that grows
@@ -99,7 +99,7 @@ export const tagPillOldVariants = cva(
  */
 const REMOVE_CLASSES = [
   'mdt-inline-flex mdt-h-6 mdt-w-6 mdt-shrink-0 mdt-items-center mdt-justify-center',
-  'mdt-rounded-[inherit] mdt-border-0 mdt-bg-transparent mdt-p-0',
+  'mdt-rounded-[inherit] mdt-border-0 mdt-bg-transparent mdt-p-space-0',
   'mdt-text-muted-foreground mdt-transition-colors',
   // One step above the hovered chip. Two steps measured 2.18 against it and
   // read as a hard grey blob rather than a surface.

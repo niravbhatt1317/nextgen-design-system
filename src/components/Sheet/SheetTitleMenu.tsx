@@ -120,7 +120,7 @@ const SheetTitleMenu = ({
           />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={6} className="mdt-w-64 mdt-p-0">
+      <PopoverContent align="start" sideOffset={6} className="mdt-w-64 mdt-p-space-0">
         <Command label={label} data-slot="sheet-title-menu-list">
           {search && (
             <CommandInput placeholder={searchPlaceholder} aria-label={searchPlaceholder} />
@@ -144,7 +144,7 @@ const SheetTitleMenu = ({
                       {option.icon !== undefined && (
                         <span
                           aria-hidden
-                          className="mdt-mr-2 mdt-flex mdt-size-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-text-neutral-90 [&_svg]:mdt-size-4"
+                          className="mdt-mr-space-200 mdt-flex mdt-size-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-text-neutral-90 [&_svg]:mdt-size-4"
                         >
                           {option.icon}
                         </span>
@@ -155,7 +155,7 @@ const SheetTitleMenu = ({
                           name="check"
                           size="sm"
                           aria-hidden
-                          className="mdt-ml-2 mdt-shrink-0"
+                          className="mdt-ml-space-200 mdt-shrink-0"
                         />
                       )}
                     </CommandItem>

@@ -43,7 +43,7 @@ export const SegmentGauge = forwardRef<HTMLDivElement, SegmentGaugeProps>((props
   ].join(', ');
   const tokens = partTokens(parts);
   return (
-    <div ref={ref} className={cn('mdt-inline-flex mdt-flex-col mdt-gap-2', className)}>
+    <div ref={ref} className={cn('mdt-inline-flex mdt-flex-col mdt-gap-space-200', className)}>
       <EChart
         renderer={renderer}
         height={g.h}

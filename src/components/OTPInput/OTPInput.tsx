@@ -181,7 +181,11 @@ const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
     };
 
     return (
-      <div ref={ref} className={cn('mdt-flex mdt-items-center mdt-gap-2', className)} {...props}>
+      <div
+        ref={ref}
+        className={cn('mdt-flex mdt-items-center mdt-gap-space-200', className)}
+        {...props}
+      >
         {Array.from({ length }, (_, index) => (
           <input
             key={index}

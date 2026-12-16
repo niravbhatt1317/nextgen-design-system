@@ -47,7 +47,13 @@ describe('EmptyState', () => {
     it('keeps the block spacing: gap 8, padding 40 / 24, centred', () => {
       const { container } = render(<EmptyState title="x" />);
       const cls = root(container).className;
-      for (const c of ['mdt-gap-2', 'mdt-py-10', 'mdt-px-6', 'mdt-items-center', 'mdt-text-center'])
+      for (const c of [
+        'mdt-gap-space-200',
+        'mdt-py-space-1000',
+        'mdt-px-space-600',
+        'mdt-items-center',
+        'mdt-text-center',
+      ])
         expect(cls).toContain(c);
     });
 
@@ -118,7 +124,7 @@ describe('EmptyState', () => {
         />
       );
       const button = screen.getByRole('button', { name: 'Clear search' });
-      expect(button.parentElement?.className).toContain('mdt-mt-1.5');
+      expect(button.parentElement?.className).toContain('mdt-mt-space-150');
       await userEvent.click(button);
       expect(onClick).toHaveBeenCalledTimes(1);
     });

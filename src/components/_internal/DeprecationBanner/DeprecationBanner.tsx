@@ -13,29 +13,29 @@ export const DeprecationBanner = ({ componentName, deprecationInfo }: Deprecatio
 
   return (
     <div
-      className="mdt-mb-6 mdt-rounded-md mdt-border-2 mdt-border-orange-500 mdt-bg-orange-30 mdt-p-4"
+      className="mdt-mb-space-600 mdt-rounded-md mdt-border-2 mdt-border-orange-500 mdt-bg-orange-30 mdt-p-space-400"
       role="alert"
     >
-      <div className="mdt-flex mdt-items-start mdt-gap-3">
+      <div className="mdt-flex mdt-items-start mdt-gap-space-300">
         <div className="mdt-flex-shrink-0 mdt-text-2xl" aria-hidden="true">
           ⚠️
         </div>
         <div className="mdt-flex-1">
-          <h3 className="mdt-mb-2 mdt-text-lg mdt-font-bold mdt-text-orange-900">
+          <h3 className="mdt-mb-space-200 mdt-text-lg mdt-font-bold mdt-text-orange-900">
             Deprecated Component
           </h3>
-          <p className="mdt-mb-2 mdt-text-sm mdt-text-orange-800">
+          <p className="mdt-mb-space-200 mdt-text-sm mdt-text-orange-800">
             <strong>{componentName}</strong> is deprecated
             {deprecatedSince && ` since version ${deprecatedSince}`}
             {removalIn && ` and will be removed in version ${removalIn}`}.
           </p>
 
-          {message && <p className="mdt-mb-2 mdt-text-sm mdt-text-orange-800">{message}</p>}
+          {message && <p className="mdt-mb-space-200 mdt-text-sm mdt-text-orange-800">{message}</p>}
 
           {replacement && (
-            <p className="mdt-mb-2 mdt-text-sm mdt-text-orange-800">
+            <p className="mdt-mb-space-200 mdt-text-sm mdt-text-orange-800">
               <strong>Replacement:</strong> Please use{' '}
-              <code className="mdt-rounded mdt-bg-orange-30 mdt-px-1 mdt-py-0.5 mdt-font-mono mdt-text-xs">
+              <code className="mdt-rounded mdt-bg-orange-30 mdt-px-space-100 mdt-py-space-050 mdt-font-mono mdt-text-xs">
                 {replacement}
               </code>{' '}
               instead.

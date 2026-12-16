@@ -3,7 +3,13 @@ import { forwardRef, useState, type ComponentPropsWithoutRef } from 'react';
 import { userEvent, within } from 'storybook/test';
 import { Button } from '../Button';
 import { Icon } from '../Icon';
-import { Popover, PopoverActionMenu, PopoverContent, PopoverQuickFilter, PopoverTrigger } from './Popover';
+import {
+  Popover,
+  PopoverActionMenu,
+  PopoverContent,
+  PopoverQuickFilter,
+  PopoverTrigger,
+} from './Popover';
 
 const meta: Meta<typeof Popover> = {
   title: 'New Components/Popover',
@@ -18,14 +24,14 @@ const meta: Meta<typeof Popover> = {
           '',
           '- **`card`** (the default) - **the empty card**: the overlay surface and nothing else, for anything a page',
           '  puts in it. `<PopoverContent>` inside. The Popover as it was, unchanged.',
-          '- **`action-menu`** - **the action menu** (a row\'s or a header\'s ⋯): `<PopoverActionMenu groups danger />`.',
+          "- **`action-menu`** - **the action menu** (a row's or a header's ⋯): `<PopoverActionMenu groups danger />`.",
           '  Its rules are built in: an icon on every item; a divider between groups (any number, or none); at most',
           '  **one red action**, always **last**, always **under a divider**; at least 224 wide (a longer item widens it).',
-          '- **`quick-filter`** - **the quick filter**, the table toolbar\'s tick menu:',
+          "- **`quick-filter`** - **the quick filter**, the table toolbar's tick menu:",
           '  `<PopoverQuickFilter heading options value onValueChange />` - the heading naming what it filters, an',
           '  optional search, a checkbox per value.',
           '',
-          'The two menus are menus underneath (the DropdownMenu parts), so they keep the menu\'s keys - arrows, type to',
+          "The two menus are menus underneath (the DropdownMenu parts), so they keep the menu's keys - arrows, type to",
           'jump, Escape back to the trigger - and read as a menu to a screen reader.',
           '',
           "The surface: `--mdt-popover`, the colour map's `elevation.surface.overlay` - white in light, neutral-150 in",
@@ -46,17 +52,19 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /* the ⋯ trigger as the table's row draws it; it takes the trigger's props and ref, or the menu never hears the click */
-const MoreButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'button'>>((props, ref) => (
-  <button
-    ref={ref}
-    type="button"
-    className="mdt-inline-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90"
-    aria-label="Row actions"
-    {...props}
-  >
-    <Icon name="more-horizontal" size={16} />
-  </button>
-));
+const MoreButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'button'>>(
+  (props, ref) => (
+    <button
+      ref={ref}
+      type="button"
+      className="mdt-inline-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90"
+      aria-label="Row actions"
+      {...props}
+    >
+      <Icon name="more-horizontal" size={16} />
+    </button>
+  )
+);
 MoreButton.displayName = 'MoreButton';
 
 const noop = () => undefined;
@@ -82,7 +90,9 @@ export const EmptyCard: Story = {
       <PopoverContent>
         <div className="mdt-flex mdt-flex-col mdt-gap-2">
           <h4 className="mdt-m-0 mdt-text-sm mdt-font-medium">Dimensions</h4>
-          <p className="mdt-m-0 mdt-text-sm mdt-text-muted-foreground">Set the dimensions for the layer.</p>
+          <p className="mdt-m-0 mdt-text-sm mdt-text-muted-foreground">
+            Set the dimensions for the layer.
+          </p>
         </div>
       </PopoverContent>
     </Popover>
@@ -214,7 +224,12 @@ export const QuickFilter: Story = {
             Status
           </Button>
         </PopoverTrigger>
-        <PopoverQuickFilter heading="Filter by status" options={STATUS} value={value} onValueChange={setValue} />
+        <PopoverQuickFilter
+          heading="Filter by status"
+          options={STATUS}
+          value={value}
+          onValueChange={setValue}
+        />
       </Popover>
     );
   },

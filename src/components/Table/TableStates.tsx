@@ -49,11 +49,15 @@ function TableBlank({ kind, title, body, action, onAction }: TableBlankProps) {
     const el = ref.current;
     if (el === null) return undefined;
     let page: HTMLElement | null = el.parentElement;
-    while (page !== null && !/(auto|scroll)/.test(getComputedStyle(page).overflowY)) page = page.parentElement;
+    while (page !== null && !/(auto|scroll)/.test(getComputedStyle(page).overflowY))
+      page = page.parentElement;
     const place = (): void => {
       el.style.paddingBottom = '';
       const box = el.getBoundingClientRect();
-      const bottom = Math.min(window.innerHeight, page ? page.getBoundingClientRect().bottom : window.innerHeight);
+      const bottom = Math.min(
+        window.innerHeight,
+        page ? page.getBoundingClientRect().bottom : window.innerHeight
+      );
       const hidden = Math.max(0, Math.round(box.bottom - bottom));
       /* never so much that the message would have less than the 300 it always had */
       const room = Math.max(0, box.height - 300);
@@ -72,11 +76,11 @@ function TableBlank({ kind, title, body, action, onAction }: TableBlankProps) {
     <div
       ref={ref}
       role="status"
-      className="tbl-blank mdt-flex mdt-min-h-[300px] mdt-flex-1 mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-1.5 mdt-p-6 mdt-text-center"
+      className="tbl-blank mdt-flex mdt-min-h-[300px] mdt-flex-1 mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-p-space-600 mdt-text-center"
     >
       <span
         className={cn(
-          'mdt-mb-2 mdt-inline-flex mdt-h-11 mdt-w-11 mdt-items-center mdt-justify-center mdt-rounded-xl',
+          'mdt-mb-space-200 mdt-inline-flex mdt-h-11 mdt-w-11 mdt-items-center mdt-justify-center mdt-rounded-xl',
           kind === 'error'
             ? 'mdt-bg-yellow-5 mdt-text-[#8A5A00]'
             : 'mdt-bg-neutral-10 mdt-text-neutral-90'
@@ -93,7 +97,7 @@ function TableBlank({ kind, title, body, action, onAction }: TableBlankProps) {
           type="button"
           onClick={onAction}
           className={cn(
-            'mdt-mt-3 mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-lg mdt-border mdt-border-solid mdt-px-3 mdt-text-[13px] mdt-font-medium',
+            'mdt-mt-space-300 mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-lg mdt-border mdt-border-solid mdt-px-space-300 mdt-text-[13px] mdt-font-medium',
             primary
               ? 'mdt-border-neutral-150 mdt-bg-neutral-150 mdt-text-primary-foreground'
               : 'mdt-border-neutral-30 mdt-bg-background mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10'
@@ -121,7 +125,7 @@ function TableSkeleton({ widths, rows = 5 }: TableSkeletonProps) {
               {j === 0 ? (
                 <span className={BAR} style={{ width: 12 }} />
               ) : j === 1 ? (
-                <span className="mdt-inline-flex mdt-items-center mdt-gap-2.5">
+                <span className="mdt-inline-flex mdt-items-center mdt-gap-space-250">
                   <span className={cn(BAR, 'mdt-h-8 mdt-w-8 mdt-rounded-full')} />
                   <span className={BAR} style={{ width: SHAPES[i % SHAPES.length] }} />
                 </span>

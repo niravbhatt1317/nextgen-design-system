@@ -44,7 +44,7 @@ describe('SheetBody', () => {
   describe('as it always was', () => {
     it('is one element with the body padding when it has no lead and no tabs', () => {
       render(<SheetBody data-testid="body">Body</SheetBody>);
-      expect(body()).toHaveClass('mdt-py-5', 'mdt-px-6', 'mdt-overflow-y-auto');
+      expect(body()).toHaveClass('mdt-py-space-500', 'mdt-px-space-600', 'mdt-overflow-y-auto');
       expect(body()).not.toHaveAttribute('data-lead');
       expect(body()).not.toHaveAttribute('data-tabs');
       expect(body().children).toHaveLength(0);
@@ -57,7 +57,7 @@ describe('SheetBody', () => {
           Body
         </SheetBody>
       );
-      expect(body()).toHaveClass('mdt-py-5');
+      expect(body()).toHaveClass('mdt-py-space-500');
       expect(lead()).toBeNull();
       expect(strip()).toBeNull();
     });
@@ -97,12 +97,12 @@ describe('SheetBody', () => {
       );
       expect(body()).toHaveAttribute('data-lead', 'on');
       expect(body()).toHaveAttribute('data-tabs', 'off');
-      expect(body()).not.toHaveClass('mdt-py-5', 'mdt-px-6');
+      expect(body()).not.toHaveClass('mdt-py-space-500', 'mdt-px-space-600');
       expect(lead()).toHaveTextContent('Identity');
       expect(lead()?.style.getPropertyValue('--mdt-bstack-gutter-start')).toBe('24px');
       expect(lead()?.style.getPropertyValue('--mdt-bstack-gutter-end')).toBe('24px');
       expect(content()).toHaveTextContent('Body');
-      expect(content()).toHaveClass('mdt-py-5', 'mdt-px-6');
+      expect(content()).toHaveClass('mdt-py-space-500', 'mdt-px-space-600');
       expect(content()?.style.minHeight).toBe('');
       expect(strip()).toBeNull();
     });
@@ -119,8 +119,8 @@ describe('SheetBody', () => {
         </Sheet>
       );
       expect(lead()?.style.getPropertyValue('--mdt-bstack-gutter-start')).toBe('20px');
-      expect(strip()).toHaveClass('mdt-px-5');
-      expect(content()).toHaveClass('mdt-px-5');
+      expect(strip()).toHaveClass('mdt-px-space-500');
+      expect(content()).toHaveClass('mdt-px-space-500');
     });
 
     it('sticks the tab strip to the top on the paper, its line edge to edge under the tabs', () => {
@@ -140,7 +140,7 @@ describe('SheetBody', () => {
         'mdt-border-b',
         'mdt-border-divider',
         'has-[[data-hairline="true"]]:mdt-border-neutral-30',
-        'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-px'
+        'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-space-025'
       );
       expect(strip()).toContainElement(screen.getByRole('tablist'));
       expect(Array.from(body().children).map((el) => el.getAttribute('data-slot'))).toEqual([

@@ -70,7 +70,7 @@ export const checkboxVariants = cva([], {
       ],
       card: [
         'mdt-peer mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
-        'mdt-p-4 mdt-transition-all',
+        'mdt-p-space-400 mdt-transition-all',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
         CARD_CHECKED_CLASSES,
@@ -89,7 +89,7 @@ export const checkboxVariants = cva([], {
       // Build them alike and people press the tick expecting the option to
       // disappear from the list rather than simply come unchosen.
       chip: [
-        'mdt-group mdt-inline-flex mdt-items-center mdt-gap-1.5 mdt-align-middle',
+        'mdt-group mdt-inline-flex mdt-items-center mdt-gap-space-150 mdt-align-middle',
         'mdt-rounded-lg mdt-border mdt-border-input mdt-bg-transparent',
         'mdt-font-medium mdt-leading-none mdt-text-muted-foreground',
         'mdt-cursor-pointer mdt-whitespace-nowrap',
@@ -115,8 +115,8 @@ export const checkboxVariants = cva([], {
       ],
       'card-with-checkbox': [
         'mdt-peer mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
-        'mdt-p-4 mdt-transition-all',
-        'mdt-flex mdt-items-start mdt-gap-3',
+        'mdt-p-space-400 mdt-transition-all',
+        'mdt-flex mdt-items-start mdt-gap-space-300',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
         CARD_CHECKED_CLASSES,
@@ -144,8 +144,8 @@ const CheckboxGroupContext = createContext<CheckboxGroupContextValue>({
  * "press the cross to remove this".
  */
 const CHIP_SIZES: Record<CheckboxSize, string> = {
-  sm: 'mdt-h-7 mdt-px-2.5 mdt-text-[13px]',
-  md: 'mdt-h-8 mdt-px-3 mdt-text-sm',
+  sm: 'mdt-h-7 mdt-px-space-250 mdt-text-[13px]',
+  md: 'mdt-h-8 mdt-px-space-300 mdt-text-sm',
 };
 
 /**
@@ -185,8 +185,8 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
           {...(label !== undefined ? { 'aria-label': label } : {})}
           className={cn(
             variant === 'chip'
-              ? 'mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2'
-              : 'mdt-flex mdt-flex-col mdt-gap-2',
+              ? 'mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200'
+              : 'mdt-flex mdt-flex-col mdt-gap-space-200',
             className
           )}
           {...props}
@@ -286,7 +286,7 @@ const Checkbox = forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, Che
         >
           <div
             className={cn(
-              'mdt-mt-0.5 mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center',
+              'mdt-mt-space-050 mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center',
               'mdt-rounded-sm mdt-border mdt-border-primary mdt-bg-background',
               MARKED_CLASSES
             )}

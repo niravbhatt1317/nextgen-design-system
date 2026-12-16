@@ -42,8 +42,17 @@ const SCAN_DIR = join(ROOT, 'src', 'components');
 
 /** Files that describe or test components rather than ship them. */
 const EXCLUDED_FILE = /\.(stories|test|spec)\.[jt]sx?$/;
-/** Generated icon components - hundreds of files, all machine-written. */
-const EXCLUDED_PATH = [join('Icon', 'icons')];
+/**
+ * Generated icon components - hundreds of files, all machine-written - and story
+ * helper folders.
+ *
+ * A file named `Foo.stories.tsx` was already skipped; one named
+ * `Sheet/stories/bodies.tsx` was not, so 104 spacing uses in story fixtures were
+ * being reported as a shipped backlog. The rule above says this scan covers
+ * "files that describe or test components rather than ship them", and a story
+ * helper is one of those wherever it is filed.
+ */
+const EXCLUDED_PATH = [join('Icon', 'icons'), 'stories'];
 
 /**
  * An arbitrary value written on a SPACING utility: padding, margin, gap or

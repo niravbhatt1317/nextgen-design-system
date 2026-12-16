@@ -100,58 +100,58 @@ describe('Separator', () => {
   it('applies horizontal spacing sm', () => {
     const { container } = render(<Separator spacing="sm" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-my-2');
+    expect(element).toHaveClass('mdt-my-space-200');
   });
 
   it('applies horizontal spacing md', () => {
     const { container } = render(<Separator spacing="md" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-my-4');
+    expect(element).toHaveClass('mdt-my-space-400');
   });
 
   it('applies horizontal spacing lg', () => {
     const { container } = render(<Separator spacing="lg" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-my-6');
+    expect(element).toHaveClass('mdt-my-space-600');
   });
 
   it('applies horizontal spacing xl', () => {
     const { container } = render(<Separator spacing="xl" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-my-8');
+    expect(element).toHaveClass('mdt-my-space-800');
   });
 
   it('applies vertical spacing sm', () => {
     const { container } = render(<Separator orientation="vertical" spacing="sm" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-mx-2');
+    expect(element).toHaveClass('mdt-mx-space-200');
   });
 
   it('applies vertical spacing md', () => {
     const { container } = render(<Separator orientation="vertical" spacing="md" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-mx-4');
+    expect(element).toHaveClass('mdt-mx-space-400');
   });
 
   it('applies vertical spacing lg', () => {
     const { container } = render(<Separator orientation="vertical" spacing="lg" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-mx-6');
+    expect(element).toHaveClass('mdt-mx-space-600');
   });
 
   it('applies vertical spacing xl', () => {
     const { container } = render(<Separator orientation="vertical" spacing="xl" />);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-mx-8');
+    expect(element).toHaveClass('mdt-mx-space-800');
   });
 
   it('applies no spacing by default', () => {
     const { container } = render(<Separator />);
     const element = container.firstChild as HTMLElement;
-    expect(element).not.toHaveClass('mdt-my-2');
-    expect(element).not.toHaveClass('mdt-my-4');
-    expect(element).not.toHaveClass('mdt-mx-2');
-    expect(element).not.toHaveClass('mdt-mx-4');
+    expect(element).not.toHaveClass('mdt-my-space-200');
+    expect(element).not.toHaveClass('mdt-my-space-400');
+    expect(element).not.toHaveClass('mdt-mx-space-200');
+    expect(element).not.toHaveClass('mdt-mx-space-400');
   });
 
   it('applies role="none" when decorative is true', () => {
@@ -205,7 +205,7 @@ describe('Separator', () => {
     );
     const element = container.firstChild as HTMLElement;
     expect(element).toHaveClass('mdt-w-1');
-    expect(element).toHaveClass('mdt-mx-6');
+    expect(element).toHaveClass('mdt-mx-space-600');
     expect(element).toHaveClass('mdt-border-dashed');
     expect(element).toHaveClass('mdt-border-l');
     expect(element).toHaveAttribute('role', 'separator');

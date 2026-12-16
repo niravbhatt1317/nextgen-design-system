@@ -119,8 +119,8 @@ const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function InfoTip(
             type="button"
             aria-label={label}
             className={cn(
-              'mdt-m-0 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-cursor-help mdt-items-center mdt-justify-center',
-              'mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-neutral-40',
+              'mdt-m-space-0 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-cursor-help mdt-items-center mdt-justify-center',
+              'mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-neutral-40',
               'mdt-transition-colors mdt-duration-100',
               'hover:mdt-text-neutral-60',
               'data-[state=delayed-open]:mdt-text-neutral-60',
@@ -161,7 +161,7 @@ const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function InfoTip(
         >
           {children}
           {learnMore ? (
-            <span className="mdt-mt-1 mdt-block">
+            <span className="mdt-mt-space-100 mdt-block">
               <a
                 data-infotip-link=""
                 href={learnMore.href}

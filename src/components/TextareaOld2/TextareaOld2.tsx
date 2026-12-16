@@ -23,9 +23,9 @@ export const textareaOld2Variants = cva(
        * Size variant of the textarea
        */
       size: {
-        sm: 'mdt-min-h-[80px] mdt-px-3 mdt-py-2 mdt-text-xs',
-        md: 'mdt-min-h-[100px] mdt-px-3 mdt-py-2 mdt-text-sm',
-        lg: 'mdt-min-h-[120px] mdt-px-4 mdt-py-3 mdt-text-base',
+        sm: 'mdt-min-h-[80px] mdt-px-space-300 mdt-py-space-200 mdt-text-xs',
+        md: 'mdt-min-h-[100px] mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
+        lg: 'mdt-min-h-[120px] mdt-px-space-400 mdt-py-space-300 mdt-text-base',
       },
       /**
        * Visual style variant of the textarea
@@ -120,7 +120,7 @@ const TextareaOld2 = forwardRef<HTMLTextAreaElement, TextareaOld2Props>(
     }
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
           <label htmlFor={id} className="mdt-text-sm mdt-font-medium mdt-text-foreground">
             {label}

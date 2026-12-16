@@ -67,12 +67,12 @@ const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(function CopyField(
   return (
     <div
       ref={ref}
-      className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1.5', className)}
+      className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-150', className)}
       {...(hasLabel ? { role: 'group', 'aria-labelledby': labelId } : {})}
       {...rest}
     >
       {hasLabel ? (
-        <div className="mdt-flex mdt-min-h-[22px] mdt-items-center mdt-gap-1">
+        <div className="mdt-flex mdt-min-h-[22px] mdt-items-center mdt-gap-space-100">
           <span id={labelId} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
             {label}
           </span>
@@ -82,8 +82,8 @@ const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(function CopyField(
 
       <div
         className={cn(
-          'mdt-flex mdt-h-9 mdt-min-w-0 mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-bg-secondary mdt-pl-3',
-          copyable ? 'mdt-pr-1' : 'mdt-pr-3'
+          'mdt-flex mdt-h-9 mdt-min-w-0 mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-bg-secondary mdt-pl-space-300',
+          copyable ? 'mdt-pr-space-100' : 'mdt-pr-space-300'
         )}
         data-testid="copyfield-line"
       >

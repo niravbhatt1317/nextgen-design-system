@@ -9,9 +9,10 @@ import { Popover, PopoverContent, PopoverTrigger } from '../Popover';
 import type { TableViewNamePanelOldProps, TableViewSwitcherOldProps } from './TableOld.types';
 
 /** Not `iconOnly`: it hides children and then the Button prop union wants an `href`. */
-const ICON_BUTTON = 'mdt-h-7 mdt-w-7 mdt-px-0';
+const ICON_BUTTON = 'mdt-h-7 mdt-w-7 mdt-px-space-0';
 
-const FOOTER = 'mdt-flex mdt-flex-col mdt-gap-1 mdt-border-t mdt-border-border mdt-p-2';
+const FOOTER =
+  'mdt-flex mdt-flex-col mdt-gap-space-100 mdt-border-t mdt-border-border mdt-p-space-200';
 
 /**
  * Naming a view, whether it is new or being renamed.
@@ -45,7 +46,7 @@ const TableViewNamePanel = ({
   };
 
   return (
-    <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-p-2">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-p-space-200">
       <span className="mdt-text-sm mdt-font-medium">{title}</span>
       <Input
         ref={field}
@@ -66,7 +67,7 @@ const TableViewNamePanel = ({
           commit();
         }}
       />
-      <div className="mdt-flex mdt-justify-end mdt-gap-2">
+      <div className="mdt-flex mdt-justify-end mdt-gap-space-200">
         <Button variant="ghost" size="sm" onClick={onCancel}>
           Cancel
         </Button>
@@ -161,7 +162,7 @@ const TableViewSwitcherOld = ({
 
       <PopoverContent
         align="end"
-        className="mdt-w-72 mdt-p-0"
+        className="mdt-w-72 mdt-p-space-0"
         onEscapeKeyDown={(event) => {
           // While naming, Escape backs out to the list rather than closing
           // everything. Someone who mistypes a name wants the name gone, not
@@ -192,7 +193,7 @@ const TableViewSwitcherOld = ({
                       key={view.id}
                       value={view.name}
                       className={cn(
-                        'mdt-group/view mdt-gap-2',
+                        'mdt-group/view mdt-gap-space-200',
                         view.id === activeId && PICKED_ROW_CLASSES
                       )}
                       onSelect={() => {
@@ -259,7 +260,7 @@ const TableViewSwitcherOld = ({
             <div className={FOOTER}>
               {dirty && active !== null && (
                 <>
-                  <span className="mdt-px-2 mdt-text-xs mdt-text-muted-foreground">
+                  <span className="mdt-px-space-200 mdt-text-xs mdt-text-muted-foreground">
                     Unsaved changes to {active.name}
                   </span>
                   {onSave !== undefined && (

@@ -133,7 +133,7 @@ export interface IconTileProps extends Omit<
  * row tuck 6px under the one before, like an avatar stack.
  */
 const PRESSABLE = [
-  'mdt-relative mdt-cursor-pointer mdt-p-0 mdt-transition-colors mdt-duration-150',
+  'mdt-relative mdt-cursor-pointer mdt-p-space-0 mdt-transition-colors mdt-duration-150',
   'hover:mdt-z-40 data-[state=instant-open]:mdt-z-40 data-[state=delayed-open]:mdt-z-40',
   'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-1',
 ].join(' ');
@@ -142,7 +142,7 @@ const OUTLINE_PRESSABLE = [
   'data-[state=instant-open]:mdt-border-neutral-40 data-[state=instant-open]:mdt-bg-neutral-10',
   'data-[state=instant-open]:mdt-text-neutral-130 active:mdt-bg-neutral-20',
 ].join(' ');
-const STACKED = '[&+&]:-mdt-ml-1.5';
+const STACKED = '[&+&]:-mdt-ml-space-150';
 
 /**
  * IconTile - a tinted container for a single icon.

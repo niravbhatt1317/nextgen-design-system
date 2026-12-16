@@ -45,8 +45,8 @@ describe('Label', () => {
   });
 
   it('merges a custom className', () => {
-    render(<Label className="mdt-mb-2">{TEXT}</Label>);
-    expect(screen.getByText(TEXT)).toHaveClass('mdt-mb-2');
+    render(<Label className="mdt-mb-space-200">{TEXT}</Label>);
+    expect(screen.getByText(TEXT)).toHaveClass('mdt-mb-space-200');
   });
 
   it('passes through native attributes', () => {

@@ -65,9 +65,9 @@ const dialogContentVariants = cva('', {
       // buttons and one without wants it under its body; putting it on the
       // container is what makes those the same number rather than two that
       // drift. It is the step minus 4 at each density.
-      compact: 'mdt-gap-3 mdt-pb-2',
-      comfortable: 'mdt-gap-4 mdt-pb-3',
-      spacious: 'mdt-gap-6 mdt-pb-5',
+      compact: 'mdt-gap-space-300 mdt-pb-space-200',
+      comfortable: 'mdt-gap-space-400 mdt-pb-space-300',
+      spacious: 'mdt-gap-space-600 mdt-pb-space-500',
     },
   },
   defaultVariants: { size: 'md', density: 'comfortable' },
@@ -271,7 +271,7 @@ const DialogContent = forwardRef<
         */}
             <div
               className={cn(
-                'mdt-fixed mdt-inset-0 mdt-z-50 sm:mdt-p-4',
+                'mdt-fixed mdt-inset-0 mdt-z-50 sm:mdt-p-space-400',
                 // `page` scrolls the dimmed area behind the dialog; `body` never
                 // does, because the dialog is capped to fit inside it.
                 scrolls === 'page' ? 'mdt-overflow-y-auto' : 'mdt-overflow-hidden'
@@ -311,7 +311,7 @@ const DialogContent = forwardRef<
                     // gap alone, the words sat against the edge of the image.
                     // 20 is the step between, and the only place the dialog
                     // uses it.
-                    '[&>[data-dialog-media]+*]:mdt-pt-1',
+                    '[&>[data-dialog-media]+*]:mdt-pt-space-100',
                     dialogContentVariants({ size, density }),
                     scrolls === 'body' && ['mdt-max-h-full mdt-overflow-hidden', scrollerPull],
                     // Full-bleed on a phone, a card above that. Corners and a
@@ -425,10 +425,10 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
         // heading rather than as the sentence explaining it - unless the title
         // carries a tag, which makes its line taller and closes that gap on its
         // own. `DialogTitle` takes the 2px back in that case.
-        'mdt-flex mdt-flex-col mdt-space-y-2 mdt-text-center sm:mdt-text-left',
+        'mdt-flex mdt-flex-col mdt-space-y-space-200 mdt-text-center sm:mdt-text-left',
         // THE CONSOLE HEADER (Kevin 2026-10-13, from the console's Modal and ConfirmDialog): a line under the header,
         // 14 below the words. Tabs bring their own underline, so a tabbed header keeps none of its own.
-        tabs === undefined && 'mdt-border-b mdt-border-border mdt-pb-3.5',
+        tabs === undefined && 'mdt-border-b mdt-border-border mdt-pb-space-350',
         className
       )}
       {...props}
@@ -439,7 +439,7 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
         row rendered unconditionally does on the many dialogs that need neither.
       */}
       {(onBack !== undefined || counter !== undefined) && (
-        <div className="mdt-mb-1 mdt-flex mdt-h-5 mdt-items-center mdt-justify-between mdt-gap-2">
+        <div className="mdt-mb-space-100 mdt-flex mdt-h-5 mdt-items-center mdt-justify-between mdt-gap-space-200">
           {onBack === undefined ? (
             <span />
           ) : (
@@ -450,7 +450,7 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
                 // No vertical padding: the row has to be exactly one line tall
                 // or the close button, which centres on a line, sits above it.
                 // Measured at 2px out before this.
-                'mdt--ml-1 mdt-flex mdt-h-5 mdt-items-center mdt-gap-1 mdt-rounded-sm mdt-px-1',
+                'mdt--ml-1 mdt-flex mdt-h-5 mdt-items-center mdt-gap-space-100 mdt-rounded-sm mdt-px-space-100',
                 'mdt-text-sm mdt-text-muted-foreground mdt-transition-colors hover:mdt-text-foreground',
                 'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
               )}
@@ -462,7 +462,9 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
           {counter !== undefined && (
             // Trailing, and pulled in past the close button's own inset so the
             // two do not collide on a narrow dialog.
-            <span className="mdt-mr-7 mdt-text-xs mdt-text-muted-foreground">{counter}</span>
+            <span className="mdt-mr-space-700 mdt-text-xs mdt-text-muted-foreground">
+              {counter}
+            </span>
           )}
         </div>
       )}
@@ -474,7 +476,7 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
         part that does not move - tabs that scrolled away with the body would
         leave somebody unable to switch back without scrolling up.
       */}
-      {tabs !== undefined && <div className="mdt-pt-2">{tabs}</div>}
+      {tabs !== undefined && <div className="mdt-pt-space-200">{tabs}</div>}
     </div>
   )
 );
@@ -498,7 +500,7 @@ const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
         className={cn(
           gutter,
           'mdt-shrink-0',
-          'mdt-flex mdt-flex-col-reverse sm:mdt-flex-row sm:mdt-items-center sm:mdt-gap-2',
+          'mdt-flex mdt-flex-col-reverse sm:mdt-flex-row sm:mdt-items-center sm:mdt-gap-space-200',
           // `end` is a decision - Cancel, then the primary. `between` is a
           // journey: something quiet on the left, the way forward on the right.
           // A step back, a support link, "having a problem?".
@@ -515,7 +517,7 @@ const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
             // taken back by the content, not here: a footer that pulls itself
             // up has no way to know whether a scrolling body is above it, and
             // collapses against a header when there is not.
-            !scrollsBody && 'mdt-mt-2',
+            !scrollsBody && 'mdt-mt-space-200',
             // The step minus 4, matching the floor beneath the buttons, so the
             // footer is even about its own contents. `compact` was keeping
             // `comfortable`'s 12 here while using 8 below - measured, and the
@@ -531,7 +533,7 @@ const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(
           // buttons are 12 below it. Dropping straight to the gap - 16 - was
           // what `divider={false}` used to give, and it read as a footer that
           // had lost something rather than one that never had it.
-          !divider && !scrollsBody && 'mdt-mt-2',
+          !divider && !scrollsBody && 'mdt-mt-space-200',
           className
         )}
         {...props}
@@ -692,12 +694,12 @@ const DialogTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, D
         // 16/24, the console's dialog title = the drawer title (Kevin 2026-10-13; it was 18 on a tight line)
         'mdt-text-base mdt-font-semibold mdt-leading-6 mdt-tracking-tight',
         tag !== undefined && [
-          'mdt-flex mdt-items-center mdt-gap-2',
+          'mdt-flex mdt-items-center mdt-gap-space-200',
           // 6 under a title that carries a tag, against 8 under one that does
           // not. A tag is taller than the text beside it, so it closes some of
           // the gap on its own; keeping the full 8 there made the description
           // drift away from the heading it belongs to.
-          '-mdt-mb-0.5',
+          '-mdt-mb-space-050',
         ],
         className
       )}

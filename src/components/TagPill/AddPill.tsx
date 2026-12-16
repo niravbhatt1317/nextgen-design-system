@@ -16,7 +16,7 @@ import type { AddPillProps } from './AddPill.types';
  * | ink neutral-90                           | `mdt-text-neutral-90`                 |
  * | hover: fill neutral-10, ink neutral-110  | `hover:mdt-bg-neutral-10 hover:mdt-text-neutral-110` |
  * | corner 48 (a capsule)                    | `mdt-rounded-full`                    |
- * | padding 2 / 8, gap 4                     | `mdt-px-2 mdt-gap-1`                  |
+ * | padding 2 / 8, gap 4                     | `mdt-px-space-200 mdt-gap-space-100`                  |
  * | 11px / 500, line-height 1.5 (about 22 tall) | 12px / 500 at 20 tall: `mdt-h-5 mdt-text-xs` |
  * | plus glyph at 10px                       | the same, at 10px                     |
  *
@@ -34,7 +34,7 @@ import type { AddPillProps } from './AddPill.types';
  * a capsule, 10px plus.
  */
 const ADD_PILL_CLASSES = [
-  'mdt-inline-flex mdt-h-5 mdt-shrink-0 mdt-items-center mdt-gap-1 mdt-rounded-full mdt-px-2',
+  'mdt-inline-flex mdt-h-5 mdt-shrink-0 mdt-items-center mdt-gap-space-100 mdt-rounded-full mdt-px-space-200',
   'mdt-border mdt-border-dashed mdt-border-neutral-40 mdt-bg-transparent',
   'mdt-cursor-pointer mdt-whitespace-nowrap mdt-text-xs mdt-font-medium mdt-text-neutral-90',
   'mdt-transition-colors hover:mdt-bg-neutral-10 hover:mdt-text-neutral-110',

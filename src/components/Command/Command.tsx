@@ -63,7 +63,7 @@ Command.displayName = CommandPrimitive.displayName;
  */
 const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
   return (
-    <div className="mdt-fixed mdt-inset-0 mdt-z-50 mdt-overflow-y-auto mdt-bg-background/80 mdt-p-4 mdt-backdrop-blur-sm">
+    <div className="mdt-fixed mdt-inset-0 mdt-z-50 mdt-overflow-y-auto mdt-bg-background/80 mdt-p-space-400 mdt-backdrop-blur-sm">
       {/*
         Centred by layout rather than by `translate(-50%, -50%)`, for the same
         reason `Dialog` is: a keyframe's transform replaces the element's, so a
@@ -72,9 +72,9 @@ const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
         class away from doing so.
       */}
       <div className="mdt-flex mdt-min-h-full mdt-items-center mdt-justify-center">
-        <div className="mdt-grid mdt-w-full mdt-max-w-lg mdt-gap-4 mdt-rounded-lg mdt-border mdt-bg-background mdt-p-6 mdt-shadow-lg mdt-duration-200">
+        <div className="mdt-grid mdt-w-full mdt-max-w-lg mdt-gap-space-400 mdt-rounded-lg mdt-border mdt-bg-background mdt-p-space-600 mdt-shadow-lg mdt-duration-200">
           <Command
-            className="[&_[cmdk-group-heading]]:mdt-px-2 [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:mdt-pt-0 [&_[cmdk-group]]:mdt-px-2 [&_[cmdk-input-wrapper]_svg]:mdt-h-5 [&_[cmdk-input-wrapper]_svg]:mdt-w-5 [&_[cmdk-input]]:mdt-h-12 [&_[cmdk-item]]:mdt-px-2 [&_[cmdk-item]]:mdt-py-3 [&_[cmdk-item]_svg]:mdt-h-5 [&_[cmdk-item]_svg]:mdt-w-5"
+            className="[&_[cmdk-group-heading]]:mdt-px-space-200 [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:mdt-pt-space-0 [&_[cmdk-group]]:mdt-px-space-200 [&_[cmdk-input-wrapper]_svg]:mdt-h-5 [&_[cmdk-input-wrapper]_svg]:mdt-w-5 [&_[cmdk-input]]:mdt-h-12 [&_[cmdk-item]]:mdt-px-space-200 [&_[cmdk-item]]:mdt-py-space-300 [&_[cmdk-item]_svg]:mdt-h-5 [&_[cmdk-item]_svg]:mdt-w-5"
             {...props}
           >
             {children}
@@ -95,12 +95,20 @@ const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
  */
 const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
   ({ className, ...props }, ref) => (
-    <div className="mdt-flex mdt-items-center mdt-border-b mdt-px-3" data-cmdk-input-wrapper="">
-      <Icon name="search" size="sm" className="mdt-mr-2 mdt-shrink-0 mdt-opacity-50" aria-hidden />
+    <div
+      className="mdt-flex mdt-items-center mdt-border-b mdt-px-space-300"
+      data-cmdk-input-wrapper=""
+    >
+      <Icon
+        name="search"
+        size="sm"
+        className="mdt-mr-space-200 mdt-shrink-0 mdt-opacity-50"
+        aria-hidden
+      />
       <CommandPrimitive.Input
         ref={ref}
         className={cn(
-          'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-3 mdt-text-sm mdt-outline-none placeholder:mdt-text-muted-foreground disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
+          'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300 mdt-text-sm mdt-outline-none placeholder:mdt-text-muted-foreground disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
           className
         )}
         {...props}
@@ -140,7 +148,11 @@ CommandList.displayName = CommandPrimitive.List.displayName;
  * ```
  */
 const CommandEmpty = forwardRef<HTMLDivElement, CommandEmptyProps>((props, ref) => (
-  <CommandPrimitive.Empty ref={ref} className="mdt-py-6 mdt-text-center mdt-text-sm" {...props} />
+  <CommandPrimitive.Empty
+    ref={ref}
+    className="mdt-py-space-600 mdt-text-center mdt-text-sm"
+    {...props}
+  />
 ));
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
 
@@ -160,7 +172,7 @@ const CommandGroup = forwardRef<HTMLDivElement, CommandGroupProps>(
     <CommandPrimitive.Group
       ref={ref}
       className={cn(
-        'mdt-overflow-hidden mdt-p-1 mdt-text-foreground [&_[cmdk-group-heading]]:mdt-px-2 [&_[cmdk-group-heading]]:mdt-py-1.5 [&_[cmdk-group-heading]]:mdt-text-xs [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground',
+        'mdt-overflow-hidden mdt-p-space-100 mdt-text-foreground [&_[cmdk-group-heading]]:mdt-px-space-200 [&_[cmdk-group-heading]]:mdt-py-space-150 [&_[cmdk-group-heading]]:mdt-text-xs [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground',
         className
       )}
       {...props}
@@ -203,7 +215,7 @@ const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(({ className, .
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm mdt-px-2 mdt-py-1.5 mdt-text-sm mdt-outline-none',
+      'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-sm mdt-outline-none',
       'mdt-text-foreground',
       'hover:mdt-bg-neutral-10',
       "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-50",

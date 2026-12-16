@@ -25,7 +25,7 @@ import type { TableSortMenuOldProps } from './TableOld.types';
  * this the third time round: worth fixing in Button rather than working around
  * again.
  */
-const ICON_BUTTON = 'mdt-w-8 mdt-px-0';
+const ICON_BUTTON = 'mdt-w-8 mdt-px-space-0';
 
 /**
  * TableSortMenuOld - which columns sort the table, and in what order.
@@ -119,23 +119,28 @@ const TableSortMenuOld = ({
           <Icon name="arrow-up-down" size="sm" aria-hidden />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="mdt-w-80 mdt-p-0">
-        <p className="mdt-px-3 mdt-pt-3 mdt-text-sm mdt-font-medium">Sort by</p>
+      <PopoverContent align="end" className="mdt-w-80 mdt-p-space-0">
+        <p className="mdt-px-space-300 mdt-pt-space-300 mdt-text-sm mdt-font-medium">Sort by</p>
 
         {rules.length > 0 && (
           <>
-            <div className="mdt-flex mdt-items-center mdt-justify-between mdt-px-3 mdt-pt-3">
+            <div className="mdt-flex mdt-items-center mdt-justify-between mdt-px-space-300 mdt-pt-space-300">
               <span className="mdt-text-xs mdt-text-muted-foreground">Sorting order</span>
-              <Button variant="link" size="sm" className="mdt-h-auto mdt-p-0" onClick={onClear}>
+              <Button
+                variant="link"
+                size="sm"
+                className="mdt-h-auto mdt-p-space-0"
+                onClick={onClear}
+              >
                 Clear all
               </Button>
             </div>
-            <ol ref={listRef} className="mdt-flex mdt-flex-col mdt-gap-1 mdt-p-2">
+            <ol ref={listRef} className="mdt-flex mdt-flex-col mdt-gap-space-100 mdt-p-space-200">
               {rules.map((rule, index) => (
                 <li
                   key={rule.column}
                   className={cn(
-                    'mdt-flex mdt-items-center mdt-gap-1 mdt-rounded-sm',
+                    'mdt-flex mdt-items-center mdt-gap-space-100 mdt-rounded-sm',
                     // Nothing shuffles mid-drag. The row in your hand dims and a
                     // line shows where it would land - the same answer the
                     // column drag arrived at, for the same reason.

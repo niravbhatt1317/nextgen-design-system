@@ -57,7 +57,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
         ref={ref}
         role="status"
         className={cn(
-          'mdt-flex mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-2 mdt-px-6 mdt-py-10 mdt-text-center',
+          'mdt-flex mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-space-200 mdt-px-space-600 mdt-py-space-1000 mdt-text-center',
           className
         )}
         {...rest}
@@ -80,7 +80,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           </div>
         ) : null}
         {action !== undefined && action !== null && action !== false ? (
-          <div className="mdt-mt-1.5">{action}</div>
+          <div className="mdt-mt-space-150">{action}</div>
         ) : null}
       </div>
     );

@@ -148,7 +148,12 @@ export const LogoTiles: Story = {
     const [provider, setProvider] = useState('aws');
     return (
       <Box width={710}>
-        <SelectableCardGroup layout="tiles" aria-label="Provider" value={provider} onValueChange={setProvider}>
+        <SelectableCardGroup
+          layout="tiles"
+          aria-label="Provider"
+          value={provider}
+          onValueChange={setProvider}
+        >
           {PROVIDERS.map((p) => (
             <SelectableCard
               key={p.id}

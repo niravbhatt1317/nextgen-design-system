@@ -26,8 +26,8 @@ describe('TagPillOld', () => {
     });
 
     it('merges a custom className', () => {
-      render(<TagPillOld className="mdt-ml-2">{TEXT}</TagPillOld>);
-      expect(getTag()).toHaveClass('mdt-ml-2');
+      render(<TagPillOld className="mdt-ml-space-200">{TEXT}</TagPillOld>);
+      expect(getTag()).toHaveClass('mdt-ml-space-200');
     });
 
     it('forwards a ref', () => {
@@ -127,9 +127,9 @@ describe('TagPillOld', () => {
 
     it('tightens the right inset when the cross is there', () => {
       const { rerender } = render(<TagPillOld>{TEXT}</TagPillOld>);
-      expect(getTag()).toHaveClass('mdt-pr-2.5');
+      expect(getTag()).toHaveClass('mdt-pr-space-250');
       rerender(<TagPillOld onRemove={vi.fn()}>{TEXT}</TagPillOld>);
-      expect(getTag()).toHaveClass('mdt-pr-0.5');
+      expect(getTag()).toHaveClass('mdt-pr-space-050');
     });
   });
 
@@ -165,7 +165,7 @@ describe('TagPillOld', () => {
           {TEXT}
         </TagPillOld>
       );
-      expect(getTag()).toHaveClass('mdt-pr-2.5');
+      expect(getTag()).toHaveClass('mdt-pr-space-250');
     });
   });
 
@@ -239,11 +239,11 @@ describe('TagPillOld', () => {
     // A filled circle carries no air, so padding it like a word reads lopsided.
     it('pulls the chip in for an avatar and holds it back for anything else', () => {
       const { rerender } = render(<TagPillOld>{TEXT}</TagPillOld>);
-      expect(getTag()).toHaveClass('mdt-pl-2.5');
+      expect(getTag()).toHaveClass('mdt-pl-space-250');
       rerender(<TagPillOld icon={<svg />}>{TEXT}</TagPillOld>);
-      expect(getTag()).toHaveClass('mdt-pl-2.5');
+      expect(getTag()).toHaveClass('mdt-pl-space-250');
       rerender(<TagPillOld avatar={<span />}>{TEXT}</TagPillOld>);
-      expect(getTag()).toHaveClass('mdt-pl-0.5');
+      expect(getTag()).toHaveClass('mdt-pl-space-050');
     });
 
     // A tag has one leading mark, not two.

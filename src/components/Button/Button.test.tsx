@@ -26,22 +26,22 @@ describe('Button', () => {
     it('takes 16 on both sides with words at both edges', () => {
       render(<Button>Invite users</Button>);
       const el = screen.getByRole('button');
-      expect(el).toHaveClass('mdt-pl-4');
-      expect(el).toHaveClass('mdt-pr-4');
+      expect(el).toHaveClass('mdt-pl-space-400');
+      expect(el).toHaveClass('mdt-pr-space-400');
     });
 
     it('drops the leading side to 12 when a glyph meets it', () => {
       render(<Button leftIcon={<svg data-testid="g" />}>Invite users</Button>);
       const el = screen.getByRole('button');
-      expect(el).toHaveClass('mdt-pl-3');
-      expect(el).toHaveClass('mdt-pr-4');
+      expect(el).toHaveClass('mdt-pl-space-300');
+      expect(el).toHaveClass('mdt-pr-space-400');
     });
 
     it('swaps the two figures when the glyph trails instead', () => {
       render(<Button rightIcon={<svg data-testid="g" />}>25 rows</Button>);
       const el = screen.getByRole('button');
-      expect(el).toHaveClass('mdt-pl-4');
-      expect(el).toHaveClass('mdt-pr-3');
+      expect(el).toHaveClass('mdt-pl-space-400');
+      expect(el).toHaveClass('mdt-pr-space-300');
     });
 
     it('takes 12 on both sides with a glyph at each edge', () => {
@@ -51,16 +51,16 @@ describe('Button', () => {
         </Button>
       );
       const el = screen.getByRole('button');
-      expect(el).toHaveClass('mdt-pl-3');
-      expect(el).toHaveClass('mdt-pr-3');
+      expect(el).toHaveClass('mdt-pl-space-300');
+      expect(el).toHaveClass('mdt-pr-space-300');
     });
 
     it('is a square with no padding when it is icon only', () => {
       render(<Button iconOnly ariaLabel="Row actions" leftIcon={<svg />} />);
       const el = screen.getByRole('button', { name: 'Row actions' });
       expect(el).toHaveClass('mdt-w-8');
-      expect(el).toHaveClass('mdt-p-0');
-      expect(el).not.toHaveClass('mdt-pl-4');
+      expect(el).toHaveClass('mdt-p-space-0');
+      expect(el).not.toHaveClass('mdt-pl-space-400');
     });
   });
 

@@ -14,7 +14,7 @@ import type { TableLoadMoreOld2Props, TablePagerOld2Props } from './TableOld2.ty
 const fmt = (n: number) => n.toLocaleString('en-US');
 
 const CONTROL =
-  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-justify-center mdt-gap-1.5 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 dark:mdt-border-neutral-110 mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 dark:mdt-text-neutral-40 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 dark:hover:mdt-bg-neutral-130 disabled:mdt-cursor-default disabled:mdt-opacity-40 disabled:hover:mdt-border-neutral-30 disabled:hover:mdt-bg-background';
+  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 dark:mdt-border-neutral-110 mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 dark:mdt-text-neutral-40 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 dark:hover:mdt-bg-neutral-130 disabled:mdt-cursor-default disabled:mdt-opacity-40 disabled:hover:mdt-border-neutral-30 disabled:hover:mdt-bg-background';
 
 /**
  * The pager on the card's foot: the count on the left, rows per page, first,
@@ -49,16 +49,16 @@ function TablePagerOld2({
   const disabled = total === 0;
 
   return (
-    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
+    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-space-400 mdt-py-space-200 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
       <span className="tbl-old2-count">
         {message ?? `${fmt(from)}–${fmt(to)} of ${fmt(total)} ${noun}`}
       </span>
-      <span className="mdt-inline-flex mdt-items-center mdt-gap-2">
+      <span className="mdt-inline-flex mdt-items-center mdt-gap-space-200">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className={cn(CONTROL, 'mdt-px-2.5')}
+              className={cn(CONTROL, 'mdt-px-space-250')}
               aria-label="Rows per page"
               disabled={disabled}
             >
@@ -157,14 +157,14 @@ function TableLoadMoreOld2({
   onMore,
 }: TableLoadMoreOld2Props) {
   return (
-    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-3 mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
+    <div className="tbl-old2-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-space-300 mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 dark:mdt-border-neutral-120 dark:mdt-text-neutral-40">
       <span>
         Showing {fmt(Math.min(shown, total))} of {fmt(total)} {noun}
       </span>
       {shown < total && (
         <button
           type="button"
-          className={cn(CONTROL, 'mdt-px-2.5')}
+          className={cn(CONTROL, 'mdt-px-space-250')}
           onClick={onMore}
           disabled={loading}
           aria-busy={loading}

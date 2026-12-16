@@ -105,8 +105,8 @@ describe('AvatarOld2', () => {
     });
 
     it('merges a custom className', () => {
-      render(<AvatarOld2 name={NAME} className="mdt-ml-2" />);
-      expect(getAvatar()).toHaveClass('mdt-ml-2');
+      render(<AvatarOld2 name={NAME} className="mdt-ml-space-200" />);
+      expect(getAvatar()).toHaveClass('mdt-ml-space-200');
     });
 
     it('forwards a ref', () => {
@@ -303,7 +303,7 @@ describe('AvatarStackOld2', () => {
   it('overlaps all but the first', () => {
     const { container } = stack({ max: 3 });
     const wrappers = [...container.querySelectorAll('span > span')].slice(0, 3);
-    expect(wrappers[0]).not.toHaveClass('-mdt-ml-2');
+    expect(wrappers[0]).not.toHaveClass('-mdt-ml-space-200');
   });
 
   it('ignores non-element children', () => {

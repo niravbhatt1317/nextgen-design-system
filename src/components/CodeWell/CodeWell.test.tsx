@@ -55,8 +55,8 @@ describe('CodeWell', () => {
     });
 
     it('merges a custom className', () => {
-      const { container } = render(<CodeWell className="mdt-mt-4">{CMD}</CodeWell>);
-      expect(container.firstChild).toHaveClass('mdt-mt-4');
+      const { container } = render(<CodeWell className="mdt-mt-space-400">{CMD}</CodeWell>);
+      expect(container.firstChild).toHaveClass('mdt-mt-space-400');
     });
 
     it('forwards a ref', () => {
@@ -236,7 +236,7 @@ describe('CodeWell', () => {
   describe('controls', () => {
     it('reserves room so the content never runs under one control', () => {
       render(<CodeWell copyable>{CMD}</CodeWell>);
-      expect(screen.getByTestId(BODY)).toHaveClass('mdt-pr-16');
+      expect(screen.getByTestId(BODY)).toHaveClass('mdt-pr-space-1600');
     });
 
     it('reserves more room for two controls', () => {
@@ -251,7 +251,7 @@ describe('CodeWell', () => {
     it('reserves nothing when there are no controls', () => {
       render(<CodeWell>{CMD}</CodeWell>);
       const body = screen.getByTestId(BODY);
-      expect(body).not.toHaveClass('mdt-pr-16');
+      expect(body).not.toHaveClass('mdt-pr-space-1600');
       expect(body).not.toHaveClass('mdt-pr-32');
     });
   });

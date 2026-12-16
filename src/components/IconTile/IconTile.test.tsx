@@ -93,8 +93,8 @@ describe('IconTile', () => {
   });
 
   it('merges a custom className', () => {
-    const { container } = render(<IconTile icon={icon} className="mdt-mr-2" />);
-    expect(container.firstChild).toHaveClass('mdt-mr-2');
+    const { container } = render(<IconTile icon={icon} className="mdt-mr-space-200" />);
+    expect(container.firstChild).toHaveClass('mdt-mr-space-200');
   });
 
   it('forwards a ref', () => {
@@ -156,7 +156,7 @@ describe('IconTile as a button', () => {
       </div>
     );
     const button = screen.getByRole('button', { name: 'Copy sarah@company.com' });
-    expect(button).toHaveClass('hover:mdt-bg-neutral-10', '[&+&]:-mdt-ml-1.5');
+    expect(button).toHaveClass('hover:mdt-bg-neutral-10', '[&+&]:-mdt-ml-space-150');
     await user.hover(button);
     await waitFor(() => {
       expect(document.querySelector('.tt')).toHaveTextContent('sarah@company.com');

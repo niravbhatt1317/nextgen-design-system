@@ -41,7 +41,7 @@ const OverflowCount = forwardRef<HTMLButtonElement, OverflowCountProps>(
               data-testid="overflow-count"
               aria-label={spoken}
               className={cn(
-                'mdt-inline-flex mdt-shrink-0 mdt-cursor-default mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-0',
+                'mdt-inline-flex mdt-shrink-0 mdt-cursor-default mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-space-0',
                 'mdt-text-xs mdt-text-muted-foreground',
                 'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-primary',
                 className

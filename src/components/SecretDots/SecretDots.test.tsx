@@ -46,8 +46,8 @@ describe('SecretDots', () => {
   });
 
   it('merges a custom className', () => {
-    const { container } = render(<SecretDots className="mdt-ml-2" />);
-    expect(container.firstChild).toHaveClass('mdt-ml-2');
+    const { container } = render(<SecretDots className="mdt-ml-space-200" />);
+    expect(container.firstChild).toHaveClass('mdt-ml-space-200');
   });
 
   it('forwards a ref', () => {

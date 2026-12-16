@@ -149,7 +149,7 @@ function ConfirmDialogPanel({
 
       {(hasBody || needsWord) && (
         <DialogBody>
-          <div className="mdt-flex mdt-flex-col mdt-gap-4">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
             {hasBody &&
               // Without a description line, the body is what the dialog is about, so it becomes
               // the dialog's description for a screen reader.
@@ -161,7 +161,7 @@ function ConfirmDialogPanel({
                 <div className={BODY}>{children}</div>
               ))}
             {needsWord && (
-              <div className="mdt-flex mdt-flex-col mdt-gap-1.5">
+              <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
                 {/* The label as the library Field draws its own (13 / 500, neutral-90), with the word
                  * itself lifted to the heading ink - the console's "Type <b>delete</b> to confirm". */}
                 <label

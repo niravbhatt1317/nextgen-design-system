@@ -30,8 +30,8 @@ export const toggleGroupVariants = cva(
        * Visual style variant
        */
       variant: {
-        default: 'mdt-bg-muted mdt-p-1',
-        outline: 'mdt-border mdt-border-input mdt-bg-transparent mdt-p-1',
+        default: 'mdt-bg-muted mdt-p-space-100',
+        outline: 'mdt-border mdt-border-input mdt-bg-transparent mdt-p-space-100',
       },
       /**
        * Orientation of the group
@@ -44,9 +44,9 @@ export const toggleGroupVariants = cva(
        * Size variant
        */
       size: {
-        sm: 'mdt-gap-0.5',
-        md: 'mdt-gap-1',
-        lg: 'mdt-gap-1',
+        sm: 'mdt-gap-space-050',
+        md: 'mdt-gap-space-100',
+        lg: 'mdt-gap-space-100',
       },
       /**
        * Full width modifier
@@ -99,9 +99,9 @@ export const toggleGroupItemVariants = cva(
        * Size variant
        */
       size: {
-        sm: 'mdt-h-7 mdt-min-w-7 mdt-gap-1 mdt-px-2 mdt-text-xs [&_svg]:mdt-h-3.5 [&_svg]:mdt-w-3.5',
-        md: 'mdt-h-8 mdt-min-w-8 mdt-gap-1.5 mdt-px-3 mdt-text-sm [&_svg]:mdt-h-4 [&_svg]:mdt-w-4',
-        lg: 'mdt-h-10 mdt-min-w-10 mdt-gap-2 mdt-px-4 mdt-text-base [&_svg]:mdt-h-5 [&_svg]:mdt-w-5',
+        sm: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-100 mdt-px-space-200 mdt-text-xs [&_svg]:mdt-h-3.5 [&_svg]:mdt-w-3.5',
+        md: 'mdt-h-8 mdt-min-w-8 mdt-gap-space-150 mdt-px-space-300 mdt-text-sm [&_svg]:mdt-h-4 [&_svg]:mdt-w-4',
+        lg: 'mdt-h-10 mdt-min-w-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-base [&_svg]:mdt-h-5 [&_svg]:mdt-w-5',
       },
       /**
        * Full width item

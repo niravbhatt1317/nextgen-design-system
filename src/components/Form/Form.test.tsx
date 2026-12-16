@@ -37,7 +37,7 @@ describe('Form', () => {
     );
     const form = container.querySelector('form');
     expect(form).toHaveClass('custom-class');
-    expect(form).toHaveClass('mdt-space-y-4');
+    expect(form).toHaveClass('mdt-space-y-space-400');
   });
 
   it('forwards ref correctly', () => {
@@ -68,7 +68,7 @@ describe('FormField', () => {
       </FormField>
     );
     const field = container.querySelector('div');
-    expect(field).toHaveClass('mdt-space-y-2');
+    expect(field).toHaveClass('mdt-space-y-space-200');
   });
 
   it('applies custom className', () => {
@@ -79,7 +79,7 @@ describe('FormField', () => {
     );
     const field = container.querySelector('div');
     expect(field).toHaveClass('custom-field');
-    expect(field).toHaveClass('mdt-space-y-2');
+    expect(field).toHaveClass('mdt-space-y-space-200');
   });
 
   it('forwards ref correctly', () => {

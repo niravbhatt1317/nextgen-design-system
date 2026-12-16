@@ -86,7 +86,7 @@ function KpiBody({
         : delta.label);
   return (
     <>
-      <div className="kpi-top mdt-flex mdt-min-h-[18px] mdt-items-center mdt-justify-between mdt-gap-2">
+      <div className="kpi-top mdt-flex mdt-min-h-[18px] mdt-items-center mdt-justify-between mdt-gap-space-200">
         <span className="kpi-label mdt-min-w-0 mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[18px] mdt-text-neutral-90">
           {label}
         </span>
@@ -98,7 +98,7 @@ function KpiBody({
           SETTINGS_GEAR
         ) : null}
       </div>
-      <div className="mdt-mt-2 mdt-flex mdt-items-baseline mdt-gap-2">
+      <div className="mdt-mt-space-200 mdt-flex mdt-items-baseline mdt-gap-space-200">
         <span
           className={cn(
             'kpi-value mdt-tabular-nums mdt-tracking-[-0.01em] mdt-text-neutral-130',
@@ -118,7 +118,7 @@ function KpiBody({
         )}
       </div>
       {hint !== undefined && hint !== null && (
-        <span className="kpi-hint mdt-mt-0.5 mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[18px] mdt-text-neutral-50">
+        <span className="kpi-hint mdt-mt-space-050 mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[18px] mdt-text-neutral-50">
           {hint}
         </span>
       )}
@@ -169,7 +169,7 @@ function KpiSegment({
 }) {
   const clickable = metric.onClick !== undefined;
   const content = metric.chart ? (
-    <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-stretch mdt-gap-3">
+    <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-stretch mdt-gap-space-300">
       <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col">
         <KpiBody {...metric} clickable={clickable} valueSize={valueSize} />
       </div>
@@ -182,7 +182,7 @@ function KpiSegment({
     ? { flex: `1 1 ${String(basisOf(metric))}px`, minWidth: `${String(floorOf(metric))}px` }
     : undefined;
   const base = cn(
-    'kpi-seg mdt-relative mdt-flex mdt-min-w-0 mdt-flex-col mdt-px-4 mdt-py-3 mdt-text-left',
+    'kpi-seg mdt-relative mdt-flex mdt-min-w-0 mdt-flex-col mdt-px-space-400 mdt-py-space-300 mdt-text-left',
     !isText(metric) && 'mdt-min-h-[98px]',
     !grouped && 'mdt-flex-1'
   );
@@ -192,7 +192,7 @@ function KpiSegment({
         type="button"
         className={cn(
           base,
-          'kpi-btn mdt-m-0 mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-font-[inherit] mdt-text-[inherit]'
+          'kpi-btn mdt-m-space-0 mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-font-[inherit] mdt-text-[inherit]'
         )}
         style={style}
         onClick={metric.onClick}

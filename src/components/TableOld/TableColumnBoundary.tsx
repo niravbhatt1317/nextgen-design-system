@@ -257,7 +257,7 @@ const TableColumnBoundaryOld = ({
                 <Icon name="plus" size="xs" aria-hidden />
               </button>
             </PopoverTrigger>
-            <PopoverContent align="start" className="mdt-w-64 mdt-p-0">
+            <PopoverContent align="start" className="mdt-w-64 mdt-p-space-0">
               <Command>
                 <CommandInput placeholder="Search" />
                 <CommandList>

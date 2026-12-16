@@ -58,7 +58,7 @@ const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps>(
           // Base styles
           'mdt-flex mdt-h-9 mdt-w-full mdt-min-w-0',
           'mdt-rounded-md mdt-border mdt-border-input',
-          'mdt-bg-transparent mdt-px-3 mdt-py-1',
+          'mdt-bg-transparent mdt-px-space-300 mdt-py-space-100',
           'mdt-text-base mdt-text-foreground',
           SHADOW_TRANSITION,
           'file:mdt-border-0 file:mdt-bg-transparent file:mdt-text-sm file:mdt-font-medium file:mdt-text-foreground',
@@ -67,8 +67,8 @@ const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps>(
           DISABLED_CLASSES,
           'md:mdt-text-sm',
           // Padding adjustments for addons
-          'group-has-[[data-position="inline-start"]]:mdt-pl-9',
-          'group-has-[[data-position="inline-end"]]:mdt-pr-9',
+          'group-has-[[data-position="inline-start"]]:mdt-pl-space-900',
+          'group-has-[[data-position="inline-end"]]:mdt-pr-space-900',
           // Border radius adjustments for attached addons
           ATTACHED_START_CLASSES,
           ATTACHED_END_CLASSES,
@@ -108,8 +108,8 @@ const InputGroupAddon = forwardRef<HTMLDivElement, InputGroupAddonProps>(
           // Block positioning (above/below input)
           isBlock && [
             'mdt-absolute mdt-left-1/2 mdt--translate-x-1/2',
-            align === 'block-start' && 'mdt-top-0 mdt--translate-y-full mdt-pb-1',
-            align === 'block-end' && 'mdt-bottom-0 mdt-translate-y-full mdt-pt-1',
+            align === 'block-start' && 'mdt-top-0 mdt--translate-y-full mdt-pb-space-100',
+            align === 'block-end' && 'mdt-bottom-0 mdt-translate-y-full mdt-pt-space-100',
           ],
           className
         )}
@@ -137,7 +137,7 @@ const InputGroupText = forwardRef<HTMLSpanElement, InputGroupTextProps>(
           INLINE_FLEX_CENTER,
           'mdt-h-9 mdt-whitespace-nowrap mdt-rounded-md',
           'mdt-border mdt-border-input mdt-bg-muted',
-          'mdt-px-3 mdt-text-sm mdt-text-muted-foreground',
+          'mdt-px-space-300 mdt-text-sm mdt-text-muted-foreground',
           // Remove border radius on attached side
           align === INLINE_START && ROUNDED_R_NONE_BORDER_R,
           align === INLINE_END && ROUNDED_L_NONE_BORDER_L,
@@ -168,7 +168,7 @@ const InputGroupButton = forwardRef<HTMLButtonElement, InputGroupButtonProps>(
           INLINE_FLEX_CENTER,
           'mdt-h-9 mdt-whitespace-nowrap mdt-rounded-md',
           'mdt-border mdt-border-input mdt-bg-background',
-          'mdt-px-4 mdt-text-sm mdt-font-medium mdt-text-foreground',
+          'mdt-px-space-400 mdt-text-sm mdt-font-medium mdt-text-foreground',
           SHADOW_TRANSITION,
           'hover:mdt-bg-muted hover:mdt-text-foreground',
           FOCUS_OUTLINE_NONE,
@@ -198,7 +198,7 @@ const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaPro
         className={cn(
           'mdt-flex mdt-min-h-[60px] mdt-w-full mdt-min-w-0',
           'mdt-rounded-md mdt-border mdt-border-input',
-          'mdt-bg-transparent mdt-px-3 mdt-py-2',
+          'mdt-bg-transparent mdt-px-space-300 mdt-py-space-200',
           'mdt-text-base mdt-text-foreground',
           SHADOW_TRANSITION,
           'placeholder:mdt-text-muted-foreground',

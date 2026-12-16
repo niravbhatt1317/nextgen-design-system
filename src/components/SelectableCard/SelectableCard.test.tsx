@@ -158,7 +158,12 @@ describe('SelectableCard', () => {
 describe('tiles', () => {
   const Tiles = () => (
     <SelectableCardGroup layout="tiles" aria-label="Provider" value="aws">
-      <SelectableCard value="aws" title="AWS" description="Public cloud" icon={<img src="/aws.svg" alt="" />} />
+      <SelectableCard
+        value="aws"
+        title="AWS"
+        description="Public cloud"
+        icon={<img src="/aws.svg" alt="" />}
+      />
       <SelectableCard value="oci" title="OCI" description="Public cloud" icon={<span>OCI</span>} />
     </SelectableCardGroup>
   );
@@ -175,7 +180,7 @@ describe('tiles', () => {
     expect(group).toHaveClass('mdt-grid-cols-5');
     const aws = screen.getByRole('radio', { name: 'AWS' });
     expect(aws).toHaveAttribute('aria-checked', 'true');
-    expect(aws).toHaveClass('mdt-rounded-[10px]', 'mdt-px-2.5', 'mdt-py-3');
+    expect(aws).toHaveClass('mdt-rounded-[10px]', 'mdt-px-space-250', 'mdt-py-space-300');
     expect(screen.getByText('AWS')).toHaveClass('mdt-justify-center', 'mdt-text-[13px]');
     expect(screen.getAllByText('Public cloud')[0]).toHaveClass('mdt-truncate');
     expect(aws).toHaveAccessibleDescription('Public cloud');
@@ -184,7 +189,12 @@ describe('tiles', () => {
   it('the dot is 15 in the corner, its ring 4.5 on the chosen tile only', () => {
     render(<Tiles />);
     const chosen = dotOf(screen.getByRole('radio', { name: 'AWS' }));
-    expect(chosen).toHaveClass('mdt-size-[15px]', 'mdt-right-2.5', 'mdt-top-2.5', 'mdt-border-[4.5px]');
+    expect(chosen).toHaveClass(
+      'mdt-size-[15px]',
+      'mdt-right-2.5',
+      'mdt-top-2.5',
+      'mdt-border-[4.5px]'
+    );
     const plain = dotOf(screen.getByRole('radio', { name: 'OCI' }));
     expect(plain).toHaveClass('mdt-size-[15px]');
     expect(plain).not.toHaveClass('mdt-border-[4.5px]');
