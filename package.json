@@ -76,6 +76,7 @@
     "check:exports": "node scripts/check-exports.mjs",
     "check:stories": "node scripts/check-stories.mjs",
     "tokens": "node scripts/generate-tokens.mjs",
+    "census:consumer": "node scripts/consumer-census.mjs",
     "tokens:check": "node scripts/generate-tokens.mjs --check",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:tokens:strict": "node scripts/check-tokens.mjs --strict",
