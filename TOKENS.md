@@ -667,6 +667,72 @@ everyday case. That is why `dropdown`, `popover` and `tooltip` all sit above `mo
 
 ---
 
+## 3c · Spacing
+
+Sixteen steps. **The number is a ratio to the 8px base, not a position in a list** — `space-100` is
+8px, `space-050` is half of it, `space-200` is twice. That is the one kind of number the naming
+ruling lets a consumer see: a position-number means a different thing in every family it appears
+in and cannot take a new step without renaming its neighbours; a ratio means the same thing
+everywhere and can.
+
+| Token              | Tailwind utility   | Value      | px  | Uses | Replaces |
+| ------------------ | ------------------ | ---------- | --- | ---- | -------- |
+| `--mdt-space-0`    | `mdt-p-space-0`    | `0rem`     | 0   | 243  | `p-0`    |
+| `--mdt-space-025`  | `mdt-p-space-025`  | `0.125rem` | 2   | 107  | `p-0.5`  |
+| `--mdt-space-050`  | `mdt-p-space-050`  | `0.25rem`  | 4   | 256  | `p-1`    |
+| `--mdt-space-075`  | `mdt-p-space-075`  | `0.375rem` | 6   | 176  | `p-1.5`  |
+| `--mdt-space-100`  | `mdt-p-space-100`  | `0.5rem`   | 8   | 868  | `p-2`    |
+| `--mdt-space-125`  | `mdt-p-space-125`  | `0.625rem` | 10  | 137  | `p-2.5`  |
+| `--mdt-space-150`  | `mdt-p-space-150`  | `0.75rem`  | 12  | 470  | `p-3`    |
+| `--mdt-space-175`  | `mdt-p-space-175`  | `0.875rem` | 14  | 36   | `p-3.5`  |
+| `--mdt-space-200`  | `mdt-p-space-200`  | `1rem`     | 16  | 623  | `p-4`    |
+| `--mdt-space-250`  | `mdt-p-space-250`  | `1.25rem`  | 20  | 77   | `p-5`    |
+| `--mdt-space-300`  | `mdt-p-space-300`  | `1.5rem`   | 24  | 231  | `p-6`    |
+| `--mdt-space-400`  | `mdt-p-space-400`  | `2rem`     | 32  | 95   | `p-8`    |
+| `--mdt-space-500`  | `mdt-p-space-500`  | `2.5rem`   | 40  | 11   | `p-10`   |
+| `--mdt-space-600`  | `mdt-p-space-600`  | `3rem`     | 48  | 13   | `p-12`   |
+| `--mdt-space-800`  | `mdt-p-space-800`  | `4rem`     | 64  | 12   | `p-16`   |
+| `--mdt-space-1000` | `mdt-p-space-1000` | `5rem`     | 80  | 3    | `p-20`   |
+
+The **Uses** column is what the components actually do, counted on padding, margin and gap across
+every `.tsx` under `src/components`. Sixteen steps cover 3,358 of 3,387. The step was not designed;
+it was already there without a name.
+
+**Every value is byte-for-byte what the Tailwind step it replaces compiles to**, which is what
+makes converting a component a no-op. Verified against the published `dist/styles.css` — old
+classes beside new, light, dark, and at a 20px root font size — because rem is the load-bearing
+part: a px scale would pass a pixel comparison at the default font size and then pin every gap in
+the library while an enlarged reader's text grew around it.
+
+**The utility carries the `space-` namespace on purpose.** Tailwind's own numbers are a ratio to
+4px and these are a ratio to 8px, so a bare `mdt-p-100` would read as 400px to anyone who knows
+Tailwind and as 8px to anyone who knows this scale. Four extra characters buy a name with one
+meaning.
+
+**Tailwind's own steps are kept, not replaced.** `mdt-p-2` still works and still means 8px. 3,387
+uses are not a migration for one change, and since both vocabularies name the same pixels they
+cannot disagree.
+
+**Not themed.** 8px is 8px in light, in dark, and under any brand theme that arrives, so these sit
+in `:root` and the generated dark block does not touch them — a test asserts that it does not. What
+they buy instead is **discoverability**: before them, a consumer reading the published stylesheet
+found 344 colour tokens and nothing else, and would have correctly concluded there was no spacing
+system.
+
+**Sizing is not spacing and is not in here.** `h-5`, `w-6` and `size-3` read Tailwind's spacing key
+too, but a control's height belongs to a sizing scale nobody has ruled yet.
+
+**Three files have to agree and none can import the others** — the CSS declarations, the Tailwind
+key, and the class merger's length list. `src/styles/spacing.ts` is the one list they are all
+generated from, and `src/styles/spacing.test.ts` fails when `globals.css` drifts from it. Without
+the merger entry, `cn('mdt-p-space-050', 'mdt-p-space-200')` would keep **both** classes and the
+browser would apply the alphabetical winner — the same defect that rendered a `color="error"`
+button black, arriving by a different door. Measured before and after, not assumed.
+
+**Migrated so far:** Badge (gap and padding, all three sizes plus the icon-only reset).
+
+---
+
 ## 4 · Typography
 
 | Token             | Tailwind        | Stack                                               |
@@ -773,17 +839,27 @@ gone uncounted: **74 tokens absent from a reference whose job is to list them.**
 
 | Scales and other | Count  |
 | ---------------- | ------ |
+| Spacing          | 16     |
 | Layering (`z`)   | 10     |
 | Elevation        | 6      |
 | AI gradient      | 4      |
 | Typography       | 2      |
 | Radius           | 1      |
 | Sizes            | 1      |
-| **Subtotal**     | **24** |
+| **Subtotal**     | **40** |
 
-**147 + 165 + 24 = 336.** (286 until 2026-10-28, when the chart palette's ten arrived; 306 on
+**147 + 165 + 40 = 352.** (286 until 2026-10-28, when the chart palette's ten arrived; 306 on
 2026-12-10 with the Default theme's twenty; 335 the same day with Calm's eighteen; 336 when
-`--mdt-divider` came in from main.)
+`--mdt-divider` came in from main; **352 on 2026-12-16 with the spacing scale's sixteen** — the
+first non-colour scale minted under the 15 December ruling, and the first time this census grew by
+something that is not a colour since layering.)
+
+**The published package reports 360, not 352, and the gap is not an error in either number.**
+`npm run check:api` reads `dist/styles.css`, which carries the eight tokens declared in component
+stylesheets (`chart.css`, `slider.css`, `pageFrame.css`) that `globals.css` never sees. Under the
+15 December ruling those eight are legitimate tier-3 component tokens rather than an accident, and
+they belong in this census once they are moved into the grammar. Until then: 352 here, 360 shipped,
+and the difference is exactly those eight.
 
 **Two numbers in this table were wrong before Calm touched it, and re-deriving found them** —
 which is the reason the paragraph above says to re-derive rather than quote. The series palette is

@@ -25,7 +25,7 @@ decision we made on purpose.
 | Typography — family                  | ✅ Complete   | —                                  |
 | Elevation / shadow                   | ✅ Complete   | —                                  |
 | Layering / z-index                   | ✅ Complete   | —                                  |
-| **Spacing**                          | ❌ Missing    | Every component                    |
+| Spacing                              | ✅ Complete   | 16 steps, Badge migrated           |
 | **Type scale (size)**                | ❌ Missing    | Every component                    |
 | **Font weight**                      | ❌ Missing    | Most components                    |
 | **Letter spacing**                   | ❌ Missing    | Command                            |
@@ -325,33 +325,49 @@ change.
 
 ---
 
-## 3 · Spacing — MISSING
+## 3 · Spacing — ✅ DONE (2026-12-16)
 
-**Priority: HIGH.** The single biggest driver of whether a UI feels like one system.
+Sixteen tokens, `--mdt-space-0` through `--mdt-space-1000`. Defined in `globals.css`, wired into
+`tailwind.config.ts`, declared to the class merger in `src/utils/cn.ts`, and generated from the one
+list in `src/styles/spacing.ts`. See [`TOKENS.md`](TOKENS.md).
 
-Components use Tailwind's default spacing (`mdt-p-4`, `mdt-px-3`, `mdt-gap-2`, `mdt-h-8`).
-`tailwind.config.ts` defines no spacing scale, so every padding and gap in the system is an
-inherited default rather than a design decision.
+**The scale was measured, not designed.** Counted across every `.tsx` under `src/components`, on
+padding, margin and gap only: sixteen steps cover **3,358 of 3,387 uses**. There was never a
+spacing decision to make — there was a vocabulary nobody had written down, which is why it grew a
+tail of `p-[18px]` and `p-[22px]` with no name to reach for instead.
 
-**Found in:** every component.
+**The proposal that used to sit here has been superseded, and it is worth saying why.** It
+proposed `--mdt-space-1` … `--mdt-space-9` on a 4px base, numbered by position. Position-numbers
+are what the naming ruling of 15 December retired at any tier a consumer can see: `space-5` tells
+you only that it comes after `space-4`, and a step inserted between them renames everything above.
+The scale that shipped numbers each step as a **ratio to the 8px base** — `space-100` is 8px,
+`space-050` is half of it, `space-200` is twice. `space-125` proves the difference on day one: 10px
+had 137 uses and no name under the old proposal, and slots in here disturbing nothing.
 
-**Proposed tokens** — a named scale on a 4px base
+**The open question is answered: the base is 8px, not 4px.** 8px has 868 uses on padding and gap,
+more than twice any other step. 4px remains on the scale as `space-050`, where it is a half-step
+rather than the unit.
 
-| Token           | Value | Typical use               |
-| --------------- | ----- | ------------------------- |
-| `--mdt-space-0` | 0     | Reset                     |
-| `--mdt-space-1` | 2px   | Hairline gaps             |
-| `--mdt-space-2` | 4px   | Icon-to-label             |
-| `--mdt-space-3` | 8px   | Inside small controls     |
-| `--mdt-space-4` | 12px  | Inside inputs and buttons |
-| `--mdt-space-5` | 16px  | Between related items     |
-| `--mdt-space-6` | 24px  | Between groups            |
-| `--mdt-space-7` | 32px  | Section padding           |
-| `--mdt-space-8` | 48px  | Page sections             |
-| `--mdt-space-9` | 64px  | Page margins              |
+**Values are rem, matching what Tailwind's own steps compile to**, so converting a component is a
+true no-op — measured against the published `dist/styles.css`, old classes beside new, in light, in
+dark, and at a 20px root font size. The first draft used px, which looked tidier and would have
+pinned every gap in the library while a reader's enlarged text grew around it.
 
-**Open question for design:** confirm the base unit is 4px. The existing component heights
-(32px, 36px) suggest 4px, but it has never been written down.
+**Utilities carry the namespace** — `mdt-p-space-100`, not `mdt-p-100` — because Tailwind's numbers
+are a ratio to 4px and ours to 8px, so a bare number would mean 400px to one reader and 8px to
+another.
+
+**Still to do:** Badge is migrated as the proof. Roughly 3,380 on-scale uses remain across the other
+components; they are not broken, since Tailwind's steps are kept and name the same pixels, but they
+do not state their intent. Migrating them is its own change, component by component.
+
+**What this does NOT fix, and the measurement that shows it:** the ~45 arbitrary spacing escapes
+(`pr-[34px]`, `pt-[22px]`, `gap-[7px]`) match **none** of the sixteen token values — zero overlap.
+They are escapes precisely because they are off-scale, so each one is a decision to move a value,
+not a rename. The table at the end of this file still holds them.
+
+**Sizing is deliberately untouched.** `h-5`, `w-6`, `size-3` read Tailwind's spacing key too, but a
+control's height is not a spacing decision. It belongs to a sizing scale that has not been ruled.
 
 ---
 

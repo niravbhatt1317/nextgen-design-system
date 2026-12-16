@@ -109,9 +109,9 @@ describe('Badge', () => {
 
   describe('sizes', () => {
     it.each([
-      ['sm', 'mdt-h-5', 'mdt-min-w-5', 'mdt-px-2'],
-      ['md', 'mdt-h-6', 'mdt-min-w-6', 'mdt-px-2.5'],
-      ['lg', 'mdt-h-7', 'mdt-min-w-7', 'mdt-px-3'],
+      ['sm', 'mdt-h-5', 'mdt-min-w-5', 'mdt-px-space-100'],
+      ['md', 'mdt-h-6', 'mdt-min-w-6', 'mdt-px-space-125'],
+      ['lg', 'mdt-h-7', 'mdt-min-w-7', 'mdt-px-space-150'],
     ] as const)('%s is %s tall, at least as wide, with %s padding', (size, height, minW, pad) => {
       render(<Badge size={size}>Active</Badge>);
       expect(screen.getByTestId('badge')).toHaveClass(height, minW, pad);
@@ -152,7 +152,7 @@ describe('Badge', () => {
       );
       expect(screen.getByTestId('glyph')).toBeInTheDocument();
       const badge = screen.getByTestId('badge');
-      expect(badge).toHaveClass('[&_svg]:mdt-size-3', 'mdt-gap-1', 'mdt-h-5');
+      expect(badge).toHaveClass('[&_svg]:mdt-size-3', 'mdt-gap-space-050', 'mdt-h-5');
       expect(screen.getByTestId('badge-label')).toHaveTextContent('Verified');
     });
 
@@ -173,13 +173,13 @@ describe('Badge', () => {
       ['lg', 'mdt-w-7'],
     ] as const)('is a square of its own height at %s with an icon and no label', (size, w) => {
       render(<Badge size={size} icon={<Glyph />} aria-label="Verified" />);
-      expect(screen.getByLabelText('Verified')).toHaveClass(w, 'mdt-px-0');
+      expect(screen.getByLabelText('Verified')).toHaveClass(w, 'mdt-px-space-0');
     });
 
     it('becomes a square of its own height when the icon has no label', () => {
       render(<Badge icon={<Glyph />} aria-label="Verified" />);
       const badge = screen.getByLabelText('Verified');
-      expect(badge).toHaveClass('mdt-w-6', 'mdt-px-0');
+      expect(badge).toHaveClass('mdt-w-6', 'mdt-px-space-0');
       expect(badge.querySelector('.bdg-label')).toBeNull();
     });
   });

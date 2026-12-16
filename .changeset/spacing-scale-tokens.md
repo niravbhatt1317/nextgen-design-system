@@ -1,0 +1,35 @@
+---
+'@mtdt/nextgen-design-system': minor
+---
+
+**The spacing scale becomes tokens** — sixteen steps, `--mdt-space-0` through `--mdt-space-1000`,
+the first non-colour scale minted under the token rulings of 15 December. Added names only; nothing
+removed and nothing renamed.
+
+**No pixels move.** Every value is byte-for-byte what the Tailwind step it replaces compiles to, and
+Tailwind's own steps are kept rather than replaced, so `mdt-p-2` still works and still means 8px.
+Verified against the published `dist/styles.css` with old classes beside new, in light, in dark, and
+at a 20px root font size.
+
+**rem, not px**, and that is the load-bearing part: a px scale would compare equal at the default
+font size and then pin every gap in the library while an enlarged reader's text grew around it.
+
+**The number is a ratio to the 8px base, not a position in a list.** `space-100` is 8px, `space-050`
+is half of it, `space-200` is twice. A position-number cannot take a new step without renaming its
+neighbours; a ratio can. `space-125` is that already — 10px had 137 uses and no name.
+
+**Utilities carry the namespace**: `mdt-p-space-100`, not `mdt-p-100`. Tailwind's numbers are a
+ratio to 4px and these to 8px, so a bare number would mean 400px to one reader and 8px to another.
+
+**One default changed, and it is a default rather than a variant:** `src/utils/cn.ts` now declares
+the scale to the class merger. Without it `cn('mdt-p-space-050', 'mdt-p-space-200')` keeps both
+classes and the browser applies the alphabetical winner — the same defect that rendered a
+`color="error"` button black. Consumers calling `cn()` get the fix whether or not they use the new
+utilities; no consumer class behaves differently than before.
+
+**Badge is migrated** as the proof that a token nothing uses is a token nothing verifies. Its gap and
+padding read `--mdt-space-*` on all three sizes and on the icon-only reset. Its heights and icon
+sizes deliberately did not change: a chip's height is a sizing decision, not a spacing one.
+
+Also marks spacing done in `MISSING-TOKENS.md`, retiring the superseded 4px-base proposal there, and
+documents the scale in `TOKENS.md`, whose census goes 336 → 352.

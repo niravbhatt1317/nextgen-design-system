@@ -92,19 +92,29 @@ const VIOLATION_RULES = [
 ];
 
 /**
- * Categories the design system has no tokens for. Components use the CSS
- * framework's defaults, which means these values were never designed.
- * See MISSING-TOKENS.md.
+ * Categories where a component reaches for the CSS framework's own scale rather
+ * than for a token of ours.
+ *
+ * `migrating: true` marks a category that NOW HAS TOKENS. Its uses are a
+ * migration backlog, not a missing design decision, and the report says so
+ * separately - because a report that calls a tokenised category "no token exists
+ * yet" is telling a reader something false. Elevation and layering have had
+ * tokens since October and were still printed under that heading until
+ * 2026-12-16; spacing was minted that day and would have joined them.
+ *
+ * Nothing here fails the build either way. See MISSING-TOKENS.md.
  */
 const UNTOKENISED_RULES = [
   {
     id: 'elevation',
     category: 'Elevation / shadow',
+    migrating: true, // 6 tokens exist (2026-10); these uses resolve to them already
     pattern: /\bmdt-shadow(?:-[a-z0-9]+)?\b/g,
   },
   {
     id: 'layering',
     category: 'Layering / z-index',
+    migrating: true, // 10 role-named tokens exist (2026-10)
     pattern: /\bmdt-z-[a-z0-9]+\b/g,
   },
   {
@@ -146,6 +156,7 @@ const UNTOKENISED_RULES = [
   {
     id: 'spacing',
     category: 'Spacing',
+    migrating: true, // 16 tokens exist (2026-12-16); these name the same pixels
     pattern:
       /\bmdt-(?:p|px|py|pt|pr|pb|pl|m|mx|my|mt|mr|mb|ml|gap|gap-x|gap-y|space-x|space-y)-[0-9.]+\b/g,
   },
@@ -199,6 +210,7 @@ function scanFile(file) {
     for (const rule of UNTOKENISED_RULES) {
       for (const m of line.matchAll(rule.pattern)) {
         untokenised.push({
+          migrating: rule.migrating === true,
           file: rel,
           line: i + 1,
           rule: rule.id,
@@ -255,29 +267,48 @@ function printReport(violations, untokenised, fileCount) {
     }
   }
 
-  // --- Untokenised ---
-  console.log('');
-  console.log(`UNTOKENISED CATEGORIES - no token exists yet: ${untokenised.length} uses`);
-  console.log(line);
+  // --- By category, split by whether a token exists yet ---
   const byCategory = groupBy(untokenised, 'category');
   const rows = [...byCategory.entries()]
     .map(([category, items]) => ({
       category,
       uses: items.length,
+      migrating: items.every((i) => i.migrating),
       components: new Set(items.map((i) => componentOf(i.file))).size,
       values: [...new Set(items.map((i) => i.match))].sort(),
     }))
     .sort((a, b) => b.uses - a.uses);
 
-  for (const r of rows) {
+  const describe = (r) => {
     console.log(`\n  ${r.category}`);
     console.log(`    ${r.uses} uses across ${r.components} components`);
     console.log(`    distinct values: ${r.values.join(', ')}`);
-  }
+  };
+
+  const missing = rows.filter((r) => !r.migrating);
+  const migrating = rows.filter((r) => r.migrating);
+
+  console.log('');
+  console.log(
+    `UNTOKENISED CATEGORIES - no token exists yet: ${missing.reduce((n, r) => n + r.uses, 0)} uses`
+  );
+  console.log(line);
+  missing.forEach(describe);
+
+  console.log('');
+  console.log(
+    `TOKENISED, NOT YET MIGRATED - a token exists and these do not use it: ${migrating.reduce((n, r) => n + r.uses, 0)} uses`
+  );
+  console.log(line);
+  console.log('  Each of these names the same value its token does, so none of them is broken.');
+  console.log('  They are a rename backlog, not a design decision.');
+  migrating.forEach(describe);
 
   console.log('');
   console.log(line);
-  console.log(`Summary: ${violations.length} violations, ${rows.length} untokenised categories`);
+  console.log(
+    `Summary: ${violations.length} violations, ${missing.length} untokenised categories, ${migrating.length} awaiting migration`
+  );
   console.log('See MISSING-TOKENS.md for the proposed tokens for each category.');
   console.log('');
 
@@ -317,13 +348,18 @@ function writeMarkdown(violations, untokenised, rows, fileCount) {
 
   out.push('---');
   out.push('');
-  out.push('## Untokenised categories — where a token is missing');
+  out.push('## By category — where a token is missing, and where one exists but is not used');
   out.push('');
-  out.push('| Category | Uses | Components | Distinct values in use |');
-  out.push('| --- | --- | --- | --- |');
+  out.push(
+    'A row marked **migrating** has tokens already; its uses name the same values the tokens do, so they are a rename backlog rather than a missing decision.'
+  );
+  out.push('');
+  out.push('| Category | Token exists? | Uses | Components | Distinct values in use |');
+  out.push('| --- | --- | --- | --- | --- |');
   for (const r of rows) {
+    const state = r.migrating ? 'yes — migrating' : 'no';
     out.push(
-      `| ${r.category} | ${r.uses} | ${r.components} | ${r.values.map((v) => `\`${v}\``).join(' ')} |`
+      `| ${r.category} | ${state} | ${r.uses} | ${r.components} | ${r.values.map((v) => `\`${v}\``).join(' ')} |`
     );
   }
   out.push('');
