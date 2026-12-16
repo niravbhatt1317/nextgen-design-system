@@ -327,7 +327,7 @@ change.
 
 ## 3 · Spacing — ✅ DONE (2026-12-16)
 
-Sixteen tokens, `--mdt-space-0` through `--mdt-space-1000`. Defined in `globals.css`, wired into
+Sixteen tokens, `--mdt-space-0` through `--mdt-space-2000`. Defined in `globals.css`, wired into
 `tailwind.config.ts`, declared to the class merger in `src/utils/cn.ts`, and generated from the one
 list in `src/styles/spacing.ts`. See [`TOKENS.md`](TOKENS.md).
 
@@ -340,20 +340,24 @@ tail of `p-[18px]` and `p-[22px]` with no name to reach for instead.
 proposed `--mdt-space-1` … `--mdt-space-9` on a 4px base, numbered by position. Position-numbers
 are what the naming ruling of 15 December retired at any tier a consumer can see: `space-5` tells
 you only that it comes after `space-4`, and a step inserted between them renames everything above.
-The scale that shipped numbers each step as a **ratio to the 8px base** — `space-100` is 8px,
-`space-050` is half of it, `space-200` is twice. `space-125` proves the difference on day one: 10px
-had 137 uses and no name under the old proposal, and slots in here disturbing nothing.
+The scale numbers each step as a **ratio to the 4px base** — `space-100` is 4px, `space-050` is half
+of it, `space-200` is twice. `space-250` proves the difference on day one: 10px had 137 uses and no
+name under the old proposal, and slots in here disturbing nothing.
 
-**The open question is answered: the base is 8px, not 4px.** 8px has 868 uses on padding and gap,
-more than twice any other step. 4px remains on the scale as `space-050`, where it is a half-step
-rather than the unit.
+**The open question is answered, and the first answer was wrong.** It was ruled 8px on 16 December
+because 8px has the most uses — 868 on padding and gap, more than twice any other step. That is
+true and it was the wrong criterion. The base decides which values can EVER be named: a step is
+nameable only when `px / base * 100` is a whole number, so an 8px base names even pixels only.
+Nine of the platform's fourteen off-scale values are odd, and 1px, 3px and 5px alone account for
+111 uses that an 8px base could never express. Re-ruled to **4px** on 17 December; no value moved,
+every step took a new name. 8px is still the busiest value, now `space-200`.
 
 **Values are rem, matching what Tailwind's own steps compile to**, so converting a component is a
 true no-op — measured against the published `dist/styles.css`, old classes beside new, in light, in
 dark, and at a 20px root font size. The first draft used px, which looked tidier and would have
 pinned every gap in the library while a reader's enlarged text grew around it.
 
-**Utilities carry the namespace** — `mdt-p-space-100`, not `mdt-p-100` — because Tailwind's numbers
+**Utilities carry the namespace** — `mdt-p-space-200`, not `mdt-p-100` — because Tailwind's numbers
 are a ratio to 4px and ours to 8px, so a bare number would mean 400px to one reader and 8px to
 another.
 

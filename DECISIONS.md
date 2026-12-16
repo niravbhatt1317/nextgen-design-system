@@ -18,6 +18,62 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ## 2026-12-17
 
+### The spacing base moves to 4px, and the first ruling on it was wrong
+
+**Nirav**, after asking what a switch would cost in both codebases. This **reverses the ruling of
+16 December**, which set the base at 8px. No value changed: every step kept its pixels and took a
+new name.
+
+**The first ruling used the wrong criterion.** It chose 8px because 8px has the most uses — 868 on
+padding and gap here, ~1,900 across the platform. That is true, and it is an aesthetic point about
+which value gets the round number. The structural point is arithmetic:
+
+> A step can be named only when `px / base * 100` is a whole number.
+> An **8px base** gives `12.5 × px` — whole only when the pixel count is **even**.
+> A **4px base** gives `25 × px` — **always whole**.
+
+**Nine of the platform's fourteen off-scale values are odd numbers.** That was never a coincidence
+about taste; it was the base. On 8px, `1px`, `3px` and `5px` — **111 platform uses** — were not
+hard to name, they were impossible, and would have stayed impossible forever.
+
+|                       | 8px base               | 4px base          |
+| --------------------- | ---------------------- | ----------------- |
+| Nameable pixel values | even only              | **every integer** |
+| `space-100` means     | 8px, the busiest value | 4px               |
+| Unserved demand       | 111 uses, permanently  | ~0                |
+
+**A property nobody predicted:** because Tailwind also counts in 4px, our number is now exactly a
+hundred times its own. `p-3` → `p-space-300`, `p-0.5` → `p-space-050`, `p-16` → `p-space-1600`. The
+digit survives, which matters while ~1,300 uses of the old form are still to be migrated one
+component at a time — the old and new classes read as synonyms rather than as a lookup table. On an
+8px base `p-3` became `space-150` and the relationship was invisible.
+
+**It was free exactly once, and this was the moment.** Measured before committing: the console uses
+**zero** `mdt-*-space-*` utilities and **zero** `var(--mdt-space-*)`; the committed
+`api-baseline.json` contains **no space token**, so the one-way ratchet had nothing to lose; and
+released 2.7.1 ships none. 242 occurrences across 12 files, three of them generated. After this
+branch merges the same change is a major with both names carried forever.
+
+**The rename had one trap and it was handled.** Thirteen of the new names are also old names
+(`space-100` → `space-200`, while `space-200` → `space-400`), so a sequential replace would have
+double-applied and silently halved the scale. One atomic pass with a lookup, then the proof: every
+one of the twenty tokens was read out of the built `dist/styles.css` before and after, matched
+through the map, and **all twenty values are identical**.
+
+**What this gives up.** `space-100` is no longer the value people reach for most; 8px is, and it is
+now `space-200`. Atlassian chose 8px deliberately for that reason and the trade is real. Polaris
+chose 4px, Tailwind counts in 4px, and the console's own rulebook says the library "counts in
+Tailwind's 4px grid" (**S-01**) and proposes a 4px base (**S-03**, open). This closes S-03 in
+agreement rather than contradiction — one of the three rulebook conflicts recorded yesterday is now
+resolved, and S-03's _base_ was right all along. Only its ten-value set was wrong: that would have
+turned 440 on-scale uses into escapes.
+
+**Still not minted: 1px, 3px, 5px.** The base change makes them _nameable_, not automatically
+_wanted_. Whether the scale should be 1px-granular at the small end is a separate decision with no
+deadline, now that the base no longer forecloses it.
+
+---
+
 ### No token decision is made from this repository alone
 
 **Nirav.** Raised as a challenge to the spacing work: _"compare everything, like Storybook and the
@@ -59,15 +115,15 @@ belong to a different application.
 
 ### Three steps join the spacing scale, and the filter that let them in
 
-**Nirav**, on the evidence above. `--mdt-space-225` (18px), `--mdt-space-275` (22px) and
-`--mdt-space-350` (28px). Nineteen steps.
+**Nirav**, on the evidence above. `--mdt-space-450` (18px), `--mdt-space-550` (22px) and
+`--mdt-space-700` (28px). Nineteen steps.
 
 These are **the first steps that name a value Tailwind does not have**. Every earlier step named a
 value Tailwind already had, which is what made the original migration a true no-op; these name
 values the _product_ had and neither Tailwind nor this library could express.
 
 **The filter is nameability, and it is not a convenience.** A step may join only if its ratio to the
-8px base is a whole percent:
+base is a whole percent:
 
 |      | Platform uses | Ratio |                 |
 | ---- | ------------- | ----- | --------------- |
@@ -79,14 +135,14 @@ values the _product_ had and neither Tailwind nor this library could express.
 | 3px  | 32            | 37.5% | stays an escape |
 
 The three values with the **most** platform demand are the three that cannot be named. That is the
-8px base doing its job rather than a result to be worked around: a scale whose names stop meaning
+base doing its job rather than a result to be worked around: a scale whose names stop meaning
 anything is worth less than a scale with gaps, and the gaps already have a mechanism — a comment
 that cites the number, enforced by `check:tokens:spacing`.
 
 A side effect worth recording: the scale's increment now widens in regular bands — **2px from 0 to
 24, 4px from 24 to 40, 8px to 48, 16px to 80**. Adding 225, 275 and 350 is what made it regular.
 
-**Open: 36px.** Nineteen platform uses, nameable as `space-450`, and the two codebases disagree
+**Open: 36px.** Nineteen platform uses, nameable as `space-900`, and the two codebases disagree
 about what it means — in the console it is rhythm (`padding-left: 36px`, `padding: 32px 36px 28px`),
 in this library it is clearance derived from a control's width (`mdt-pr-9` beside the close button,
 the addon, the calendar glyph). Same number, two concepts, which is the test that stopped the 36px
@@ -153,12 +209,12 @@ context."_ The goal is right; a new set of names is not how to reach it.
 Extending Tailwind's `spacing` key already produces the negative utilities from the same token:
 
 ```css
-.-mdt-ml-space-050 {
-  margin-left: calc(var(--mdt-space-050) * -1);
+.-mdt-ml-space-100 {
+  margin-left: calc(var(--mdt-space-100) * -1);
 }
 ```
 
-So `-mdt-ml-space-050` reads _"pull back by the 4px step"_ — the step is named and the minus sign is
+So `-mdt-ml-space-100` reads _"pull back by the 4px step"_ — the step is named and the minus sign is
 the intent. Minting `--mdt-space-negative-050` beside it would be a second name for one value, which
 is the defect the reuse rule exists to prevent.
 
@@ -175,15 +231,15 @@ were never the job.
 
 |                                      | Shipped uses |                                        |
 | ------------------------------------ | ------------ | -------------------------------------- |
-| Mechanical rename, zero pixels moved | **1,318**    | `mdt-p-3` → `mdt-p-space-150`          |
+| Mechanical rename, zero pixels moved | **1,318**    | `mdt-p-3` → `mdt-p-space-300`          |
 | Off-scale escapes                    | 31           | 16 real spacing, 15 not spacing at all |
 
 Order: the rename first, component by component; then the 16 genuinely off-scale ones in **one**
 review sitting, because they are all midpoints and have no mechanical answer; the other 15 never.
 
 A half-migrated library is safe, which is what makes this incremental. Measured, not assumed:
-`cn('mdt-p-3', 'mdt-p-space-150')` resolves to the second, and `mdt-w-3` is not confused with
-`mdt-p-space-150`. A consumer passing an old class still correctly overrides a migrated base.
+`cn('mdt-p-3', 'mdt-p-space-300')` resolves to the second, and `mdt-w-3` is not confused with
+`mdt-p-space-300`. A consumer passing an old class still correctly overrides a migrated base.
 
 **Fifteen of the 31 are not spacing and must not be tokenised as spacing.** `mdt-pr-[34px]` is the
 width of the lock icon that replaces the stepper when a field is `held`; name it with a spacing token
@@ -208,7 +264,7 @@ derivation, or only a number?** Same number is not same concept, and a token ass
 What `DateInput` writes in prose is also the right shape in CSS — two steps and a glyph:
 
 ```css
-padding-right: calc(var(--mdt-space-150) + var(--mdt-icon-md) + var(--mdt-space-100));
+padding-right: calc(var(--mdt-space-300) + var(--mdt-icon-md) + var(--mdt-space-200));
 ```
 
 Which is why none of these is minted today: `--mdt-icon-md` does not exist. **A measurement becomes
@@ -284,7 +340,7 @@ lighter than its surface; `--mdt-border-strong` is true in both. This is what re
 numbered names at the tier a consumer can see — Carbon's own design principal wrote that
 `text-01` "only uses numbers to distinguish between roles", and three unfixed off-by-one
 defects followed. Numbers stay on primitive ramps, which are ordered scales, and on the spacing
-scale, where `space-100` is a ratio to the 8px base rather than a position.
+scale, where `space-100` is a ratio to the base rather than a position.
 
 The worked specification is in the **NextGen Token Spec** design-system artifact: the grammar,
 the three tiers, the value format, the measured scales and the migration order.

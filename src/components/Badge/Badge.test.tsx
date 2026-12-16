@@ -109,9 +109,9 @@ describe('Badge', () => {
 
   describe('sizes', () => {
     it.each([
-      ['sm', 'mdt-h-5', 'mdt-min-w-5', 'mdt-px-space-100'],
-      ['md', 'mdt-h-6', 'mdt-min-w-6', 'mdt-px-space-125'],
-      ['lg', 'mdt-h-7', 'mdt-min-w-7', 'mdt-px-space-150'],
+      ['sm', 'mdt-h-5', 'mdt-min-w-5', 'mdt-px-space-200'],
+      ['md', 'mdt-h-6', 'mdt-min-w-6', 'mdt-px-space-250'],
+      ['lg', 'mdt-h-7', 'mdt-min-w-7', 'mdt-px-space-300'],
     ] as const)('%s is %s tall, at least as wide, with %s padding', (size, height, minW, pad) => {
       render(<Badge size={size}>Active</Badge>);
       expect(screen.getByTestId('badge')).toHaveClass(height, minW, pad);
@@ -152,7 +152,7 @@ describe('Badge', () => {
       );
       expect(screen.getByTestId('glyph')).toBeInTheDocument();
       const badge = screen.getByTestId('badge');
-      expect(badge).toHaveClass('[&_svg]:mdt-size-3', 'mdt-gap-space-050', 'mdt-h-5');
+      expect(badge).toHaveClass('[&_svg]:mdt-size-3', 'mdt-gap-space-100', 'mdt-h-5');
       expect(screen.getByTestId('badge-label')).toHaveTextContent('Verified');
     });
 

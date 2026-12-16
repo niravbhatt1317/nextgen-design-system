@@ -860,8 +860,8 @@ before this rule existed, so blocking on them would stop every push. Switch CI t
 `check:tokens:strict` once that count reaches zero.
 
 **Spacing is tokenised; the type scale is not yet.** Nineteen spacing steps, first shipped 2026-12-16
-(`--mdt-space-0` … `--mdt-space-1000`, 8px base, rem) and the utilities are namespaced:
-`mdt-p-space-150`, not `mdt-p-150`, because Tailwind's numbers are a ratio to 4px and ours to 8px.
+(`--mdt-space-0` … `--mdt-space-2000`, 4px base, rem) and the utilities are namespaced:
+`mdt-p-space-300`, not `mdt-p-150`, because Tailwind's numbers are a ratio to 4px and ours to 8px.
 Most components still write the old `mdt-p-3` form, which resolves to the same pixels and is a
 rename backlog, not a violation. The type scale still runs on Tailwind's defaults and is logged in
 `MISSING-TOKENS.md`.

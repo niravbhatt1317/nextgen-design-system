@@ -2,12 +2,12 @@
 '@mtdt/nextgen-design-system': minor
 ---
 
-**The spacing scale becomes tokens** — sixteen steps, `--mdt-space-0` through `--mdt-space-1000`,
+**The spacing scale becomes tokens** — sixteen steps, `--mdt-space-0` through `--mdt-space-2000`,
 the first non-colour scale minted under the token rulings of 15 December. Added names only; nothing
 removed and nothing renamed.
 
-**Three more steps on 17 December: `--mdt-space-225` (18px), `--mdt-space-275` (22px) and
-`--mdt-space-350` (28px).** Nineteen steps in all. These are the first that name a value Tailwind
+**Three more steps on 17 December: `--mdt-space-450` (18px), `--mdt-space-550` (22px) and
+`--mdt-space-700` (28px).** Nineteen steps in all. These are the first that name a value Tailwind
 does not have, and they exist because the scale was measured against the console as well as this
 library: each is used about 31 times across the platform, where the library alone showed 3 or 4.
 28px was invisible from here twice over - the library writes it as `p-7`, a real Tailwind step that
@@ -21,15 +21,15 @@ at a 20px root font size.
 **rem, not px**, and that is the load-bearing part: a px scale would compare equal at the default
 font size and then pin every gap in the library while an enlarged reader's text grew around it.
 
-**The number is a ratio to the 8px base, not a position in a list.** `space-100` is 8px, `space-050`
+**The number is a ratio to the 4px base, not a position in a list.** `space-100` is 4px, `space-050`
 is half of it, `space-200` is twice. A position-number cannot take a new step without renaming its
-neighbours; a ratio can. `space-125` is that already — 10px had 137 uses and no name.
+neighbours; a ratio can. `space-250` is that already — 10px had 137 uses and no name.
 
-**Utilities carry the namespace**: `mdt-p-space-100`, not `mdt-p-100`. Tailwind's numbers are a
+**Utilities carry the namespace**: `mdt-p-space-200`, not `mdt-p-100`. Tailwind's numbers are a
 ratio to 4px and these to 8px, so a bare number would mean 400px to one reader and 8px to another.
 
 **One default changed, and it is a default rather than a variant:** `src/utils/cn.ts` now declares
-the scale to the class merger. Without it `cn('mdt-p-space-050', 'mdt-p-space-200')` keeps both
+the scale to the class merger. Without it `cn('mdt-p-space-100', 'mdt-p-space-400')` keeps both
 classes and the browser applies the alphabetical winner — the same defect that rendered a
 `color="error"` button black. Consumers calling `cn()` get the fix whether or not they use the new
 utilities; no consumer class behaves differently than before.

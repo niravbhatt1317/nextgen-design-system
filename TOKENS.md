@@ -669,8 +669,8 @@ everyday case. That is why `dropdown`, `popover` and `tooltip` all sit above `mo
 
 ## 3c · Spacing
 
-Sixteen steps. **The number is a ratio to the 8px base, not a position in a list** — `space-100` is
-8px, `space-050` is half of it, `space-200` is twice. That is the one kind of number the naming
+Twenty steps. **The number is a ratio to the 4px base, not a position in a list** — `space-100` is
+4px, `space-050` is half of it, `space-200` is twice. That is the one kind of number the naming
 ruling lets a consumer see: a position-number means a different thing in every family it appears
 in and cannot take a new step without renaming its neighbours; a ratio means the same thing
 everywhere and can.
@@ -678,21 +678,21 @@ everywhere and can.
 | Token              | Tailwind utility   | Value      | px  | Uses | Replaces |
 | ------------------ | ------------------ | ---------- | --- | ---- | -------- |
 | `--mdt-space-0`    | `mdt-p-space-0`    | `0rem`     | 0   | 243  | `p-0`    |
-| `--mdt-space-025`  | `mdt-p-space-025`  | `0.125rem` | 2   | 107  | `p-0.5`  |
-| `--mdt-space-050`  | `mdt-p-space-050`  | `0.25rem`  | 4   | 256  | `p-1`    |
-| `--mdt-space-075`  | `mdt-p-space-075`  | `0.375rem` | 6   | 176  | `p-1.5`  |
-| `--mdt-space-100`  | `mdt-p-space-100`  | `0.5rem`   | 8   | 868  | `p-2`    |
-| `--mdt-space-125`  | `mdt-p-space-125`  | `0.625rem` | 10  | 137  | `p-2.5`  |
-| `--mdt-space-150`  | `mdt-p-space-150`  | `0.75rem`  | 12  | 470  | `p-3`    |
-| `--mdt-space-175`  | `mdt-p-space-175`  | `0.875rem` | 14  | 36   | `p-3.5`  |
-| `--mdt-space-200`  | `mdt-p-space-200`  | `1rem`     | 16  | 623  | `p-4`    |
-| `--mdt-space-250`  | `mdt-p-space-250`  | `1.25rem`  | 20  | 77   | `p-5`    |
-| `--mdt-space-300`  | `mdt-p-space-300`  | `1.5rem`   | 24  | 231  | `p-6`    |
-| `--mdt-space-400`  | `mdt-p-space-400`  | `2rem`     | 32  | 95   | `p-8`    |
-| `--mdt-space-500`  | `mdt-p-space-500`  | `2.5rem`   | 40  | 11   | `p-10`   |
-| `--mdt-space-600`  | `mdt-p-space-600`  | `3rem`     | 48  | 13   | `p-12`   |
-| `--mdt-space-800`  | `mdt-p-space-800`  | `4rem`     | 64  | 12   | `p-16`   |
-| `--mdt-space-1000` | `mdt-p-space-1000` | `5rem`     | 80  | 3    | `p-20`   |
+| `--mdt-space-050`  | `mdt-p-space-050`  | `0.125rem` | 2   | 107  | `p-0.5`  |
+| `--mdt-space-100`  | `mdt-p-space-100`  | `0.25rem`  | 4   | 256  | `p-1`    |
+| `--mdt-space-150`  | `mdt-p-space-150`  | `0.375rem` | 6   | 176  | `p-1.5`  |
+| `--mdt-space-200`  | `mdt-p-space-200`  | `0.5rem`   | 8   | 868  | `p-2`    |
+| `--mdt-space-250`  | `mdt-p-space-250`  | `0.625rem` | 10  | 137  | `p-2.5`  |
+| `--mdt-space-300`  | `mdt-p-space-300`  | `0.75rem`  | 12  | 470  | `p-3`    |
+| `--mdt-space-350`  | `mdt-p-space-350`  | `0.875rem` | 14  | 36   | `p-3.5`  |
+| `--mdt-space-400`  | `mdt-p-space-400`  | `1rem`     | 16  | 623  | `p-4`    |
+| `--mdt-space-500`  | `mdt-p-space-500`  | `1.25rem`  | 20  | 77   | `p-5`    |
+| `--mdt-space-600`  | `mdt-p-space-600`  | `1.5rem`   | 24  | 231  | `p-6`    |
+| `--mdt-space-800`  | `mdt-p-space-800`  | `2rem`     | 32  | 95   | `p-8`    |
+| `--mdt-space-1000` | `mdt-p-space-1000` | `2.5rem`   | 40  | 11   | `p-10`   |
+| `--mdt-space-1200` | `mdt-p-space-1200` | `3rem`     | 48  | 13   | `p-12`   |
+| `--mdt-space-1600` | `mdt-p-space-1600` | `4rem`     | 64  | 12   | `p-16`   |
+| `--mdt-space-2000` | `mdt-p-space-2000` | `5rem`     | 80  | 3    | `p-20`   |
 
 The **Uses** column is what the components actually do, counted on padding, margin and gap across
 every `.tsx` under `src/components`. Sixteen steps cover 3,358 of 3,387. The step was not designed;
@@ -725,7 +725,7 @@ too, but a control's height belongs to a sizing scale nobody has ruled yet.
 **Three files have to agree and none can import the others** — the CSS declarations, the Tailwind
 key, and the class merger's length list. `src/styles/spacing.ts` is the one list they are all
 generated from, and `src/styles/spacing.test.ts` fails when `globals.css` drifts from it. Without
-the merger entry, `cn('mdt-p-space-050', 'mdt-p-space-200')` would keep **both** classes and the
+the merger entry, `cn('mdt-p-space-100', 'mdt-p-space-400')` would keep **both** classes and the
 browser would apply the alphabetical winner — the same defect that rendered a `color="error"`
 button black, arriving by a different door. Measured before and after, not assumed.
 
@@ -814,21 +814,21 @@ read.
 
 <!-- generated:census:start -->
 
-**363 tokens**, counted by parsing the sources rather than by hand.
+**364 tokens**, counted by parsing the sources rather than by hand.
 
 | Tier                                        | Families | Tokens  |
 | ------------------------------------------- | -------- | ------- |
 | Tier 1 · primitive ramps                    | 17       | **147** |
 | Tier 2 · semantic                           | 32       | **172** |
-| Tier 2 · non-colour scales                  | 4        | **36**  |
+| Tier 2 · non-colour scales                  | 4        | **37**  |
 | Tier 3 · declared in a component stylesheet | 4        | **8**   |
-|                                             |          | **363** |
+|                                             |          | **364** |
 
 **Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
 
 **Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `font` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
 
-**Tier 2 · non-colour scales** — `space` 19 · `z` 10 · `shadow` 6 · `radius` 1
+**Tier 2 · non-colour scales** — `space` 20 · `z` 10 · `shadow` 6 · `radius` 1
 
 **Tier 3 · declared in a component stylesheet** — `band` 3 · `chart` 3 · `slider` 1 · `thead` 1
 
@@ -842,7 +842,7 @@ read.
 
 Every token the package declares. Generated, so it cannot drift from the source.
 
-### Non-colour scales — 36
+### Non-colour scales — 37
 
 | Token                              | Light                                                                 | Dark                                                                   | Note           |
 | ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------------- |
@@ -857,24 +857,25 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | 0 8px 10px -6px rgb(0 0 0 / 0.55)` |                                                                       |
 | `--mdt-shadow-xs`                  | `0 1px 1px 0 rgb(0 0 0 / 0.04)`                                       | `0 0 0 1px rgb(255 255 255 / 0.06), 0 1px 1px 0 rgb(0 0 0 / 0.3)`      |                |
 | `--mdt-space-0`                    | `0rem`                                                                | _same_                                                                 | 0px            |
-| `--mdt-space-025`                  | `0.125rem`                                                            | _same_                                                                 | 2px            |
-| `--mdt-space-050`                  | `0.25rem`                                                             | _same_                                                                 | 4px            |
-| `--mdt-space-075`                  | `0.375rem`                                                            | _same_                                                                 | 6px            |
-| `--mdt-space-100`                  | `0.5rem`                                                              | _same_                                                                 | 8px - the base |
-| `--mdt-space-1000`                 | `5rem`                                                                | _same_                                                                 | 80px           |
-| `--mdt-space-125`                  | `0.625rem`                                                            | _same_                                                                 | 10px           |
-| `--mdt-space-150`                  | `0.75rem`                                                             | _same_                                                                 | 12px           |
-| `--mdt-space-175`                  | `0.875rem`                                                            | _same_                                                                 | 14px           |
-| `--mdt-space-200`                  | `1rem`                                                                | _same_                                                                 | 16px           |
-| `--mdt-space-225`                  | `1.125rem`                                                            | _same_                                                                 | 18px           |
-| `--mdt-space-250`                  | `1.25rem`                                                             | _same_                                                                 | 20px           |
-| `--mdt-space-275`                  | `1.375rem`                                                            | _same_                                                                 | 22px           |
-| `--mdt-space-300`                  | `1.5rem`                                                              | _same_                                                                 | 24px           |
-| `--mdt-space-350`                  | `1.75rem`                                                             | _same_                                                                 | 28px           |
-| `--mdt-space-400`                  | `2rem`                                                                | _same_                                                                 | 32px           |
-| `--mdt-space-500`                  | `2.5rem`                                                              | _same_                                                                 | 40px           |
-| `--mdt-space-600`                  | `3rem`                                                                | _same_                                                                 | 48px           |
-| `--mdt-space-800`                  | `4rem`                                                                | _same_                                                                 | 64px           |
+| `--mdt-space-050`                  | `0.125rem`                                                            | _same_                                                                 | 2px            |
+| `--mdt-space-100`                  | `0.25rem`                                                             | _same_                                                                 | 4px            |
+| `--mdt-space-1000`                 | `2.5rem`                                                              | _same_                                                                 | 40px           |
+| `--mdt-space-1200`                 | `3rem`                                                                | _same_                                                                 | 48px           |
+| `--mdt-space-150`                  | `0.375rem`                                                            | _same_                                                                 | 6px            |
+| `--mdt-space-1600`                 | `4rem`                                                                | _same_                                                                 | 64px           |
+| `--mdt-space-200`                  | `0.5rem`                                                              | _same_                                                                 | 8px - the base |
+| `--mdt-space-2000`                 | `5rem`                                                                | _same_                                                                 | 80px           |
+| `--mdt-space-250`                  | `0.625rem`                                                            | _same_                                                                 | 10px           |
+| `--mdt-space-300`                  | `0.75rem`                                                             | _same_                                                                 | 12px           |
+| `--mdt-space-350`                  | `0.875rem`                                                            | _same_                                                                 | 14px           |
+| `--mdt-space-400`                  | `1rem`                                                                | _same_                                                                 | 16px           |
+| `--mdt-space-450`                  | `1.125rem`                                                            | _same_                                                                 | 18px           |
+| `--mdt-space-500`                  | `1.25rem`                                                             | _same_                                                                 | 20px           |
+| `--mdt-space-550`                  | `1.375rem`                                                            | _same_                                                                 | 22px           |
+| `--mdt-space-600`                  | `1.5rem`                                                              | _same_                                                                 | 24px           |
+| `--mdt-space-700`                  | `1.75rem`                                                             | _same_                                                                 | 28px           |
+| `--mdt-space-800`                  | `2rem`                                                                | _same_                                                                 | 32px           |
+| `--mdt-space-900`                  | `2.25rem`                                                             | _same_                                                                 | 36px           |
 | `--mdt-z-base`                     | `0`                                                                   | _same_                                                                 |                |
 | `--mdt-z-dropdown`                 | `1020`                                                                | _same_                                                                 |                |
 | `--mdt-z-modal`                    | `1010`                                                                | _same_                                                                 |                |

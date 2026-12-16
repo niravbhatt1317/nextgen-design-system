@@ -61,11 +61,18 @@ describe('the spacing scale', () => {
   describe('the ratio holds', () => {
     const base = toPx(SPACE_SCALE['space-100']);
 
-    it('has an 8px base', () => {
-      expect(base).toBe(8);
+    it('has a 4px base', () => {
+      expect(base).toBe(4);
     });
 
-    it.each(SPACE_STEPS)('%s is its own number as a ratio to the 8px base', (step) => {
+    /**
+     * The base moved from 8px to 4px on 2026-12-17 and NO VALUE CHANGED - every
+     * step kept its pixels and took a new name. The reason is arithmetic: a step
+     * can only be named when `px / base * 100` is a whole number, so an 8px base
+     * names even pixels only, and nine of the platform's fourteen off-scale values
+     * are odd. A 4px base names every integer pixel.
+     */
+    it.each(SPACE_STEPS)('%s is its own number as a ratio to the base', (step) => {
       const ratio = Number.parseInt(step.replace('space-', ''), 10) / 100;
 
       expect(toPx(SPACE_SCALE[step])).toBe(base * ratio);
@@ -82,22 +89,22 @@ describe('the spacing scale', () => {
   describe('each step equals the Tailwind step it replaces, in rem', () => {
     const TAILWIND_EQUIVALENT: Partial<Record<keyof typeof SPACE_SCALE, string>> = {
       'space-0': '0rem', //     mdt-p-0
-      'space-025': '0.125rem', // mdt-p-0.5
-      'space-050': '0.25rem', //  mdt-p-1
-      'space-075': '0.375rem', // mdt-p-1.5
-      'space-100': '0.5rem', //   mdt-p-2
-      'space-125': '0.625rem', // mdt-p-2.5
-      'space-150': '0.75rem', //  mdt-p-3
-      'space-175': '0.875rem', // mdt-p-3.5
-      'space-200': '1rem', //     mdt-p-4
-      'space-250': '1.25rem', //  mdt-p-5
-      'space-300': '1.5rem', //   mdt-p-6
-      'space-350': '1.75rem', //  mdt-p-7
-      'space-400': '2rem', //     mdt-p-8
-      'space-500': '2.5rem', //   mdt-p-10
-      'space-600': '3rem', //     mdt-p-12
-      'space-800': '4rem', //     mdt-p-16
-      'space-1000': '5rem', //    mdt-p-20
+      'space-050': '0.125rem', // mdt-p-0.5
+      'space-100': '0.25rem', //  mdt-p-1
+      'space-150': '0.375rem', // mdt-p-1.5
+      'space-200': '0.5rem', //   mdt-p-2
+      'space-250': '0.625rem', // mdt-p-2.5
+      'space-300': '0.75rem', //  mdt-p-3
+      'space-350': '0.875rem', // mdt-p-3.5
+      'space-400': '1rem', //     mdt-p-4
+      'space-500': '1.25rem', //  mdt-p-5
+      'space-600': '1.5rem', //   mdt-p-6
+      'space-700': '1.75rem', //  mdt-p-7
+      'space-800': '2rem', //     mdt-p-8
+      'space-1000': '2.5rem', //   mdt-p-10
+      'space-1200': '3rem', //     mdt-p-12
+      'space-1600': '4rem', //     mdt-p-16
+      'space-2000': '5rem', //    mdt-p-20
     };
 
     /**
@@ -112,8 +119,9 @@ describe('the spacing scale', () => {
      * someone has to write down rather than a silent drift.
      */
     const NO_TAILWIND_TWIN: Partial<Record<keyof typeof SPACE_SCALE, string>> = {
-      'space-225': '18px: ~31 platform uses, 28 of them in the console. Tailwind jumps 16 -> 20.',
-      'space-275': '22px: ~31 platform uses, 27 of them in the console. Tailwind jumps 20 -> 24.',
+      'space-450': '18px: ~31 platform uses, 28 of them in the console. Tailwind jumps 16 -> 20.',
+      'space-900': '36px: 11 console uses across 9 files, all rhythm. Tailwind jumps 32 -> 40.',
+      'space-550': '22px: ~31 platform uses, 27 of them in the console. Tailwind jumps 20 -> 24.',
     };
 
     it('covers every step, as a twin or as a declared exception', () => {
@@ -143,17 +151,17 @@ describe('the spacing scale', () => {
 
   describe('the class merger was told about it', () => {
     it('resolves two token steps to the one written last', () => {
-      expect(cn('mdt-p-space-050', 'mdt-p-space-200')).toBe('mdt-p-space-200');
-      expect(cn('mdt-gap-space-300', 'mdt-gap-space-100')).toBe('mdt-gap-space-100');
+      expect(cn('mdt-p-space-100', 'mdt-p-space-400')).toBe('mdt-p-space-400');
+      expect(cn('mdt-gap-space-600', 'mdt-gap-space-200')).toBe('mdt-gap-space-200');
     });
 
     it('resolves a token step against a Tailwind step, both ways round', () => {
-      expect(cn('mdt-p-2', 'mdt-p-space-100')).toBe('mdt-p-space-100');
-      expect(cn('mdt-p-space-100', 'mdt-p-2')).toBe('mdt-p-2');
+      expect(cn('mdt-p-2', 'mdt-p-space-200')).toBe('mdt-p-space-200');
+      expect(cn('mdt-p-space-200', 'mdt-p-2')).toBe('mdt-p-2');
     });
 
     it('still keeps a narrower rule beside a wider one', () => {
-      expect(cn('mdt-px-space-150', 'mdt-pr-space-300')).toBe('mdt-px-space-150 mdt-pr-space-300');
+      expect(cn('mdt-px-space-300', 'mdt-pr-space-600')).toBe('mdt-px-space-300 mdt-pr-space-600');
     });
   });
 

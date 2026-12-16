@@ -59,14 +59,14 @@ export const badgeVariants = cva(
        * one TagPill's icon wears; the 4px gap is small's own.
        */
       size: {
-        sm: 'mdt-h-5 mdt-min-w-5 mdt-gap-space-050 mdt-px-space-100 mdt-text-xs [&_svg]:mdt-size-3',
-        md: 'mdt-h-6 mdt-min-w-6 mdt-gap-space-075 mdt-px-space-125 mdt-text-xs [&_svg]:mdt-size-3.5',
-        lg: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-075 mdt-px-space-150 mdt-text-sm [&_svg]:mdt-size-4',
+        sm: 'mdt-h-5 mdt-min-w-5 mdt-gap-space-100 mdt-px-space-200 mdt-text-xs [&_svg]:mdt-size-3',
+        md: 'mdt-h-6 mdt-min-w-6 mdt-gap-space-150 mdt-px-space-250 mdt-text-xs [&_svg]:mdt-size-3.5',
+        lg: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-150 mdt-px-space-300 mdt-text-sm [&_svg]:mdt-size-4',
       },
       /* THE SPACING STEPS ARE TOKENS (2026-12-16) - gap and padding read
        * --mdt-space-*, the first components to do so. Every value is the one
-       * that was there: gap-1 was 4px and space-050 is 4px, px-2.5 was 10px and
-       * space-125 is 10px. Nothing moves; the point is that the scale now has
+       * that was there: gap-1 was 4px and space-100 is 4px, px-2.5 was 10px and
+       * space-250 is 10px. Nothing moves; the point is that the scale now has
        * names a consumer can read out of the published stylesheet.
        *
        * THE HEIGHTS AND ICON SIZES DID NOT CHANGE, and should not. `h-5` and
