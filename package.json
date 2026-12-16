@@ -75,6 +75,8 @@
     "check:api": "node scripts/check-api.mjs",
     "check:exports": "node scripts/check-exports.mjs",
     "check:stories": "node scripts/check-stories.mjs",
+    "tokens": "node scripts/generate-tokens.mjs",
+    "tokens:check": "node scripts/generate-tokens.mjs --check",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:tokens:strict": "node scripts/check-tokens.mjs --strict",
     "check:tokens:spacing": "node scripts/check-tokens.mjs --spacing-reasons",

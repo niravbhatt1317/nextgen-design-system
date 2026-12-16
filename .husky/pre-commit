@@ -20,5 +20,12 @@ if git diff --cached --name-only | grep -qE '^src/'; then
   git add TOKEN-REPORT.md
 fi
 
+# Same reasoning for the token index. Its sources are globals.css and the component
+# stylesheets, so it only needs regenerating when one of those is staged.
+if git diff --cached --name-only | grep -qE '^src/styles/globals\.css$|^src/components/.*\.css$'; then
+  node scripts/generate-tokens.mjs >/dev/null
+  git add TOKENS.md tokens.json
+fi
+
 npx lint-staged
 node scripts/colour-gate.cjs

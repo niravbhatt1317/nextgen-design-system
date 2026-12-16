@@ -117,6 +117,16 @@ jobs:
       - name: The dark theme matches its map
         run: npm run check:theme
 
+      # Same shape as the check above, for the same reason. TOKENS.md and tokens.json
+      # are generated from globals.css and the component stylesheets; this fails if
+      # either is behind. It costs nothing to keep green - the pre-commit hook
+      # regenerates them whenever a token source is staged - and what it catches is a
+      # reference that lies. On 2026-12-16 this repository carried 360 shipped tokens,
+      # "297 tokens today" in CLAUDE.md and a third number in TOKENS.md, whose own
+      # census had gone 74 tokens out of date without anything noticing.
+      - name: The token index matches its sources
+        run: npm run tokens:check
+
       # Unlike the token check above, this one FAILS the build. There are no
       # known violations to grandfather - every component is reachable today -
       # so blocking costs nothing, and the thing it catches is invisible
