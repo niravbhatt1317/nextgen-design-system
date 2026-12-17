@@ -21,7 +21,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/DropdownMenu';
-import { SWITCH_BOXED, SWITCH_GLYPH } from './switchLook';
+import { OperatorField } from './OperatorField';
 import { ValueField } from './ValueField';
 import type {
   AdvancedFilterProps,
@@ -50,21 +50,28 @@ import type {
  * - A key with a list of options always takes **many values**. Its value is
  *   the ValueField: at most two chips and a "+N" closed; open, one header line
  *   (a count, Select all and Clear) over the options.
- * - **Any or all is a switch docked in the front of the value field**
- *   (Nikhil, 2026-12-11: "It moves inside the value field, at the front, the
- *   way a phone number field holds its country code, and it becomes a
- *   one-click switch in place of a dropdown"). It shows when three things are
- *   true: the key is marked `many` (its entries hold several values at once:
- *   tags, teams), the operator is *is* or *is not*, and two or more values
- *   are picked. It is the And / Or switch of the second row without a box of
- *   its own (`switchLook`), it starts on **Any**, and one press turns it.
- *   Otherwise the value field is the plain field. Nothing is added to the row:
- *   it is Where · key · operator · values · the three-dot action. (This
- *   replaces the All / Any field of 2026-12-09, which arrived beside the value
- *   once two were picked, made the panel a column wider, showed on every key
- *   with options and started on All for *is* on a `many` key.) The choice is
- *   the row's `match`, as it was: it is dropped when fewer than two values are
- *   left, when the operator stops taking values and when the key changes.
+ * - **Any or all is the operator's own word** (Nikhil, 2026-12-15: "there is
+ *   no separate control. The operator dropdown carries the choice"). On a key
+ *   marked `many` (its entries hold several values at once: tags, teams) the
+ *   operator is *is* / *is not* with no value or one; at the second value it
+ *   turns into its plural form by itself and its menu offers the plural
+ *   operators, each over a line that says what it means:
+ *   *is any of* (is + Any) · *is all of* (is + All) · *is none of*
+ *   (is not + Any) · *is not all of* (is not + All), then a separator and the
+ *   operators that take no value. A light blue wash on the operator, one
+ *   second long, says it turned; a polite live region says it too
+ *   (`OperatorField`). The filter underneath is what it was - the operator
+ *   and the row's `match` - and the plural words are only how that pair is
+ *   shown. Nothing is added to the row: it is Where · key · operator · values
+ *   · the three-dot action, and the operator keeps one width. (This replaces
+ *   the Any / All switch docked in the value field, 2.6.0, and the All / Any
+ *   field beside the value before it, 2.5.0.)
+ * - **The row keeps its choice** while its key stays the same: *is all of*,
+ *   dropped to one value and grown back to two, is *is all of* again. Picking
+ *   *is* or *is not* with fewer than two values puts it back on Any; so do a
+ *   change of key, an operator that takes no value, removing the row and
+ *   Clear all. What the panel hands the page has not changed: with fewer than
+ *   two values a row carries no `match`.
  * - **is empty / is not empty** take no value: the value control is not drawn.
  * - A key is used **once**: a key another row holds is left out of a new row's
  *   key list. Add filter goes quiet when every key is in use, and until the row
@@ -125,6 +132,25 @@ export const OPERATORS: Record<FilterKeyType, readonly (readonly [string, string
 };
 
 const NO_VALUE = new Set(['empty', 'notempty']);
+
+/**
+ * THE PLURAL OPERATORS (Nikhil, 2026-12-15): how the operator of a `many` key reads once two or more values are
+ * picked. They are a way of SHOWING the pair the filter holds - the operator (is / is not) and the row's `match` -
+ * and never a value of `FilterRow.op`: a row that shows *is all of* is `{ op: 'is', match: 'all' }`. Each entry is
+ * its id in the operator menu, its words, the line under them, and the pair it stands for.
+ */
+export const PLURAL_OPERATORS: readonly (readonly [
+  id: string,
+  label: string,
+  line: string,
+  op: 'is' | 'isnot',
+  match: FilterMatch,
+])[] = [
+  ['anyof', 'is any of', 'Has at least one of the selected', 'is', 'any'],
+  ['allof', 'is all of', 'Has every one of the selected', 'is', 'all'],
+  ['noneof', 'is none of', 'Has none of the selected', 'isnot', 'any'],
+  ['notallof', 'is not all of', 'Does not have every one of the selected', 'isnot', 'all'],
+];
 
 /* unknown → text, without ever stringifying an object */
 const isNil = (v: unknown): v is null | undefined => v === null || v === undefined;
@@ -196,15 +222,39 @@ const offersMatch = <Row,>(def: FilterKey<Row> | undefined, op: string | null): 
   def?.type === 'pick' && !!def.many && (op === 'is' || op === 'isnot');
 
 /**
- * Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes
- * values (is / is not), and two or more are picked. In 2.5.0 this was true of every key with a list of
- * options; a key whose entries hold one value has no match now.
+ * Does the row show its Any / All - since 2026-12-15 as the plural form of its operator (*is any of*), before that as
+ * a switch in the value field. The three conditions: the key offers it (`many`), the operator takes values
+ * (is / is not), and two or more are picked. In 2.5.0 this was true of every key with a list of options; a key whose
+ * entries hold one value has no match now.
  */
 export const showsMatch = <Row,>(r: FilterRow, keys: FilterKey<Row>[]): boolean =>
   offersMatch(
     keys.find((k) => k.id === r.key),
     r.op
   ) && listOf(r.value).length > 1;
+
+/* the plural operator a pair is shown as */
+const pluralOf = (op: string | null, match: FilterMatch) =>
+  PLURAL_OPERATORS.find((p) => p[3] === op && p[4] === match);
+
+/**
+ * The operator a row SHOWS, by its id in the operator menu and its words: the plural form of its pair once it shows
+ * one (`showsMatch`) - *is* with All reads *is all of* - and the key's own operator otherwise. Null while the row has
+ * no operator.
+ */
+export const shownOperator = <Row,>(
+  r: FilterRow,
+  keys: FilterKey<Row>[]
+): { id: string; label: string } | null => {
+  const def = keys.find((k) => k.id === r.key);
+  if (!def || !r.op) return null;
+  if (showsMatch(r, keys)) {
+    const plural = pluralOf(r.op, r.match ?? defaultMatch(def, r.op));
+    if (plural) return { id: plural[0], label: plural[1] };
+  }
+  const own = OPERATORS[def.type].find(([id]) => id === r.op);
+  return own ? { id: own[0], label: own[1] } : null;
+};
 
 /* WHAT THE FILTER MEANS on a key whose entries hold SEVERAL values at once (Nikhil, 2026-12-11):
  *   is + Any      the entry has at least one of the selected values
@@ -308,15 +358,20 @@ export function applyAdvanced<Row>(
 /* ── the panel ── */
 
 /* the outer row: prefix 64 (the switch is 8 in, as the Figma's And Or btn) · key 160 · operator 140 · value 298 · the action 28.
- * THE VALUE IS 298, NOT THE FIGMA'S 206 (2026-12-11): the closed field holds the Any / All switch, two chips and a
- * "+N", which 206 cuts to one short chip. 298 is the room the value had while the All / Any field stood beside it
- * (206 + 8 + 84), so the panel is the 748 it grew to then - and stays there, whatever is picked. (The ValueField
- * counts its own room, so it also holds at 206: fewer chips, a larger "+N".) */
+ * THE VALUE IS 298, NOT THE FIGMA'S 206 (2026-12-11): 298 is the room the value had while the All / Any field stood
+ * beside it (206 + 8 + 84), so the panel is the 748 it grew to then - and stays there, whatever is picked. It holds
+ * two chips and a "+N". (The ValueField counts its own room, so it also holds at 206: fewer chips, a larger "+N".)
+ * THE OPERATOR IS ONE WIDTH FOR BOTH ITS SETS (2026-12-15: "wide enough for 'is not all of' and 'is not empty', so
+ * the row does not move when the text changes"): 140 here reads both whole. */
 const OUTER =
   'mdt-grid mdt-grid-cols-[64px_160px_140px_298px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
-/* a row inside a group, 12 in from a panel that starts at the key column: the widest key and value still read whole */
+/* a row inside a group, 12 in from a panel that starts at the key column: the widest key and value still read whole.
+ * The operator was 106 here, which cut "is not empty" short; it is 132 since 2026-12-15: its longest words, "is not
+ * empty", are 82.6 wide at 14 / 500 and the field keeps 46 for its insets, chevron and edge, so 132 leaves them 86
+ * (at 128 they were cut by half a pixel and drew an ellipsis). The 26 came off the value (248 → 222: two short chips,
+ * or one and a "+N"). */
 const INNER =
-  'mdt-grid mdt-grid-cols-[64px_146px_106px_248px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+  'mdt-grid mdt-grid-cols-[64px_146px_132px_222px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
 /* a group in the outer list: the join outside, the panel from the key column on */
 const GWRAP = 'mdt-grid mdt-grid-cols-[64px_1fr] mdt-items-start mdt-gap-2';
 /* THE PANEL NEVER RUNS OFF THE PAGE (Pranjal, 2026-09-27: "provide a scroll with max length, right now it was going
@@ -332,9 +387,15 @@ const PRE = cn(
   'mdt-inline-flex mdt-h-8 mdt-items-center mdt-px-0.5 mdt-text-[13px] mdt-font-medium',
   LABEL_INK
 );
-/* the And / Or switch: a 32 chip, 8 in, with the exchange glyph. Its look lives in `switchLook`, which the Any / All
- * switch docked in a value field shares - the same classes this constant always held, moved, not changed. */
-const SWITCH = SWITCH_BOXED;
+/* the And / Or switch: a 32 chip, 8 in, with the exchange glyph. (From 2.6.0 these classes lived in `switchLook`,
+ * shared with the Any / All switch docked in a value field; that switch is gone and they are back where they were,
+ * class for class.) */
+const SWITCH = cn(
+  'mdt-inline-flex mdt-h-8 mdt-cursor-pointer mdt-items-center mdt-gap-1.5 mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-2',
+  'mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-border-primary hover:mdt-text-primary',
+  'focus-visible:mdt-border-primary focus-visible:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
+  '[&>svg]:mdt-text-neutral-70 hover:[&>svg]:mdt-text-primary'
+);
 /* the 28 box: the ✕ and the three-dot action share the close button's treatment */
 const BOX = cn(
   'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-p-0',
@@ -383,7 +444,7 @@ function Prefix({
         onClick={onToggle}
       >
         {join === 'and' ? 'And' : 'Or'}
-        <Icon name={SWITCH_GLYPH.name} size={SWITCH_GLYPH.size} aria-hidden />
+        <Icon name="refresh-cw" size={14} aria-hidden />
       </button>
     );
   }
@@ -436,29 +497,142 @@ const pickedId = (v: unknown): string | null => {
   return str(v);
 };
 
+/* A ROW AS THE PANEL HOLDS IT while it is open: the filter's row and, on a key that offers Any / All, the choice it
+ * KEEPS while fewer than two values are picked (Nikhil, 2026-12-15: "Any / All is kept for the row while its field
+ * stays the same. So is all of, dropped to one value and grown back to two, comes back as is all of"). The filter the
+ * page is handed carries no `match` with fewer than two values, as it always has, so the choice waits here, beside the
+ * row and out of the filter: `kept` never leaves the panel (`apply` takes it off). */
+type DraftRow = FilterRow & { kept?: FilterMatch | undefined };
+
+/* THE KEY OFFERS ANY / ALL: its entries hold several values at once - the rule `showsMatch` reads. Its operator is the
+ * OperatorField, which turns plural at the second value; every other key keeps the Select and its own set, whatever
+ * is picked. */
+const offersPlural = <Row,>(def: FilterKey<Row> | undefined): boolean =>
+  def?.type === 'pick' && !!def.many;
+
+/* what a row has picked, as names */
+const pickedOf = (v: unknown): string[] => {
+  if (Array.isArray(v)) return (v as unknown[]).map(str);
+  return !isNil(v) && v !== '' ? [str(v)] : [];
+};
+
+/* ONE OF THE KEY'S OWN OPERATORS, picked by the person: the change the row makes. An operator that takes no value
+ * takes the values, and the match with them, as the All / Any field did. ON A KEY THAT OFFERS ANY / ALL a simple
+ * operator picked by the person also puts the choice back on Any ("if the user picks a simple operator by hand while
+ * no value or one value is selected, Any / All goes back to Any"): what the row kept is forgotten, and a match it
+ * still carried with fewer than two values goes with it. */
+const ownOperatorPatch = <Row,>(
+  r: DraftRow,
+  def: FilterKey<Row> | undefined,
+  id: string | null
+): Partial<DraftRow> => {
+  let value: unknown = r.value;
+  if (id && NO_VALUE.has(id)) value = null;
+  else if (def?.type === 'pick' && !Array.isArray(value)) value = value ? [value] : [];
+  const patch: Partial<DraftRow> =
+    value === null ? { op: id, value, match: undefined } : { op: id, value };
+  if (!offersPlural(def)) return patch;
+  if (r.kept !== undefined) patch.kept = undefined;
+  if (r.match !== undefined && pickedOf(r.value).length < 2) patch.match = undefined;
+  return patch;
+};
+
+/* A PLURAL OPERATOR is its pair. The match is written only where it changes, so a row nobody moved off Any still
+ * carries none - what it sent before. */
+const pluralOperatorPatch = <Row,>(
+  r: DraftRow,
+  def: FilterKey<Row> | undefined,
+  turn: (typeof PLURAL_OPERATORS)[number]
+): Partial<DraftRow> =>
+  turn[4] === (r.match ?? defaultMatch(def, r.op))
+    ? { op: turn[3] }
+    : { op: turn[3], match: turn[4] };
+
+/* THE VALUES CHANGED. Fewer than two: the filter carries no match, as it was. ON A KEY THAT OFFERS ANY / ALL the count
+ * crossing two turns the operator - is ↔ is any of - which is the one change the operator makes by itself (`turned`).
+ * The choice crosses with it: kept on the way down, back on the way up. */
+const valuesPatch = <Row,>(
+  r: DraftRow,
+  def: FilterKey<Row> | undefined,
+  next: string[]
+): { patch: Partial<DraftRow>; turned: boolean } => {
+  const patch: Partial<DraftRow> =
+    next.length < 2 ? { value: next, match: undefined } : { value: next };
+  const had = pickedOf(r.value).length > 1;
+  const has = next.length > 1;
+  const turned = offersPlural(def) && had !== has;
+  if (!turned) return { patch, turned };
+  if (!has) {
+    if (r.match !== undefined) patch.kept = r.match;
+  } else if (r.kept !== undefined) {
+    patch.match = r.kept;
+    patch.kept = undefined;
+  }
+  return { patch, turned };
+};
+
+/* the operator menu of a key that offers Any / All: its own operators, or - with two or more values picked - the
+ * plural ones over their lines, then (after a separator) the ones that take no value, as they were */
+const operatorMenu = (
+  ops: readonly (readonly [string, string])[],
+  plural: boolean
+): {
+  options: { value: string; label: string; description?: string }[];
+  tail: { value: string; label: string }[] | undefined;
+} =>
+  plural
+    ? {
+        options: PLURAL_OPERATORS.map(([id, label, line]) => ({
+          value: id,
+          label,
+          description: line,
+        })),
+        tail: ops.filter(([id]) => NO_VALUE.has(id)).map(([id, label]) => ({ value: id, label })),
+      }
+    : { options: ops.map(([id, label]) => ({ value: id, label })), tail: undefined };
+
 interface ControlsProps<Row> {
-  r: FilterRow;
+  r: DraftRow;
   keys: FilterKey<Row>[];
   keyOptions: { value: string; label: string }[];
-  onPatch: (patch: Partial<FilterRow>) => void;
+  onPatch: (patch: Partial<DraftRow>) => void;
 }
 
 /* the three controls of a row: key, operator, value */
 function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
   const def = keys.find((k) => k.id === r.key);
   const ops = def ? OPERATORS[def.type] : [];
+  /* THE OPERATOR TURNED BY ITSELF: the count of the highlight that is playing and the words the live region says.
+   * They belong to the key the row holds: a row that changes its key, or is cleared, starts without them - so a
+   * highlight cut short by Clear all cannot play again on the row that takes its place. */
+  const [flash, setFlash] = useState<number | null>(null);
+  const [said, setSaid] = useState('');
+  const turns = useRef(0);
+  const [flashKey, setFlashKey] = useState(r.key);
+  if (flashKey !== r.key) {
+    setFlashKey(r.key);
+    setFlash(null);
+    setSaid('');
+  }
   const optionList =
     def?.type === 'pick'
       ? typeof def.options === 'function'
         ? def.options()
         : (def.options ?? [])
       : [];
-  const many: string[] = Array.isArray(r.value)
-    ? (r.value as unknown[]).map(str)
-    : !isNil(r.value) && r.value !== ''
-      ? [str(r.value)]
-      : [];
+  const many = pickedOf(r.value);
   const textValue = typeof r.value === 'string' ? r.value : '';
+  const menu = operatorMenu(ops, many.length > 1);
+  /* the values changed; where that turned the operator, it is lit for a second and said */
+  const pickValues = (next: string[]) => {
+    const { patch, turned } = valuesPatch(r, def, next);
+    onPatch(patch);
+    if (!turned) return;
+    const after = shownOperator({ ...r, ...patch }, keys);
+    turns.current += 1;
+    setFlash(turns.current);
+    setSaid(after ? 'Operator changed to ' + after.label + '.' : '');
+  };
   const disabledField = (placeholder: string) => (
     <Select
       mode="single"
@@ -480,10 +654,32 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
         value={r.key}
         onChange={(v) => {
           const id = pickedId(v);
-          if (id !== r.key) onPatch({ key: id, op: null, value: null, match: undefined });
+          if (id === r.key) return;
+          /* another key: the row starts again, and what it kept goes with the rest */
+          const patch: Partial<DraftRow> = { key: id, op: null, value: null, match: undefined };
+          if (r.kept !== undefined) patch.kept = undefined;
+          onPatch(patch);
         }}
       />
-      {def ? (
+      {!def ? (
+        disabledField('Select operator')
+      ) : offersPlural(def) ? (
+        <OperatorField
+          className={SELECT_FIX}
+          options={menu.options}
+          tail={menu.tail}
+          value={shownOperator(r, keys)?.id ?? null}
+          onChange={(id) => {
+            const turn = PLURAL_OPERATORS.find((p) => p[0] === id);
+            onPatch(turn ? pluralOperatorPatch(r, def, turn) : ownOperatorPatch(r, def, id));
+          }}
+          flash={flash}
+          onFlashEnd={() => {
+            setFlash(null);
+          }}
+          said={said}
+        />
+      ) : (
         <Select
           mode="single"
           size="sm"
@@ -492,16 +688,9 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
           options={ops.map(([id, label]) => ({ value: id, label }))}
           value={r.op}
           onChange={(v) => {
-            const id = pickedId(v);
-            let value: unknown = r.value;
-            if (id && NO_VALUE.has(id)) value = null;
-            else if (def.type === 'pick' && !Array.isArray(value)) value = value ? [value] : [];
-            /* an operator that takes no value takes the match with the values, as the All / Any field did */
-            onPatch(value === null ? { op: id, value, match: undefined } : { op: id, value });
+            onPatch(ownOperatorPatch(r, def, pickedId(v)));
           }}
         />
-      ) : (
-        disabledField('Select operator')
       )}
       {!def || !r.op ? (
         disabledField('Select value')
@@ -524,17 +713,7 @@ function Controls<Row>({ r, keys, keyOptions, onPatch }: ControlsProps<Row>) {
           label={def.label}
           options={optionList}
           value={many}
-          /* fewer than two picked: the match is dropped with the switch, as it was with the All / Any field of
-           * 2026-12-09, so the filter the page is handed carries none. A second value starts on Any again. */
-          onChange={(next) => {
-            onPatch(next.length < 2 ? { value: next, match: undefined } : { value: next });
-          }}
-          matchable={offersMatch(def, r.op)}
-          match={r.match ?? defaultMatch(def, r.op)}
-          onMatch={(next) => {
-            onPatch({ match: next });
-          }}
-          negated={r.op === 'isnot'}
+          onChange={pickValues}
         />
       ) : r.op === 'within' ? (
         <Input
@@ -603,10 +782,10 @@ export function AdvancedFilter<Row = unknown>({
   const setItems = (fn: (rows: FilterItem[]) => FilterItem[]) => {
     setDraft((d) => ({ ...d, rows: fn(d.rows) }));
   };
-  const patchOuter = (i: number, patch: Partial<FilterRow>) => {
+  const patchOuter = (i: number, patch: Partial<DraftRow>) => {
     setItems((rows) => rows.map((it, k) => (k === i && !isGroup(it) ? { ...it, ...patch } : it)));
   };
-  const patchInner = (i: number, j: number, patch: Partial<FilterRow>) => {
+  const patchInner = (i: number, j: number, patch: Partial<DraftRow>) => {
     setItems((rows) =>
       rows.map((it, k) =>
         k === i && isGroup(it)
@@ -669,8 +848,21 @@ export function AdvancedFilter<Row = unknown>({
     const others = new Set(usedKeys.filter((k) => k !== r.key));
     return keyOptions.filter((o) => o.value === r.key || !others.has(o.value));
   };
+  /* WHAT THE PAGE IS HANDED is the filter and nothing else: the choice a row keeps while fewer than two values are
+   * picked (`kept`) belongs to the open panel and stays in it. A row that keeps nothing is handed over as it is. */
+  const handed = (r: FilterRow): FilterRow => {
+    if (!('kept' in r)) return r;
+    const row = { ...(r as DraftRow) };
+    delete row.kept;
+    return row;
+  };
   const apply = () => {
-    onApply({ join: draft.join, rows: liveItems(draft) });
+    onApply({
+      join: draft.join,
+      rows: liveItems(draft).map((it) =>
+        isGroup(it) ? { ...it, rows: it.rows.map(handed) } : handed(it)
+      ),
+    });
     onClose?.();
   };
   const clearAll = () => {
@@ -794,7 +986,7 @@ export function AdvancedFilter<Row = unknown>({
 
   /* `width` carries a default of 748, so it is always a number here - the undefined and
    * string branches this used to have could not be reached. */
-  /* one width whatever is picked: the Any / All switch is inside the value field, not a column of its own */
+  /* one width whatever is picked: Any / All is the operator's own word, not a column of its own */
   const panelWidth = width + gutter;
 
   const renderRow = (
@@ -803,7 +995,7 @@ export function AdvancedFilter<Row = unknown>({
     level: 'outer' | 'inner',
     join: FilterJoin,
     onToggle: () => void,
-    onPatch: (patch: Partial<FilterRow>) => void,
+    onPatch: (patch: Partial<DraftRow>) => void,
     tail: ReactNode
   ) => (
     <div
