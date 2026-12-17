@@ -1,35 +1,26 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { chipsFor, ValueField } from './ValueField';
-import type { FilterMatch } from './AdvancedFilter.types';
 
-/* The value of a filter row whose key has a list of options (Nikhil's second brief of 2026-12-11): the Any / All
- * switch docked in the front of the field once three things are true, the chips, and the list's one header line - a
- * count, Select all and Clear. */
+/* The value of a filter row whose key has a list of options: a plain value field (Nikhil, 2026-12-15: "chips, then
+ * +N, with no joining words and no Any / All part") and the list's one header line - a count, Select all and Clear.
+ * The Any / All switch that was docked in its front from 2.6.0 is the operator's own word now; the row's tests are in
+ * AdvancedFilter.match.test.tsx. */
 
 const TAGS = ['Contractor', 'Finance', 'On-call', 'Remote'];
 
 function Held({
   start = [],
-  matchable = true,
-  match: startMatch = 'any',
-  negated = false,
   options = TAGS,
   onChange,
-  onMatch,
 }: {
   start?: string[];
-  matchable?: boolean;
-  match?: FilterMatch;
-  negated?: boolean;
   options?: string[];
   onChange?: (next: string[]) => void;
-  onMatch?: (next: FilterMatch) => void;
 }) {
   const [value, setValue] = useState(start);
-  const [match, setMatch] = useState<FilterMatch>(startMatch);
   return (
     <ValueField
       label="Tags"
@@ -39,13 +30,6 @@ function Held({
         setValue(next);
         onChange?.(next);
       }}
-      matchable={matchable}
-      match={match}
-      onMatch={(next) => {
-        setMatch(next);
-        onMatch?.(next);
-      }}
-      negated={negated}
     />
   );
 }
@@ -57,10 +41,6 @@ const setup = (props: Parameters<typeof Held>[0] = {}) => {
 const field = () => screen.getByRole('combobox', { name: 'Tags values' });
 const box = () => field().parentElement as HTMLElement;
 const picks = () => box().querySelector('.mdt-select-picks');
-const dock = () => box().querySelector('[data-match-dock]') as HTMLElement;
-/* the switch, as a person meets it: a button named for the choice it holds */
-const theSwitch = () =>
-  screen.queryByRole('button', { name: /^Match (any|all) of the selected values/ });
 const list = () => screen.getByRole('listbox', { name: 'Tags values' });
 const header = () => document.querySelector('[data-value-header]') as HTMLElement;
 const count = () => header().querySelector('[data-value-count]');
@@ -70,99 +50,24 @@ const open = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(field());
   return screen.findByRole('listbox', { name: 'Tags values' });
 };
-/* gone from the page, not only out of reach: it stays drawn for its 200ms on the way out */
-const gone = () =>
-  waitFor(() => {
-    expect(box().querySelector('[data-match-switch]')).not.toBeInTheDocument();
-  });
 
-describe('when Any / All shows: the three conditions', () => {
-  it('a key that offers it is a plain field with no value and with one', () => {
-    const { unmount } = render(<Held />);
-    expect(theSwitch()).not.toBeInTheDocument();
-    expect(box().querySelector('[data-match-switch]')).not.toBeInTheDocument();
-    expect(dock()).toHaveAttribute('data-state', 'closed');
-    expect(box()).not.toHaveAttribute('data-match');
-    unmount();
-    render(<Held start={['Finance']} />);
-    expect(theSwitch()).not.toBeInTheDocument();
-    expect(dock()).toHaveAttribute('data-state', 'closed');
-  });
+describe('a plain value field', () => {
+  it.each([[[]], [['Finance']], [['Finance', 'Remote']], [TAGS]])(
+    'holds no Any / All part, whatever is picked: %j',
+    (start) => {
+      setup({ start });
+      expect(screen.queryByRole('button', { name: /^Match (any|all)/ })).not.toBeInTheDocument();
+      expect(box().querySelector('[data-match-switch]')).not.toBeInTheDocument();
+      expect(box().querySelector('[data-match-dock]')).not.toBeInTheDocument();
+      /* inside the field: the list's door, the summary a screen reader hears, the chips and the chevron */
+      expect(box().children).toHaveLength(4);
+      expect(box().firstElementChild).toBe(field());
+    }
+  );
 
-  it.each([
-    ['two', ['Contractor', 'Finance']],
-    ['three', ['Contractor', 'Finance', 'On-call']],
-    ['every one', TAGS],
-  ])('shows with %s picked', (_, start) => {
-    setup({ start });
-    expect(theSwitch()).toBeInTheDocument();
-    expect(dock()).toHaveAttribute('data-state', 'open');
-    expect(box()).toHaveAttribute('data-match', 'any');
-  });
-
-  it.each([
-    ['none', []],
-    ['one', ['Finance']],
-    ['two', ['Contractor', 'Finance']],
-    ['every one', TAGS],
-  ])('a key that does not offer it never shows it: %s picked', (_, start) => {
-    setup({ start, matchable: false, match: 'all' });
-    expect(theSwitch()).not.toBeInTheDocument();
-    expect(box().querySelector('[data-match-switch]')).not.toBeInTheDocument();
-    expect(box()).not.toHaveAttribute('data-match');
-  });
-});
-
-describe('coming and going', () => {
-  it('is there on the first paint of a saved filter', () => {
-    setup({ start: ['Contractor', 'Finance'], match: 'all' });
-    expect(theSwitch()).toHaveTextContent('All');
-    expect(dock()).toHaveAttribute('data-state', 'open');
-  });
-
-  it('arrives with the second value ticked in the list, and the list stays open', async () => {
-    const user = setup({ start: ['Finance'] });
-    await open(user);
-    expect(theSwitch()).not.toBeInTheDocument();
-    await user.click(screen.getByRole('option', { name: 'Remote' }));
-    expect(theSwitch()).toBeInTheDocument();
-    expect(list()).toBeInTheDocument();
-    /* the focus is where it was: on the option that was ticked */
-    expect(screen.getByRole('option', { name: 'Remote' })).toHaveFocus();
-  });
-
-  it('arrives on Select all', async () => {
-    const user = setup();
-    await open(user);
-    await user.click(selectAll());
-    expect(theSwitch()).toBeInTheDocument();
-    expect(list()).toBeInTheDocument();
-  });
-
-  it('leaves when a row is unticked down to one, and the list stays open', async () => {
-    const user = setup({ start: ['Finance', 'Remote'] });
-    await open(user);
-    await user.click(screen.getByRole('option', { name: 'Remote' }));
-    expect(theSwitch()).not.toBeInTheDocument();
-    expect(dock()).toHaveAttribute('data-state', 'closed');
-    expect(list()).toBeInTheDocument();
-    await gone();
-  });
-
-  it('leaves on Clear', async () => {
-    const user = setup({ start: ['Finance', 'Remote', 'On-call'] });
-    await open(user);
-    await user.click(clear());
-    expect(theSwitch()).not.toBeInTheDocument();
-    expect(list()).toBeInTheDocument();
-    await gone();
-  });
-
-  it('leaves when a chip is removed', async () => {
-    const user = setup({ start: ['Finance', 'Remote'] });
-    await user.click(screen.getByRole('button', { name: 'Remove Finance' }));
-    expect(theSwitch()).not.toBeInTheDocument();
-    await gone();
+  it('says what is picked, and nothing about any or all', () => {
+    setup({ start: ['Finance', 'Remote'] });
+    expect(field()).toHaveAccessibleDescription('Selected: Finance, Remote');
   });
 
   it('a chip removed while the list is open leaves the list open', async () => {
@@ -173,104 +78,8 @@ describe('coming and going', () => {
     expect(screen.getAllByRole('option', { selected: true })).toHaveLength(2);
   });
 
-  it('hands the focus to the field if it leaves while it holds it', () => {
-    const props = { label: 'Tags', options: TAGS, onChange: vi.fn(), onMatch: vi.fn() };
-    const { rerender } = render(
-      <ValueField {...props} value={['Finance', 'Remote']} matchable match="any" />
-    );
-    theSwitch()?.focus();
-    expect(theSwitch()).toHaveFocus();
-    rerender(<ValueField {...props} value={['Finance']} matchable match="any" />);
-    expect(field()).toHaveFocus();
-  });
-});
-
-describe('the switch', () => {
-  it('shows the word it holds, and its name says the choice and what a press does', () => {
-    const { unmount } = render(<Held start={['Finance', 'Remote']} />);
-    expect(theSwitch()).toHaveTextContent('Any');
-    expect(theSwitch()).toHaveAccessibleName('Match any of the selected values. Switch to all.');
-    unmount();
-    render(<Held start={['Finance', 'Remote']} match="all" />);
-    expect(theSwitch()).toHaveTextContent('All');
-    expect(theSwitch()).toHaveAccessibleName('Match all of the selected values. Switch to any.');
-  });
-
-  it('one click turns it, and back; no list and no menu opens', async () => {
-    const onMatch = vi.fn();
-    const user = setup({ start: ['Finance', 'Remote'], onMatch });
-    await user.click(theSwitch() as HTMLElement);
-    expect(onMatch).toHaveBeenLastCalledWith('all');
-    expect(theSwitch()).toHaveTextContent('All');
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
-    await user.click(theSwitch() as HTMLElement);
-    expect(onMatch).toHaveBeenLastCalledWith('any');
-  });
-
-  it('Enter and Space turn it too', async () => {
-    const onMatch = vi.fn();
-    const user = setup({ start: ['Finance', 'Remote'], onMatch });
-    theSwitch()?.focus();
-    await user.keyboard('{Enter}');
-    expect(onMatch).toHaveBeenLastCalledWith('all');
-    await user.keyboard(' ');
-    expect(onMatch).toHaveBeenLastCalledWith('any');
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
-  });
-
-  it('Enter on it does not reach whatever the field sits in', async () => {
-    const outer = vi.fn();
-    render(
-      // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- stands for the panel, which applies on Enter
-      <div onKeyDown={(e) => e.key === 'Enter' && outer()}>
-        <Held start={['Finance', 'Remote']} />
-      </div>
-    );
-    const user = userEvent.setup();
-    theSwitch()?.focus();
-    await user.keyboard('{Enter}');
-    expect(theSwitch()).toHaveTextContent('All');
-    expect(outer).not.toHaveBeenCalled();
-  });
-
-  it('a press on it leaves an open list open', async () => {
-    const onMatch = vi.fn();
-    const user = setup({ start: ['Finance', 'Remote'], onMatch });
-    await open(user);
-    await user.click(theSwitch() as HTMLElement);
-    expect(onMatch).toHaveBeenCalledWith('all');
-    expect(list()).toBeInTheDocument();
-  });
-
-  it.each([
-    ['is', 'any', 'Any: has at least one of the selected. Click to switch to All.'],
-    ['is', 'all', 'All: has every one of the selected. Click to switch to Any.'],
-    ['is not', 'any', 'Any: has none of the selected. Click to switch to All.'],
-    ['is not', 'all', 'All: does not have every one of the selected. Click to switch to Any.'],
-  ] as const)(
-    'under "%s", on %s, the hint reads as the brief words it',
-    async (op, match, hint) => {
-      const user = setup({ start: ['Finance', 'Remote'], match, negated: op === 'is not' });
-      await user.hover(theSwitch() as HTMLElement);
-      expect((await screen.findAllByText(hint)).length).toBeGreaterThan(0);
-    }
-  );
-
-  it('shows the hint on keyboard focus, and stands before the field in the tab order', async () => {
+  it('Tab reaches the field first', async () => {
     const user = setup({ start: ['Finance', 'Remote'] });
-    await user.tab();
-    expect(theSwitch()).toHaveFocus();
-    expect(
-      (await screen.findAllByText('Any: has at least one of the selected. Click to switch to All.'))
-        .length
-    ).toBeGreaterThan(0);
-    await user.tab();
-    expect(field()).toHaveFocus();
-  });
-
-  it('without the switch, Tab reaches the field first', async () => {
-    const user = setup({ start: ['Finance'] });
     await user.tab();
     expect(field()).toHaveFocus();
   });
@@ -289,7 +98,7 @@ describe('the closed field', () => {
   });
 
   it('shows two chips at most, then "+N", and no word between them', () => {
-    setup({ start: ['Contractor', 'On-call', 'Remote', 'Finance'], match: 'all' });
+    setup({ start: ['Contractor', 'On-call', 'Remote', 'Finance'] });
     expect(picks()).toHaveTextContent('ContractorOn-call+2');
     expect(picks()?.querySelectorAll('.mdt-select-pill')).toHaveLength(2);
     expect(picks()?.querySelector('[data-joiner]')).not.toBeInTheDocument();
@@ -304,7 +113,7 @@ describe('the closed field', () => {
   });
 
   it('a chip removed from the keyboard hands the focus to the field: it is never lost', async () => {
-    const user = setup({ start: ['Contractor'], matchable: false });
+    const user = setup({ start: ['Contractor'] });
     screen.getByRole('button', { name: 'Remove Contractor' }).focus();
     await user.keyboard('{Enter}');
     expect(picks()).toHaveTextContent('Select value');
@@ -368,8 +177,8 @@ describe('the header: a count, Select all and Clear', () => {
     expect(clear()).toBeEnabled();
   });
 
-  it('is the same line on a key that does not offer Any / All', async () => {
-    const user = setup({ matchable: false, start: ['Finance', 'Remote'] });
+  it('holds its two actions and nothing else', async () => {
+    const user = setup({ start: ['Finance', 'Remote'] });
     await open(user);
     expect(count()).toHaveTextContent('2 selected');
     expect(within(header()).getAllByRole('button')).toHaveLength(2);

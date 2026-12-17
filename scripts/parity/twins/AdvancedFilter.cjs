@@ -27,8 +27,13 @@
  * role="option" rows, where the Select had a Select-all button over plain buttons. The console keeps the Select's
  * list until it takes the release, so OPTIONS, ACTION and MARK name both shapes: the old paths, and the new ones
  * beside them (ACTION's first match is Select all in both). Expect real differences on the story side until then -
- * the list is 352 wide, its first line is the header, the panel is 748 (the value column 298), and a `many` key with
- * two values carries the Any / All switch docked in the front of its value field ([data-match-switch]). */
+ * the list is 352 wide, its first line is the header, and the panel is 748 (the value column 298).
+ *
+ * NOTE 2026-12-15, NOT RUN (the same reason): the Any / All switch that 2.6.0 docked in the value field of a `many`
+ * key is gone - the operator carries the choice, and on such a key it is the panel's own OperatorField, a span around
+ * the button ([data-operator] > button), not the Select's bare button. No frame below reads it: the walk picks Team
+ * and Source of truth, whose operators are still the Select, and the one operator frame is the blank row's disabled
+ * Select. In a group the operator column is 132 and the value column 222 (they were 106 and 248). */
 const DLG = '[role="dialog"][aria-label="Filters"]';
 const BODY = DLG + ' > [data-scroll]';
 const ROWS = BODY + ' > div:first-child';
