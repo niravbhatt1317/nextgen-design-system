@@ -366,7 +366,11 @@ export const ringOption =
               /* The CSS puts the per-cent sign on the NUMBER's baseline as a `tspan`; a rich block
                  is centred on its own line instead, which left it 5.5 high — measured. The padding
                  drops it onto the same baseline, and the 1 on the left is the original's `dx`. */
-              pc: { fontSize: 15, fontWeight: 500, color: p.text, padding: [11, 0, 0, 1] },
+              /* 14, not 15: the ring draws at RING_BOX 150 one-to-one, so unlike the zones
+                 gauge's numbers this IS a rendered pixel size and the scale governs it. 15 was
+                 exactly half of 30 — a ratio — and 14 is the ruled step. The console's two copies
+                 of this ring moved to 14 on 2026-12-21; this is the original they copy. */
+              pc: { fontSize: 14, fontWeight: 500, color: p.text, padding: [11, 0, 0, 1] },
             },
           },
           title: { show: false },

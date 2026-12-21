@@ -61,7 +61,9 @@ function KpiRing({ percent, spoken, bad }: { percent: number; spoken: string; ba
         fontWeight="600"
       >
         {Math.round(percent)}
-        <tspan fontSize="15" fontWeight="500" dx="1">
+        {/* 14, not 15: this svg's viewBox is 150 shown at 150, so these ARE pixels — unlike the
+            zones gauge below, whose 120 viewBox is shown at 104. 15 was half of 30; 14 is ruled. */}
+        <tspan fontSize="14" fontWeight="500" dx="1">
           %
         </tspan>
       </text>

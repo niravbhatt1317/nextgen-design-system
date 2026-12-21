@@ -28,7 +28,7 @@ const prose: CSSProperties = {
   color: MUTED,
 };
 
-const h2: CSSProperties = { fontSize: 15, fontWeight: 600, margin: '28px 0 8px' };
+const h2: CSSProperties = { fontSize: 14, fontWeight: 600, margin: '28px 0 8px' };
 
 const card: CSSProperties = {
   border: '1px solid hsl(var(--mdt-border))',

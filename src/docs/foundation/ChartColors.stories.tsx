@@ -342,7 +342,7 @@ const Group = ({
   const dark = darkRules();
   return (
     <section style={{ marginBottom: 34 }}>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>{heading}</h2>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 4px' }}>{heading}</h2>
       <p
         style={{
           margin: '0 0 12px',
@@ -442,7 +442,7 @@ const SwitchProof = (): ReactNode => {
   );
   return (
     <section style={{ marginBottom: 34 }}>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>See it work</h2>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 4px' }}>See it work</h2>
       <p
         style={{
           margin: '0 0 12px',
@@ -527,7 +527,7 @@ export const Overview: Story = {
         Chart colours
       </Title>
       <WhichColour />
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 10px' }}>The three rules</h2>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 10px' }}>The three rules</h2>
       <Note>
         <b>1 · Use series colours in order.</b> The first thing in your chart gets{' '}
         <code style={mono}>categorical-1</code>, the second gets{' '}
@@ -551,7 +551,7 @@ export const Overview: Story = {
         alone, and nobody can read a chart printed in black and white. The colours are chosen to be
         as distinguishable as they can be — they are not a substitute for saying what a mark is.
       </Note>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '26px 0 10px' }}>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '26px 0 10px' }}>
         Reading the tables below
       </h2>
       <Note>
@@ -719,7 +719,7 @@ export const Themes: Story = {
         update.
       </Note>
       <SwitchProof />
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 10px' }}>Which theme to use</h2>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 10px' }}>Which theme to use</h2>
       <Note>
         <b>Default</b> — the normal choice. The colours are as far apart as they can be, so a busy
         chart with six or seven series stays readable.
@@ -840,7 +840,7 @@ export const Gaps: Story = {
       <Title lead="What is not here yet. None of it is a colour to invent — if you need one of these, say so rather than reaching for something close.">
         Gaps
       </Title>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 4px' }}>
         1 — nothing shows &ldquo;above or below&rdquo;
       </h2>
       <p style={gapText}>
@@ -849,7 +849,7 @@ export const Gaps: Story = {
         direction from one colour. That needs two colours meeting at a neutral middle, and it is
         ruled but not built.
       </p>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 4px' }}>
         2 — the third theme is missing
       </h2>
       <p style={gapText}>
@@ -861,7 +861,7 @@ export const Gaps: Story = {
         colours themselves are finished and written down, so picking it up later is building rather
         than deciding.
       </p>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+      <h2 style={{ fontSize: 14, fontWeight: 600, margin: '0 0 4px' }}>
         3 — the amber is under contrast on light
       </h2>
       <p style={gapText}>

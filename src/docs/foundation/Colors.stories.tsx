@@ -428,7 +428,7 @@ export const TextOnATint: Story = {
                 style={{
                   ...mono,
                   display: 'block',
-                  fontSize: 8,
+                  fontSize: 11,
                   color: 'hsl(var(--mdt-muted-foreground))',
                 }}
               >
