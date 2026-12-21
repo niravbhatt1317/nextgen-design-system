@@ -168,7 +168,7 @@ const Rung = ({
         style={{
           ...mono,
           display: 'block',
-          fontSize: 9,
+          fontSize: 11,
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >

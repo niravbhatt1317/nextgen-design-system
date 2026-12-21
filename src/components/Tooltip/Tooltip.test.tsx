@@ -78,7 +78,7 @@ describe('Tooltip', () => {
     expect(el).toHaveClass('mdt-text-left');
     const hint = el.querySelector('.tt-hint');
     expect(hint).toHaveTextContent('Click to copy the mail');
-    expect(hint).toHaveClass('mdt-text-[10px]', 'mdt-opacity-[0.62]');
+    expect(hint).toHaveClass('mdt-text-[11px]', 'mdt-opacity-[0.62]');
   });
 
   it('lists items as bullet lines in a list that scrolls past seven', async () => {

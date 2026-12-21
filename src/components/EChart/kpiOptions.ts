@@ -196,13 +196,17 @@ export const halfOption =
                Measured, the two differ by 5.5, so the number's centre lands at the original's. */
             offsetCenter: [0, -17.5],
             formatter: (v: number) => `{n|${String(v)}}{pc|%}`,
+          /* 11, not 10: this gauge is drawn at KPI_SIZE.half 104x62 one-to-one, so these are rendered
+             pixels and T-06's floor governs them (nothing below 11, 2026-12-22). The offsets beside
+             them - the pc padding and the title offsetCenter - were MEASURED against 10px metrics, so
+             they are the thing to look at if the caption sits a hair off. */
             rich: {
               n: { fontSize: 14, fontWeight: 600, color: p.numberInk },
-              pc: { fontSize: 10, fontWeight: 500, color: p.numberInk, padding: [3, 0, 0, 0] },
+              pc: { fontSize: 11, fontWeight: 500, color: p.numberInk, padding: [3, 0, 0, 0] },
             },
           },
           /* the same baseline-against-centre correction, measured at 5 for the caption */
-          title: { offsetCenter: [0, -2], color: p.captionInk, fontSize: 10, fontWeight: 500 },
+          title: { offsetCenter: [0, -2], color: p.captionInk, fontSize: 11, fontWeight: 500 },
           data: [{ value: shown, name: caption }],
         },
       ],
@@ -431,7 +435,9 @@ export const barsOption =
       /* the CSS sets `yOf(v) + 3` as the BASELINE; this lands the box so the glyphs match — at
          5.8 both labels measured 0.3 low against the original's */
       top: yOf(v) - 6.1,
-      style: { text, fill: colour, font: `${String(weight)} 10px ${p.font}`, textAlign: 'right' },
+      /* 11, not 10: barsOption draws at KPI_SIZE.bars one-to-one, so this is rendered pixels.
+         The `top` above is a measured baseline correction for 10px glyphs. (2026-12-22) */
+      style: { text, fill: colour, font: `${String(weight)} 11px ${p.font}`, textAlign: 'right' },
     });
     return {
       /* `right: 0` of a host that reaches `BARS_OVERHANG` further than the chart does, so the

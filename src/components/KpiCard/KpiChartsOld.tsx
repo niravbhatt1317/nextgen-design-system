@@ -140,6 +140,10 @@ function KpiZones({ percent, caption, label, zones = [], min = 0, max = 100 }: K
         fontWeight="600"
       >
         {shown}
+        {/* 15 and 10 STAY: this svg is viewBox 120 shown at 104, so these are viewBox UNITS and
+            render at 13px and 8.67px — kpiOptions.ts ports them as exactly 13 and 8.7. They are not
+            font sizes in pixels, so T-06's floor does not reach them. Every other 10 in this file
+            was on a 1:1 canvas and moved to 11. (2026-12-22) */}
         <tspan fontSize="10" fontWeight="500">
           %
         </tspan>
@@ -238,7 +242,7 @@ export function KpiGaugeOld(props: KpiGaugeProps) {
         fontWeight="600"
       >
         {shown}
-        <tspan fontSize="10" fontWeight="500">
+        <tspan fontSize="11" fontWeight="500">
           %
         </tspan>
       </text>
@@ -248,7 +252,7 @@ export function KpiGaugeOld(props: KpiGaugeProps) {
           y="58"
           textAnchor="middle"
           className="kpi-gauge-caption"
-          fontSize="10"
+          fontSize="11"
           fontWeight="500"
         >
           {caption}
@@ -324,7 +328,7 @@ export function KpiBarsOld({
         y={yOf(threshold) + 3}
         textAnchor="end"
         className="kpi-bars-threshold-label"
-        fontSize="10"
+        fontSize="11"
         fontWeight="600"
       >
         {thresholdLabel}
@@ -334,7 +338,7 @@ export function KpiBarsOld({
         y={yOf(base) + 3}
         textAnchor="end"
         className="kpi-bars-base-label"
-        fontSize="10"
+        fontSize="11"
         fontWeight="500"
       >
         {baseLabel}

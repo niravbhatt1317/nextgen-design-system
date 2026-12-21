@@ -371,7 +371,7 @@ export const MultipleTooltips: Story = {
         </TooltipTriggerOld>
         <TooltipContentOld>
           <p>Bold</p>
-          <span className="mdt-text-[10px] mdt-opacity-60">Ctrl+B</span>
+          <span className="mdt-text-[11px] mdt-opacity-60">Ctrl+B</span>
         </TooltipContentOld>
       </TooltipOld>
 
@@ -383,7 +383,7 @@ export const MultipleTooltips: Story = {
         </TooltipTriggerOld>
         <TooltipContentOld>
           <p>Italic</p>
-          <span className="mdt-text-[10px] mdt-opacity-60">Ctrl+I</span>
+          <span className="mdt-text-[11px] mdt-opacity-60">Ctrl+I</span>
         </TooltipContentOld>
       </TooltipOld>
 
@@ -395,7 +395,7 @@ export const MultipleTooltips: Story = {
         </TooltipTriggerOld>
         <TooltipContentOld>
           <p>Underline</p>
-          <span className="mdt-text-[10px] mdt-opacity-60">Ctrl+U</span>
+          <span className="mdt-text-[11px] mdt-opacity-60">Ctrl+U</span>
         </TooltipContentOld>
       </TooltipOld>
 
@@ -409,7 +409,7 @@ export const MultipleTooltips: Story = {
         </TooltipTriggerOld>
         <TooltipContentOld>
           <p>Insert Link</p>
-          <span className="mdt-text-[10px] mdt-opacity-60">Ctrl+K</span>
+          <span className="mdt-text-[11px] mdt-opacity-60">Ctrl+K</span>
         </TooltipContentOld>
       </TooltipOld>
     </div>

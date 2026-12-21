@@ -107,7 +107,7 @@ const TooltipContent = forwardRef<
             children
           )}
           {hint !== undefined && (
-            <span className="tt-hint mdt-mt-px mdt-block mdt-text-[10px] mdt-leading-[14px] mdt-opacity-[0.62]">
+            <span className="tt-hint mdt-mt-px mdt-block mdt-text-[11px] mdt-leading-[14px] mdt-opacity-[0.62]">
               {hint}
             </span>
           )}

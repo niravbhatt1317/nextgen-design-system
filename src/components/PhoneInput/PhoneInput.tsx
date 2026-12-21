@@ -39,7 +39,7 @@ const FlagMark = ({
     <span
       aria-hidden="true"
       data-phone-flag-tile=""
-      className="mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-neutral-10 mdt-text-[10px] mdt-font-semibold mdt-leading-none mdt-tracking-[0.02em] mdt-text-foreground mdt-shadow-[0_0_0_1px_hsl(var(--mdt-foreground)/0.08)]"
+      className="mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-neutral-10 mdt-text-[11px] mdt-font-semibold mdt-leading-none mdt-tracking-[0.02em] mdt-text-foreground mdt-shadow-[0_0_0_1px_hsl(var(--mdt-foreground)/0.08)]"
     >
       {(code || '—').slice(0, 2)}
     </span>

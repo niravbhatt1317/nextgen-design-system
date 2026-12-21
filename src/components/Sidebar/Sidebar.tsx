@@ -208,7 +208,7 @@ const SidebarSearch = forwardRef<HTMLInputElement, SidebarSearchProps>(
             {...props}
           />
           {shortcut && (
-            <kbd className="mdt-absolute mdt-right-2 mdt-top-1/2 mdt--translate-y-1/2 mdt-rounded mdt-border mdt-border-border mdt-bg-muted mdt-px-1.5 mdt-py-0.5 mdt-text-[10px] mdt-font-medium mdt-text-muted-foreground">
+            <kbd className="mdt-absolute mdt-right-2 mdt-top-1/2 mdt--translate-y-1/2 mdt-rounded mdt-border mdt-border-border mdt-bg-muted mdt-px-1.5 mdt-py-0.5 mdt-text-[11px] mdt-font-medium mdt-text-muted-foreground">
               {shortcut}
             </kbd>
           )}
