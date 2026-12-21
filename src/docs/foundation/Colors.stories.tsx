@@ -292,7 +292,7 @@ export const WhatEachShadeIsFor: Story = {
         What each shade is for
       </Title>
       <div style={{ overflowX: 'auto' }}>
-        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 560, fontSize: 13.5 }}>
+        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 560, fontSize: 14 }}>
           <thead>
             <tr>
               {['', 'Step', 'Job', 'What you draw with it'].map((h) => (
@@ -403,7 +403,7 @@ export const TextOnATint: Story = {
                   gap: 6,
                   padding: '4px 11px',
                   borderRadius: 6,
-                  fontSize: 12.5,
+                  fontSize: 13,
                   fontWeight: 500,
                   background: tint,
                   color: ink,
@@ -417,7 +417,7 @@ export const TextOnATint: Story = {
                   ...mono,
                   display: 'block',
                   marginTop: 4,
-                  fontSize: 10.5,
+                  fontSize: 11,
                   fontWeight: 600,
                   color: passes ? 'hsl(var(--mdt-green-80))' : 'hsl(var(--mdt-red-70))',
                 }}
@@ -428,7 +428,7 @@ export const TextOnATint: Story = {
                 style={{
                   ...mono,
                   display: 'block',
-                  fontSize: 9.5,
+                  fontSize: 8,
                   color: 'hsl(var(--mdt-muted-foreground))',
                 }}
               >
@@ -539,7 +539,7 @@ export const StillDisagreed: Story = {
                           border: '1px solid hsl(var(--mdt-border))',
                         }}
                       />
-                      <span style={{ ...mono, fontSize: 11.5 }}>{hex}</span>
+                      <span style={{ ...mono, fontSize: 12 }}>{hex}</span>
                     </td>
                   ))}
                   <td
@@ -560,7 +560,7 @@ export const StillDisagreed: Story = {
             </tbody>
           </table>
         </div>
-        <p style={{ marginTop: 12, fontSize: 12.5, color: 'hsl(var(--mdt-muted-foreground))' }}>
+        <p style={{ marginTop: 12, fontSize: 13, color: 'hsl(var(--mdt-muted-foreground))' }}>
           Plus {SLIGHT} more that differ only slightly — rounding and near-misses, but still two
           answers to the same name.
         </p>

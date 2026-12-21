@@ -102,18 +102,20 @@ const TREE: [Branch, Branch] = [
 
 const LeafBox = ({ leaf }: { leaf: Leaf }): ReactNode => (
   <div style={{ minWidth: 0 }}>
-    <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 2 }}>{leaf.name}</div>
+    <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 2 }}>{leaf.name}</div>
     <p style={{ ...prose, margin: '0 0 8px' }}>{leaf.what}</p>
     <p style={{ ...prose, margin: '0 0 8px', fontStyle: 'italic' }}>e.g. {leaf.example}</p>
-    <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 2 }}>→ {leaf.reach}</div>
-    <code style={{ ...mono, fontSize: 11.5, color: MUTED }}>{leaf.token}</code>
+    <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 2 }}>→ {leaf.reach}</div>
+    <code style={{ ...mono, fontSize: 12, color: MUTED }}>{leaf.token}</code>
   </div>
 );
 
 const BranchCard = ({ branch }: { branch: Branch }): ReactNode => (
   <section style={card}>
-    <div style={{ fontSize: 14.5, fontWeight: 700 }}>{branch.family}</div>
-    <div style={{ fontSize: 12.5, color: MUTED, marginBottom: 4 }}>{branch.kind}</div>
+    {/* 16, not the nearer 14: this is the card's title and {leaf.name} below it is now 14 too,
+        so rounding both to the same step would carry the hierarchy on weight alone. */}
+    <div style={{ fontSize: 16, fontWeight: 700 }}>{branch.family}</div>
+    <div style={{ fontSize: 13, color: MUTED, marginBottom: 4 }}>{branch.kind}</div>
     <p style={{ ...prose, margin: '0 0 14px' }}>{branch.blurb}</p>
     <div
       style={{

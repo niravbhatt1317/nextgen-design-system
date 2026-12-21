@@ -287,6 +287,9 @@ export const segmentOption =
         offsetCenter: [0, panel ? -26 : -6.8],
         formatter: () => figure ?? '',
         color: figureInk,
+        /* 11.3 is 13 viewBox units x 104/120 — rendered pixels, but a ratio off the original
+           drawing rather than a chosen size. Held at a fraction by ruling, 2026-12-21, with
+           the zones gauge it was copied from; see kpiOptions.ts `title`. */
         fontSize: panel ? 20 : 11.3,
         fontWeight: 600,
       },
@@ -314,6 +317,7 @@ export const segmentOption =
           type: 'text',
           left: i === 0 ? 5.6 : 80.4,
           top: 52.7,
+          /* 7.4 = 8.5 viewBox units x 104/120, as the zones gauge draws its own ends. Held. */
           style: { text, fill: p.mutedText, font: `7.4px ${p.font}` },
         })
       );

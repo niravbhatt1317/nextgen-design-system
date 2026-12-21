@@ -288,12 +288,20 @@ export const zonesOption =
             /* The CSS sets the number 15/600 and its per-cent sign 10/500 as a `tspan` on the
                same baseline. A gauge's `detail` is one string, but it takes rich text. */
             formatter: (v: number) => `{n|${String(v)}}{pc|%}`,
+            /* 8.7 is the stylesheet's 10 x 104/120, and it IS rendered pixels: this canvas is
+               104 x 62 with no transform on it, so the per-cent sign really paints at 8.7px.
+               HELD at a fraction by ruling (Nirav, 2026-12-21) — see the note above `title`. */
             rich: {
               n: { fontSize: 13, fontWeight: 600, color: p.text },
               pc: { fontSize: 8.7, fontWeight: 500, color: p.text, padding: [3.5, 0, 0, 0] },
             },
           },
-          /* and the zone's word at y=64, four below it */
+          /* and the zone's word at y=64, four below it.
+             8.2 is KpiChartsOld's 9.5 viewBox units x 104/120 — a RATIO off another file, not a
+             size anybody chose, which is why it cannot take a token and was not rounded to the
+             scale on 2026-12-21. Rounding it to 11 would make this word nearly as large as the
+             13px number above it, inside a canvas sized around these numbers. The honest fix is
+             to redraw the gauge so its labels can be ruled sizes; logged, not done. */
           title: { offsetCenter: [0, 3.9], color: wordInk, fontSize: 8.2, fontWeight: 600 },
           data: [{ value: shown, name: zone?.word ?? '' }],
         },
@@ -308,6 +316,7 @@ export const zonesOption =
           type: 'text',
           left: i === 0 ? 5.6 : 80.4,
           top: 52.7,
+          /* 7.4 = KpiChartsOld's 8.5 viewBox units x 104/120. Held, same reason as `title`. */
           style: { text: `${String(v)}%`, fill: p.mutedText, font: `7.4px ${p.font}` },
         })),
       },

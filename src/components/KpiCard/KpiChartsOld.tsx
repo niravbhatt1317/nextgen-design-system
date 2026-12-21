@@ -142,6 +142,10 @@ function KpiZones({ percent, caption, label, zones = [], min = 0, max = 100 }: K
           %
         </tspan>
       </text>
+      {/* 9.5 and the 8.5s below are VIEWBOX UNITS, not pixels — this svg draws on a 120-wide
+          viewBox shown at 104, so they render at 8.2px and 7.4px. They are not off the type
+          scale; they are not on it either, because a viewBox unit is not a font size. HELD by
+          ruling (Nirav, 2026-12-21) in the pass that moved every half-pixel to a ruled step. */}
       <text
         x="60"
         y="64"

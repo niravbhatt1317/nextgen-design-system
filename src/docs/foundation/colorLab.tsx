@@ -193,7 +193,7 @@ export const Title = ({ children, lead }: { children: ReactNode; lead?: string }
         style={{
           margin: '10px 0 0',
           maxWidth: '68ch',
-          fontSize: 14.5,
+          fontSize: 14,
           lineHeight: 1.6,
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
@@ -213,7 +213,7 @@ export const Note = ({ children }: { children: ReactNode }): ReactNode => (
       borderRadius: '0 10px 10px 0',
       padding: '14px 18px',
       margin: '24px 0',
-      fontSize: 13.5,
+      fontSize: 14,
       lineHeight: 1.65,
       maxWidth: '80ch',
     }}

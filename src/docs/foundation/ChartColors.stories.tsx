@@ -217,7 +217,7 @@ const th: CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
   borderBottom: '1px solid hsl(var(--mdt-border))',
-  fontSize: 11.5,
+  fontSize: 12,
   fontWeight: 600,
   letterSpacing: '0.02em',
   textTransform: 'uppercase',
@@ -507,7 +507,7 @@ const WhichColour = (): ReactNode => (
           <tr key={j.question}>
             <td style={{ ...td, fontWeight: 600 }}>{j.question}</td>
             <td style={td}>{j.use}</td>
-            <td style={{ ...td, ...mono, fontSize: 11.5 }}>{j.token}</td>
+            <td style={{ ...td, ...mono, fontSize: 12 }}>{j.token}</td>
             <td style={{ ...td, color: 'hsl(var(--mdt-muted-foreground))' }}>{j.example}</td>
           </tr>
         ))}
@@ -795,7 +795,7 @@ export const Furniture: Story = {
                     </div>
                   </td>
                   <td style={td}>{row.job}</td>
-                  <td style={{ ...td, ...mono, fontSize: 11.5 }}>{row.where}</td>
+                  <td style={{ ...td, ...mono, fontSize: 12 }}>{row.where}</td>
                 </tr>
               );
             })}
