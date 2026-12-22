@@ -61,15 +61,20 @@ export const avatarVariants = cva(
       },
       /* THE TYPE IS A STEP SMALLER than the scale would give (Pranjal, 2026-08-24,
        * with the one letter: "text one step smaller than the DS default"):
-       * 11 · 11 · 12 · 16 · 18. THE ICON follows the IconTile's ratio (his
+       * 11 · 11 · 12 · 16 · 20. THE ICON follows the IconTile's ratio (his
        * 2026-09-12: "icon size is too big"): 12 in 20, 14 in 24, 16 in 32,
-       * 20 in 40, 24 in 56. */
+       * 20 in 40, 24 in 56.
+       *
+       * xl WAS 18 until 2026-12-22, when 18 left the ruled scale. It went UP to
+       * 20, not down to 16, because lg is already 16 - moving it down would have
+       * collapsed two rungs of the ladder into one. "W" measures 11.0px wide at
+       * 20/500, inside a 56px box. (Nirav, 2026-12-22.) */
       size: {
         xs: 'mdt-h-5 mdt-w-5 mdt-text-[11px] [&>svg]:mdt-size-3',
         sm: 'mdt-h-6 mdt-w-6 mdt-text-[11px] [&>svg]:mdt-size-3.5',
         md: 'mdt-h-8 mdt-w-8 mdt-text-xs [&>svg]:mdt-size-4',
         lg: 'mdt-h-10 mdt-w-10 mdt-text-base [&>svg]:mdt-size-5',
-        xl: 'mdt-h-14 mdt-w-14 mdt-text-lg [&>svg]:mdt-size-6',
+        xl: 'mdt-h-14 mdt-w-14 mdt-text-xl [&>svg]:mdt-size-6',
       },
       /* THE SQUARE'S CORNERS are the IconTile's: 6, and 12 at 56 - the radius
        * the console's identity marks used at the top of a drawer (Pranjal,

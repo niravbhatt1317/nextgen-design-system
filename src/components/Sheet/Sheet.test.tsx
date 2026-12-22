@@ -353,7 +353,7 @@ describe('Sheet', () => {
 
       const title = screen.getByTestId('sheet-title');
       expect(title).toHaveTextContent('My Sheet Title');
-      expect(title).toHaveClass('mdt-text-lg', 'mdt-font-semibold');
+      expect(title).toHaveClass('mdt-text-base', 'mdt-font-semibold');
     });
 
     it('applies custom className', async () => {
@@ -764,7 +764,7 @@ describe('Sheet', () => {
       const header = screen.getByTestId('header');
       expect(header).toHaveClass('mdt-flex-col', 'mdt-space-y-space-200');
       expect(screen.queryByText('More')).not.toBeInTheDocument();
-      expect(screen.getByText('Plain')).toHaveClass('mdt-text-lg', 'mdt-text-foreground');
+      expect(screen.getByText('Plain')).toHaveClass('mdt-text-base', 'mdt-text-foreground');
       const close = screen.getByRole('button', { name: 'Close' });
       expect(close).toHaveClass('mdt-absolute', 'mdt-right-2.5', 'mdt-top-2.5');
       expect(screen.getByRole('dialog')).toHaveAttribute('data-layout', 'stack');

@@ -266,7 +266,7 @@ describe('OTPInput', () => {
       const inputs = screen.getAllByRole('textbox');
       expect(inputs[0]).toHaveClass('mdt-h-12');
       expect(inputs[0]).toHaveClass('mdt-w-12');
-      expect(inputs[0]).toHaveClass('mdt-text-lg');
+      expect(inputs[0]).toHaveClass('mdt-text-base');
     });
 
     it('applies lg size classes', () => {

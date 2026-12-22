@@ -724,6 +724,11 @@ SheetFooter.displayName = 'SheetFooter';
  * sidebar header should have 13px heading size even the breadcrumb should be the same. Even for
  * the dropdown version of heading", then "actually make the sidedrawer heading to be 14px"; it
  * was 16, and 18 before that).
+ *
+ * In the modal frame: 16/600. It was 18 until 2026-12-22, when 18 left the ruled scale
+ * (Nirav: "for the sheet title change it to 16"). That also closes a disagreement inside
+ * one component - the drawer frame had been 14 since 2026-10-26 while the modal frame was
+ * still carrying a size the scale no longer has.
  */
 const SheetTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, SheetTitleProps>(
   ({ className, ...props }, ref) => {
@@ -734,7 +739,7 @@ const SheetTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, Sh
         className={cn(
           layout === 'drawer'
             ? 'mdt-min-w-0 mdt-flex-1 mdt-text-sm mdt-font-semibold mdt-leading-5 mdt-text-neutral-150'
-            : 'mdt-text-lg mdt-font-semibold mdt-text-foreground',
+            : 'mdt-text-base mdt-font-semibold mdt-text-foreground',
           className
         )}
         {...props}
