@@ -814,19 +814,19 @@ read.
 
 <!-- generated:census:start -->
 
-**367 tokens**, counted by parsing the sources rather than by hand.
+**376 tokens**, counted by parsing the sources rather than by hand.
 
 | Tier                                        | Families | Tokens  |
 | ------------------------------------------- | -------- | ------- |
 | Tier 1 · primitive ramps                    | 17       | **147** |
-| Tier 2 · semantic                           | 32       | **172** |
+| Tier 2 · semantic                           | 32       | **181** |
 | Tier 2 · non-colour scales                  | 4        | **40**  |
 | Tier 3 · declared in a component stylesheet | 4        | **8**   |
-|                                             |          | **367** |
+|                                             |          | **376** |
 
 **Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
 
-**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `font` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
+**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `font` 11 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
 
 **Tier 2 · non-colour scales** — `space` 23 · `z` 10 · `shadow` 6 · `radius` 1
 
@@ -890,7 +890,7 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-z-toast`                    | `1050`                                                                | _same_                                                                 |                                     |
 | `--mdt-z-tooltip`                  | `1040`                                                                | _same_                                                                 |                                     |
 
-### Semantic — 172
+### Semantic — 181
 
 | Token                               | Light                                                                                  | Dark                            | Note                                  |
 | ----------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
@@ -1029,6 +1029,15 @@ Every token the package declares. Generated, so it cannot drift from the source.
       'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
       'Segoe UI Symbol', 'Noto Color Emoji'` | _same_ |  |
 
+| `--mdt-font-size-body` | `0.8125rem` | _same_ | 13px - THE DEFAULT (T-08) |
+| `--mdt-font-size-body-large` | `0.875rem` | _same_ | 14px |
+| `--mdt-font-size-body-small` | `0.75rem` | _same_ | 12px |
+| `--mdt-font-size-caption` | `0.6875rem` | _same_ | 11px - the floor (T-06) |
+| `--mdt-font-size-display` | `1.5rem` | _same_ | 24px - KPI value (T-07) |
+| `--mdt-font-size-display-large` | `1.875rem` | _same_ | 30px - ruled 2026-12-21 |
+| `--mdt-font-size-display-xlarge` | `2rem` | _same_ | 32px - ruled 2026-12-21 |
+| `--mdt-font-size-heading` | `1.25rem` | _same_ | 20px - page title (T-07) |
+| `--mdt-font-size-heading-small` | `1rem` | _same_ | 16px |
 | `--mdt-foreground` | `var(--mdt-black)` | `220 36.59% 91.96%` | |
 | `--mdt-info` | `var(--mdt-azure-60)` | `207.06 100% 50%` | 2026-09-03: the console's interactive blue; was blue-50 |
 | `--mdt-info-foreground` | `var(--mdt-white)` | `217.24 56.86% 10%` | |

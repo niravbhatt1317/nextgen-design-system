@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 import { SPACE_UTILITIES } from './src/styles/spacing';
+import { TYPE_UTILITIES } from './src/styles/type';
 
 const config: Config = {
   // THE ONE SWITCH is <html data-theme="dark"> (2026-09-26; the console's since
@@ -289,6 +290,13 @@ const config: Config = {
       // list this, globals.css and src/utils/cn.ts all agree about - and
       // src/styles/spacing.test.ts, which fails when they stop agreeing.
       spacing: SPACE_UTILITIES,
+      // Nine ruled steps, each pointing at its custom property so a consumer
+      // overriding --mdt-font-size-body moves every utility built on it.
+      // `extend`, not an override: Tailwind's own text-sm and friends keep
+      // working, because ~1,900 uses of that form are not one change.
+      // See src/styles/type.ts, the one list, and src/styles/type.test.ts,
+      // which fails when globals.css and that list stop agreeing.
+      fontSize: TYPE_UTILITIES,
       width: {
         toast: 'var(--mdt-toast-width)',
       },

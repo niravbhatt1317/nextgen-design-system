@@ -1,0 +1,85 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundation/Type scale" />
+
+# Type scale
+
+Nine steps. Every one was measured from the product, not chosen from a ladder.
+
+Until 22 December this library had no type tokens at all — type ran on Tailwind's defaults, and the
+console it serves wrote **36 different font sizes**, nine of them fractional. The sizes below are
+what is left after every other one was moved onto them.
+
+---
+
+## The scale
+
+| Token | Utility | rem | px | The job it does |
+| --- | --- | --- | --- | --- |
+| `--mdt-font-size-caption` | `mdt-text-size-caption` | `0.6875rem` | **11** | The floor. Table headers, a mark's initials, micro-labels. |
+| `--mdt-font-size-body-small` | `mdt-text-size-body-small` | `0.75rem` | **12** | Table cells, tabs, badges, card labels, breadcrumbs. |
+| `--mdt-font-size-body` | `mdt-text-size-body` | `0.8125rem` | **13** | **The default.** Buttons, toolbar controls, anything with no reason to differ. |
+| `--mdt-font-size-body-large` | `mdt-text-size-body-large` | `0.875rem` | **14** | Sidebar rows, and body copy that needs to be easier. |
+| `--mdt-font-size-heading-small` | `mdt-text-size-heading-small` | `1rem` | **16** | Section headers, modal titles. |
+| `--mdt-font-size-heading` | `mdt-text-size-heading` | `1.25rem` | **20** | Page titles. |
+| `--mdt-font-size-display` | `mdt-text-size-display` | `1.5rem` | **24** | KPI values, import counts. |
+| `--mdt-font-size-display-large` | `mdt-text-size-display-large` | `1.875rem` | **30** | Hero titles, the figure inside a progress ring. |
+| `--mdt-font-size-display-xlarge` | `mdt-text-size-display-xlarge` | `2rem` | **32** | The largest sanctioned size. |
+
+---
+
+## Why these names and not numbers
+
+Spacing is numbered — `mdt-p-space-200` — and type is not. That is deliberate, and it follows the
+naming ruling of 15 December:
+
+> A token is named for the job it does, never for the value it holds. Numbers stay on primitive
+> ramps, and on the spacing scale, where `space-100` is a ratio to the base rather than a position.
+
+Padding has no roles: 8px between a dot and its label is the same 8px between two cards, so a
+number is the most honest name it can have. **Type has roles, and they were already measured** — the
+console's rulebook lists them one by one (table cell 12, button 13, sidebar row 14, page title 20,
+card value 24). A scale whose roles are that visible should name them.
+
+## Why the names carry `size-`
+
+`mdt-text-size-body`, not `mdt-text-body`. Tailwind's `text-` prefix serves **both** font size and
+text colour, and this library already ships `--mdt-text-subtle`, `--mdt-text-danger` and six more
+colours under it. Without the namespace, `mdt-text-caption` (a size) would sit beside
+`mdt-text-subtle` (a colour) with nothing to tell them apart.
+
+The class merger is told about this explicitly, so a size and a colour never cancel each other.
+`src/styles/type.test.ts` asserts it in both orders.
+
+## Why rem
+
+A reader who raises their browser's font size should move the type with it. A px scale would have
+pinned it. The px column above is the number every ruling is written in and the number a designer
+says out loud — but the value shipped is rem.
+
+---
+
+## These do not replace `mdt-text-sm` yet
+
+**Read this before migrating a component.** Tailwind's size utilities set a line-height as well as a
+size:
+
+```css
+.mdt-text-xs  { font-size: 0.75rem;  line-height: 1rem; }
+.mdt-text-sm  { font-size: 0.875rem; line-height: 1.25rem; }
+```
+
+These tokens set **only the size**. Swapping `mdt-text-xs` for `mdt-text-size-body-small` keeps the
+pixels identical and **silently drops the line-height** — the text reflows and nothing fails.
+
+That is why no component has been migrated with this change, and why the spacing scale's rule —
+_migrate one component as the proof, because a token nothing uses is a token nothing verifies_ —
+is answered here differently. **The nine custom properties ship** — all of them are in
+`dist/styles.css`, verified by counting them there. The *utilities* are generated on demand, as
+every Tailwind utility in this library is: `mdt-text-size-display` appears in the stylesheet the
+day a component writes it, and not before. Tailwind's content globs cover `.ts` and `.tsx` only,
+so this page cannot conjure them either.
+
+**Line height is the next token category**, and it is already logged in `MISSING-TOKENS.md`. Until
+it exists, use these tokens for new type that sets its own line-height, and leave the Tailwind
+utilities where they are.

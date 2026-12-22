@@ -2,6 +2,7 @@ import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
 import { SPACE_STEPS } from '@/styles/spacing';
+import { TYPE_STEPS } from '@/styles/type';
 
 /**
  * Every class in this library carries the `mdt-` prefix, and the merger has to
@@ -28,9 +29,25 @@ import { SPACE_STEPS } from '@/styles/spacing';
  * `cn('mdt-p-2', 'mdt-p-space-200')` also resolves, which it must while the
  * components hold both vocabularies.
  */
+/**
+ * The type scale needs the same treatment, through a different door. Spacing is
+ * a THEME key in tailwind-merge; font size is not - it is the `font-size` CLASS
+ * GROUP, whose default members are t-shirt sizes and arbitrary lengths. A step
+ * called `size-body` is neither, so without this line `cn('mdt-text-size-body',
+ * 'mdt-text-size-heading')` keeps BOTH and the browser takes the alphabetical
+ * winner. Measured, not assumed: see cn.test.ts.
+ *
+ * It also has to be its own group rather than folded in with colour. `mdt-text-
+ * subtle` is a colour and `mdt-text-size-body` is a size; they must NOT cancel
+ * each other, and they do not, because tailwind-merge resolves the longest
+ * matching group and `size-` only ever matches this one.
+ */
 const twMerge = extendTailwindMerge({
   prefix: 'mdt-',
-  extend: { theme: { spacing: [...SPACE_STEPS] } },
+  extend: {
+    theme: { spacing: [...SPACE_STEPS] },
+    classGroups: { 'font-size': [{ text: [...TYPE_STEPS] }] },
+  },
 });
 
 /**

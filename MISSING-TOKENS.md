@@ -26,7 +26,7 @@ decision we made on purpose.
 | Elevation / shadow                   | ✅ Complete   | —                                  |
 | Layering / z-index                   | ✅ Complete   | —                                  |
 | Spacing                              | ✅ Complete   | 23 steps, 4px base, Badge migrated |
-| **Type scale (size)**                | ❌ Missing    | Every component                    |
+| Type scale (size)                    | ✅ Complete   | 9 steps, named, rem, no migration  |
 | **Font weight**                      | ❌ Missing    | Most components                    |
 | **Letter spacing**                   | ❌ Missing    | Command                            |
 | **Opacity**                          | ❌ Missing    | ~25 components                     |
@@ -36,7 +36,12 @@ decision we made on purpose.
 | **Hardcoded sizes**                  | ❌ Violations | 10 shipped components              |
 | **Colour — dark surface tints**      | ⚠️ Mixed      | The 6 feedback tones, dark mode    |
 
-**12 categories missing, 1 partial, 1 mixed-by-hand, 1 set of live violations.**
+**11 categories missing, 1 partial, 1 mixed-by-hand, 1 set of live violations.**
+
+> **Font weight and letter spacing just became more urgent, not less.** The type scale shipped
+> sizes only, and Tailwind's size utilities carry a line-height that these tokens do not. Until
+> line height is tokenised, a component cannot move onto the new scale without silently losing
+> its leading — so the size tokens are minted and unused. See `src/docs/foundation/Type.mdx`.
 
 ---
 
@@ -386,16 +391,32 @@ control's height is not a spacing decision. It belongs to a sizing scale that ha
 
 ---
 
-## 4 · Type scale — MISSING
+## 4 · Type scale — SIZE SHIPPED, the rest MISSING
 
-**Priority: HIGH.** Font _families_ are tokenised. Everything else about type is not.
+**Priority: HIGH.** Font _families_ are tokenised. **Size is, as of 22 December.** Weight,
+letter spacing and line height are not.
 
-### 4a · Size
+### 4a · Size — ✅ shipped
 
-Components use `mdt-text-xs`, `mdt-text-sm`, `mdt-text-base`, `mdt-text-lg` — Tailwind defaults.
+Nine steps, `--mdt-font-size-caption` (11px) through `--mdt-font-size-display-xlarge` (32px), in
+rem, with `mdt-text-size-*` utilities. `src/styles/type.ts` is the one list; `type.test.ts` fails
+if `globals.css` drifts from it. The full table and the reasoning are in
+`src/docs/foundation/Type.mdx`.
 
-**Proposed tokens:** `--mdt-font-size-xs` through `--mdt-font-size-4xl`, each paired with a
-deliberate line height rather than a framework default.
+**The proposal that used to sit here has been superseded, and it is worth saying why.** It
+proposed `--mdt-font-size-xs` through `-4xl`: t-shirt sizes, which are position-names wearing
+letters. `xs` tells you only that it is smaller than `sm`, and a step inserted between them has
+nowhere to go — the same defect the 15 December naming ruling retired numbered names for. The
+shipped names say what each step is **for**, which the console's own rulebook had already
+measured: table cell 12, button 13, sidebar row 14, page title 20, card value 24.
+
+The old proposal was also right about one thing and it has not been done: *"each paired with a
+deliberate line height rather than a framework default."* The shipped tokens are **size only**,
+which is precisely why no component has been migrated onto them — see 4c.
+
+**Scale set by ruling, not by preference.** 11/12/13/14/16/20/24/30/32, measured from the product
+after every other size was moved onto them over 21–22 December. Nothing below 11, nothing between
+the steps.
 
 ### 4b · Weight
 
@@ -403,7 +424,12 @@ Components use `mdt-font-medium`, `mdt-font-semibold`, `mdt-font-bold` — Tailw
 
 **Proposed tokens:** `--mdt-font-weight-regular`, `-medium`, `-semibold`, `-bold`
 
-### 4c · Line height
+### 4c · Line height — now the blocker
+
+**This is what stands between the size tokens and any component using them.** Tailwind's size
+utilities set a line-height as well as a size (`.mdt-text-xs` emits `line-height: 1rem`); the
+shipped size tokens set only the size. A component swapping one for the other keeps its pixels
+and **silently loses its leading** — nothing errors, the text just reflows.
 
 Not tokenised at all. Currently inherited from whatever font-size class is applied.
 
