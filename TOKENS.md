@@ -735,10 +735,10 @@ button black, arriving by a different door. Measured before and after, not assum
 
 ## 4 · Typography
 
-| Token             | Tailwind        | Stack                                               |
-| ----------------- | --------------- | --------------------------------------------------- |
+| Token             | Tailwind        | Stack                                                       |
+| ----------------- | --------------- | ----------------------------------------------------------- |
 | `--mdt-font-sans` | `mdt-font-sans` | Inter, then the system UI stack — the library loads no font |
-| `--mdt-font-mono` | `mdt-font-mono` | JetBrains Mono, `ui-monospace`, Fira Code, Consolas          |
+| `--mdt-font-mono` | `mdt-font-mono` | JetBrains Mono, `ui-monospace`, Fira Code, Consolas         |
 
 Consumers can override either variable to apply their own brand typeface.
 
