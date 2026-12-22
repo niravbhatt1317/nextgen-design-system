@@ -26,7 +26,7 @@ const Stack = ({ children }: { children: React.ReactNode }) => (
 const Label = ({ children }: { children: React.ReactNode }) => (
   <div
     style={{
-      font: '600 11px/1 ui-monospace, monospace',
+      font: '600 11px/1 var(--mdt-font-mono)',
       letterSpacing: '0.08em',
       textTransform: 'uppercase',
       color: 'hsl(var(--mdt-neutral-70))',

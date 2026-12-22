@@ -737,8 +737,8 @@ button black, arriving by a different door. Measured before and after, not assum
 
 | Token             | Tailwind        | Stack                                               |
 | ----------------- | --------------- | --------------------------------------------------- |
-| `--mdt-font-sans` | `mdt-font-sans` | System UI stack — no webfont required               |
-| `--mdt-font-mono` | `mdt-font-mono` | `ui-monospace`, JetBrains Mono, Fira Code, Consolas |
+| `--mdt-font-sans` | `mdt-font-sans` | Inter, then the system UI stack — the library loads no font |
+| `--mdt-font-mono` | `mdt-font-mono` | JetBrains Mono, `ui-monospace`, Fira Code, Consolas          |
 
 Consumers can override either variable to apply their own brand typeface.
 
@@ -892,139 +892,139 @@ Every token the package declares. Generated, so it cannot drift from the source.
 
 ### Semantic — 181
 
-| Token                               | Light                                                                                  | Dark                            | Note                                  |
-| ----------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
-| `--mdt-accent`                      | `var(--mdt-blue-10)`                                                                   | `211.64 48.67% 22.16%`          |                                       |
-| `--mdt-accent-foreground`           | `var(--mdt-blue-50)`                                                                   | `207.06 100% 50%`               |                                       |
-| `--mdt-ai-gradient-from`            | `206 99% 65%`                                                                          | _same_                          |                                       |
-| `--mdt-ai-gradient-to`              | `306 95% 52%`                                                                          | _same_                          |                                       |
-| `--mdt-ai-gradient-via`             | `263 97% 55%`                                                                          | _same_                          |                                       |
-| `--mdt-ai-gradient-via-position`    | `25%`                                                                                  | _same_                          |                                       |
-| `--mdt-avatar-amber-fill`           | `37.06 89.47% 92.55%`                                                                  | `10.59 12.41% 26.86%`           | #FDF0DB                               |
-| `--mdt-avatar-amber-ink`            | `37.99 84.92% 39.02%`                                                                  | `35.29 73.21% 59.02%`           | #B87A0F                               |
-| `--mdt-avatar-blue-fill`            | `216 76.92% 94.9%`                                                                     | `209.65 71.43% 23.33%`          | #E8F0FC                               |
-| `--mdt-avatar-blue-ink`             | `216.61 71.08% 51.18%`                                                                 | `208.45 61.01% 68.82%`          | #2A6FDB                               |
-| `--mdt-avatar-green-fill`           | `150 41.18% 93.33%`                                                                    | `168.75 44.44% 21.18%`          | #E7F5EE                               |
-| `--mdt-avatar-green-ink`            | `152.9 61.59% 29.61%`                                                                  | `157 59.41% 60.39%`             | #1D7A50                               |
-| `--mdt-avatar-purple-fill`          | `285 57.14% 94.51%`                                                                    | `252.45 36.05% 28.82%`          | #F5E9F9                               |
-| `--mdt-avatar-purple-ink`           | `277.44 49.41% 50.39%`                                                                 | `261.29 85.32% 78.63%`          | #9042BF                               |
-| `--mdt-avatar-rose-fill`            | `349.09 84.62% 94.9%`                                                                  | `325.38 21.31% 23.92%`          | #FDE7EB                               |
-| `--mdt-avatar-rose-ink`             | `347.56 59.47% 55.49%`                                                                 | `3.33 81.82% 69.8%`             | #D14A66                               |
-| `--mdt-avatar-slate-fill`           | `220 21.43% 94.51%`                                                                    | `216.77 40.26% 15.1%`           | #EEF0F4                               |
-| `--mdt-avatar-slate-ink`            | `217.5 22.86% 41.18%`                                                                  | `0 0% 100%`                     | #516381                               |
-| `--mdt-background`                  | `var(--mdt-white)`                                                                     | `217.5 63.16% 7.45%`            |                                       |
-| `--mdt-badge-ai-dot`                | `hsl(var(--mdt-purple-80))`                                                            | `#e6ccff`                       |                                       |
-| `--mdt-badge-ai-fill`               | `hsl(var(--mdt-purple-10))`                                                            | `#2e2b55`                       |                                       |
-| `--mdt-badge-ai-ink`                | `hsl(var(--mdt-purple-90))`                                                            | `#e6ccff`                       |                                       |
-| `--mdt-badge-danger-dot`            | `hsl(var(--mdt-red-60))`                                                               | `#ec5b5b`                       |                                       |
-| `--mdt-badge-danger-fill`           | `hsl(353 82% 94%)`                                                                     | `#402833`                       | NEW #FCE1E4 - the console's red-10    |
-| `--mdt-badge-danger-ink`            | `hsl(353 82% 39%)`                                                                     | `#f17a73`                       | NEW #B41226 - the console's red-70    |
-| `--mdt-badge-info-dot`              | `hsl(var(--mdt-azure-60))`                                                             | `#008cff`                       |                                       |
-| `--mdt-badge-info-fill`             | `color-mix(in srgb, hsl(var(--mdt-azure-60)) 6%, hsl(var(--mdt-white)))`               | `#1d3754`                       |                                       |
-| `--mdt-badge-info-ink`              | `hsl(var(--mdt-azure-60))`                                                             | `#7fb2e0`                       |                                       |
-| `--mdt-badge-inverse-dot`           | `hsl(var(--mdt-white) / 0.7)`                                                          | `#07101f`                       |                                       |
-| `--mdt-badge-inverse-fill`          | `hsl(var(--mdt-neutral-130))`                                                          | `#e3e8f2`                       |                                       |
-| `--mdt-badge-inverse-ink`           | `hsl(var(--mdt-white))`                                                                | `#07101f`                       |                                       |
-| `--mdt-badge-neutral-dot`           | `hsl(var(--mdt-neutral-50))`                                                           | `#6a7fa0`                       |                                       |
-| `--mdt-badge-neutral-fill`          | `hsl(var(--mdt-neutral-10))`                                                           | `#2a3546`                       |                                       |
-| `--mdt-badge-neutral-ink`           | `hsl(var(--mdt-neutral-130))`                                                          | `#cad3e2`                       |                                       |
-| `--mdt-badge-slate-dot`             | `hsl(var(--mdt-neutral-50))`                                                           | `#8e9fbc`                       |                                       |
-| `--mdt-badge-slate-fill`            | `hsl(var(--mdt-neutral-20))`                                                           | `#2b394f`                       |                                       |
-| `--mdt-badge-slate-ink`             | `hsl(var(--mdt-neutral-90))`                                                           | `#a6b0c0`                       |                                       |
-| `--mdt-badge-success-dot`           | `hsl(var(--mdt-emerald-60))`                                                           | `#36d576`                       |                                       |
-| `--mdt-badge-success-fill`          | `hsl(140 52% 91%)`                                                                     | `#154748`                       |                                       |
-| `--mdt-badge-success-ink`           | `hsl(135 59% 32%)`                                                                     | `#5ed6a8`                       |                                       |
-| `--mdt-badge-warning-dot`           | `hsl(36 98% 62%)`                                                                      | `#fad100`                       | NEW #FDB241 - the console's warning   |
-| `--mdt-badge-warning-fill`          | `hsl(var(--mdt-yellow-05))`                                                            | `#40352c`                       |                                       |
-| `--mdt-badge-warning-ink`           | `hsl(37 95% 32%)`                                                                      | `#e3a44a`                       | NEW #A06304 - the console's orange-80 |
-| `--mdt-border`                      | `var(--mdt-neutral-40)`                                                                | `216.36 36.26% 17.84%`          |                                       |
-| `--mdt-card`                        | `var(--mdt-white)`                                                                     | `217.5 63.16% 7.45%`            |                                       |
-| `--mdt-card-foreground`             | `var(--mdt-black)`                                                                     | `220 36.59% 91.96%`             |                                       |
-| `--mdt-chart-bar`                   | `217.4 71.1% 63.3%`                                                                    | `213.9 75.49% 60%`              | #5F91E4                               |
-| `--mdt-chart-calm-1`                | `345.57 30.98% 50%`                                                                    | `346.43 50% 67.06%`             | #A7586B clay                          |
-| `--mdt-chart-calm-2`                | `92.66 78.22% 19.8%`                                                                   | `97.3 39.36% 36.86%`            | #2F5A0B fern                          |
-| `--mdt-chart-calm-3`                | `20.51 54.93% 58.24%`                                                                  | `20.16 98.39% 75.69%`           | #CF825A sand                          |
-| `--mdt-chart-calm-4`                | `203.31 98.58% 27.65%`                                                                 | `206.93 52.7% 47.25%`           | #01568C steel                         |
-| `--mdt-chart-calm-5`                | `178.3 49.07% 42.35%`                                                                  | `177.62 50.25% 60.59%`          | #37A19E teal                          |
-| `--mdt-chart-calm-6`                | `323.39 35.76% 32.35%`                                                                 | `324.76 25.51% 48.43%`          | #703559 mauve                         |
-| `--mdt-chart-calm-7`                | `58.46 93.6% 24.51%`                                                                   | `58.76 42.73% 44.51%`           | #797604 olive                         |
-| `--mdt-chart-calm-8`                | `242.61 33.99% 60.2%`                                                                  | `241.64 63.48% 77.45%`          | #7A77BC iris                          |
-| `--mdt-chart-calm-seq-a-1`          | `349.09 73.33% 97.06%`                                                                 | `345 42.42% 12.94%`             | #FDF2F4                               |
-| `--mdt-chart-calm-seq-a-2`          | `350.77 72.22% 92.94%`                                                                 | `343.26 46.24% 18.24%`          | #FAE0E4                               |
-| `--mdt-chart-calm-seq-a-3`          | `348.98 69.01% 86.08%`                                                                 | `343.45 45.31% 25.1%`           | #F4C3CC                               |
-| `--mdt-chart-calm-seq-a-4`          | `346.92 61.9% 75.29%`                                                                  | `343.42 44.71% 33.33%`          | #E799AA                               |
-| `--mdt-chart-calm-seq-a-5`          | `345.28 55.79% 62.75%`                                                                 | `343.4 43.12% 42.75%`           | #D56B85                               |
-| `--mdt-chart-calm-seq-b-1`          | `180 44% 95.1%`                                                                        | `178.29 100% 6.86%`             | #EDF8F8                               |
-| `--mdt-chart-calm-seq-b-2`          | `175.71 45.16% 87.84%`                                                                 | `178.78 100% 9.61%`             | #D2EEEC                               |
-| `--mdt-chart-calm-seq-b-3`          | `177.86 45.9% 76.08%`                                                                  | `178.24 100% 13.33%`            | #A6DEDC                               |
-| `--mdt-chart-calm-seq-b-4`          | `178.24 47.22% 57.65%`                                                                 | `178.65 100% 17.45%`            | #60C6C3                               |
-| `--mdt-chart-calm-seq-b-5`          | `178.92 100% 32.75%`                                                                   | `178.42 100% 22.35%`            | #00A7A4                               |
-| `--mdt-chart-categorical-1`         | `var(--mdt-indigo-60)`                                                                 | `var(--mdt-chart-calm-1)`       | #4F5BC4                               |
-| `--mdt-chart-categorical-2`         | `var(--mdt-magenta-50)`                                                                | `var(--mdt-chart-calm-2)`       | #E354A7                               |
-| `--mdt-chart-categorical-3`         | `var(--mdt-lime-60)`                                                                   | `var(--mdt-chart-calm-3)`       | #659D25                               |
-| `--mdt-chart-categorical-4`         | `24.75 98.77% 31.76%`                                                                  | `var(--mdt-chart-calm-4)`       | #A14301 rust                          |
-| `--mdt-chart-categorical-5`         | `259.85 97.14% 72.55%`                                                                 | `var(--mdt-chart-calm-5)`       | #A275FD violet                        |
-| `--mdt-chart-categorical-6`         | `169.8 100% 19.61%`                                                                    | `var(--mdt-chart-calm-6)`       | #006453 teal                          |
-| `--mdt-chart-categorical-7`         | `196.79 90.61% 41.76%`                                                                 | `var(--mdt-chart-calm-7)`       | #0A95CB cyan                          |
-| `--mdt-chart-categorical-8`         | `322.78 50% 42.35%`                                                                    | `var(--mdt-chart-calm-8)`       | #A23679 plum                          |
-| `--mdt-chart-crit`                  | `354.1 64% 46.9%`                                                                      | `344.7 71.29% 59.02%`           | #C42B3A                               |
-| `--mdt-chart-good`                  | `150 73% 29%`                                                                          | `164.48 52.73% 43.14%`          | #14804A                               |
-| `--mdt-chart-info`                  | `214.4 67.6% 50.4%`                                                                    | `213.9 75.49% 60%`              | #2B74D6                               |
-| `--mdt-chart-neutral`               | `var(--mdt-neutral-50)`                                                                | _same_                          | #8FA0BD light · #6A7FA0 dark          |
-| `--mdt-chart-quiet`                 | `var(--mdt-neutral-40)`                                                                | _same_                          | #CAD3E2 light · #485975 dark          |
-| `--mdt-chart-s1`                    | `216.9 86.7% 97.1%`                                                                    | `216.67 54.55% 12.94%`          | #F1F6FE                               |
-| `--mdt-chart-s2`                    | `217.5 84.2% 92.5%`                                                                    | `217.36 55.79% 18.63%`          | #DCE8FC                               |
-| `--mdt-chart-s3`                    | `217 81.1% 85.5%`                                                                      | `216.49 56.92% 25.49%`          | #BCD3F8                               |
-| `--mdt-chart-s4`                    | `217.1 76.4% 75.1%`                                                                    | `215.88 56.73% 33.53%`          | #8FB4F0                               |
-| `--mdt-chart-s5`                    | `217.4 71.1% 63.3%`                                                                    | `215.12 56.68% 42.55%`          | #5F91E4                               |
-| `--mdt-chart-seq-a-1`               | `var(--mdt-chart-s1)`                                                                  | `var(--mdt-chart-calm-seq-a-1)` |                                       |
-| `--mdt-chart-seq-a-2`               | `var(--mdt-chart-s2)`                                                                  | `var(--mdt-chart-calm-seq-a-2)` |                                       |
-| `--mdt-chart-seq-a-3`               | `var(--mdt-chart-s3)`                                                                  | `var(--mdt-chart-calm-seq-a-3)` |                                       |
-| `--mdt-chart-seq-a-4`               | `var(--mdt-chart-s4)`                                                                  | `var(--mdt-chart-calm-seq-a-4)` |                                       |
-| `--mdt-chart-seq-a-5`               | `var(--mdt-chart-s5)`                                                                  | `var(--mdt-chart-calm-seq-a-5)` |                                       |
-| `--mdt-chart-seq-b-1`               | `17.14 77.78% 96.47%`                                                                  | `var(--mdt-chart-calm-seq-b-1)` | #FDF3EF                               |
-| `--mdt-chart-seq-b-2`               | `19.41 73.91% 90.98%`                                                                  | `var(--mdt-chart-calm-seq-b-2)` | #F9E2D7                               |
-| `--mdt-chart-seq-b-3`               | `18.75 72.73% 82.75%`                                                                  | `var(--mdt-chart-calm-seq-b-3)` | #F3C7B3                               |
-| `--mdt-chart-seq-b-4`               | `19.22 67.32% 70%`                                                                     | `var(--mdt-chart-calm-seq-b-4)` | #E6A07F                               |
-| `--mdt-chart-seq-b-5`               | `20 62.61% 54.9%`                                                                      | `var(--mdt-chart-calm-seq-b-5)` | #D47444                               |
-| `--mdt-chart-warn`                  | `42.1 76.1% 49.2%`                                                                     | `36 63.03% 46.67%`              | #DDA41E                               |
-| `--mdt-destructive`                 | `var(--mdt-red-60)`                                                                    | `0 79.23% 64.12%`               |                                       |
-| `--mdt-destructive-fill`            | `var(--mdt-red-60)`                                                                    | `353.1 84.03% 46.67%`           |                                       |
-| `--mdt-destructive-fill-active`     | `var(--mdt-red-80)`                                                                    | `0 81.4% 25.29%`                |                                       |
-| `--mdt-destructive-fill-foreground` | `var(--mdt-white)`                                                                     | `0 0% 100%`                     |                                       |
-| `--mdt-destructive-fill-hover`      | `var(--mdt-red-70)`                                                                    | `0 82.11% 37.25%`               |                                       |
-| `--mdt-destructive-foreground`      | `var(--mdt-white)`                                                                     | `217.24 56.86% 10%`             |                                       |
-| `--mdt-divider`                     | `var(--mdt-neutral-20)`                                                                | `216.36 36.26% 17.84%`          |                                       |
-| `--mdt-faint`                       | `var(--mdt-neutral-50)`                                                                | `216.67 22.13% 52.16%`          |                                       |
-| `--mdt-feedback-ai-bg`              | `var(--mdt-purple-05)`                                                                 | `244.29 32.81% 25.1%`           |                                       |
-| `--mdt-feedback-ai-border`          | `var(--mdt-purple-20)`                                                                 | `258.26 39.43% 34.31%`          |                                       |
-| `--mdt-feedback-ai-icon`            | `var(--mdt-purple-80)`                                                                 | `270.74 91.01% 65.1%`           |                                       |
-| `--mdt-feedback-danger-bg`          | `var(--mdt-red-05)`                                                                    | `332.5 23.08% 20.39%`           |                                       |
-| `--mdt-feedback-danger-border`      | `var(--mdt-red-20)`                                                                    | `355.56 37.5% 28.24%`           |                                       |
-| `--mdt-feedback-danger-icon`        | `var(--mdt-red-70)`                                                                    | `3.33 81.82% 69.8%`             |                                       |
-| `--mdt-feedback-info-bg`            | `var(--mdt-blue-05)`                                                                   | `211.64 48.67% 22.16%`          |                                       |
-| `--mdt-feedback-info-border`        | `var(--mdt-blue-20)`                                                                   | `210 52.17% 27.06%`             |                                       |
-| `--mdt-feedback-info-icon`          | `var(--mdt-blue-60)`                                                                   | `208.45 61.01% 68.82%`          |                                       |
-| `--mdt-feedback-neutral-bg`         | `var(--mdt-neutral-10)`                                                                | `216.43 25% 21.96%`             |                                       |
-| `--mdt-feedback-neutral-border`     | `var(--mdt-neutral-30)`                                                                | `216.36 36.26% 17.84%`          |                                       |
-| `--mdt-feedback-neutral-icon`       | `var(--mdt-neutral-130)`                                                               | `216.67 22.13% 52.16%`          |                                       |
-| `--mdt-feedback-success-bg`         | `var(--mdt-green-05)`                                                                  | `181.18 54.84% 18.24%`          |                                       |
-| `--mdt-feedback-success-border`     | `var(--mdt-green-20)`                                                                  | `169.16 67.48% 24.12%`          |                                       |
-| `--mdt-feedback-success-icon`       | `var(--mdt-green-70)`                                                                  | `157 59.41% 60.39%`             |                                       |
-| `--mdt-feedback-text`               | `var(--mdt-neutral-130)`                                                               | `217.5 29.27% 83.92%`           |                                       |
-| `--mdt-feedback-title`              | `var(--mdt-neutral-150)`                                                               | `217.5 29.27% 83.92%`           |                                       |
-| `--mdt-feedback-warning-bg`         | `var(--mdt-yellow-05)`                                                                 | `27 18.52% 21.18%`              |                                       |
-| `--mdt-feedback-warning-border`     | `var(--mdt-orange-20)`                                                                 | `32.07 44.62% 25.49%`           |                                       |
-| `--mdt-feedback-warning-icon`       | `var(--mdt-orange-80)`                                                                 | `35.29 73.21% 59.02%`           |                                       |
-| `--mdt-fixed-border`                | `var(--mdt-neutral-30)`                                                                | `220 36.59% 91.96%`             |                                       |
-| `--mdt-fixed-border-hover`          | `var(--mdt-neutral-40)`                                                                | `217.5 29.27% 83.92%`           |                                       |
-| `--mdt-fixed-fill`                  | `var(--mdt-white)`                                                                     | `0 0% 100%`                     |                                       |
-| `--mdt-fixed-fill-active`           | `var(--mdt-neutral-20)`                                                                | `216.92 52% 95.1%`              |                                       |
-| `--mdt-fixed-fill-hover`            | `var(--mdt-neutral-10)`                                                                | `210 50% 97.65%`                |                                       |
-| `--mdt-fixed-foreground`            | `var(--mdt-neutral-90)`                                                                | `217.5 22.86% 41.18%`           |                                       |
-| `--mdt-fixed-foreground-hover`      | `var(--mdt-neutral-130)`                                                               | `216.36 36.26% 17.84%`          |                                       |
-| `--mdt-font-mono`                   | `ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace`                     | _same_                          |                                       |
-| `--mdt-font-sans`                   | `ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', |
+| Token                               | Light                                                                                           | Dark                            | Note                                  |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
+| `--mdt-accent`                      | `var(--mdt-blue-10)`                                                                            | `211.64 48.67% 22.16%`          |                                       |
+| `--mdt-accent-foreground`           | `var(--mdt-blue-50)`                                                                            | `207.06 100% 50%`               |                                       |
+| `--mdt-ai-gradient-from`            | `206 99% 65%`                                                                                   | _same_                          |                                       |
+| `--mdt-ai-gradient-to`              | `306 95% 52%`                                                                                   | _same_                          |                                       |
+| `--mdt-ai-gradient-via`             | `263 97% 55%`                                                                                   | _same_                          |                                       |
+| `--mdt-ai-gradient-via-position`    | `25%`                                                                                           | _same_                          |                                       |
+| `--mdt-avatar-amber-fill`           | `37.06 89.47% 92.55%`                                                                           | `10.59 12.41% 26.86%`           | #FDF0DB                               |
+| `--mdt-avatar-amber-ink`            | `37.99 84.92% 39.02%`                                                                           | `35.29 73.21% 59.02%`           | #B87A0F                               |
+| `--mdt-avatar-blue-fill`            | `216 76.92% 94.9%`                                                                              | `209.65 71.43% 23.33%`          | #E8F0FC                               |
+| `--mdt-avatar-blue-ink`             | `216.61 71.08% 51.18%`                                                                          | `208.45 61.01% 68.82%`          | #2A6FDB                               |
+| `--mdt-avatar-green-fill`           | `150 41.18% 93.33%`                                                                             | `168.75 44.44% 21.18%`          | #E7F5EE                               |
+| `--mdt-avatar-green-ink`            | `152.9 61.59% 29.61%`                                                                           | `157 59.41% 60.39%`             | #1D7A50                               |
+| `--mdt-avatar-purple-fill`          | `285 57.14% 94.51%`                                                                             | `252.45 36.05% 28.82%`          | #F5E9F9                               |
+| `--mdt-avatar-purple-ink`           | `277.44 49.41% 50.39%`                                                                          | `261.29 85.32% 78.63%`          | #9042BF                               |
+| `--mdt-avatar-rose-fill`            | `349.09 84.62% 94.9%`                                                                           | `325.38 21.31% 23.92%`          | #FDE7EB                               |
+| `--mdt-avatar-rose-ink`             | `347.56 59.47% 55.49%`                                                                          | `3.33 81.82% 69.8%`             | #D14A66                               |
+| `--mdt-avatar-slate-fill`           | `220 21.43% 94.51%`                                                                             | `216.77 40.26% 15.1%`           | #EEF0F4                               |
+| `--mdt-avatar-slate-ink`            | `217.5 22.86% 41.18%`                                                                           | `0 0% 100%`                     | #516381                               |
+| `--mdt-background`                  | `var(--mdt-white)`                                                                              | `217.5 63.16% 7.45%`            |                                       |
+| `--mdt-badge-ai-dot`                | `hsl(var(--mdt-purple-80))`                                                                     | `#e6ccff`                       |                                       |
+| `--mdt-badge-ai-fill`               | `hsl(var(--mdt-purple-10))`                                                                     | `#2e2b55`                       |                                       |
+| `--mdt-badge-ai-ink`                | `hsl(var(--mdt-purple-90))`                                                                     | `#e6ccff`                       |                                       |
+| `--mdt-badge-danger-dot`            | `hsl(var(--mdt-red-60))`                                                                        | `#ec5b5b`                       |                                       |
+| `--mdt-badge-danger-fill`           | `hsl(353 82% 94%)`                                                                              | `#402833`                       | NEW #FCE1E4 - the console's red-10    |
+| `--mdt-badge-danger-ink`            | `hsl(353 82% 39%)`                                                                              | `#f17a73`                       | NEW #B41226 - the console's red-70    |
+| `--mdt-badge-info-dot`              | `hsl(var(--mdt-azure-60))`                                                                      | `#008cff`                       |                                       |
+| `--mdt-badge-info-fill`             | `color-mix(in srgb, hsl(var(--mdt-azure-60)) 6%, hsl(var(--mdt-white)))`                        | `#1d3754`                       |                                       |
+| `--mdt-badge-info-ink`              | `hsl(var(--mdt-azure-60))`                                                                      | `#7fb2e0`                       |                                       |
+| `--mdt-badge-inverse-dot`           | `hsl(var(--mdt-white) / 0.7)`                                                                   | `#07101f`                       |                                       |
+| `--mdt-badge-inverse-fill`          | `hsl(var(--mdt-neutral-130))`                                                                   | `#e3e8f2`                       |                                       |
+| `--mdt-badge-inverse-ink`           | `hsl(var(--mdt-white))`                                                                         | `#07101f`                       |                                       |
+| `--mdt-badge-neutral-dot`           | `hsl(var(--mdt-neutral-50))`                                                                    | `#6a7fa0`                       |                                       |
+| `--mdt-badge-neutral-fill`          | `hsl(var(--mdt-neutral-10))`                                                                    | `#2a3546`                       |                                       |
+| `--mdt-badge-neutral-ink`           | `hsl(var(--mdt-neutral-130))`                                                                   | `#cad3e2`                       |                                       |
+| `--mdt-badge-slate-dot`             | `hsl(var(--mdt-neutral-50))`                                                                    | `#8e9fbc`                       |                                       |
+| `--mdt-badge-slate-fill`            | `hsl(var(--mdt-neutral-20))`                                                                    | `#2b394f`                       |                                       |
+| `--mdt-badge-slate-ink`             | `hsl(var(--mdt-neutral-90))`                                                                    | `#a6b0c0`                       |                                       |
+| `--mdt-badge-success-dot`           | `hsl(var(--mdt-emerald-60))`                                                                    | `#36d576`                       |                                       |
+| `--mdt-badge-success-fill`          | `hsl(140 52% 91%)`                                                                              | `#154748`                       |                                       |
+| `--mdt-badge-success-ink`           | `hsl(135 59% 32%)`                                                                              | `#5ed6a8`                       |                                       |
+| `--mdt-badge-warning-dot`           | `hsl(36 98% 62%)`                                                                               | `#fad100`                       | NEW #FDB241 - the console's warning   |
+| `--mdt-badge-warning-fill`          | `hsl(var(--mdt-yellow-05))`                                                                     | `#40352c`                       |                                       |
+| `--mdt-badge-warning-ink`           | `hsl(37 95% 32%)`                                                                               | `#e3a44a`                       | NEW #A06304 - the console's orange-80 |
+| `--mdt-border`                      | `var(--mdt-neutral-40)`                                                                         | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-card`                        | `var(--mdt-white)`                                                                              | `217.5 63.16% 7.45%`            |                                       |
+| `--mdt-card-foreground`             | `var(--mdt-black)`                                                                              | `220 36.59% 91.96%`             |                                       |
+| `--mdt-chart-bar`                   | `217.4 71.1% 63.3%`                                                                             | `213.9 75.49% 60%`              | #5F91E4                               |
+| `--mdt-chart-calm-1`                | `345.57 30.98% 50%`                                                                             | `346.43 50% 67.06%`             | #A7586B clay                          |
+| `--mdt-chart-calm-2`                | `92.66 78.22% 19.8%`                                                                            | `97.3 39.36% 36.86%`            | #2F5A0B fern                          |
+| `--mdt-chart-calm-3`                | `20.51 54.93% 58.24%`                                                                           | `20.16 98.39% 75.69%`           | #CF825A sand                          |
+| `--mdt-chart-calm-4`                | `203.31 98.58% 27.65%`                                                                          | `206.93 52.7% 47.25%`           | #01568C steel                         |
+| `--mdt-chart-calm-5`                | `178.3 49.07% 42.35%`                                                                           | `177.62 50.25% 60.59%`          | #37A19E teal                          |
+| `--mdt-chart-calm-6`                | `323.39 35.76% 32.35%`                                                                          | `324.76 25.51% 48.43%`          | #703559 mauve                         |
+| `--mdt-chart-calm-7`                | `58.46 93.6% 24.51%`                                                                            | `58.76 42.73% 44.51%`           | #797604 olive                         |
+| `--mdt-chart-calm-8`                | `242.61 33.99% 60.2%`                                                                           | `241.64 63.48% 77.45%`          | #7A77BC iris                          |
+| `--mdt-chart-calm-seq-a-1`          | `349.09 73.33% 97.06%`                                                                          | `345 42.42% 12.94%`             | #FDF2F4                               |
+| `--mdt-chart-calm-seq-a-2`          | `350.77 72.22% 92.94%`                                                                          | `343.26 46.24% 18.24%`          | #FAE0E4                               |
+| `--mdt-chart-calm-seq-a-3`          | `348.98 69.01% 86.08%`                                                                          | `343.45 45.31% 25.1%`           | #F4C3CC                               |
+| `--mdt-chart-calm-seq-a-4`          | `346.92 61.9% 75.29%`                                                                           | `343.42 44.71% 33.33%`          | #E799AA                               |
+| `--mdt-chart-calm-seq-a-5`          | `345.28 55.79% 62.75%`                                                                          | `343.4 43.12% 42.75%`           | #D56B85                               |
+| `--mdt-chart-calm-seq-b-1`          | `180 44% 95.1%`                                                                                 | `178.29 100% 6.86%`             | #EDF8F8                               |
+| `--mdt-chart-calm-seq-b-2`          | `175.71 45.16% 87.84%`                                                                          | `178.78 100% 9.61%`             | #D2EEEC                               |
+| `--mdt-chart-calm-seq-b-3`          | `177.86 45.9% 76.08%`                                                                           | `178.24 100% 13.33%`            | #A6DEDC                               |
+| `--mdt-chart-calm-seq-b-4`          | `178.24 47.22% 57.65%`                                                                          | `178.65 100% 17.45%`            | #60C6C3                               |
+| `--mdt-chart-calm-seq-b-5`          | `178.92 100% 32.75%`                                                                            | `178.42 100% 22.35%`            | #00A7A4                               |
+| `--mdt-chart-categorical-1`         | `var(--mdt-indigo-60)`                                                                          | `var(--mdt-chart-calm-1)`       | #4F5BC4                               |
+| `--mdt-chart-categorical-2`         | `var(--mdt-magenta-50)`                                                                         | `var(--mdt-chart-calm-2)`       | #E354A7                               |
+| `--mdt-chart-categorical-3`         | `var(--mdt-lime-60)`                                                                            | `var(--mdt-chart-calm-3)`       | #659D25                               |
+| `--mdt-chart-categorical-4`         | `24.75 98.77% 31.76%`                                                                           | `var(--mdt-chart-calm-4)`       | #A14301 rust                          |
+| `--mdt-chart-categorical-5`         | `259.85 97.14% 72.55%`                                                                          | `var(--mdt-chart-calm-5)`       | #A275FD violet                        |
+| `--mdt-chart-categorical-6`         | `169.8 100% 19.61%`                                                                             | `var(--mdt-chart-calm-6)`       | #006453 teal                          |
+| `--mdt-chart-categorical-7`         | `196.79 90.61% 41.76%`                                                                          | `var(--mdt-chart-calm-7)`       | #0A95CB cyan                          |
+| `--mdt-chart-categorical-8`         | `322.78 50% 42.35%`                                                                             | `var(--mdt-chart-calm-8)`       | #A23679 plum                          |
+| `--mdt-chart-crit`                  | `354.1 64% 46.9%`                                                                               | `344.7 71.29% 59.02%`           | #C42B3A                               |
+| `--mdt-chart-good`                  | `150 73% 29%`                                                                                   | `164.48 52.73% 43.14%`          | #14804A                               |
+| `--mdt-chart-info`                  | `214.4 67.6% 50.4%`                                                                             | `213.9 75.49% 60%`              | #2B74D6                               |
+| `--mdt-chart-neutral`               | `var(--mdt-neutral-50)`                                                                         | _same_                          | #8FA0BD light · #6A7FA0 dark          |
+| `--mdt-chart-quiet`                 | `var(--mdt-neutral-40)`                                                                         | _same_                          | #CAD3E2 light · #485975 dark          |
+| `--mdt-chart-s1`                    | `216.9 86.7% 97.1%`                                                                             | `216.67 54.55% 12.94%`          | #F1F6FE                               |
+| `--mdt-chart-s2`                    | `217.5 84.2% 92.5%`                                                                             | `217.36 55.79% 18.63%`          | #DCE8FC                               |
+| `--mdt-chart-s3`                    | `217 81.1% 85.5%`                                                                               | `216.49 56.92% 25.49%`          | #BCD3F8                               |
+| `--mdt-chart-s4`                    | `217.1 76.4% 75.1%`                                                                             | `215.88 56.73% 33.53%`          | #8FB4F0                               |
+| `--mdt-chart-s5`                    | `217.4 71.1% 63.3%`                                                                             | `215.12 56.68% 42.55%`          | #5F91E4                               |
+| `--mdt-chart-seq-a-1`               | `var(--mdt-chart-s1)`                                                                           | `var(--mdt-chart-calm-seq-a-1)` |                                       |
+| `--mdt-chart-seq-a-2`               | `var(--mdt-chart-s2)`                                                                           | `var(--mdt-chart-calm-seq-a-2)` |                                       |
+| `--mdt-chart-seq-a-3`               | `var(--mdt-chart-s3)`                                                                           | `var(--mdt-chart-calm-seq-a-3)` |                                       |
+| `--mdt-chart-seq-a-4`               | `var(--mdt-chart-s4)`                                                                           | `var(--mdt-chart-calm-seq-a-4)` |                                       |
+| `--mdt-chart-seq-a-5`               | `var(--mdt-chart-s5)`                                                                           | `var(--mdt-chart-calm-seq-a-5)` |                                       |
+| `--mdt-chart-seq-b-1`               | `17.14 77.78% 96.47%`                                                                           | `var(--mdt-chart-calm-seq-b-1)` | #FDF3EF                               |
+| `--mdt-chart-seq-b-2`               | `19.41 73.91% 90.98%`                                                                           | `var(--mdt-chart-calm-seq-b-2)` | #F9E2D7                               |
+| `--mdt-chart-seq-b-3`               | `18.75 72.73% 82.75%`                                                                           | `var(--mdt-chart-calm-seq-b-3)` | #F3C7B3                               |
+| `--mdt-chart-seq-b-4`               | `19.22 67.32% 70%`                                                                              | `var(--mdt-chart-calm-seq-b-4)` | #E6A07F                               |
+| `--mdt-chart-seq-b-5`               | `20 62.61% 54.9%`                                                                               | `var(--mdt-chart-calm-seq-b-5)` | #D47444                               |
+| `--mdt-chart-warn`                  | `42.1 76.1% 49.2%`                                                                              | `36 63.03% 46.67%`              | #DDA41E                               |
+| `--mdt-destructive`                 | `var(--mdt-red-60)`                                                                             | `0 79.23% 64.12%`               |                                       |
+| `--mdt-destructive-fill`            | `var(--mdt-red-60)`                                                                             | `353.1 84.03% 46.67%`           |                                       |
+| `--mdt-destructive-fill-active`     | `var(--mdt-red-80)`                                                                             | `0 81.4% 25.29%`                |                                       |
+| `--mdt-destructive-fill-foreground` | `var(--mdt-white)`                                                                              | `0 0% 100%`                     |                                       |
+| `--mdt-destructive-fill-hover`      | `var(--mdt-red-70)`                                                                             | `0 82.11% 37.25%`               |                                       |
+| `--mdt-destructive-foreground`      | `var(--mdt-white)`                                                                              | `217.24 56.86% 10%`             |                                       |
+| `--mdt-divider`                     | `var(--mdt-neutral-20)`                                                                         | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-faint`                       | `var(--mdt-neutral-50)`                                                                         | `216.67 22.13% 52.16%`          |                                       |
+| `--mdt-feedback-ai-bg`              | `var(--mdt-purple-05)`                                                                          | `244.29 32.81% 25.1%`           |                                       |
+| `--mdt-feedback-ai-border`          | `var(--mdt-purple-20)`                                                                          | `258.26 39.43% 34.31%`          |                                       |
+| `--mdt-feedback-ai-icon`            | `var(--mdt-purple-80)`                                                                          | `270.74 91.01% 65.1%`           |                                       |
+| `--mdt-feedback-danger-bg`          | `var(--mdt-red-05)`                                                                             | `332.5 23.08% 20.39%`           |                                       |
+| `--mdt-feedback-danger-border`      | `var(--mdt-red-20)`                                                                             | `355.56 37.5% 28.24%`           |                                       |
+| `--mdt-feedback-danger-icon`        | `var(--mdt-red-70)`                                                                             | `3.33 81.82% 69.8%`             |                                       |
+| `--mdt-feedback-info-bg`            | `var(--mdt-blue-05)`                                                                            | `211.64 48.67% 22.16%`          |                                       |
+| `--mdt-feedback-info-border`        | `var(--mdt-blue-20)`                                                                            | `210 52.17% 27.06%`             |                                       |
+| `--mdt-feedback-info-icon`          | `var(--mdt-blue-60)`                                                                            | `208.45 61.01% 68.82%`          |                                       |
+| `--mdt-feedback-neutral-bg`         | `var(--mdt-neutral-10)`                                                                         | `216.43 25% 21.96%`             |                                       |
+| `--mdt-feedback-neutral-border`     | `var(--mdt-neutral-30)`                                                                         | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-feedback-neutral-icon`       | `var(--mdt-neutral-130)`                                                                        | `216.67 22.13% 52.16%`          |                                       |
+| `--mdt-feedback-success-bg`         | `var(--mdt-green-05)`                                                                           | `181.18 54.84% 18.24%`          |                                       |
+| `--mdt-feedback-success-border`     | `var(--mdt-green-20)`                                                                           | `169.16 67.48% 24.12%`          |                                       |
+| `--mdt-feedback-success-icon`       | `var(--mdt-green-70)`                                                                           | `157 59.41% 60.39%`             |                                       |
+| `--mdt-feedback-text`               | `var(--mdt-neutral-130)`                                                                        | `217.5 29.27% 83.92%`           |                                       |
+| `--mdt-feedback-title`              | `var(--mdt-neutral-150)`                                                                        | `217.5 29.27% 83.92%`           |                                       |
+| `--mdt-feedback-warning-bg`         | `var(--mdt-yellow-05)`                                                                          | `27 18.52% 21.18%`              |                                       |
+| `--mdt-feedback-warning-border`     | `var(--mdt-orange-20)`                                                                          | `32.07 44.62% 25.49%`           |                                       |
+| `--mdt-feedback-warning-icon`       | `var(--mdt-orange-80)`                                                                          | `35.29 73.21% 59.02%`           |                                       |
+| `--mdt-fixed-border`                | `var(--mdt-neutral-30)`                                                                         | `220 36.59% 91.96%`             |                                       |
+| `--mdt-fixed-border-hover`          | `var(--mdt-neutral-40)`                                                                         | `217.5 29.27% 83.92%`           |                                       |
+| `--mdt-fixed-fill`                  | `var(--mdt-white)`                                                                              | `0 0% 100%`                     |                                       |
+| `--mdt-fixed-fill-active`           | `var(--mdt-neutral-20)`                                                                         | `216.92 52% 95.1%`              |                                       |
+| `--mdt-fixed-fill-hover`            | `var(--mdt-neutral-10)`                                                                         | `210 50% 97.65%`                |                                       |
+| `--mdt-fixed-foreground`            | `var(--mdt-neutral-90)`                                                                         | `217.5 22.86% 41.18%`           |                                       |
+| `--mdt-fixed-foreground-hover`      | `var(--mdt-neutral-130)`                                                                        | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-font-mono`                   | `'JetBrains Mono', ui-monospace, 'Fira Code', Consolas, monospace`                              | _same_                          |                                       |
+| `--mdt-font-sans`                   | `'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', |
 
       'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
       'Segoe UI Symbol', 'Noto Color Emoji'` | _same_ |  |

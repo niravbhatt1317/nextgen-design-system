@@ -179,7 +179,7 @@ export const page: CSSProperties = {
 
 /** The face a hex code wears, so a value never reads as prose. */
 export const mono: CSSProperties = {
-  fontFamily: 'ui-monospace, "Cascadia Mono", Consolas, monospace',
+  fontFamily: 'var(--mdt-font-mono)',
 };
 
 /** A page heading with an optional lead paragraph under it. */
