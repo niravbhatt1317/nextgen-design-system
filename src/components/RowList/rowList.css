@@ -25,10 +25,10 @@
 .mdt-rowlist__row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--mdt-space-250);
   width: 100%;
   min-width: 0;
-  padding: 5px 12px;
+  padding: var(--mdt-space-125) var(--mdt-space-300);
   margin: 0;
   background: transparent;
   border: 0;
@@ -38,27 +38,27 @@
 }
 .mdt-rowlist[data-density='default'] > .mdt-rowlist__row {
   min-height: 54px;
-  padding-block: 5px;
+  padding-block: var(--mdt-space-125);
 }
 .mdt-rowlist[data-density='two-line'] > .mdt-rowlist__row {
   padding-block: 0.5rem;
 }
 .mdt-rowlist[data-density='compact'] > .mdt-rowlist__row {
   min-height: 36px;
-  padding-block: 4px;
-  padding-inline: 8px;
+  padding-block: var(--mdt-space-100);
+  padding-inline: var(--mdt-space-200);
 }
 .mdt-rowlist__leading,
 .mdt-rowlist__actions {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mdt-space-150);
   flex-shrink: 0;
 }
 .mdt-rowlist__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--mdt-space-050);
   flex: 1;
   min-width: 0;
 }
@@ -112,14 +112,14 @@
 .mdt-rowlist__title {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--mdt-space-050);
   flex: 1;
   min-width: 0;
 }
 .mdt-rowlist__title-line {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mdt-space-150);
   min-width: 0;
 }
 
@@ -134,8 +134,8 @@
   display: grid;
   grid-template-columns: var(--mdt-kv-label, 150px) 1fr;
   align-items: start;
-  gap: 12px;
-  padding: 8px 0;
+  gap: var(--mdt-space-300);
+  padding: var(--mdt-space-200) 0;
   min-width: 0;
 }
 .mdt-kvlist[data-separated] > .mdt-kvlist__row:not(:last-child) {
@@ -149,7 +149,7 @@
 .mdt-kvlist__value {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--mdt-space-050);
 }
 
 /* Timeline - events in time, one column: a 7 dot, a 1px rail to the next event, the words, the time at the right. */
@@ -161,8 +161,8 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 0 0 14px 0;
+  gap: var(--mdt-space-250);
+  padding: 0 0 var(--mdt-space-350) 0;
 }
 .mdt-timeline__item:last-child,
 .mdt-timeline__item[data-last] {
@@ -173,7 +173,7 @@
   z-index: 1;
   width: 7px;
   height: 7px;
-  margin-top: 5px;
+  margin-top: var(--mdt-space-125);
   border-radius: 999px;
   flex-shrink: 0;
   background: hsl(var(--mdt-neutral-50));
@@ -199,7 +199,7 @@
 .mdt-timeline__body {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--mdt-space-050);
   flex: 1;
   min-width: 0;
 }

@@ -57,7 +57,7 @@ const MoreButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'butto
     <button
       ref={ref}
       type="button"
-      className="mdt-inline-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90"
+      className="mdt-inline-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90"
       aria-label="Row actions"
       {...props}
     >
@@ -88,9 +88,9 @@ export const EmptyCard: Story = {
         <Button variant="outline">Open popover</Button>
       </PopoverTrigger>
       <PopoverContent>
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <h4 className="mdt-m-0 mdt-text-size-body-large mdt-font-medium">Dimensions</h4>
-          <p className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+          <h4 className="mdt-m-space-0 mdt-text-size-body-large mdt-font-medium">Dimensions</h4>
+          <p className="mdt-m-space-0 mdt-text-size-body-large mdt-text-muted-foreground">
             Set the dimensions for the layer.
           </p>
         </div>
@@ -105,10 +105,10 @@ export const EmptyCard: Story = {
  */
 export const TheSurface: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-start mdt-gap-6">
-      <div className="mdt-flex mdt-w-56 mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-neutral-30 mdt-bg-card mdt-p-4">
-        <h4 className="mdt-m-0 mdt-text-size-body-large mdt-font-medium">A card</h4>
-        <p className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-items-start mdt-gap-space-600">
+      <div className="mdt-flex mdt-w-56 mdt-flex-col mdt-gap-space-200 mdt-rounded-md mdt-border mdt-border-neutral-30 mdt-bg-card mdt-p-space-400">
+        <h4 className="mdt-m-space-0 mdt-text-size-body-large mdt-font-medium">A card</h4>
+        <p className="mdt-m-space-0 mdt-text-size-body-large mdt-text-muted-foreground">
           --mdt-card, with its edge.
         </p>
       </div>
@@ -117,11 +117,11 @@ export const TheSurface: Story = {
           <Button variant="outline">The popover</Button>
         </PopoverTrigger>
         <PopoverContent align="start" sideOffset={8}>
-          <div className="mdt-flex mdt-flex-col mdt-gap-2">
-            <h4 className="mdt-m-0 mdt-text-size-body-large mdt-font-medium">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+            <h4 className="mdt-m-space-0 mdt-text-size-body-large mdt-font-medium">
               The overlay surface
             </h4>
-            <p className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground">
+            <p className="mdt-m-space-0 mdt-text-size-body-large mdt-text-muted-foreground">
               --mdt-popover: white in light, neutral-150 in dark, the hairline visible on it.
             </p>
           </div>

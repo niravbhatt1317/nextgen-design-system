@@ -74,7 +74,7 @@ export const TextLine: Story = {
  */
 export const TextLines: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-space-200">
       <Skeleton className="mdt-h-4 mdt-w-full" />
       <Skeleton className="mdt-h-4 mdt-w-5/6" />
       <Skeleton className="mdt-h-4 mdt-w-4/6" />
@@ -87,15 +87,15 @@ export const TextLines: Story = {
  */
 export const Card: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-4 mdt-rounded-lg mdt-border mdt-border-border mdt-p-4">
-      <div className="mdt-flex mdt-items-center mdt-gap-4">
+    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-space-400 mdt-rounded-lg mdt-border mdt-border-border mdt-p-space-400">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-400">
         <Skeleton className="mdt-h-12 mdt-w-12 mdt-rounded-full" />
-        <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-200">
           <Skeleton className="mdt-h-4 mdt-w-1/2" />
           <Skeleton className="mdt-h-3 mdt-w-3/4" />
         </div>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <Skeleton className="mdt-h-4 mdt-w-full" />
         <Skeleton className="mdt-h-4 mdt-w-full" />
         <Skeleton className="mdt-h-4 mdt-w-2/3" />
@@ -109,9 +109,9 @@ export const Card: Story = {
  */
 export const Profile: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-sm mdt-flex-col mdt-items-center mdt-gap-4">
+    <div className="mdt-flex mdt-w-full mdt-max-w-sm mdt-flex-col mdt-items-center mdt-gap-space-400">
       <Skeleton className="mdt-h-24 mdt-w-24 mdt-rounded-full" />
-      <div className="mdt-flex mdt-w-full mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-w-full mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Skeleton className="mdt-h-6 mdt-w-1/2" />
         <Skeleton className="mdt-h-4 mdt-w-3/4" />
         <Skeleton className="mdt-h-4 mdt-w-full" />
@@ -126,12 +126,12 @@ export const Profile: Story = {
  */
 export const List: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-space-300">
       {[...Array(5)].map((_, i) => (
         // eslint-disable-next-line react/no-array-index-key
-        <div key={i} className="mdt-flex mdt-items-center mdt-gap-3">
+        <div key={i} className="mdt-flex mdt-items-center mdt-gap-space-300">
           <Skeleton className="mdt-h-10 mdt-w-10 mdt-rounded-md" />
-          <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-2">
+          <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-200">
             <Skeleton className="mdt-h-4 mdt-w-3/4" />
             <Skeleton className="mdt-h-3 mdt-w-1/2" />
           </div>
@@ -146,9 +146,9 @@ export const List: Story = {
  */
 export const Table: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-2xl mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-full mdt-max-w-2xl mdt-flex-col mdt-gap-space-200">
       {/* Header */}
-      <div className="mdt-flex mdt-gap-4">
+      <div className="mdt-flex mdt-gap-space-400">
         <Skeleton className="mdt-h-10 mdt-w-1/4" />
         <Skeleton className="mdt-h-10 mdt-w-1/3" />
         <Skeleton className="mdt-h-10 mdt-w-1/4" />
@@ -157,7 +157,7 @@ export const Table: Story = {
       {/* Rows */}
       {[...Array(5)].map((_, i) => (
         // eslint-disable-next-line react/no-array-index-key
-        <div key={i} className="mdt-flex mdt-gap-4">
+        <div key={i} className="mdt-flex mdt-gap-space-400">
           <Skeleton className="mdt-h-8 mdt-w-1/4" />
           <Skeleton className="mdt-h-8 mdt-w-1/3" />
           <Skeleton className="mdt-h-8 mdt-w-1/4" />
@@ -173,16 +173,16 @@ export const Table: Story = {
  */
 export const Form: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-4">
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-full mdt-max-w-md mdt-flex-col mdt-gap-space-400">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <Skeleton className="mdt-h-4 mdt-w-24" />
         <Skeleton className="mdt-h-10 mdt-w-full" />
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <Skeleton className="mdt-h-4 mdt-w-32" />
         <Skeleton className="mdt-h-10 mdt-w-full" />
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <Skeleton className="mdt-h-4 mdt-w-28" />
         <Skeleton className="mdt-h-24 mdt-w-full" />
       </div>
@@ -196,7 +196,7 @@ export const Form: Story = {
  */
 export const Lighter: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Skeleton variant="lighter" className="mdt-h-12 mdt-w-64" />
       <Skeleton variant="lighter" className="mdt-h-12 mdt-w-12 mdt-rounded-full" />
     </div>
@@ -208,7 +208,7 @@ export const Lighter: Story = {
  */
 export const Darker: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Skeleton variant="darker" className="mdt-h-12 mdt-w-64" />
       <Skeleton variant="darker" className="mdt-h-12 mdt-w-12 mdt-rounded-full" />
     </div>
@@ -222,7 +222,7 @@ export const PageLoadingDashboard: Story = {
   render: () => (
     <div className="mdt-flex mdt-h-screen mdt-w-full mdt-flex-col mdt-bg-background">
       {/* Header */}
-      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-gap-4 mdt-border-b mdt-border-border mdt-px-6">
+      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-gap-space-400 mdt-border-b mdt-border-border mdt-px-space-600">
         <Skeleton className="mdt-h-8 mdt-w-32" />
         <div className="mdt-flex-1" />
         <Skeleton className="mdt-h-9 mdt-w-48" />
@@ -231,7 +231,7 @@ export const PageLoadingDashboard: Story = {
 
       <div className="mdt-flex mdt-flex-1 mdt-overflow-hidden">
         {/* Sidebar */}
-        <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2 mdt-border-r mdt-border-border mdt-p-4">
+        <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200 mdt-border-r mdt-border-border mdt-p-space-400">
           {[...Array(8)].map((_, i) => (
             // eslint-disable-next-line react/no-array-index-key
             <Skeleton key={i} className="mdt-h-10 mdt-w-full" />
@@ -239,14 +239,14 @@ export const PageLoadingDashboard: Story = {
         </div>
 
         {/* Main Content */}
-        <div className="mdt-flex-1 mdt-overflow-auto mdt-p-6">
+        <div className="mdt-flex-1 mdt-overflow-auto mdt-p-space-600">
           {/* Stats Cards */}
-          <div className="mdt-mb-6 mdt-grid mdt-grid-cols-1 mdt-gap-4 md:mdt-grid-cols-4">
+          <div className="mdt-mb-space-600 mdt-grid mdt-grid-cols-1 mdt-gap-space-400 md:mdt-grid-cols-4">
             {[...Array(4)].map((_, i) => {
               return (
                 <div
                   key={i} // eslint-disable-line react/no-array-index-key
-                  className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-border mdt-p-4"
+                  className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-border mdt-p-space-400"
                 >
                   <Skeleton className="mdt-h-4 mdt-w-24" />
                   <Skeleton className="mdt-h-8 mdt-w-20" />
@@ -257,18 +257,18 @@ export const PageLoadingDashboard: Story = {
           </div>
 
           {/* Chart Section */}
-          <div className="mdt-mb-6 mdt-rounded-lg mdt-border mdt-border-border mdt-p-6">
-            <Skeleton className="mdt-mb-4 mdt-h-6 mdt-w-32" />
+          <div className="mdt-mb-space-600 mdt-rounded-lg mdt-border mdt-border-border mdt-p-space-600">
+            <Skeleton className="mdt-mb-space-400 mdt-h-6 mdt-w-32" />
             <Skeleton className="mdt-h-64 mdt-w-full" />
           </div>
 
           {/* Table Section */}
-          <div className="mdt-rounded-lg mdt-border mdt-border-border mdt-p-6">
-            <Skeleton className="mdt-mb-4 mdt-h-6 mdt-w-40" />
-            <div className="mdt-flex mdt-flex-col mdt-gap-3">
+          <div className="mdt-rounded-lg mdt-border mdt-border-border mdt-p-space-600">
+            <Skeleton className="mdt-mb-space-400 mdt-h-6 mdt-w-40" />
+            <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
               {[...Array(6)].map((_, i) => (
                 // eslint-disable-next-line react/no-array-index-key
-                <div key={i} className="mdt-flex mdt-gap-4">
+                <div key={i} className="mdt-flex mdt-gap-space-400">
                   <Skeleton className="mdt-h-10 mdt-w-12" />
                   <Skeleton className="mdt-h-10 mdt-flex-1" />
                   <Skeleton className="mdt-h-10 mdt-w-24" />
@@ -290,9 +290,9 @@ export const PageLoadingContent: Story = {
   render: () => (
     <div className="mdt-flex mdt-min-h-screen mdt-flex-col mdt-bg-background">
       {/* Header */}
-      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-justify-between mdt-border-b mdt-border-border mdt-px-6">
+      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-justify-between mdt-border-b mdt-border-border mdt-px-space-600">
         <Skeleton className="mdt-h-8 mdt-w-32" />
-        <div className="mdt-flex mdt-gap-3">
+        <div className="mdt-flex mdt-gap-space-300">
           <Skeleton className="mdt-h-9 mdt-w-20" />
           <Skeleton className="mdt-h-9 mdt-w-20" />
           <Skeleton className="mdt-h-9 mdt-w-9 mdt-rounded-full" />
@@ -300,11 +300,11 @@ export const PageLoadingContent: Story = {
       </div>
 
       {/* Content */}
-      <div className="mdt-mx-auto mdt-w-full mdt-max-w-4xl mdt-p-6">
-        <Skeleton className="mdt-mb-4 mdt-h-12 mdt-w-3/4" />
-        <Skeleton className="mdt-mb-8 mdt-h-6 mdt-w-48" />
+      <div className="mdt-mx-auto mdt-w-full mdt-max-w-4xl mdt-p-space-600">
+        <Skeleton className="mdt-mb-space-400 mdt-h-12 mdt-w-3/4" />
+        <Skeleton className="mdt-mb-space-800 mdt-h-6 mdt-w-48" />
 
-        <div className="mdt-flex mdt-flex-col mdt-gap-4">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
           <Skeleton className="mdt-h-4 mdt-w-full" />
           <Skeleton className="mdt-h-4 mdt-w-full" />
           <Skeleton className="mdt-h-4 mdt-w-5/6" />
@@ -312,9 +312,9 @@ export const PageLoadingContent: Story = {
           <Skeleton className="mdt-h-4 mdt-w-4/6" />
         </div>
 
-        <Skeleton className="mdt-my-6 mdt-h-64 mdt-w-full mdt-rounded-lg" />
+        <Skeleton className="mdt-my-space-600 mdt-h-64 mdt-w-full mdt-rounded-lg" />
 
-        <div className="mdt-flex mdt-flex-col mdt-gap-4">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
           <Skeleton className="mdt-h-4 mdt-w-full" />
           <Skeleton className="mdt-h-4 mdt-w-full" />
           <Skeleton className="mdt-h-4 mdt-w-3/4" />
@@ -331,7 +331,7 @@ export const PageLoadingList: Story = {
   render: () => (
     <div className="mdt-flex mdt-min-h-screen mdt-flex-col mdt-bg-background">
       {/* Header */}
-      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-gap-4 mdt-border-b mdt-border-border mdt-px-6">
+      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-gap-space-400 mdt-border-b mdt-border-border mdt-px-space-600">
         <Skeleton className="mdt-h-8 mdt-w-32" />
         <Skeleton className="mdt-h-9 mdt-max-w-md mdt-flex-1" />
         <Skeleton className="mdt-h-9 mdt-w-24" />
@@ -339,25 +339,25 @@ export const PageLoadingList: Story = {
       </div>
 
       {/* Content */}
-      <div className="mdt-p-6">
-        <div className="mdt-mb-6 mdt-flex mdt-items-center mdt-justify-between">
+      <div className="mdt-p-space-600">
+        <div className="mdt-mb-space-600 mdt-flex mdt-items-center mdt-justify-between">
           <Skeleton className="mdt-h-8 mdt-w-48" />
           <Skeleton className="mdt-h-10 mdt-w-32" />
         </div>
 
         {/* Grid of items */}
-        <div className="mdt-grid mdt-grid-cols-1 mdt-gap-6 md:mdt-grid-cols-2 lg:mdt-grid-cols-3">
+        <div className="mdt-grid mdt-grid-cols-1 mdt-gap-space-600 md:mdt-grid-cols-2 lg:mdt-grid-cols-3">
           {[...Array(9)].map((_, i) => {
             return (
               <div
                 key={i} // eslint-disable-line react/no-array-index-key
-                className="mdt-flex mdt-flex-col mdt-gap-3 mdt-rounded-lg mdt-border mdt-border-border mdt-p-4"
+                className="mdt-flex mdt-flex-col mdt-gap-space-300 mdt-rounded-lg mdt-border mdt-border-border mdt-p-space-400"
               >
                 <Skeleton className="mdt-h-48 mdt-w-full mdt-rounded-md" />
                 <Skeleton className="mdt-h-6 mdt-w-3/4" />
                 <Skeleton className="mdt-h-4 mdt-w-full" />
                 <Skeleton className="mdt-h-4 mdt-w-5/6" />
-                <div className="mdt-flex mdt-gap-2">
+                <div className="mdt-flex mdt-gap-space-200">
                   <Skeleton className="mdt-h-9 mdt-flex-1" />
                   <Skeleton className="mdt-h-9 mdt-w-9" />
                 </div>

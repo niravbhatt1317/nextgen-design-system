@@ -173,10 +173,12 @@ export const AllKinds: Story = {
   name: 'All kinds',
   tags: ['!autodocs'],
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       {KINDS.map(({ name, Kind }) => (
         <section key={name} data-kind={name}>
-          <p className="mdt-mb-2 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">{name}</p>
+          <p className="mdt-mb-space-200 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
+            {name}
+          </p>
           <Strip part="sheet-header">
             <Kind />
           </Strip>

@@ -58,12 +58,12 @@ const OPTIONS = [
 export const InTheFields: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-w-[22rem] mdt-max-w-full mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-w-[22rem] mdt-max-w-full mdt-flex-col mdt-gap-space-400">
       <Input label="Full name" placeholder="Enter full name" required />
       <Select label="Role" options={OPTIONS} placeholder="Select a role" required />
       <Combobox label="Owner" options={OPTIONS} placeholder="Select an owner" required />
       <Textarea label="Reason" placeholder="Why this change" required />
-      <div className="mdt-flex mdt-flex-col mdt-gap-1.5">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
         <FormLabel htmlFor="story-email" weight="medium" required>
           Email
         </FormLabel>

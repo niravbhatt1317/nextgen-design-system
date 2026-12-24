@@ -118,7 +118,7 @@ function UsersTable(
     setRows((r) => r.map((u) => (ids.includes(u.id) ? { ...u, status } : u)));
   };
   return (
-    <div className="mdt-flex mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
       <DataTable<SampleUser>
         label="Users"
         noun="users"
@@ -395,7 +395,7 @@ export const WithThePagesToolbar: Story = {
         <Toolbar ref={setStrip} label="User controls">
           {null}
         </Toolbar>
-        <div className="mdt-px-6 mdt-pb-5 mdt-pt-1.5">
+        <div className="mdt-px-space-600 mdt-pb-space-500 mdt-pt-space-150">
           <UsersTable toolbar={strip ?? false} />
         </div>
       </div>
@@ -513,22 +513,22 @@ export const SelectedOnALongPage: Story = {
         /* the band the card docks under: the frame publishes its line, as the console's page frame does */
         style={{ scrollbarWidth: 'none', '--mdt-thead-top': '60px' } as React.CSSProperties}
       >
-        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-h-[60px] mdt-items-center mdt-border-b mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-6 mdt-text-size-body-large mdt-text-muted-foreground">
+        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-h-[60px] mdt-items-center mdt-border-b mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-space-600 mdt-text-size-body-large mdt-text-muted-foreground">
           Access · Users
         </div>
-        <div className="mdt-px-6 mdt-pb-6 mdt-pt-6">
-          <h1 className="mdt-m-0 mdt-text-size-heading mdt-font-semibold">Users</h1>
-          <p className="mdt-mb-5 mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
+        <div className="mdt-px-space-600 mdt-pb-space-600 mdt-pt-space-600">
+          <h1 className="mdt-m-space-0 mdt-text-size-heading mdt-font-semibold">Users</h1>
+          <p className="mdt-mb-space-500 mdt-mt-space-100 mdt-text-size-body-small mdt-text-muted-foreground">
             Everyone with a sign-in, across every organisation you can see.
           </p>
-          <div className="mdt-mb-6 mdt-grid mdt-grid-cols-3 mdt-gap-4">
+          <div className="mdt-mb-space-600 mdt-grid mdt-grid-cols-3 mdt-gap-space-400">
             {counts.map(([k, v]) => (
               <div
                 key={k}
-                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-card mdt-p-5"
+                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-card mdt-p-space-500"
               >
                 <div className="mdt-text-size-body-small mdt-text-muted-foreground">{k}</div>
-                <div className="mdt-mt-1 mdt-text-size-display mdt-font-semibold mdt-tabular-nums">
+                <div className="mdt-mt-space-100 mdt-text-size-display mdt-font-semibold mdt-tabular-nums">
                   {v}
                 </div>
               </div>
@@ -680,7 +680,7 @@ function AgentsPanel() {
           <SheetTitle>Agents running Log shipper</SheetTitle>
         </SheetHeader>
         <SheetBody>
-          <div className="mdt-flex mdt-flex-col mdt-gap-3">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
             <AgentsTable
               onRowOpen={(a) => {
                 setOpened(a.host);
@@ -688,7 +688,7 @@ function AgentsPanel() {
             />
             {opened && (
               <p
-                className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground"
+                className="mdt-m-space-0 mdt-text-size-body-large mdt-text-muted-foreground"
                 role="status"
               >
                 Opened {opened}. The agent&apos;s details open here.
@@ -858,8 +858,8 @@ function GroupedCredentials() {
   const narrowed = Boolean(ql) || tf.length > 0;
 
   return (
-    <div className="mdt-flex mdt-w-[760px] mdt-max-w-full mdt-flex-col mdt-gap-3">
-      <div className="mdt-flex mdt-items-center mdt-gap-2">
+    <div className="mdt-flex mdt-w-[760px] mdt-max-w-full mdt-flex-col mdt-gap-space-300">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-200">
         <div className="mdt-min-w-0 mdt-flex-1">
           <Input
             size="sm"
@@ -897,7 +897,7 @@ function GroupedCredentials() {
             align="end"
             className="mdt-w-max mdt-min-w-[240px] mdt-max-w-[380px]"
           >
-            <div className="mdt-p-1 mdt-pb-2">
+            <div className="mdt-p-space-100 mdt-pb-space-200">
               <Input
                 ref={tqRef}
                 size="sm"
@@ -919,14 +919,14 @@ function GroupedCredentials() {
               />
             </div>
             {typesShown.length === 0 ? (
-              <div className="mdt-px-2.5 mdt-py-2 mdt-text-size-body mdt-text-neutral-60">
+              <div className="mdt-px-space-250 mdt-py-space-200 mdt-text-size-body mdt-text-neutral-60">
                 No matches
               </div>
             ) : (
               typesShown.map((t) => (
                 <DropdownMenuCheckboxItem
                   key={t.id}
-                  className="mdt-min-h-[34px] mdt-gap-2.5 mdt-pl-2 mdt-pr-2 mdt-text-size-body mdt-font-medium [&>span:first-child]:mdt-hidden"
+                  className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body mdt-font-medium [&>span:first-child]:mdt-hidden"
                   checked={tf.includes(t.id)}
                   onCheckedChange={() => {
                     tickType(t.id);
@@ -1001,7 +1001,7 @@ function GroupedCredentials() {
                         }}
                       />
                       <TableCell>
-                        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-3">
+                        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-300">
                           <IconTile
                             size="md"
                             shape="square"
@@ -1102,10 +1102,10 @@ function NotifyMatrix() {
   };
 
   return (
-    <div className="mdt-flex mdt-w-[760px] mdt-max-w-full mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-w-[760px] mdt-max-w-full mdt-flex-col mdt-gap-space-300">
       <label
         htmlFor={switchId}
-        className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
+        className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
       >
         <MotadataSwitch id={switchId} checked={autoProvision} onCheckedChange={setAutoProvision} />
         Auto-provision findings
@@ -1137,7 +1137,7 @@ function NotifyMatrix() {
                   <TableCell>
                     <span className="mdt-font-medium mdt-text-foreground">{ev.label}</span>
                     {held && (
-                      <span className="mdt-mt-0.5 mdt-block mdt-text-[color:var(--mdt-badge-warning-ink)]">
+                      <span className="mdt-mt-space-050 mdt-block mdt-text-[color:var(--mdt-badge-warning-ink)]">
                         Required while auto-provision is on
                       </span>
                     )}

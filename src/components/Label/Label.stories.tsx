@@ -33,7 +33,7 @@ export const Default: Story = {};
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
       <Label size="sm">Small — the default</Label>
       <Label size="md">Medium</Label>
     </div>
@@ -45,16 +45,16 @@ export const InContext: Story = {
   name: 'In context',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-w-80 mdt-flex-col mdt-gap-5">
+    <div className="mdt-flex mdt-w-80 mdt-flex-col mdt-gap-space-500">
       <div>
         <Label>Connection</Label>
-        <div className="mdt-mt-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3 mdt-text-size-body-large mdt-text-foreground">
+        <div className="mdt-mt-space-200 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-300 mdt-text-size-body-large mdt-text-foreground">
           10.4.22.9 · port 22
         </div>
       </div>
       <div>
         <Label>Credentials</Label>
-        <div className="mdt-mt-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3 mdt-text-size-body-large mdt-text-foreground">
+        <div className="mdt-mt-space-200 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-300 mdt-text-size-body-large mdt-text-foreground">
           svc-monitoring
         </div>
       </div>
@@ -69,11 +69,11 @@ export const InContext: Story = {
 export const Semantics: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
       <Label>span — the default, purely visual</Label>
       <Label as="h3">h3 — a genuine section heading</Label>
       <Label as="h4">h4 — a sub-heading</Label>
-      <fieldset className="mdt-border mdt-border-border mdt-p-3">
+      <fieldset className="mdt-border mdt-border-border mdt-p-space-300">
         <Label as="legend">legend — naming a fieldset</Label>
         <p className="mdt-text-size-body-large mdt-text-muted-foreground">Fields go here</p>
       </fieldset>

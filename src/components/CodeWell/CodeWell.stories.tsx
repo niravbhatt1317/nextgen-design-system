@@ -28,7 +28,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Stack = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-w-[32rem] mdt-max-w-full mdt-flex-col mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-w-[32rem] mdt-max-w-full mdt-flex-col mdt-gap-space-600">
+    {children}
+  </div>
 );
 
 export const Default: Story = {};

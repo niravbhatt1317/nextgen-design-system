@@ -28,7 +28,7 @@
   left: 50%;
   width: 0;
   height: 0;
-  margin-left: -6px;
+  margin-left: calc(var(--mdt-space-150) * -1);
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
   pointer-events: none;
@@ -54,7 +54,7 @@
   display: inline-block;
   width: 8px;
   height: 8px;
-  margin-right: 6px;
+  margin-right: var(--mdt-space-150);
   border-radius: 2px;
   background: var(--mdt-tip-dot);
   vertical-align: baseline;

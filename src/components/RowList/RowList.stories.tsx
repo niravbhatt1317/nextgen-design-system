@@ -70,7 +70,9 @@ const Frame = ({ width = 320, children }: { width?: number; children: ReactNode 
 );
 
 const Caption = ({ children }: { children: ReactNode }) => (
-  <div className="mdt-mb-2 mdt-text-size-body-small mdt-text-muted-foreground">{children}</div>
+  <div className="mdt-mb-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
+    {children}
+  </div>
 );
 
 const chevron = <Icon name="chevron-right" size={16} className="mdt-text-neutral-60" />;
@@ -142,7 +144,7 @@ export const WithRowMenu: Story = {
 /** The three heights, the table's own: default 54, two-line as tall as its words, compact 36. */
 export const Densities: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-gap-6">
+    <div className="mdt-flex mdt-flex-wrap mdt-gap-space-600">
       {(['default', 'two-line', 'compact'] as const).map((density) => (
         <Frame key={density}>
           <Caption>{density}</Caption>
@@ -302,7 +304,7 @@ export const LogRows: Story = {
 /** A compact summary - one label width for the list, top-aligned, with or without lines between rows. */
 export const KeyValues: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-gap-8">
+    <div className="mdt-flex mdt-flex-wrap mdt-gap-space-800">
       <Frame>
         <Caption>separated</Caption>
         <KeyValueList separated>
@@ -314,7 +316,7 @@ export const KeyValues: Story = {
       </Frame>
       <Frame>
         <Caption>labelWidth 90, in a summary card</Caption>
-        <div className="mdt-rounded-lg mdt-bg-muted mdt-px-4 mdt-py-3.5">
+        <div className="mdt-rounded-lg mdt-bg-muted mdt-px-space-400 mdt-py-space-350">
           <KeyValueList labelWidth={90}>
             <KeyValueItem label="Name">billing-export</KeyValueItem>
             <KeyValueItem label="Expires">20 Jan 2027</KeyValueItem>

@@ -63,11 +63,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Stack = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-max-w-3xl mdt-flex-col mdt-gap-3">{children}</div>
+  <div className="mdt-flex mdt-max-w-3xl mdt-flex-col mdt-gap-space-300">{children}</div>
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+  <p className="mdt-mb-space-200 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
     {children}
   </p>
 );
@@ -223,7 +223,7 @@ export const ActionPlacement: Story = {
   name: 'Where the actions go',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-max-w-sm mdt-flex-col mdt-gap-5">
+    <div className="mdt-flex mdt-max-w-sm mdt-flex-col mdt-gap-space-500">
       <p className="mdt-text-size-body-small mdt-text-muted-foreground">
         Shown in a narrow column, which is where the difference actually matters.
       </p>
@@ -330,7 +330,7 @@ export const Dismissible: Story = {
 export const Placement: Story = {
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-8 mdt-p-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-800 mdt-p-space-600">
       <div>
         <Label>page — across the top of a view</Label>
         <div className="mdt-overflow-hidden mdt-rounded-lg mdt-border mdt-border-border">
@@ -345,7 +345,7 @@ export const Placement: Story = {
             }
             onDismiss={() => undefined}
           />
-          <div className="mdt-flex mdt-flex-col mdt-gap-3 mdt-p-5">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-300 mdt-p-space-500">
             <div className="mdt-h-2 mdt-w-2/5 mdt-rounded-full mdt-bg-muted" />
             <div className="mdt-h-2 mdt-w-3/4 mdt-rounded-full mdt-bg-muted" />
             <div className="mdt-h-2 mdt-w-1/2 mdt-rounded-full mdt-bg-muted" />
@@ -427,11 +427,11 @@ export const LongMessage: Story = {
 /** The frame a page puts its strips in: edge to edge, under the breadcrumb band, above the heading. */
 const PageTop = ({ children }: { children: React.ReactNode }) => (
   <div className="mdt-w-full mdt-bg-background">
-    <div className="mdt-flex mdt-h-12 mdt-items-center mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-px-6 mdt-text-size-body-large mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-h-12 mdt-items-center mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-px-space-600 mdt-text-size-body-large mdt-text-muted-foreground">
       Collector Fleet
     </div>
     <div className="mdt-flex mdt-flex-col">{children}</div>
-    <div className="mdt-px-6 mdt-py-5 mdt-text-size-display mdt-font-semibold mdt-text-foreground">
+    <div className="mdt-px-space-600 mdt-py-space-500 mdt-text-size-display mdt-font-semibold mdt-text-foreground">
       Collector Fleet
     </div>
   </div>
@@ -518,7 +518,7 @@ export const StripDismissUntilNew: Story = {
     const notice = useDismissUntilNew('story.unplaced', stranded, { storage: null });
     const next = `col-fra-0${String(stranded.length + 1)}`;
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <PageTop>
           {notice.visible ? (
             <Banner
@@ -543,7 +543,7 @@ export const StripDismissUntilNew: Story = {
             />
           ) : null}
         </PageTop>
-        <div className="mdt-flex mdt-gap-2 mdt-px-6">
+        <div className="mdt-flex mdt-gap-space-200 mdt-px-space-600">
           <Button
             variant="outline"
             size="sm"

@@ -656,8 +656,8 @@ export const PillHoverCards: Story = {
         showPills
         pillHoverCard
         renderPillHoverCard={({ option }) => (
-          <div className="mdt-flex mdt-flex-col mdt-gap-2">
-            <div className="mdt-flex mdt-items-center mdt-gap-3">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+            <div className="mdt-flex mdt-items-center mdt-gap-space-300">
               {option.avatar && (
                 <img
                   src={option.avatar}
@@ -1025,7 +1025,7 @@ export const Required: Story = {
  */
 export const AllSizes: Story = {
   render: () => (
-    <div className="mdt-space-y-4">
+    <div className="mdt-space-y-space-400">
       <Select options={fruits} size="sm" placeholder="Small" aria-label="Small select" />
       <Select
         options={fruits}
@@ -1043,9 +1043,9 @@ export const AllSizes: Story = {
  */
 export const TriggerVariants: Story = {
   render: () => (
-    <div className="mdt-space-y-4">
+    <div className="mdt-space-y-space-400">
       <div>
-        <p className="mdt-mb-2 mdt-text-size-body-large mdt-text-muted-foreground">
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-text-muted-foreground">
           Default (with border)
         </p>
         <Select
@@ -1056,7 +1056,7 @@ export const TriggerVariants: Story = {
         />
       </div>
       <div>
-        <p className="mdt-mb-2 mdt-text-size-body-large mdt-text-muted-foreground">
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-text-muted-foreground">
           Borderless (border on hover)
         </p>
         <Select
@@ -1077,9 +1077,9 @@ export const BorderlessExample: Story = {
   render: function RenderBorderlessExample() {
     const [value, setValue] = useState<string | null>('apple');
     return (
-      <div className="mdt-space-y-6">
+      <div className="mdt-space-y-space-600">
         <div>
-          <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
             Single Select - Borderless
           </h3>
           <Select
@@ -1094,7 +1094,7 @@ export const BorderlessExample: Story = {
           />
         </div>
         <div>
-          <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
             With Label - Borderless
           </h3>
           <Select
@@ -1106,7 +1106,7 @@ export const BorderlessExample: Story = {
           />
         </div>
         <div>
-          <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
             Clearable - Borderless
           </h3>
           <Select
@@ -1130,9 +1130,9 @@ export const OverlayPlacement: Story = {
     const [singleValue, setSingleValue] = useState<string | null>('apple');
     const [multiValue, setMultiValue] = useState<string[]>(['apple', 'banana']);
     return (
-      <div className="mdt-space-y-6">
+      <div className="mdt-space-y-space-600">
         <div>
-          <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
             Single Select - Overlay Placement
           </h3>
           <Select
@@ -1147,7 +1147,7 @@ export const OverlayPlacement: Story = {
           />
         </div>
         <div>
-          <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
             Multi Select - Overlay Placement
           </h3>
           <Select
@@ -1164,7 +1164,7 @@ export const OverlayPlacement: Story = {
           />
         </div>
         <div>
-          <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
             Borderless + Overlay (Clean Look)
           </h3>
           <Select
@@ -1201,7 +1201,7 @@ export const CustomTrigger: Story = {
             className={cn(
               'mdt-flex mdt-h-10 mdt-w-full mdt-items-center mdt-justify-between',
               'mdt-rounded-lg mdt-border-2 mdt-border-primary mdt-bg-primary/10',
-              'mdt-px-4 mdt-text-size-body-large mdt-font-medium',
+              'mdt-px-space-400 mdt-text-size-body-large mdt-font-medium',
               open && 'mdt-ring-2 mdt-ring-primary mdt-ring-offset-2'
             )}
           >
@@ -1250,7 +1250,7 @@ export const CustomItem: Story = {
         renderItem={({ option, selected, disabled }) => (
           <div
             className={cn(
-              'mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-sm mdt-p-3',
+              'mdt-flex mdt-items-center mdt-gap-space-300 mdt-rounded-sm mdt-p-space-300',
               'mdt-transition-colors',
               selected ? 'mdt-bg-blue-10' : 'hover:mdt-bg-neutral-10',
               disabled && 'mdt-cursor-not-allowed mdt-opacity-50'
@@ -1299,9 +1299,9 @@ const SelectedOnTopSingleComponent = () => {
   ];
 
   return (
-    <div className="mdt-space-y-4">
+    <div className="mdt-space-y-space-400">
       <div>
-        <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+        <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
           With showSelectedOnTop
         </h3>
         <Select
@@ -1316,13 +1316,13 @@ const SelectedOnTopSingleComponent = () => {
           showAvatar
           showSelectedOnTop
         />
-        <p className="mdt-mt-2 mdt-text-size-body-small mdt-text-muted-foreground">
+        <p className="mdt-mt-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
           Selected item appears at the top with a separator line
         </p>
       </div>
 
       <div>
-        <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+        <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
           Without showSelectedOnTop (default)
         </h3>
         <Select
@@ -1336,7 +1336,7 @@ const SelectedOnTopSingleComponent = () => {
           aria-label="Select user without showSelectedOnTop"
           showAvatar
         />
-        <p className="mdt-mt-2 mdt-text-size-body-small mdt-text-muted-foreground">
+        <p className="mdt-mt-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
           Items maintain their original order
         </p>
       </div>
@@ -1392,9 +1392,9 @@ const SelectedOnTopMultipleComponent = () => {
   ];
 
   return (
-    <div className="mdt-space-y-4">
+    <div className="mdt-space-y-space-400">
       <div>
-        <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+        <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
           With showSelectedOnTop
         </h3>
         <Select
@@ -1408,13 +1408,13 @@ const SelectedOnTopMultipleComponent = () => {
           showPills
           showSelectedOnTop
         />
-        <p className="mdt-mt-2 mdt-text-size-body-small mdt-text-muted-foreground">
+        <p className="mdt-mt-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
           Selected: {value.length} item{value.length !== 1 ? 's' : ''}
         </p>
       </div>
 
       <div>
-        <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+        <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">
           Without showSelectedOnTop (default)
         </h3>
         <Select
@@ -1427,7 +1427,7 @@ const SelectedOnTopMultipleComponent = () => {
           placeholder="Select priorities..."
           showPills
         />
-        <p className="mdt-mt-2 mdt-text-size-body-small mdt-text-muted-foreground">
+        <p className="mdt-mt-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
           Items maintain their original order
         </p>
       </div>
@@ -1569,7 +1569,7 @@ export const PrioritySelector: Story = {
  */
 export const FormExample: Story = {
   render: () => (
-    <div className="mdt-space-y-4">
+    <div className="mdt-space-y-space-400">
       <Select
         options={countries}
         label="Country"
