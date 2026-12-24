@@ -82,6 +82,7 @@ export default {
             'Field',
             'Page structure',
             'Spacing',
+            ['Overview', 'Scale', 'Using spacing'],
             'Table columns',
             'Typography',
             [
