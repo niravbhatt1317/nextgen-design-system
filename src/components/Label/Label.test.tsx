@@ -16,7 +16,7 @@ describe('Label', () => {
 
   it('uses one letter-spacing, settling the three the source systems disagreed on', () => {
     render(<Label>{TEXT}</Label>);
-    expect(screen.getByText(TEXT)).toHaveClass('mdt-tracking-wider');
+    expect(screen.getByText(TEXT)).toHaveClass('mdt-tracking-caps');
   });
 
   it('is small by default', () => {

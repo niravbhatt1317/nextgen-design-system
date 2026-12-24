@@ -98,7 +98,7 @@ export const Dialog: Story = {
       <>
         <p className="mdt-text-sm mdt-text-muted-foreground">
           Press{' '}
-          <kbd className="mdt-pointer-events-none mdt-inline-flex mdt-h-5 mdt-select-none mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-bg-muted mdt-px-1.5 mdt-font-mono mdt-text-[10px] mdt-font-medium mdt-text-foreground mdt-opacity-100">
+          <kbd className="mdt-pointer-events-none mdt-inline-flex mdt-h-5 mdt-select-none mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-bg-muted mdt-px-1.5 mdt-font-mono mdt-text-size-caption mdt-font-medium mdt-text-foreground mdt-opacity-100">
             <span className="mdt-text-xs">⌘</span>K
           </kbd>
         </p>

@@ -48,7 +48,7 @@ export function formatKpiValue(n: number): string {
  * still reads as the figure, not as body text.
  */
 const VALUE_TYPE: Record<KpiCardSize, string> = {
-  md: 'mdt-text-2xl mdt-font-medium mdt-leading-[1.2]',
+  md: 'mdt-text-2xl mdt-font-medium mdt-leading-700',
   sm: 'mdt-text-base mdt-font-semibold mdt-leading-6',
 };
 
@@ -87,7 +87,7 @@ function KpiBody({
   return (
     <>
       <div className="kpi-top mdt-flex mdt-min-h-[18px] mdt-items-center mdt-justify-between mdt-gap-space-200">
-        <span className="kpi-label mdt-min-w-0 mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[18px] mdt-text-neutral-90">
+        <span className="kpi-label mdt-min-w-0 mdt-truncate mdt-text-size-body-small mdt-font-medium mdt-leading-450 mdt-text-neutral-90">
           {label}
         </span>
         {icon ? (
@@ -101,7 +101,7 @@ function KpiBody({
       <div className="mdt-mt-space-200 mdt-flex mdt-items-baseline mdt-gap-space-200">
         <span
           className={cn(
-            'kpi-value mdt-tabular-nums mdt-tracking-[-0.01em] mdt-text-neutral-130',
+            'kpi-value mdt-tabular-nums mdt-tracking-tight mdt-text-neutral-130',
             VALUE_TYPE[valueSize]
           )}
         >
@@ -118,7 +118,7 @@ function KpiBody({
         )}
       </div>
       {hint !== undefined && hint !== null && (
-        <span className="kpi-hint mdt-mt-space-050 mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[18px] mdt-text-neutral-50">
+        <span className="kpi-hint mdt-mt-space-050 mdt-truncate mdt-text-size-body-small mdt-font-medium mdt-leading-450 mdt-text-neutral-50">
           {hint}
         </span>
       )}

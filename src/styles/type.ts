@@ -1,3 +1,5 @@
+import type { LEADING_SCALE } from './leading';
+
 /**
  * The type scale, as one list.
  *
@@ -48,17 +50,25 @@
  *
  * NINE STEPS, AND EVERY ONE WAS MEASURED. These are not a designer's ladder;
  * they are what the product writes after the type pass of 2026-12-21/22, when
- * every other size was moved onto them. Nothing below 11 (T-06) and nothing
+ * every other size was moved onto them. Nothing below 11 (T-06) - ten ruled places draw smaller
+ * and are registered in `docs/foundation/Type.mdx`, none of them a step here - and nothing
  * between the steps.
  *
  * TAILWIND'S OWN STEPS ARE NOT REMOVED. They keep working, because the
  * components hold ~1,900 uses of that form and converting them is not one
- * change. But they are not interchangeable with these, for a reason that bites
- * silently: Tailwind's size utilities set a LINE HEIGHT as well as a size, and
- * these tokens set only the size. Swapping one for the other keeps the pixels
- * and drops the leading. Line height is the next token category and is already
- * logged in MISSING-TOKENS.md; until it exists, no component should be migrated
- * onto this scale.
+ * change.
+ *
+ * EVERY STEP CARRIES A DEFAULT LEADING (since 2026-12-22), exactly as Tailwind's
+ * own size utilities do - `TYPE_LEADING_DEFAULT` below. Until then these tokens
+ * set only the size, so swapping one in for a Tailwind step kept the pixels and
+ * silently dropped the line height, and no component could migrate. The
+ * pairings are the measured ones, and six of them are identical to the Tailwind
+ * step they replace, so that rename moves nothing on screen.
+ *
+ * `size-code` IS THE TENTH NAME AND NOT A TENTH SIZE. It is 12px - the size 67
+ * of the console's 98 sized monospace declarations already use - on an 18 line,
+ * the leading that text most often sits on. It exists so code has one answer;
+ * the face comes from the mono font utility written beside it.
  *
  * Tailwind's ladder also names sizes this scale deliberately does not - 18 and
  * 36 among them - so a component reaching for one of those is writing an
@@ -75,7 +85,26 @@ export const TYPE_SCALE = {
   'size-display': '1.5rem', //          24px     KPI value, import count (T-07)
   'size-display-large': '1.875rem', //  30px <- ruled 2026-12-21; hero title, the ring figure
   'size-display-xlarge': '2rem', //     32px <- ruled 2026-12-21; the largest sanctioned size
+  'size-code': '0.75rem', //            12px     code, ids, hashes - with the mono face (2026-12-22)
 } as const;
+
+/**
+ * The leading each step takes when nothing else is said. A ladder step from
+ * leading.ts, never a literal. Two sizes share a step twice, which is why
+ * leading is its own ladder and not a property of size.
+ */
+export const TYPE_LEADING_DEFAULT = {
+  'size-caption': '400', //         11 / 16
+  'size-body-small': '400', //      12 / 16
+  'size-body': '500', //            13 / 20  (the product's answer, 341 uses; Tabs overrides to 450)
+  'size-body-large': '500', //      14 / 20
+  'size-heading-small': '600', //   16 / 24
+  'size-heading': '700', //         20 / 28
+  'size-display': '800', //         24 / 32
+  'size-display-large': '900', //   30 / 36
+  'size-display-xlarge': '900', //  32 / 36  (Nirav, 2026-12-22: "32 takes 36")
+  'size-code': '450', //            12 / 18
+} as const satisfies Record<keyof typeof TYPE_SCALE, keyof typeof LEADING_SCALE>;
 
 /** The root font size the rem values above are quoted against, for the comments and the tests. */
 export const TYPE_ROOT_PX = 16;
@@ -91,3 +120,14 @@ export const TYPE_STEPS = Object.keys(TYPE_SCALE) as (keyof typeof TYPE_SCALE)[]
 export const TYPE_UTILITIES = Object.fromEntries(
   TYPE_STEPS.map((step) => [step, `var(--mdt-font-${step})`])
 ) as Record<keyof typeof TYPE_SCALE, string>;
+
+/**
+ * What the Tailwind `fontSize` key is actually given: each step as a pair of
+ * its size and its default leading, both as custom properties.
+ */
+export const TYPE_FONT_SIZE = Object.fromEntries(
+  TYPE_STEPS.map((step) => [
+    step,
+    [TYPE_UTILITIES[step], `var(--mdt-leading-${TYPE_LEADING_DEFAULT[step]})`],
+  ])
+) as Record<keyof typeof TYPE_SCALE, [string, string]>;

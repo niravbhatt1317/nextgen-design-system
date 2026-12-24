@@ -63,7 +63,7 @@ const TILE = {
   row: 'mdt-flex-col mdt-items-center mdt-gap-space-200',
   icon: 'mdt-h-auto [&_svg]:mdt-size-auto',
   text: 'mdt-w-full mdt-items-center mdt-pr-space-0 mdt-text-center',
-  title: 'mdt-max-w-full mdt-justify-center mdt-text-[13px] mdt-leading-[1.4]',
+  title: 'mdt-max-w-full mdt-justify-center mdt-text-[13px] mdt-leading-450',
   desc: 'mdt-max-w-full mdt-truncate mdt-leading-[1.45]',
   control: 'mdt-absolute mdt-right-2.5 mdt-top-2.5 mdt-m-space-0 mdt-size-[15px]',
   controlOn: 'mdt-border-[4.5px]',
@@ -324,7 +324,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
           {hasDesc && (
             <span
               id={descId}
-              className={cn('mdt-text-xs mdt-leading-normal mdt-text-faint', face.desc)}
+              className={cn('mdt-text-xs mdt-leading-450 mdt-text-faint', face.desc)}
             >
               {description}
             </span>

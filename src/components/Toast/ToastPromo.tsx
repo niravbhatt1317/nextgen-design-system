@@ -83,7 +83,7 @@ export const ToastPromo = ({
 
     {description !== undefined && description !== '' ? (
       <span
-        className="mdt-text-xs mdt-leading-relaxed mdt-text-muted-foreground"
+        className="mdt-text-xs mdt-leading-500 mdt-text-muted-foreground"
         data-testid="toast-promo-description"
       >
         {description}

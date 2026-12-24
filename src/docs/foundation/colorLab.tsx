@@ -185,7 +185,7 @@ export const mono: CSSProperties = {
 /** A page heading with an optional lead paragraph under it. */
 export const Title = ({ children, lead }: { children: ReactNode; lead?: string }): ReactNode => (
   <header style={{ marginBottom: 28 }}>
-    <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: '-0.01em', margin: 0 }}>
+    <h1 style={{ fontSize: 24, fontWeight: 700, letterSpacing: 'var(--mdt-tracking-tight)', margin: 0 }}>
       {children}
     </h1>
     {lead !== undefined ? (
@@ -194,7 +194,7 @@ export const Title = ({ children, lead }: { children: ReactNode; lead?: string }
           margin: '10px 0 0',
           maxWidth: '68ch',
           fontSize: 14.5,
-          lineHeight: 1.6,
+          lineHeight: 'var(--mdt-leading-600)',
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >
@@ -214,7 +214,7 @@ export const Note = ({ children }: { children: ReactNode }): ReactNode => (
       padding: '14px 18px',
       margin: '24px 0',
       fontSize: 13.5,
-      lineHeight: 1.65,
+      lineHeight: 'var(--mdt-leading-600)',
       maxWidth: '80ch',
     }}
   >

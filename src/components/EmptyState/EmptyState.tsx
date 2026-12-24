@@ -71,11 +71,11 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           icon={glyph}
           className="mdt-rounded-lg mdt-bg-muted mdt-text-muted-foreground [&_svg]:mdt-size-[18px]"
         />
-        <div className="mdt-text-[13px] mdt-font-semibold mdt-leading-[1.35] mdt-text-foreground">
+        <div className="mdt-text-[13px] mdt-font-semibold mdt-leading-450 mdt-text-foreground">
           {title}
         </div>
         {description !== undefined && description !== null && description !== '' ? (
-          <div className="mdt-max-w-[360px] mdt-text-xs mdt-leading-normal mdt-text-muted-foreground">
+          <div className="mdt-max-w-[360px] mdt-text-xs mdt-leading-450 mdt-text-muted-foreground">
             {description}
           </div>
         ) : null}

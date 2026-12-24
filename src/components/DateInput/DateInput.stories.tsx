@@ -76,7 +76,7 @@ export const Filled: Story = {
 
 function Caption({ children }: { children: string }) {
   return (
-    <div className="mdt-mb-2 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-wide mdt-text-neutral-90">
+    <div className="mdt-mb-2 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
       {children}
     </div>
   );

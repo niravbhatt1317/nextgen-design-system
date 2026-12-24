@@ -543,7 +543,7 @@ export const FullWidth: Story = {
 /** Small caption above each row in the grouped stories below. */
 const Row = ({ label, children }: Readonly<{ label: string; children: React.ReactNode }>) => (
   <div className="mdt-flex mdt-flex-col mdt-gap-2">
-    <span className="mdt-text-xs mdt-font-medium mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+    <span className="mdt-text-xs mdt-font-medium mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
       {label}
     </span>
     <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3">{children}</div>

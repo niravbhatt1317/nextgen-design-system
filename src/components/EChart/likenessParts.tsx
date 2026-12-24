@@ -16,10 +16,16 @@ import type { CSSProperties, ReactNode } from 'react';
 /** The width the originals' own stories use, so a comparison is measured at the same size. */
 const CARD = 436;
 
-const head: CSSProperties = { font: '600 13px/1.4 inherit', margin: '0 0 8px' };
+const head: CSSProperties = {
+  fontSize: 'var(--mdt-font-size-body)',
+  fontWeight: 600,
+  lineHeight: 'var(--mdt-leading-450)',
+  margin: '0 0 8px',
+};
 
 const foot: CSSProperties = {
-  font: '13px/1.6 inherit',
+  fontSize: 'var(--mdt-font-size-body)',
+  lineHeight: 'var(--mdt-leading-500)',
   color: 'hsl(var(--mdt-muted-foreground))',
   borderTop: '1px solid hsl(var(--mdt-border))',
   paddingTop: 12,

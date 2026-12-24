@@ -49,7 +49,7 @@ function TablePager({
   const disabled = total === 0;
 
   return (
-    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-px-space-400 mdt-py-space-200 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90">
+    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-px-space-400 mdt-py-space-200 mdt-text-[13px] mdt-font-medium mdt-leading-500 mdt-text-neutral-90">
       <span className="tbl-count">
         {message ?? `${fmt(from)}–${fmt(to)} of ${fmt(total)} ${noun}`}
       </span>

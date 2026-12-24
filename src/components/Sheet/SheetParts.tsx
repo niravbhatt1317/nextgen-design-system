@@ -141,13 +141,13 @@ const SheetSection = forwardRef<HTMLElement, SheetSectionProps>(
           data-slot="sheet-section-head"
           className="mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-gap-space-300"
         >
-          <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-normal mdt-text-neutral-150">
+          <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-500 mdt-text-neutral-150">
             {title}
           </h3>
           {action}
         </div>
         {hint !== undefined && (
-          <p className="mdt-mt-space-100 mdt-text-xs mdt-leading-normal mdt-text-neutral-70">
+          <p className="mdt-mt-space-100 mdt-text-xs mdt-leading-450 mdt-text-neutral-70">
             {hint}
           </p>
         )}
@@ -225,13 +225,13 @@ const SheetField = forwardRef<HTMLDivElement, SheetFieldProps>(
         )}
         {...props}
       >
-        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-100 mdt-text-[13px] mdt-leading-normal mdt-text-neutral-90">
+        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-100 mdt-text-[13px] mdt-leading-500 mdt-text-neutral-90">
           {htmlFor === undefined ? label : <label htmlFor={htmlFor}>{label}</label>}
           {info !== undefined && info !== null ? (
             <InfoTip label={infoLabel ?? named}>{info}</InfoTip>
           ) : null}
         </span>
-        <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-150 mdt-text-[13px] mdt-font-medium mdt-leading-normal mdt-text-neutral-150">
+        <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-150 mdt-text-[13px] mdt-font-medium mdt-leading-500 mdt-text-neutral-150">
           {children ?? '-'}
         </div>
       </div>

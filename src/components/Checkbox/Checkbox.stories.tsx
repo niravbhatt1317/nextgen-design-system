@@ -228,7 +228,7 @@ export const ChipSizes: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Medium · 32px
         </p>
         <CheckboxGroup label="Priority">
@@ -238,7 +238,7 @@ export const ChipSizes: Story = {
         </CheckboxGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Small · 28px
         </p>
         <CheckboxGroup size="sm" label="Priority">
@@ -322,7 +322,7 @@ export const ChipsVersusTags: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           TagPill — 24px, a pill, carries a cross
         </p>
         <div className="mdt-flex mdt-gap-2">
@@ -331,7 +331,7 @@ export const ChipsVersusTags: Story = {
         </div>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Chip — 32px, rounded, carries a tick
         </p>
         <CheckboxGroup label="Affected services">

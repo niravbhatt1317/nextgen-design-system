@@ -1003,7 +1003,7 @@ function GroupedCredentials() {
                             tone="blue"
                             icon={<Icon name={FAMILY_ICON[g.t.family] ?? 'box'} />}
                           />
-                          <span className="mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[1.45] mdt-text-foreground">
+                          <span className="mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-450 mdt-text-foreground">
                             {c.ref}
                           </span>
                         </span>

@@ -897,7 +897,7 @@ export function AdvancedFilter<Row = unknown>({
                   >
                     <span
                       className={cn(
-                        'mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-[0.02em]',
+                        'mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps',
                         LABEL_INK
                       )}
                       data-group-label=""

@@ -148,7 +148,7 @@ type Story = StoryObj<typeof meta>;
 function Cell({ head, note, children }: { head: string; note?: string; children: ReactNode }) {
   return (
     <div className="mdt-flex mdt-w-[188px] mdt-shrink-0 mdt-flex-col mdt-gap-2">
-      <div className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-wide mdt-text-neutral-90">
+      <div className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
         {head}
         {note && (
           <span className="mdt-ml-1.5 mdt-font-normal mdt-normal-case mdt-tracking-normal mdt-text-faint">

@@ -128,7 +128,7 @@ export const SegmentedWidth: Story = {
   render: () => (
     <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Hugs its labels
         </p>
         <RadioGroup variant="segmented" defaultValue="week" aria-label="Range">
@@ -139,7 +139,7 @@ export const SegmentedWidth: Story = {
         </RadioGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Fills the column
         </p>
         <RadioGroup variant="segmented" fullWidth defaultValue="week" aria-label="Range">
@@ -158,7 +158,7 @@ export const SegmentedSizes: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Medium · 36px
         </p>
         <RadioGroup variant="segmented" defaultValue="all" aria-label="Status">
@@ -168,7 +168,7 @@ export const SegmentedSizes: Story = {
         </RadioGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Small · 32px, for a toolbar above a table
         </p>
         <RadioGroup variant="segmented" size="sm" defaultValue="all" aria-label="Status">

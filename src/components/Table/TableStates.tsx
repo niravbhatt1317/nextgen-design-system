@@ -88,7 +88,7 @@ function TableBlank({ kind, title, body, action, onAction }: TableBlankProps) {
       >
         <Icon name={c.icon} size={22} />
       </span>
-      <span className="mdt-text-sm mdt-font-semibold mdt-leading-[1.4] mdt-text-neutral-130">
+      <span className="mdt-text-sm mdt-font-semibold mdt-leading-500 mdt-text-neutral-130">
         {title ?? c.title}
       </span>
       <span className="mdt-max-w-[360px] mdt-text-xs mdt-text-faint">{body ?? c.body}</span>

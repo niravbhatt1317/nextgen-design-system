@@ -94,7 +94,7 @@ function Matrix() {
       {COLUMNS.map((c) => (
         <div
           key={c}
-          className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-wide mdt-text-neutral-90"
+          className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90"
         >
           {c}
         </div>

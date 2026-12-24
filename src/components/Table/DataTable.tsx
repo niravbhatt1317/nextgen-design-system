@@ -76,7 +76,7 @@ import type { TableColumnDef, TableSortDirection } from './Table.types';
  * the two cannot drift apart.
  */
 const MENU_HEADING =
-  'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-50';
+  'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-50';
 
 const ACTION_WIDTH = 100;
 const NAME_KEY = '__name';
@@ -1432,7 +1432,7 @@ function DataTable<Row>({
       {drag.drag && (
         <>
           <div
-            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-[11px] mdt-leading-[1.5] mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)]"
+            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-[11px] mdt-leading-400 mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)]"
             style={{ left: drag.drag.x - 20, top: drag.drag.y - 20 }}
             aria-hidden="true"
           >

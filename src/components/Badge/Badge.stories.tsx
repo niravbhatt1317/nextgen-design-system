@@ -89,7 +89,7 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
         width: 120,
         flex: 'none',
         fontSize: 11,
-        letterSpacing: '.08em',
+        letterSpacing: 'var(--mdt-tracking-caps)',
         textTransform: 'uppercase',
         color: 'hsl(var(--mdt-muted-foreground))',
         fontWeight: 600,

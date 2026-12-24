@@ -27,7 +27,7 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   <div
     style={{
       font: '600 11px/1 var(--mdt-font-mono)',
-      letterSpacing: '0.08em',
+      letterSpacing: 'var(--mdt-tracking-caps)',
       textTransform: 'uppercase',
       color: 'hsl(var(--mdt-neutral-70))',
       marginBottom: 10,

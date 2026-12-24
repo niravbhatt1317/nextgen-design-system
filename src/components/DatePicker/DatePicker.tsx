@@ -527,12 +527,12 @@ export function DatePicker({
             )}
           >
             <div className="mdt-border-0 mdt-border-b mdt-border-solid mdt-border-neutral-30 mdt-px-space-400 mdt-pb-space-300 mdt-pt-space-400">
-              <div className="mdt-text-sm mdt-font-semibold mdt-leading-[1.4] mdt-text-foreground">
+              <div className="mdt-text-sm mdt-font-semibold mdt-leading-500 mdt-text-foreground">
                 {draftDay
                   ? `${WEEKDAYS_SHORT[weekday(draftDay)] ?? ''}, ${String(draftDay.d)} ${MONTHS_SHORT[draftDay.mo] ?? ''}`
                   : 'No day yet'}
               </div>
-              <div className="mdt-mt-space-025 mdt-text-xs mdt-leading-normal mdt-text-faint">
+              <div className="mdt-mt-space-025 mdt-text-xs mdt-leading-450 mdt-text-faint">
                 Local time · 24-hour
               </div>
             </div>

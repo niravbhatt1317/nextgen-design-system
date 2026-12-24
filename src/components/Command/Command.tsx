@@ -242,7 +242,7 @@ const CommandShortcut = ({ className, ...props }: CommandShortcutProps) => {
   return (
     <span
       className={cn(
-        'mdt-ml-auto mdt-text-xs mdt-tracking-widest mdt-text-muted-foreground',
+        'mdt-ml-auto mdt-text-xs mdt-tracking-caps mdt-text-muted-foreground',
         className
       )}
       {...props}

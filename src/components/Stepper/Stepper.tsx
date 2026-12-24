@@ -227,7 +227,7 @@ const stepBody = ({ step, index, model, shown }: AcrossStepProps): ReactNode => 
     {shown === 'stacked' && step.description !== undefined && step.description !== '' ? (
       <span
         data-slot="stepper-description"
-        className={cn('mdt-text-xs mdt-leading-snug', SETTLES, DESCRIPTION_LOOK[model.look])}
+        className={cn('mdt-text-xs mdt-leading-400', SETTLES, DESCRIPTION_LOOK[model.look])}
       >
         {step.description}
       </span>

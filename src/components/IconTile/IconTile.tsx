@@ -44,7 +44,7 @@ export const iconTileVariants = cva(
          * .dp-pmark). A vendor with no mark that reads small wears a monogram ("OCI", "VMW") in black - the ink
          * that stays black in dark, as the plate stays white - 12/600, tracked 0.02em. */
         brand:
-          'mdt-border mdt-border-solid mdt-border-divider mdt-bg-[hsl(var(--mdt-fixed-fill))] mdt-text-xs mdt-font-semibold mdt-leading-none mdt-tracking-[0.02em] mdt-text-[hsl(var(--mdt-black))]',
+          'mdt-border mdt-border-solid mdt-border-divider mdt-bg-[hsl(var(--mdt-fixed-fill))] mdt-text-xs mdt-font-semibold mdt-leading-none mdt-tracking-caps mdt-text-[hsl(var(--mdt-black))]',
       },
       /* THE TILE SIZES ITS ICON (Pranjal, 2026-09-12: "icon size is too big" - a
        * 20px glyph in a 24px tile). The glyph is a little over half the tile at

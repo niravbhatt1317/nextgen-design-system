@@ -21,22 +21,22 @@ describe('SheetSection - the console drawer section', () => {
     expect(head()).not.toHaveClass('mdt-min-h-8');
   });
 
-  it('sets the heading 14/600 on its 1.5 line in the title ink', () => {
+  it('sets the heading 14/600 on a 20 line in the title ink', () => {
     render(<SheetSection title="Health" />);
     expect(screen.getByRole('heading', { name: 'Health' })).toHaveClass(
       'mdt-text-sm',
       'mdt-font-semibold',
-      'mdt-leading-normal',
+      'mdt-leading-500',
       'mdt-text-neutral-150'
     );
   });
 
-  it('sets the hint 12 on a 1.5 line in the quiet ink, 4 under the heading', () => {
+  it('sets the hint 12 on an 18 line in the quiet ink, 4 under the heading', () => {
     render(<SheetSection title="Health" hint="The last 24 hours." />);
     expect(screen.getByText('The last 24 hours.')).toHaveClass(
       'mdt-mt-space-100',
       'mdt-text-xs',
-      'mdt-leading-normal',
+      'mdt-leading-450',
       'mdt-text-neutral-70'
     );
   });

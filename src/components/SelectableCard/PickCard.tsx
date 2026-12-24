@@ -104,7 +104,7 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
           </span>
           {hasDescription ? (
             <span
-              className="mdt-truncate mdt-text-xs mdt-leading-normal mdt-text-faint"
+              className="mdt-truncate mdt-text-xs mdt-leading-450 mdt-text-faint"
               data-slot="pick-card-description"
             >
               {description}

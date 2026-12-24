@@ -249,7 +249,7 @@ function Demo({
       </div>
       <table className="mdt-w-full mdt-border-collapse mdt-text-[13px]">
         <thead>
-          <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-90">
+          <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
             {['Name', 'Role', 'Team', 'Source', 'Organization', 'Tags'].map((h) => (
               <th
                 key={h}

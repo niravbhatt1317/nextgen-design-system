@@ -196,6 +196,8 @@ export const halfOption =
                Measured, the two differ by 5.5, so the number's centre lands at the original's. */
             offsetCenter: [0, -17.5],
             formatter: (v: number) => `{n|${String(v)}}{pc|%}`,
+            /* E-04 (the per-cent sign) and E-05 (the caption below), both 10.
+               Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
             rich: {
               n: { fontSize: 14, fontWeight: 600, color: p.numberInk },
               pc: { fontSize: 10, fontWeight: 500, color: p.numberInk, padding: [3, 0, 0, 0] },
@@ -288,6 +290,9 @@ export const zonesOption =
             /* The CSS sets the number 15/600 and its per-cent sign 10/500 as a `tspan` on the
                same baseline. A gauge's `detail` is one string, but it takes rich text. */
             formatter: (v: number) => `{n|${String(v)}}{pc|%}`,
+            /* E-07 (8.7), E-08 (8.2, the word below) and E-09 (7.4, the end labels): 10, 9.5 and
+               8.5 in the 120 viewBox, shown at 104. They are this drawing's scale, not sizes.
+               Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
             rich: {
               n: { fontSize: 13, fontWeight: 600, color: p.text },
               pc: { fontSize: 8.7, fontWeight: 500, color: p.text, padding: [3.5, 0, 0, 0] },
@@ -418,6 +423,7 @@ export const barsOption =
       /* the CSS sets `yOf(v) + 3` as the BASELINE; this lands the box so the glyphs match — at
          5.8 both labels measured 0.3 low against the original's */
       top: yOf(v) - 6.1,
+      /* E-06, 10. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
       style: { text, fill: colour, font: `${String(weight)} 10px ${p.font}`, textAlign: 'right' },
     });
     return {

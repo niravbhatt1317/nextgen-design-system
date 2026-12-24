@@ -28,7 +28,7 @@ import type { BannerProps, BannerTone } from './Banner.types';
  * page because it arrived from somewhere else; a banner is part of the layout
  * and sits flat in it.
  */
-export const bannerVariants = cva(['mdt-flex mdt-w-full mdt-text-sm mdt-leading-normal'], {
+export const bannerVariants = cva(['mdt-flex mdt-w-full mdt-text-sm mdt-leading-500'], {
   variants: {
     tone: {
       info: 'mdt-bg-feedback-info-bg',

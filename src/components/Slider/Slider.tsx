@@ -57,7 +57,7 @@ interface HeadProps {
 /** The name row: the name, its ⓘ, a mark after them, a node at the right end; the hint under it. */
 const SliderHead = ({ label, hint, info, mark, aside }: HeadProps) => (
   <div className="mdt-min-w-0">
-    <div className="mdt-flex mdt-items-center mdt-gap-space-100 mdt-text-sm mdt-font-medium mdt-leading-[1.4] mdt-text-foreground">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-100 mdt-text-sm mdt-font-medium mdt-leading-500 mdt-text-foreground">
       {label}
       {info ? <InfoTip label={`About ${label.toLowerCase()}`}>{info}</InfoTip> : null}
       {mark ? <span className="mdt-ml-space-100 mdt-inline-flex">{mark}</span> : null}
@@ -68,7 +68,7 @@ const SliderHead = ({ label, hint, info, mark, aside }: HeadProps) => (
       ) : null}
     </div>
     {hint ? (
-      <div className="mdt-mt-space-050 mdt-text-xs mdt-leading-normal mdt-text-neutral-60">
+      <div className="mdt-mt-space-050 mdt-text-xs mdt-leading-450 mdt-text-neutral-60">
         {hint}
       </div>
     ) : null}
@@ -217,7 +217,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
         </div>
       </div>
       {!endsOnRuler && !hideEnds && !folded ? (
-        <div className="mdt-mt-space-200 mdt-flex mdt-items-baseline mdt-justify-between mdt-gap-space-300 mdt-text-xs mdt-tabular-nums mdt-leading-normal mdt-text-neutral-60">
+        <div className="mdt-mt-space-200 mdt-flex mdt-items-baseline mdt-justify-between mdt-gap-space-300 mdt-text-xs mdt-tabular-nums mdt-leading-450 mdt-text-neutral-60">
           <span>
             {startName} <span className="mdt-font-medium mdt-text-neutral-90">{show(min)}</span>
           </span>

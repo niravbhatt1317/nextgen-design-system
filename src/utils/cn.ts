@@ -1,6 +1,8 @@
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
+import { LEADING_NAMED_STEPS } from '@/styles/leading';
+import { TRACKING_STEPS } from '@/styles/tracking';
 import { SPACE_STEPS } from '@/styles/spacing';
 import { TYPE_STEPS } from '@/styles/type';
 
@@ -46,7 +48,14 @@ const twMerge = extendTailwindMerge({
   prefix: 'mdt-',
   extend: {
     theme: { spacing: [...SPACE_STEPS] },
-    classGroups: { 'font-size': [{ text: [...TYPE_STEPS] }] },
+    classGroups: {
+      'font-size': [{ text: [...TYPE_STEPS] }],
+      // The numbered leading steps already read as lengths. `flat` does not, so
+      // without this line it and a numbered step would BOTH survive a merge.
+      leading: [{ leading: [...LEADING_NAMED_STEPS] }],
+      // `caps` is not a name the merger knows as a letter spacing.
+      tracking: [{ tracking: [...TRACKING_STEPS] }],
+    },
   },
 });
 

@@ -303,7 +303,7 @@ export const DrawerTabs = ({
 const kpi = (n: number) => ({
   label: `KPI card ${String(n)}`,
   value: (
-    <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-130">
+    <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
       1,234
     </span>
   ),

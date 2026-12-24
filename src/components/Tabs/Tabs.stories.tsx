@@ -245,7 +245,7 @@ const MatrixCell = ({ type, state }: { type: TabsType; state: MatrixState }) => 
 };
 
 const HEAD =
-  'mdt-bg-neutral-10 mdt-px-4 mdt-py-3 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-90';
+  'mdt-bg-neutral-10 mdt-px-4 mdt-py-3 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90';
 const CELL = 'mdt-flex mdt-items-end mdt-border-t mdt-border-divider mdt-px-4 mdt-py-5';
 
 /**

@@ -146,7 +146,7 @@ function IconGalleryComponent() {
               aria-label={`Copy ${iconName} icon code`}
             >
               <Icon name={iconName} size="md" aria-hidden />
-              <span className="mdt-w-full mdt-truncate mdt-text-center mdt-text-[10px] mdt-leading-tight mdt-text-muted-foreground">
+              <span className="mdt-w-full mdt-truncate mdt-text-center mdt-text-size-caption mdt-leading-350 mdt-text-muted-foreground">
                 {iconName}
               </span>
             </button>

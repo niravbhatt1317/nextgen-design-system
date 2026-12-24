@@ -219,7 +219,7 @@ const th: CSSProperties = {
   borderBottom: '1px solid hsl(var(--mdt-border))',
   fontSize: 11.5,
   fontWeight: 600,
-  letterSpacing: '0.02em',
+  letterSpacing: 'var(--mdt-tracking-caps)',
   textTransform: 'uppercase',
   color: 'hsl(var(--mdt-muted-foreground))',
   /* Deliberately NOT nowrap. A heading like "Text on it, light" sets a hard floor on its column,
@@ -348,7 +348,7 @@ const Group = ({
           margin: '0 0 12px',
           fontSize: 13,
           maxWidth: '72ch',
-          lineHeight: 1.6,
+          lineHeight: 'var(--mdt-leading-500)',
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >
@@ -414,7 +414,7 @@ const gapText: CSSProperties = {
   margin: '0 0 22px',
   fontSize: 13,
   maxWidth: '72ch',
-  lineHeight: 1.65,
+  lineHeight: 'var(--mdt-leading-500)',
   color: 'hsl(var(--mdt-muted-foreground))',
 };
 
@@ -448,7 +448,7 @@ const SwitchProof = (): ReactNode => {
           margin: '0 0 12px',
           fontSize: 13,
           maxWidth: '72ch',
-          lineHeight: 1.6,
+          lineHeight: 'var(--mdt-leading-500)',
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >

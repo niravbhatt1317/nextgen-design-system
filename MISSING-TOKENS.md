@@ -38,10 +38,9 @@ decision we made on purpose.
 
 **11 categories missing, 1 partial, 1 mixed-by-hand, 1 set of live violations.**
 
-> **Font weight and letter spacing just became more urgent, not less.** The type scale shipped
-> sizes only, and Tailwind's size utilities carry a line-height that these tokens do not. Until
-> line height is tokenised, a component cannot move onto the new scale without silently losing
-> its leading — so the size tokens are minted and unused. See `src/docs/foundation/Type.mdx`.
+> **Line height shipped on 2026-12-22**, bundled into each type step, so components can now
+> migrate onto the type scale. Font weight is held until the rest of type is decided (Nirav,
+> 2026-12-22). See `src/docs/foundation/Type.mdx`.
 
 ---
 
@@ -410,8 +409,8 @@ nowhere to go — the same defect the 15 December naming ruling retired numbered
 shipped names say what each step is **for**, which the console's own rulebook had already
 measured: table cell 12, button 13, sidebar row 14, page title 20, card value 24.
 
-The old proposal was also right about one thing and it has not been done: *"each paired with a
-deliberate line height rather than a framework default."* The shipped tokens are **size only**,
+The old proposal was also right about one thing and it has not been done: _"each paired with a
+deliberate line height rather than a framework default."_ The shipped tokens are **size only**,
 which is precisely why no component has been migrated onto them — see 4c.
 
 **Scale set by ruling, not by preference.** 11/12/13/14/16/20/24/30/32, measured from the product
@@ -420,26 +419,26 @@ the steps.
 
 ### 4b · Weight
 
-Components use `mdt-font-medium`, `mdt-font-semibold`, `mdt-font-bold` — Tailwind defaults.
+**No longer missing — shipped 2026-12-24.** `--mdt-font-weight-regular` (400), `-medium` (500),
+`-semibold` (600), `-bold` (700). Tailwind's own weight utilities point at them, so the components
+needed no rename. The list is `src/styles/weight.ts`; bold has one job, a strong word inside a
+sentence (`DECISIONS.md`, 2026-12-24).
 
-**Proposed tokens:** `--mdt-font-weight-regular`, `-medium`, `-semibold`, `-bold`
+### 4c · Line height — shipped 2026-12-22
 
-### 4c · Line height — now the blocker
+**No longer missing.** Eight numbered steps and `flat` (`--mdt-leading-350` … `--mdt-leading-900`,
+`--mdt-leading-flat`), and every type step now carries one as its default — so a component moving
+off a Tailwind size utility keeps its leading. The list is `src/styles/leading.ts`; the reasoning,
+and the census it came from, are in its header and in `DECISIONS.md` (2026-12-22).
 
-**This is what stands between the size tokens and any component using them.** Tailwind's size
-utilities set a line-height as well as a size (`.mdt-text-xs` emits `line-height: 1rem`); the
-shipped size tokens set only the size. A component swapping one for the other keeps its pixels
-and **silently loses its leading** — nothing errors, the text just reflows.
-
-Not tokenised at all. Currently inherited from whatever font-size class is applied.
-
-**Proposed tokens:** `--mdt-line-height-tight`, `-normal`, `-relaxed`
+`Tabs` and `KpiCard` are the first consumers, and nothing on screen moved for either.
 
 ### 4d · Letter spacing
 
-`mdt-tracking-widest` appears in Command with no token behind it.
-
-**Proposed tokens:** `--mdt-tracking-tight`, `-normal`, `-wide`
+**No longer missing — shipped 2026-12-24.** `--mdt-tracking-tight` (−0.01em, large figures and
+titles) and `--mdt-tracking-caps` (0.04em, uppercase labels and shortcut hints). The list is
+`src/styles/tracking.ts`. The wide spacing on masked secrets and code fields is deliberately not a
+token (`DECISIONS.md`, 2026-12-24).
 
 **Open question for design:** is there an agreed type scale anywhere — a Figma file, a spec, a
 screenshot? If one exists we tokenise it. If not, this is a decision to make.

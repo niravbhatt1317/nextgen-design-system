@@ -51,7 +51,7 @@ const BIN_VERB = /^(delete|remove|permanently delete)\b/i;
  * console's `strong` style draws it.
  */
 const BODY = cn(
-  'mdt-text-sm mdt-leading-normal mdt-text-neutral-90',
+  'mdt-text-sm mdt-leading-500 mdt-text-neutral-90',
   '[&_b]:mdt-font-semibold [&_b]:mdt-text-neutral-150',
   '[&_strong]:mdt-font-semibold [&_strong]:mdt-text-neutral-150'
 );

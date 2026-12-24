@@ -90,7 +90,7 @@ const KeyValuesBuilder = forwardRef<HTMLDivElement, KeyValuesBuilderProps>(
           <span className="mdt-inline-flex mdt-items-center mdt-gap-space-100">
             <span
               id={labelId}
-              className="mdt-text-[13px] mdt-font-medium mdt-leading-[1.4] mdt-text-neutral-90"
+              className="mdt-text-[13px] mdt-font-medium mdt-leading-450 mdt-text-neutral-90"
             >
               {label}
             </span>

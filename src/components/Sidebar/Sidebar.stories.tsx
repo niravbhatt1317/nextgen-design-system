@@ -561,7 +561,7 @@ export const FigmaDesign: Story = {
         <SidebarCollapse title="Collections" defaultOpen>
           <SidebarItem
             icon={
-              <div className="mdt-flex mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded mdt-border mdt-border-border mdt-text-[10px] mdt-font-medium">
+              <div className="mdt-flex mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded mdt-border mdt-border-border mdt-text-size-caption mdt-font-medium">
                 I
               </div>
             }
@@ -669,7 +669,7 @@ export const FigmaDesign: Story = {
           </SidebarItem>
           <SidebarItem
             icon={
-              <div className="mdt-flex mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded mdt-border mdt-border-border mdt-text-[10px] mdt-font-medium">
+              <div className="mdt-flex mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded mdt-border mdt-border-border mdt-text-size-caption mdt-font-medium">
                 M
               </div>
             }
@@ -678,7 +678,7 @@ export const FigmaDesign: Story = {
           </SidebarItem>
           <SidebarItem
             icon={
-              <div className="mdt-flex mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded mdt-border mdt-border-border mdt-text-[10px] mdt-font-medium">
+              <div className="mdt-flex mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded mdt-border mdt-border-border mdt-text-size-caption mdt-font-medium">
                 K
               </div>
             }

@@ -176,7 +176,8 @@ function FileMark({ name }: { readonly name: string }) {
           x="20"
           y="36"
           textAnchor="middle"
-          fontSize={extensionOf(name).length > 3 ? 9 : 10}
+          /* E-03, 10 for every type. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
+          fontSize={10}
           fontWeight="700"
           fill="currentColor"
         >

@@ -125,8 +125,8 @@ describe('KpiCard size', () => {
     const value = screen.getByText('12');
     expect(value).toHaveClass('kpi-value', 'mdt-text-base', 'mdt-leading-6', 'mdt-font-semibold');
     expect(value).not.toHaveClass('mdt-text-2xl', 'mdt-font-medium');
-    expect(screen.getByText('Sites')).toHaveClass('mdt-text-xs');
-    expect(screen.getByText('across three regions')).toHaveClass('mdt-text-xs');
+    expect(screen.getByText('Sites')).toHaveClass('mdt-text-size-body-small');
+    expect(screen.getByText('across three regions')).toHaveClass('mdt-text-size-body-small');
   });
 
   it('sm reaches every segment of a group', () => {

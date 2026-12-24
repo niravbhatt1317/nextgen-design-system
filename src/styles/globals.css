@@ -829,6 +829,53 @@
     --mdt-font-size-display: 1.5rem; /* 24px - KPI value (T-07) */
     --mdt-font-size-display-large: 1.875rem; /* 30px - ruled 2026-12-21 */
     --mdt-font-size-display-xlarge: 2rem; /* 32px - ruled 2026-12-21 */
+    --mdt-font-size-code: 0.75rem; /* 12px - code, with the mono face (2026-12-22) */
+
+    /* ============================================
+       LEADING - the line-height ladder (2026-12-22)
+       Seven steps and `flat`. Measured: 91% of every pixel leading in the
+       console and this library already sat on 16/20/24/28/32/36, and 18 is
+       the one ruled exception. Numbered as the spacing scale numbers the same
+       values (400 = 16px in both) because a leading step has no role of its
+       own - 16 serves 11 and 12, 20 serves 13 and 14.
+       Every type step above carries one of these as its default, so these are
+       written only to depart from it, and always after the size.
+       src/styles/leading.ts is the one list this is generated from.
+       ============================================ */
+    --mdt-leading-flat: 1; /* the glyph itself - marks, digits, KPI figures */
+    --mdt-leading-350: 0.875rem; /* 14px - an 11px second line, and nothing larger */
+    --mdt-leading-400: 1rem; /* 16px */
+    --mdt-leading-450: 1.125rem; /* 18px - Tabs, KPI labels, code */
+    --mdt-leading-500: 1.25rem; /* 20px */
+    --mdt-leading-600: 1.5rem; /* 24px */
+    --mdt-leading-700: 1.75rem; /* 28px */
+    --mdt-leading-800: 2rem; /* 32px */
+    --mdt-leading-900: 2.25rem; /* 36px */
+
+    /* ============================================
+       FONT WEIGHT - the four the product writes (2026-12-24)
+       Counted across the console and this library: 500, 600, 400 and 700,
+       and nothing between. Tailwind's own weight utilities point at these,
+       so no component was renamed.
+       bold has ONE job - a strong word inside a sentence. Never a heading.
+       src/styles/weight.ts is the one list this is generated from.
+       ============================================ */
+    --mdt-font-weight-regular: 400; /* reading text, plain rows */
+    --mdt-font-weight-medium: 500; /* labels, buttons, menu items, names */
+    --mdt-font-weight-semibold: 600; /* titles, section heads, the active tab */
+    --mdt-font-weight-bold: 700; /* a strong word inside a sentence */
+
+    /* ============================================
+       LETTER SPACING - two jobs (2026-12-24)
+       Ten values were in use across the console and this library; every
+       line was shown before and after folding them into these two.
+       em, not rem: it has to follow the size it sits on.
+       Masked secrets and code fields keep their own wide spacing - that is
+       a property of those parts, not a type style.
+       src/styles/tracking.ts is the one list this is generated from.
+       ============================================ */
+    --mdt-tracking-tight: -0.01em; /* large figures and titles */
+    --mdt-tracking-caps: 0.04em; /* uppercase labels, shortcut hints */
 
     /* Inter first, then the system stack (Nirav, 2026-12-22: "Inter is default"). Until then
      * the default named no face at all, and the console and this Storybook each overrode

@@ -1,7 +1,10 @@
 import type { Config } from 'tailwindcss';
 
 import { SPACE_UTILITIES } from './src/styles/spacing';
-import { TYPE_UTILITIES } from './src/styles/type';
+import { LEADING_UTILITIES } from './src/styles/leading';
+import { TRACKING_UTILITIES } from './src/styles/tracking';
+import { WEIGHT_UTILITIES } from './src/styles/weight';
+import { TYPE_FONT_SIZE } from './src/styles/type';
 
 const config: Config = {
   // THE ONE SWITCH is <html data-theme="dark"> (2026-09-26; the console's since
@@ -296,7 +299,15 @@ const config: Config = {
       // working, because ~1,900 uses of that form are not one change.
       // See src/styles/type.ts, the one list, and src/styles/type.test.ts,
       // which fails when globals.css and that list stop agreeing.
-      fontSize: TYPE_UTILITIES,
+      fontSize: TYPE_FONT_SIZE,
+      // The leading ladder. `extend`, so Tailwind's own leading keys - which
+      // the components use about 160 times - keep working beside it.
+      lineHeight: LEADING_UTILITIES,
+      // The four weights. Tailwind's own keys, re-pointed at custom properties,
+      // so the ~650 existing uses resolve to tokens without a rename.
+      fontWeight: WEIGHT_UTILITIES,
+      // Letter spacing: two jobs. `tight` replaces Tailwind's own -0.025em.
+      letterSpacing: TRACKING_UTILITIES,
       width: {
         toast: 'var(--mdt-toast-width)',
       },

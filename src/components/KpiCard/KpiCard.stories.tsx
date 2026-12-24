@@ -457,7 +457,7 @@ export const Filled: Story = {
 const line = (text: string, ink?: 'success' | 'warning' | 'danger' | 'faint') => (
   <span
     className={cn(
-      'mdt-block mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-[1.5]',
+      'mdt-block mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500',
       ink === 'faint' && 'mdt-text-faint'
     )}
     style={ink && ink !== 'faint' ? { color: `var(--mdt-badge-${ink}-ink)` } : undefined}

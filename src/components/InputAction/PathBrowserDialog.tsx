@@ -139,7 +139,7 @@ function PathBrowserDialog({
             />
           ) : null}
 
-          <div className="mdt-mt-space-250 mdt-text-[11px] mdt-leading-[1.4] mdt-text-neutral-50">
+          <div className="mdt-mt-space-250 mdt-text-[11px] mdt-leading-400 mdt-text-neutral-50">
             Selected path:{' '}
             {selected ? (
               <span className="mdt-font-mono mdt-text-neutral-130">{selected}</span>

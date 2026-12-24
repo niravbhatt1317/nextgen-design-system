@@ -35,11 +35,12 @@ const FlagMark = ({
 }) => {
   const drawn = code && renderFlag ? renderFlag(code) : null;
   if (drawn !== null && drawn !== undefined && drawn !== false) return <>{drawn}</>;
+  /* E-02, 10 in the 18 tile. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
   return (
     <span
       aria-hidden="true"
       data-phone-flag-tile=""
-      className="mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-neutral-10 mdt-text-[10px] mdt-font-semibold mdt-leading-none mdt-tracking-[0.02em] mdt-text-foreground mdt-shadow-[0_0_0_1px_hsl(var(--mdt-foreground)/0.08)]"
+      className="mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-neutral-10 mdt-text-[10px] mdt-font-semibold mdt-leading-none mdt-tracking-caps mdt-text-foreground mdt-shadow-[0_0_0_1px_hsl(var(--mdt-foreground)/0.08)]"
     >
       {(code || '—').slice(0, 2)}
     </span>
@@ -208,7 +209,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             renderOption={({ option, selected }) => (
               <span
                 data-selected={selected || undefined}
-                className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-space-250 mdt-text-[13px] mdt-leading-[1.4]"
+                className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-space-250 mdt-text-[13px] mdt-leading-450"
               >
                 <FlagMark code={option.value} renderFlag={renderFlag} />
                 <span className="mdt-min-w-0 mdt-flex-auto mdt-truncate mdt-text-foreground">

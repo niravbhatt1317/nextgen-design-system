@@ -217,7 +217,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
         <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100 mdt-self-center">
           {heading !== undefined ? (
             <HeadingTag
-              className="mdt-m-space-0 mdt-text-base mdt-font-semibold mdt-leading-tight mdt-tracking-tight"
+              className="mdt-m-space-0 mdt-text-base mdt-font-semibold mdt-leading-500 mdt-tracking-tight"
               data-testid="card-header-heading"
             >
               {heading}
@@ -225,7 +225,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
           ) : null}
           {supporting !== undefined ? (
             <p
-              className="mdt-m-space-0 mdt-text-sm mdt-leading-normal mdt-text-neutral-90"
+              className="mdt-m-space-0 mdt-text-sm mdt-leading-500 mdt-text-neutral-90"
               data-testid="card-header-supporting"
             >
               {supporting}
@@ -256,7 +256,7 @@ const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(
     return (
       <div
         ref={ref}
-        className={cn('mdt-text-sm mdt-leading-normal', pad.x, pad.top, pad.bottom, className)}
+        className={cn('mdt-text-sm mdt-leading-500', pad.x, pad.top, pad.bottom, className)}
         data-slot="card-body"
         data-testid="card-body"
         {...rest}

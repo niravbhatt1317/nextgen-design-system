@@ -18,17 +18,17 @@ describe('SheetField - the fact row', () => {
     expect(row).not.toHaveClass('mdt-min-h-8');
   });
 
-  it('reads the value in the reading ink and the label in the secondary ink, both 13 / 1.5', () => {
+  it('reads the value in the reading ink and the label in the secondary ink, both 13 / 20', () => {
     render(<SheetField label="Email">sarah@company.com</SheetField>);
     const label = screen.getByText('Email');
-    expect(label).toHaveClass('mdt-text-[13px]', 'mdt-leading-normal', 'mdt-text-neutral-90');
+    expect(label).toHaveClass('mdt-text-[13px]', 'mdt-leading-500', 'mdt-text-neutral-90');
     const value = screen.getByText('sarah@company.com');
     expect(value).toHaveClass(
       'mdt-flex',
       'mdt-flex-wrap',
       'mdt-gap-space-150',
       'mdt-font-medium',
-      'mdt-leading-normal',
+      'mdt-leading-500',
       'mdt-text-neutral-150'
     );
   });

@@ -252,7 +252,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
           }}
           className={cn(
             PLAIN,
-            'mdt-min-w-0 mdt-flex-1 mdt-truncate mdt-text-xs mdt-leading-normal mdt-text-neutral-130'
+            'mdt-min-w-0 mdt-flex-1 mdt-truncate mdt-text-xs mdt-leading-450 mdt-text-neutral-130'
           )}
         >
           {name}
@@ -302,11 +302,11 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
               'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-025 mdt-pt-space-150'
             )}
           >
-            <span className="mdt-max-w-full mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-[1.3] mdt-text-neutral-130">
+            <span className="mdt-max-w-full mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-400 mdt-text-neutral-130">
               {item.label}
             </span>
             {item.description && (
-              <span className="mdt-max-w-full mdt-truncate mdt-text-[11px] mdt-leading-[1.2] mdt-text-faint">
+              <span className="mdt-max-w-full mdt-truncate mdt-text-[11px] mdt-leading-350 mdt-text-faint">
                 {item.description}
               </span>
             )}
@@ -314,7 +314,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
           <span
             className={cn(
               /* 7 down so the count rides the NAME line, as the header note describes */
-              'mdt-mt-[7px] mdt-shrink-0 mdt-whitespace-nowrap mdt-text-[11px] mdt-font-medium mdt-leading-normal',
+              'mdt-mt-[7px] mdt-shrink-0 mdt-whitespace-nowrap mdt-text-[11px] mdt-font-medium mdt-leading-400',
               p.narrowed ? 'mdt-text-blue-60' : 'mdt-text-faint'
             )}
           >
@@ -372,11 +372,11 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
                 {group.icon}
               </span>
             )}
-            <span className="mdt-truncate mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-leading-[1.4] mdt-tracking-[0.05em] mdt-text-neutral-90">
+            <span className="mdt-truncate mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-leading-400 mdt-tracking-caps mdt-text-neutral-90">
               {group.label}
             </span>
           </button>
-          <span className="mdt-shrink-0 mdt-font-mono mdt-text-[11px] mdt-leading-normal mdt-text-faint">
+          <span className="mdt-shrink-0 mdt-font-mono mdt-text-[11px] mdt-leading-400 mdt-text-faint">
             {onN}/{group.items.length}
           </span>
         </div>
@@ -485,7 +485,7 @@ const TreeSelect = forwardRef<HTMLButtonElement, TreeSelectProps>(function TreeS
             />
             <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-px-space-050">
               <span
-                className="mdt-text-xs mdt-font-medium mdt-leading-[1.4] mdt-text-faint"
+                className="mdt-text-xs mdt-font-medium mdt-leading-400 mdt-text-faint"
                 aria-live="polite"
               >
                 {status}

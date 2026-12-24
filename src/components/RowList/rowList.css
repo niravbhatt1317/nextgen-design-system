@@ -92,7 +92,7 @@
   min-width: 0;
   font-size: 12px;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: var(--mdt-leading-450);
   color: hsl(var(--mdt-neutral-150));
 }
 .mdt-rowlist__text[data-role='secondary'] {

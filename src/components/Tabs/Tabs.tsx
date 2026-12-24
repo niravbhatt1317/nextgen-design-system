@@ -91,13 +91,14 @@ const listClass = (type: TabsType, hairline: boolean): string => {
 };
 
 /* THE LABEL, both types (K-Tabs-02 to K-Tabs-05): 13/500 on an 18 line in
- * the faint ink (#8FA0BD, K-Tabs-03); hover neutral-90; the active one in the primary colour, and it
+ * the faint ink (#8FA0BD, K-Tabs-03) - the body step with its default 20 line
+ * overridden to the 18 step, size first and leading second (2026-12-22); hover neutral-90; the active one in the primary colour, and it
  * stays primary under the pointer; disabled neutral-40 with a not-allowed cursor
  * (not pointer-events-none, or the cursor never shows). 6 between the icon, the
  * label and the count (K-Tabs-13). Colour moves in 120ms (K-Tabs-23). */
 const TRIGGER_BASE = cn(
   'mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-whitespace-nowrap',
-  'mdt-text-[13px] mdt-font-medium mdt-leading-[18px] mdt-text-faint',
+  'mdt-text-size-body mdt-font-medium mdt-leading-450 mdt-text-faint',
   'mdt-transition-colors mdt-duration-[120ms] mdt-ease-[ease]',
   'hover:mdt-text-neutral-90',
   'data-[state=active]:mdt-text-primary data-[state=active]:hover:mdt-text-primary',

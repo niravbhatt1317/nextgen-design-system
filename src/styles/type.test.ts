@@ -5,7 +5,15 @@ import { describe, expect, it } from 'vitest';
 
 import { cn } from '@/utils';
 
-import { TYPE_ROOT_PX, TYPE_SCALE, TYPE_STEPS, TYPE_UTILITIES } from './type';
+import { LEADING_SCALE } from './leading';
+import {
+  TYPE_FONT_SIZE,
+  TYPE_LEADING_DEFAULT,
+  TYPE_ROOT_PX,
+  TYPE_SCALE,
+  TYPE_STEPS,
+  TYPE_UTILITIES,
+} from './type';
 
 /** `0.8125rem` -> 13. Every assertion below reasons in px, because every ruling is written in px. */
 const toPx = (value: string) => Number.parseFloat(value) * TYPE_ROOT_PX;
@@ -58,7 +66,9 @@ describe('the type scale', () => {
   });
 
   describe('the scale is the one the rulebook rules', () => {
-    const px = TYPE_STEPS.map((step) => toPx(TYPE_SCALE[step]));
+    /** `size-code` is a tenth NAME, not a tenth size - it is 12, which the scale already has. */
+    const RULED_STEPS = TYPE_STEPS.filter((step) => step !== 'size-code');
+    const px = RULED_STEPS.map((step) => toPx(TYPE_SCALE[step]));
 
     it('is exactly the nine ruled steps, in order', () => {
       expect(px).toEqual([11, 12, 13, 14, 16, 20, 24, 30, 32]);
@@ -96,6 +106,46 @@ describe('the type scale', () => {
     });
   });
 
+  describe('every step carries a default leading', () => {
+    const leadingPx = (step: (typeof TYPE_STEPS)[number]) =>
+      toPx(LEADING_SCALE[TYPE_LEADING_DEFAULT[step]]);
+
+    it('pairs each size with the measured leading', () => {
+      expect(TYPE_STEPS.map((step) => [toPx(TYPE_SCALE[step]), leadingPx(step)])).toEqual([
+        [11, 16],
+        [12, 16],
+        [13, 20],
+        [14, 20],
+        [16, 24],
+        [20, 28],
+        [24, 32],
+        [30, 36],
+        [32, 36],
+        [12, 18],
+      ]);
+    });
+
+    it('never gives a step a line shorter than its own glyphs', () => {
+      const cramped = TYPE_STEPS.filter((step) => leadingPx(step) < toPx(TYPE_SCALE[step]));
+
+      expect(cramped).toEqual([]);
+    });
+
+    it.each(TYPE_STEPS)(
+      'hands Tailwind %s as a size and a leading, both custom properties',
+      (step) => {
+        expect(TYPE_FONT_SIZE[step]).toEqual([
+          `var(--mdt-font-${step})`,
+          `var(--mdt-leading-${TYPE_LEADING_DEFAULT[step]})`,
+        ]);
+      }
+    );
+
+    it('puts code on 12, the size the console already writes it at', () => {
+      expect(toPx(TYPE_SCALE['size-code'])).toBe(12);
+    });
+  });
+
   describe('the utilities point at the custom properties', () => {
     it.each(TYPE_STEPS)('maps %s to its own var()', (step) => {
       expect(TYPE_UTILITIES[step]).toBe(`var(--mdt-font-${step})`);
@@ -116,12 +166,27 @@ describe('the type scale', () => {
     });
 
     it('lets a size and a colour coexist, in either order', () => {
-      expect(cn('mdt-text-subtle', 'mdt-text-size-body')).toBe('mdt-text-subtle mdt-text-size-body');
-      expect(cn('mdt-text-size-body', 'mdt-text-subtle')).toBe('mdt-text-size-body mdt-text-subtle');
+      expect(cn('mdt-text-subtle', 'mdt-text-size-body')).toBe(
+        'mdt-text-subtle mdt-text-size-body'
+      );
+      expect(cn('mdt-text-size-body', 'mdt-text-subtle')).toBe(
+        'mdt-text-size-body mdt-text-subtle'
+      );
     });
 
     it("still conflicts with Tailwind's own size steps, which components still use", () => {
       expect(cn('mdt-text-sm', 'mdt-text-size-body')).toBe('mdt-text-size-body');
+    });
+
+    /**
+     * A size sets a line height, so a size written AFTER a leading replaces it.
+     * That is correct, and it is why the override is always written second.
+     */
+    it('keeps a leading written after the size, and drops one written before it', () => {
+      expect(cn('mdt-text-size-body', 'mdt-leading-450')).toBe(
+        'mdt-text-size-body mdt-leading-450'
+      );
+      expect(cn('mdt-leading-450', 'mdt-text-size-body')).toBe('mdt-text-size-body');
     });
   });
 });

@@ -56,14 +56,14 @@ const railBody = (step: StepperStep, index: number, model: StepModel): ReactNode
       <StepLabel
         label={step.label}
         model={model}
-        className="mdt-text-sm mdt-leading-[1.3]"
+        className="mdt-text-sm mdt-leading-450"
         ink={LABEL_INK}
       />
       {step.description !== undefined && step.description !== '' ? (
         <span
           data-slot="stepper-description"
           className={cn(
-            'mdt-truncate mdt-text-xs mdt-leading-[1.4]',
+            'mdt-truncate mdt-text-xs mdt-leading-400',
             SETTLES,
             DESCRIPTION_LOOK[model.look]
           )}

@@ -123,7 +123,7 @@ export const TryIt: Story = {
     return (
       <div className="mdt-max-w-[460px]">
         <Upload {...args} sender={sender} />
-        <p className="mdt-mt-4 mdt-text-xs mdt-leading-relaxed mdt-text-muted-foreground">
+        <p className="mdt-mt-4 mdt-text-xs mdt-leading-500 mdt-text-muted-foreground">
           <b className="mdt-text-foreground">Things to try.</b> Drop a few files at once. Cancel one
           while its bar is still moving. Every third upload fails on purpose, so keep going to see
           the reason and the Retry. Add a sixth and it tells you the limit. For a picture with a

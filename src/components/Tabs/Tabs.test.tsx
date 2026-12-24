@@ -73,9 +73,9 @@ describe('the label (K-Tabs-02 to 05, 07)', () => {
   it('is 13/500 on an 18 line, the faint ink at rest', () => {
     render(three());
     expect(tab('Grants')).toHaveClass(
-      'mdt-text-[13px]',
+      'mdt-text-size-body',
       'mdt-font-medium',
-      'mdt-leading-[18px]',
+      'mdt-leading-450',
       'mdt-text-faint'
     );
   });

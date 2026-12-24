@@ -16,7 +16,7 @@ const MOST = 4;
  * segments 12 clear of the edges. A figure that needs looking at keeps its tone on the number, as the fleet's
  * FigValue does. A figure with `onOpen` is the card's clickable segment, with the card's own cue. */
 const VALUE =
-  'mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-[1.5]';
+  'mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500';
 const INK: Record<NonNullable<SheetFigure['tone']>, string> = {
   neutral: 'mdt-text-neutral-130',
   warning: 'mdt-text-[var(--mdt-badge-warning-ink)]',

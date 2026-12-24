@@ -814,19 +814,19 @@ read.
 
 <!-- generated:census:start -->
 
-**376 tokens**, counted by parsing the sources rather than by hand.
+**392 tokens**, counted by parsing the sources rather than by hand.
 
 | Tier                                        | Families | Tokens  |
 | ------------------------------------------- | -------- | ------- |
 | Tier 1 · primitive ramps                    | 17       | **147** |
-| Tier 2 · semantic                           | 32       | **181** |
+| Tier 2 · semantic                           | 34       | **197** |
 | Tier 2 · non-colour scales                  | 4        | **40**  |
 | Tier 3 · declared in a component stylesheet | 4        | **8**   |
-|                                             |          | **376** |
+|                                             |          | **392** |
 
 **Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
 
-**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `avatar` 12 · `font` 11 · `nav` 11 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
+**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `font` 16 · `avatar` 12 · `nav` 11 · `leading` 9 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `tracking` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
 
 **Tier 2 · non-colour scales** — `space` 23 · `z` 10 · `shadow` 6 · `radius` 1
 
@@ -890,7 +890,7 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-z-toast`                    | `1050`                                                                | _same_                                                                 |                                     |
 | `--mdt-z-tooltip`                  | `1040`                                                                | _same_                                                                 |                                     |
 
-### Semantic — 181
+### Semantic — 197
 
 | Token                               | Light                                                                                           | Dark                            | Note                                  |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
@@ -1033,17 +1033,31 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-font-size-body-large` | `0.875rem` | _same_ | 14px |
 | `--mdt-font-size-body-small` | `0.75rem` | _same_ | 12px |
 | `--mdt-font-size-caption` | `0.6875rem` | _same_ | 11px - the floor (T-06) |
+| `--mdt-font-size-code` | `0.75rem` | _same_ | 12px - code, with the mono face (2026-12-22) |
 | `--mdt-font-size-display` | `1.5rem` | _same_ | 24px - KPI value (T-07) |
 | `--mdt-font-size-display-large` | `1.875rem` | _same_ | 30px - ruled 2026-12-21 |
 | `--mdt-font-size-display-xlarge` | `2rem` | _same_ | 32px - ruled 2026-12-21 |
 | `--mdt-font-size-heading` | `1.25rem` | _same_ | 20px - page title (T-07) |
 | `--mdt-font-size-heading-small` | `1rem` | _same_ | 16px |
+| `--mdt-font-weight-bold` | `700` | _same_ | a strong word inside a sentence |
+| `--mdt-font-weight-medium` | `500` | _same_ | labels, buttons, menu items, names |
+| `--mdt-font-weight-regular` | `400` | _same_ | reading text, plain rows |
+| `--mdt-font-weight-semibold` | `600` | _same_ | titles, section heads, the active tab |
 | `--mdt-foreground` | `var(--mdt-black)` | `220 36.59% 91.96%` | |
 | `--mdt-info` | `var(--mdt-azure-60)` | `207.06 100% 50%` | 2026-09-03: the console's interactive blue; was blue-50 |
 | `--mdt-info-foreground` | `var(--mdt-white)` | `217.24 56.86% 10%` | |
 | `--mdt-input` | `var(--mdt-neutral-40)` | `216.77 40.26% 15.1%` | |
 | `--mdt-inverse` | `var(--mdt-neutral-130)` | `216.67 30.51% 23.14%` | |
 | `--mdt-inverse-foreground` | `var(--mdt-white)` | `217.5 29.27% 83.92%` | |
+| `--mdt-leading-350` | `0.875rem` | _same_ | 14px - an 11px second line, and nothing larger |
+| `--mdt-leading-400` | `1rem` | _same_ | 16px |
+| `--mdt-leading-450` | `1.125rem` | _same_ | 18px - Tabs, KPI labels, code |
+| `--mdt-leading-500` | `1.25rem` | _same_ | 20px |
+| `--mdt-leading-600` | `1.5rem` | _same_ | 24px |
+| `--mdt-leading-700` | `1.75rem` | _same_ | 28px |
+| `--mdt-leading-800` | `2rem` | _same_ | 32px |
+| `--mdt-leading-900` | `2.25rem` | _same_ | 36px |
+| `--mdt-leading-flat` | `1` | _same_ | the glyph itself - marks, digits, KPI figures |
 | `--mdt-muted` | `var(--mdt-neutral-30)` | `216.36 36.26% 17.84%` | |
 | `--mdt-muted-foreground` | `var(
       --mdt-ink-500
@@ -1091,6 +1105,8 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-surface-raised` | `var(--mdt-white)` | `216.77 40.26% 15.1%` | |
 | `--mdt-tile-blue-ink` | `var(--mdt-blue-60)` | `208.45 61.01% 68.82%` | |
 | `--mdt-toast-width` | `356px` | _same_ | |
+| `--mdt-tracking-caps` | `0.04em` | _same_ | uppercase labels, shortcut hints |
+| `--mdt-tracking-tight` | `-0.01em` | _same_ | large figures and titles |
 | `--mdt-warning` | `var(--mdt-orange-50)` | `50.16 100% 49.02%` | |
 | `--mdt-warning-foreground` | `var(--mdt-black)` | `217.24 56.86% 10%` | |
 

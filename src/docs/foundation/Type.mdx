@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Type scale
 
-Nine steps. Every one was measured from the product, not chosen from a ladder.
+Nine sizes, each with the leading it was measured with, and one more name for code.
 
 Until 22 December this library had no type tokens at all — type ran on Tailwind's defaults, and the
 console it serves wrote **36 different font sizes**, nine of them fractional. The sizes below are
@@ -14,17 +14,17 @@ what is left after every other one was moved onto them.
 
 ## The scale
 
-| Token | Utility | rem | px | The job it does |
-| --- | --- | --- | --- | --- |
-| `--mdt-font-size-caption` | `mdt-text-size-caption` | `0.6875rem` | **11** | The floor. Table headers, a mark's initials, micro-labels. |
-| `--mdt-font-size-body-small` | `mdt-text-size-body-small` | `0.75rem` | **12** | Table cells, tabs, badges, card labels, breadcrumbs. |
-| `--mdt-font-size-body` | `mdt-text-size-body` | `0.8125rem` | **13** | **The default.** Buttons, toolbar controls, anything with no reason to differ. |
-| `--mdt-font-size-body-large` | `mdt-text-size-body-large` | `0.875rem` | **14** | Sidebar rows, and body copy that needs to be easier. |
-| `--mdt-font-size-heading-small` | `mdt-text-size-heading-small` | `1rem` | **16** | Section headers, modal titles. |
-| `--mdt-font-size-heading` | `mdt-text-size-heading` | `1.25rem` | **20** | Page titles. |
-| `--mdt-font-size-display` | `mdt-text-size-display` | `1.5rem` | **24** | KPI values, import counts. |
-| `--mdt-font-size-display-large` | `mdt-text-size-display-large` | `1.875rem` | **30** | Hero titles, the figure inside a progress ring. |
-| `--mdt-font-size-display-xlarge` | `mdt-text-size-display-xlarge` | `2rem` | **32** | The largest sanctioned size. |
+| Token                            | Utility                        | rem         | px     | The job it does                                                                |
+| -------------------------------- | ------------------------------ | ----------- | ------ | ------------------------------------------------------------------------------ |
+| `--mdt-font-size-caption`        | `mdt-text-size-caption`        | `0.6875rem` | **11** | The floor. Table headers, a mark's initials, micro-labels.                     |
+| `--mdt-font-size-body-small`     | `mdt-text-size-body-small`     | `0.75rem`   | **12** | Table cells, tabs, badges, card labels, breadcrumbs.                           |
+| `--mdt-font-size-body`           | `mdt-text-size-body`           | `0.8125rem` | **13** | **The default.** Buttons, toolbar controls, anything with no reason to differ. |
+| `--mdt-font-size-body-large`     | `mdt-text-size-body-large`     | `0.875rem`  | **14** | Sidebar rows, and body copy that needs to be easier.                           |
+| `--mdt-font-size-heading-small`  | `mdt-text-size-heading-small`  | `1rem`      | **16** | Section headers, modal titles.                                                 |
+| `--mdt-font-size-heading`        | `mdt-text-size-heading`        | `1.25rem`   | **20** | Page titles.                                                                   |
+| `--mdt-font-size-display`        | `mdt-text-size-display`        | `1.5rem`    | **24** | KPI values, import counts.                                                     |
+| `--mdt-font-size-display-large`  | `mdt-text-size-display-large`  | `1.875rem`  | **30** | Hero titles, the figure inside a progress ring.                                |
+| `--mdt-font-size-display-xlarge` | `mdt-text-size-display-xlarge` | `2rem`      | **32** | The largest sanctioned size.                                                   |
 
 ---
 
@@ -59,27 +59,120 @@ says out loud — but the value shipped is rem.
 
 ---
 
-## These do not replace `mdt-text-sm` yet
+## Every step carries its leading
 
-**Read this before migrating a component.** Tailwind's size utilities set a line-height as well as a
-size:
+Each size utility sets a line height as well as a size, the way Tailwind's own do:
 
-```css
-.mdt-text-xs  { font-size: 0.75rem;  line-height: 1rem; }
-.mdt-text-sm  { font-size: 0.875rem; line-height: 1.25rem; }
+| Utility                        | Size / leading | The Tailwind step it replaces   |
+| ------------------------------ | -------------- | ------------------------------- |
+| `mdt-text-size-caption`        | 11 / 16        | —                               |
+| `mdt-text-size-body-small`     | 12 / 16        | `mdt-text-xs`, same pixels      |
+| `mdt-text-size-body`           | 13 / 20        | —                               |
+| `mdt-text-size-body-large`     | 14 / 20        | `mdt-text-sm`, same pixels      |
+| `mdt-text-size-heading-small`  | 16 / 24        | `mdt-text-base`, same pixels    |
+| `mdt-text-size-heading`        | 20 / 28        | `mdt-text-xl`, same pixels      |
+| `mdt-text-size-display`        | 24 / 32        | `mdt-text-2xl`, same pixels     |
+| `mdt-text-size-display-large`  | 30 / 36        | `mdt-text-3xl`, same pixels     |
+| `mdt-text-size-display-xlarge` | 32 / 36        | —                               |
+| `mdt-text-size-code`           | 12 / 18        | — write it with `mdt-font-mono` |
+
+Text that wants the default writes **no leading class at all**.
+
+## Departing from the default
+
+The leading ladder is its own scale — `mdt-leading-350` (14px, for an 11px second line only) and
+`mdt-leading-400` (16px) through `mdt-leading-900` (36px),
+numbered as the spacing scale numbers the same values — plus `mdt-leading-flat`, a line exactly as
+tall as the glyph, for a letter in a mark, a digit in a box or a KPI figure.
+
+```tsx
+// Tabs: the body size on an 18 line instead of its default 20
+'mdt-text-size-body mdt-leading-450';
 ```
 
-These tokens set **only the size**. Swapping `mdt-text-xs` for `mdt-text-size-body-small` keeps the
-pixels identical and **silently drops the line-height** — the text reflows and nothing fails.
+**Size first, leading second — always.** A size sets a line height, so the class merger drops a
+leading that a size follows. In CVA, the override belongs in a variant, never ahead of the size in
+the base list.
 
-That is why no component has been migrated with this change, and why the spacing scale's rule —
-_migrate one component as the proof, because a token nothing uses is a token nothing verifies_ —
-is answered here differently. **The nine custom properties ship** — all of them are in
-`dist/styles.css`, verified by counting them there. The *utilities* are generated on demand, as
-every Tailwind utility in this library is: `mdt-text-size-display` appears in the stylesheet the
-day a component writes it, and not before. Tailwind's content globs cover `.ts` and `.tsx` only,
-so this page cannot conjure them either.
+Why the steps are numbered and the sizes are named: a size has a job (`body`, `caption`); a leading
+step does not. 16 serves both 11 and 12, 20 serves both 13 and 14, and 18 is tighter than the
+default under 13 and looser than it under 12. A borrowed name would claim a step belongs to one
+size, which is the thing the census of 8,873 pairs disproved.
 
-**Line height is the next token category**, and it is already logged in `MISSING-TOKENS.md`. Until
-it exists, use these tokens for new type that sets its own line-height, and leave the Tailwind
-utilities where they are.
+## Weight
+
+Four weights, and the product writes no others.
+
+| Token                        | Class               | Value | Use it for                                          |
+| ---------------------------- | ------------------- | ----- | --------------------------------------------------- |
+| `--mdt-font-weight-regular`  | `mdt-font-normal`   | 400   | Reading text and plain rows                         |
+| `--mdt-font-weight-medium`   | `mdt-font-medium`   | 500   | Labels, buttons, menu items, names                  |
+| `--mdt-font-weight-semibold` | `mdt-font-semibold` | 600   | Titles, section heads, the active tab               |
+| `--mdt-font-weight-bold`     | `mdt-font-bold`     | 700   | A word made strong inside a sentence — nothing else |
+
+The classes are Tailwind's own names, pointed at the tokens. Hierarchy comes from size, not weight:
+a heading is never bold.
+
+## Letter spacing
+
+Two values, each with one job. Text that is neither takes none.
+
+| Token                  | Class                | Value   | Use it for                                    |
+| ---------------------- | -------------------- | ------- | --------------------------------------------- |
+| `--mdt-tracking-tight` | `mdt-tracking-tight` | −0.01em | Large figures and titles: a KPI value, a hero |
+| `--mdt-tracking-caps`  | `mdt-tracking-caps`  | 0.04em  | Uppercase labels and keyboard shortcut hints  |
+
+Masked secrets and one-time-code fields spread their dots and digits with their own wide spacing.
+That belongs to those parts and is not a type token.
+
+## Below the floor
+
+**11 is still the floor.** Nothing here adds a step to the scale, and there is no token or utility
+for any size below 11 — on purpose, so that none of them can be reached by name. Ten places in the
+library draw smaller text by ruling (Nirav, 2026-12-24). This table is the whole list.
+
+| #    | Size | Where                              | What it is                                           | Why it is small                          |
+| ---- | ---- | ---------------------------------- | ---------------------------------------------------- | ---------------------------------------- |
+| E-01 | 10   | `Tooltip/Tooltip.tsx`              | The hint line under a tooltip's main text            | A second, quieter line under 12px text   |
+| E-02 | 10   | `PhoneInput/PhoneInput.tsx`        | The two-letter country code in the 18px tile         | Two letters inside an 18px box           |
+| E-03 | 10   | `Upload/Upload.tsx`                | The file-type word on the file mark, any type        | A word drawn inside a 40px icon          |
+| E-04 | 10   | `EChart/kpiOptions.ts` half gauge  | The per-cent sign beside the number                  | A unit beside a 14px figure              |
+| E-05 | 10   | `EChart/kpiOptions.ts` half gauge  | The caption under the number                         | A caption inside a 104px gauge           |
+| E-06 | 10   | `EChart/kpiOptions.ts` bars        | The row labels of the small bars chart in a KPI card | Row labels of a chart 62px tall          |
+| E-07 | 8.7  | `EChart/kpiOptions.ts` zones gauge | The per-cent sign beside the number                  | 10 in a 120 drawing shown at 104         |
+| E-08 | 8.2  | `EChart/kpiOptions.ts` zones gauge | The status word under the number                     | 9.5 in the same drawing                  |
+| E-09 | 7.4  | `EChart/kpiOptions.ts` zones gauge | The threshold labels at the ring's ends              | 8.5 in the same drawing                  |
+| E-10 | 7.4  | `EChart/segmentOptions.ts`         | The end labels of the segment gauge                  | Placed as the zones gauge places its own |
+
+Four values, ten places, six components.
+
+### 10 is the only one anybody may reach for
+
+Use it only when **every** line here is true:
+
+- **It is a second voice.** A unit beside a figure, a caption under a number, a hint under a main
+  line, a short code inside a mark. The text beside it is larger and carries the meaning.
+- **The part cannot grow.** A tile, an icon or a KPI chart with a fixed size, where 11 would not fit
+  or would crowd the figure it serves.
+- **It is one short line.** A few characters or a few words. It never wraps.
+- **Nothing is lost if it cannot be read.** The same information is in larger text nearby, in a
+  tooltip, or in the accessible name.
+- **It passes contrast.** Text this small gets no allowance: 4.5 to 1 against its ground.
+
+Never use it for a control's label, form text, a table cell, an error or a status the reader must
+act on, a sentence of body text, or anything a product page writes itself. A console page never
+writes a size under 11; it only receives one from inside a component listed above.
+
+### 8.7, 8.2 and 7.4 are not sizes
+
+They are what 10, 9.5 and 8.5 become when the zones gauge's 120-wide drawing is shown at 104. They
+belong to that drawing and to the segment gauge that copies its end labels. Never type one anywhere
+else, and never round another text to match them. If either gauge is redrawn at its real size, its
+rows leave this table.
+
+### Adding a row
+
+A new place below 11 is a ruling by the design owner, not a judgement made in a pull request. It
+gets a row here with its reason, a comment at the line naming its number, and an entry in
+`DECISIONS.md`. Sizes that are not in the table — 9, 9.5, 10.5 — are not exceptions; they are
+mistakes.

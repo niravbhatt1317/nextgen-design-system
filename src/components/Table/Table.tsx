@@ -84,7 +84,7 @@ export const tableCellVariants = cva(
 export const tableHeadVariants = cva(
   [
     'tbl-head mdt-relative mdt-h-10 mdt-px-space-400 mdt-py-space-025 mdt-align-middle',
-    'mdt-text-[11px] mdt-font-normal mdt-leading-[1.5] mdt-text-neutral-90',
+    'mdt-text-size-caption mdt-font-normal mdt-text-neutral-90',
     'mdt-select-none mdt-whitespace-nowrap mdt-bg-card',
     'mdt-sticky mdt-top-0 mdt-z-[3]',
   ],
@@ -379,7 +379,7 @@ const TableViewport = forwardRef<HTMLDivElement, TableViewportProps>(function Ta
       {...props}
     >
       <table
-        className="tbl-table mdt-table-fixed mdt-border-separate mdt-border-spacing-0 mdt-text-xs mdt-leading-[1.45]"
+        className="tbl-table mdt-table-fixed mdt-border-separate mdt-border-spacing-0 mdt-text-size-body-small mdt-leading-450"
         style={{ width: tableWidth }}
         aria-label={label}
         aria-rowcount={rowCount}
@@ -550,7 +550,7 @@ const TableGroupRow = forwardRef<HTMLTableRowElement, TableGroupRowProps>(functi
         colSpan={colSpan}
         className={cn(
           tableCellVariants({}),
-          'mdt-h-9 mdt-bg-secondary mdt-py-space-0 mdt-text-xs mdt-leading-[1.4]'
+          'mdt-h-9 mdt-bg-secondary mdt-py-space-0 mdt-text-size-body-small mdt-leading-450'
         )}
       >
         <span className="mdt-font-semibold mdt-text-neutral-90">{title}</span>

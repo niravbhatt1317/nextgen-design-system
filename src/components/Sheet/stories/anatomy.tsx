@@ -367,7 +367,7 @@ export const AnatomyFigure = () => {
 export const Anatomy = () => (
   <div className="mdt-flex mdt-flex-col mdt-gap-8 mdt-font-sans">
     <div className="mdt-max-w-3xl">
-      <h2 className="mdt-m-0 mdt-text-3xl mdt-font-semibold mdt-leading-tight mdt-tracking-tight mdt-text-foreground">
+      <h2 className="mdt-m-0 mdt-text-3xl mdt-font-semibold mdt-leading-900 mdt-tracking-tight mdt-text-foreground">
         Four sections, top to bottom
       </h2>
       <p className="mdt-mt-3 mdt-text-base mdt-leading-7 mdt-text-neutral-90">

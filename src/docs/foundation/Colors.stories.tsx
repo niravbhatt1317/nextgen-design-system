@@ -168,7 +168,7 @@ const Rung = ({
         style={{
           ...mono,
           display: 'block',
-          fontSize: 9,
+          fontSize: 'var(--mdt-font-size-caption)',
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >
@@ -302,7 +302,7 @@ export const WhatEachShadeIsFor: Story = {
                     textAlign: 'left',
                     fontSize: 11,
                     fontWeight: 600,
-                    letterSpacing: '.05em',
+                    letterSpacing: 'var(--mdt-tracking-caps)',
                     textTransform: 'uppercase',
                     color: 'hsl(var(--mdt-muted-foreground))',
                     padding: '0 14px 8px 0',
@@ -417,7 +417,7 @@ export const TextOnATint: Story = {
                   ...mono,
                   display: 'block',
                   marginTop: 4,
-                  fontSize: 10.5,
+                  fontSize: 'var(--mdt-font-size-caption)',
                   fontWeight: 600,
                   color: passes ? 'hsl(var(--mdt-green-80))' : 'hsl(var(--mdt-red-70))',
                 }}
@@ -428,7 +428,7 @@ export const TextOnATint: Story = {
                 style={{
                   ...mono,
                   display: 'block',
-                  fontSize: 9.5,
+                  fontSize: 'var(--mdt-font-size-caption)',
                   color: 'hsl(var(--mdt-muted-foreground))',
                 }}
               >
@@ -489,7 +489,7 @@ export const StillDisagreed: Story = {
                       textAlign: 'left',
                       fontSize: 11,
                       fontWeight: 600,
-                      letterSpacing: '.05em',
+                      letterSpacing: 'var(--mdt-tracking-caps)',
                       textTransform: 'uppercase',
                       color: 'hsl(var(--mdt-muted-foreground))',
                       padding: '0 14px 8px 0',

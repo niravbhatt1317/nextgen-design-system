@@ -251,7 +251,7 @@ const DropdownMenuLabel = forwardRef<
   <DropdownMenuPrimitive.Label
     ref={ref}
     className={cn(
-      'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-50',
+      'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-50',
       inset && INSET_INDENT,
       className
     )}
@@ -281,7 +281,7 @@ DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
 const DropdownMenuShortcut = ({ className, ...props }: DropdownMenuShortcutProps) => {
   return (
     <span
-      className={cn('mdt-ml-auto mdt-text-xs mdt-tracking-widest mdt-opacity-60', className)}
+      className={cn('mdt-ml-auto mdt-text-xs mdt-tracking-caps mdt-opacity-60', className)}
       {...props}
     />
   );

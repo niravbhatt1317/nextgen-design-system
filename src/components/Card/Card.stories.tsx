@@ -372,7 +372,7 @@ export const AnInsetPanel: Story = {
         />
         <CardBody>
           <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-bg-secondary mdt-p-3">
-            <p className="mdt-m-0 mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+            <p className="mdt-m-0 mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
               Last 30 days
             </p>
             {[
@@ -461,7 +461,7 @@ export const Collapsible: Story = {
 const ROW = [
   'mdt-group mdt-relative mdt-box-border mdt-grid mdt-w-auto mdt-cursor-pointer mdt-grid-cols-[32px_minmax(0,1fr)_auto]',
   'mdt-items-center mdt-gap-x-4 mdt-gap-y-3 -mdt-mx-2.5 mdt-rounded-[8px] mdt-border-0 mdt-bg-transparent',
-  'mdt-py-2.5 mdt-pl-2.5 mdt-pr-[18px] mdt-text-left mdt-font-[inherit] mdt-text-sm mdt-leading-normal mdt-text-foreground',
+  'mdt-py-2.5 mdt-pl-2.5 mdt-pr-[18px] mdt-text-left mdt-font-[inherit] mdt-text-sm mdt-leading-500 mdt-text-foreground',
   'hover:mdt-bg-accent focus-visible:mdt-bg-accent',
   'focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:-mdt-outline-offset-2 focus-visible:mdt-outline-ring',
   "before:[&+&]:mdt-absolute before:[&+&]:mdt-left-2.5 before:[&+&]:mdt-right-2.5 before:[&+&]:mdt-top-0 before:[&+&]:mdt-content-['']",
@@ -550,7 +550,7 @@ export const OrgCard: Story = {
         </span>
         <span className="mdt-flex mdt-min-w-0 mdt-flex-col">
           <span className="mdt-text-sm mdt-font-medium">MSP owner organization</span>
-          <span className="mdt-mt-px mdt-text-xs mdt-leading-[1.5] mdt-text-faint">
+          <span className="mdt-mt-px mdt-text-xs mdt-leading-450 mdt-text-faint">
             Owned in the active frame; its access can still reach client organizations below.
           </span>
         </span>
@@ -636,7 +636,7 @@ export const ContactStrip: Story = {
         {
           label: 'Email',
           value: (
-            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-leading-[1.5]">
+            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-leading-500">
               sarah.johnson@acme.com
             </span>
           ),
@@ -644,7 +644,7 @@ export const ContactStrip: Story = {
         {
           label: 'Phone number',
           value: (
-            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-leading-[1.5]">
+            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-leading-500">
               +1 415 555 0142
             </span>
           ),

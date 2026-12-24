@@ -957,7 +957,7 @@ export const IconLabelAndBadgeVariants: Story = {
     <div className="mdt-flex mdt-flex-col mdt-gap-8">
       {(['default', 'underline', 'card', 'pills'] as const).map((variant) => (
         <div key={variant} className="mdt-flex mdt-flex-col mdt-gap-2">
-          <span className="mdt-text-xs mdt-font-medium mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+          <span className="mdt-text-xs mdt-font-medium mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
             {variant}
           </span>
           <NavTabs variant={variant} />
@@ -1118,7 +1118,7 @@ export const EditableTabsVariants: Story = {
     <div className="mdt-flex mdt-flex-col mdt-gap-8">
       {(['default', 'underline', 'card', 'pills'] as const).map((variant) => (
         <div key={variant} className="mdt-flex mdt-flex-col mdt-gap-2">
-          <span className="mdt-text-xs mdt-font-medium mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+          <span className="mdt-text-xs mdt-font-medium mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
             {variant}
           </span>
           <EditableTabsDemo variant={variant} />

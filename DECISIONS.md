@@ -16,6 +16,109 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-24
+
+### Ten places draw text below 11, and they are a list, not a step
+
+**Nirav.** The floor stays 11 (T-06). Every place the library draws smaller text was photographed
+beside the same spot at 11px — 13 shipped places and 8 in stories, found by measuring all 1,131
+stories — and ten were kept as they are: "for the storybook some component we have to make an
+exceptions like we dont wana change size of font under it. but we are gona maintain an exception and
+its list as like how many other font sizes we are gona use and where and whats the purpose of it."
+
+- **10 stays** on the tooltip hint, the phone field's country tile, the upload mark's word, the half gauge's per-cent sign and caption, and the small bars chart's row labels.
+  "Lets have it as a 10 only."
+- **8.7, 8.2 and 7.4 stay** on the zones gauge's per-cent sign, status word and threshold labels,
+  and 7.4 on the segment gauge's end labels. They are 10, 9.5 and 8.5 in a 120-wide drawing shown at
+  104, so they are that drawing's scale and not sizes anyone chooses.
+- **No token, no utility.** A name would make them reachable. The register in
+  `src/docs/foundation/Type.mdx` ("Below the floor") is the whole list, each line in source carries
+  its number, and a new row is a ruling.
+- **Everything else moves to 11.** "What I not mentioned you can change it to what you have
+  proposed": the tree row's value takes 11 on a 16 line, the upload mark draws every type at 10
+  (four letters had been 9) under the same exception, and the story-only places — palette labels,
+  icon names, demo badges — take 11. The deprecated Sidebar's shortcut badge is left as it is.
+
+### Four font weights, and bold has one job
+
+**Nirav.** Counted first: the console and this library's shipped code write 500 (1,047 times), 600
+(920), 400 (231) and 700 (40), and no other weight. "Yes three tokens plus bold as above."
+
+- **`--mdt-font-weight-regular` 400, `-medium` 500, `-semibold` 600, `-bold` 700.** Named for the
+  weight, not a role: 500 is a label, a button and a name at once.
+- **The classes keep Tailwind's names** and now point at the tokens, so nothing was renamed and
+  nothing moved on screen.
+- **Bold is for a word made strong inside a sentence, and nothing else.** The console wrote 700 on
+  33 lines. Sixteen were titles, labels and monogram tiles in our own screens and moved to 600:
+  "Move all 16 to 600." One stays, the word "delete" in "Type delete to confirm". The other sixteen
+  are in the ESM journey pages, which copy other products' screens, and are left alone.
+- This lifts the hold of 2026-12-22 ("no weight until we decide everything").
+
+### Letter spacing is two tokens, and masked values are not type
+
+**Nirav.** 146 lines across the console and this library set a letter spacing, in ten values. Each
+was photographed before and after folding them into two. "Yes fold look right."
+
+- **`--mdt-tracking-tight`, −0.01em:** large figures and titles. −0.02 and −0.025 moved here,
+  including Tailwind's own `tight`, which this replaces.
+- **`--mdt-tracking-caps`, 0.04em:** uppercase labels. 0.02, 0.05, 0.06, 0.07, 0.08 and 0.1 on
+  uppercase text moved here. `Label` had settled on 0.05em on its own; it moves with the rest.
+- **Keyboard shortcut hints take `caps`** — they were 0.1em in Command and DropdownMenu. "Okay."
+- **Mixed-case text takes no letter spacing.** The few lines at 0.01 and 0.02 lost it.
+- **Masked secrets and one-time-code fields keep their wide spacing**, untokenised. It spreads dots
+  and digits so they can be counted; it belongs to those parts, not to type. "Okay."
+- Nine console lines that no screen draws were left as they are, for the developers.
+
+### 13 × 1.5 → 20 is provisional
+
+**Nirav.** "Looks okay. But just have a track as if everyone don't like we will revert back to its
+original value so also kept ref of the previous value." The pair is the value text in detail bands
+and drawers; it was 19.5px and is 20. The 85 converted lines, and every other line of the leading
+conversion with the ratio it had before, are in `docs/LEADING-CONVERSION-RECORD.md` and the JSON
+beside it.
+
+---
+
+## 2026-12-22
+
+### Leading is its own ladder, numbered like spacing, and every type step carries a default
+
+**Nirav.** Measured first: 8,873 size-and-leading pairs across the console and this library, and
+91% of every pixel leading already sat on 16 · 20 · 24 · 28 · 32 · 36. Atlassian's type tokens use
+the same six.
+
+- **Each type step sets its own leading.** 11/16, 12/16, 13/20, 14/20, 16/24, 20/28, 24/32, 30/36,
+  32/36. "32 takes 36, I am okay with it." 13 takes 20 because the product writes it 341 times.
+- **18 is a step, as the override.** Tabs keeps its ruled 13/18 by writing the 18 step after the
+  size. It is also the default under code.
+- **Override steps are numbered, not named** — `leading-450`, matching `space-450`. Asked what body
+  text on an 18 line would be called under role names, the answer was a leading named after
+  caption on body text; numbers never claim a size, and a later exception already has its name.
+  "Yes okay."
+- **`flat` is the ratio 1**, the only unitless leading, for a glyph in a box.
+- **A `code` step**: 12/18, with the mono face. "Yes introduce code tokens as well."
+- **Ratios go, in product code.** A unitless leading exists for inheritance, and 97% of ours sit
+  beside their own font size. The console's `src` and this library convert to ladder steps;
+  `mock-ui`, `discovery-pipeline` and `mocks` are not final designs and are left alone.
+- **Ratios convert to the nearest step; an exact tie takes the lower one** (2026-12-23). Every
+  size-and-ratio pair was shown with before/after pictures of each line it styles, and approved pair
+  by pair in the notes on the Ratio Leading Index.
+- **14 is a step, for 11px only** (2026-12-23). An 11px second line at ratio 1.2 rendered 13.2; on
+  the 16 line each row grew 2.8px and a thirteen-row region list grew 36.6px. "Yes add the 14 step.
+  And it covers all 11 × 1.2 and the 11 × 1.3 of only LeftNav." It is `leading-350`, matching
+  `space-350`. 13 was not offered: every step is even.
+- **24 × 1.25 takes 28, and there is no 30 step** (2026-12-23). "For 24px only use the 28, no need to
+  introduce the 30." The 2px taken off the line goes back into the gap under the title, so the
+  screen keeps its height.
+- **No weight tokens yet.** "No weight until we decide everything."
+
+### Inter and JetBrains Mono lead the font stacks
+
+**Nirav.** "Inter is default", "yes JetBrains Mono first". Both tokens previously led with the
+system face, which no known consumer actually rendered. The library still loads no font.
+
+---
+
 ## 2026-12-17
 
 ### 1px, 3px and 5px join the scale, and the hairline is quoted in px

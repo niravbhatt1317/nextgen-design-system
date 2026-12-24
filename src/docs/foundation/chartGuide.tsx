@@ -24,7 +24,7 @@ const prose: CSSProperties = {
   margin: '0 0 14px',
   fontSize: 13,
   maxWidth: '72ch',
-  lineHeight: 1.65,
+  lineHeight: 'var(--mdt-leading-500)',
   color: MUTED,
 };
 
