@@ -1118,7 +1118,7 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-band-b2t-h`       | `60px`                                                     | _same_ |      |
 | `--mdt-band-top`         | `calc(var(--mdt-band-b1-h) - 2px)`                         | _same_ |      |
 | `--mdt-chart-share-col`  | `44px`                                                     | _same_ |      |
-| `--mdt-chart-stack-gap`  | `16px`                                                     | _same_ |      |
+| `--mdt-chart-stack-gap`  | `var(--mdt-space-400)`                                     | _same_ |      |
 | `--mdt-chart-stack-name` | `150px`                                                    | _same_ |      |
 | `--mdt-slider-fill`      | `hsl(var(--mdt-primary))`                                  | _same_ |      |
 | `--mdt-thead-top`        | `calc(var(--mdt-band-b1-h) + var(--mdt-band-b2t-h) - 2px)` | _same_ |      |
