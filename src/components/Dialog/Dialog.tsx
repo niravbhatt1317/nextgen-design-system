@@ -25,6 +25,7 @@ import {
   useDialogTop,
 } from './dialogSpacing';
 import { Icon } from '../Icon';
+import { Text } from '../Text';
 import type {
   DialogBodyProps,
   DialogCloseReason,
@@ -462,9 +463,9 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
           {counter !== undefined && (
             // Trailing, and pulled in past the close button's own inset so the
             // two do not collide on a narrow dialog.
-            <span className="mdt-mr-space-700 mdt-text-xs mdt-text-muted-foreground">
+            <Text size="body-small" tone="muted" className="mdt-mr-space-700">
               {counter}
-            </span>
+            </Text>
           )}
         </div>
       )}

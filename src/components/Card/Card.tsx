@@ -3,6 +3,7 @@ import { createContext, forwardRef, useCallback, useContext, useId, useState } f
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from 'react';
 import { cn } from '@/utils';
 import { Icon } from '../Icon';
+import { Text } from '../Text';
 import type {
   CardBodyProps,
   CardFooterProps,
@@ -224,12 +225,9 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
             </HeadingTag>
           ) : null}
           {supporting !== undefined ? (
-            <p
-              className="mdt-m-space-0 mdt-text-sm mdt-leading-500 mdt-text-neutral-90"
-              data-testid="card-header-supporting"
-            >
+            <Text as="p" size="body-large" tone="secondary" data-testid="card-header-supporting">
               {supporting}
-            </p>
+            </Text>
           ) : null}
           {children}
         </div>
@@ -254,15 +252,17 @@ const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(
   ({ className, children, ...rest }, ref) => {
     const pad = PAD[useCard().padding];
     return (
-      <div
+      <Text
+        as="div"
         ref={ref}
-        className={cn('mdt-text-sm mdt-leading-500', pad.x, pad.top, pad.bottom, className)}
+        // 14 / 20, given as a class and not as `size`: a caller's own size or leading class must still win
+        className={cn('mdt-text-size-body-large', pad.x, pad.top, pad.bottom, className)}
         data-slot="card-body"
         data-testid="card-body"
         {...rest}
       >
         {children}
-      </div>
+      </Text>
     );
   }
 );
@@ -289,9 +289,9 @@ const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
         {...rest}
       >
         {meta !== undefined ? (
-          <span className="mdt-text-xs mdt-text-neutral-60" data-testid="card-footer-meta">
+          <Text size="body-small" className="mdt-text-neutral-60" data-testid="card-footer-meta">
             {meta}
-          </span>
+          </Text>
         ) : null}
         {children}
         {actions !== undefined ? (
