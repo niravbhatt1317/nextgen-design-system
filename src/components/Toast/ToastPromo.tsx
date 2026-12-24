@@ -44,7 +44,7 @@ export const ToastPromo = ({
       />
 
       <span
-        className="mdt-min-w-0 mdt-flex-1 mdt-text-sm mdt-font-semibold mdt-text-foreground"
+        className="mdt-min-w-0 mdt-flex-1 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground"
         data-testid="toast-promo-title"
       >
         {title}
@@ -83,7 +83,7 @@ export const ToastPromo = ({
 
     {description !== undefined && description !== '' ? (
       <span
-        className="mdt-text-xs mdt-leading-500 mdt-text-muted-foreground"
+        className="mdt-text-size-body-small mdt-leading-500 mdt-text-muted-foreground"
         data-testid="toast-promo-description"
       >
         {description}
@@ -98,7 +98,7 @@ export const ToastPromo = ({
           className={cn(
             'mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-md mdt-px-space-300',
             'mdt-border mdt-border-input mdt-bg-background',
-            'mdt-text-xs mdt-font-medium mdt-text-foreground',
+            'mdt-text-size-body-small mdt-font-medium mdt-text-foreground',
             'hover:mdt-bg-muted',
             'mdt-transition-colors',
             'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'

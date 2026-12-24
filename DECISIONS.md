@@ -100,6 +100,22 @@ will make that 6 changes again if needed or if any new comes in."
 
 ---
 
+### The shipped components write the type tokens, and inherited line heights land on the ladder
+
+Nirav, 2026-12-24, after seeing eight before-and-after pairs: "yes all 8 pairs loks okay we can go
+ahead with them".
+
+The rename of Tailwind size steps and typed-in pixel values to the type tokens is not invisible. An
+old size class set only the size, and the line height came from the page at 1.5 times it; a type
+token sets both. So text that inherited the ratio moves: 13px from 19.5 to 20, 11px from 16.5 to 16,
+the 12px tile description from 17.4 to 18, and an 11px avatar letter inside a table cell from 20 to 16. These are the same moves already ruled for the console. The alternative, keeping today's pixels
+by writing `leading inherit` at 42 places, was offered and not taken, because it keeps the
+off-ladder line heights.
+
+Measured over all 1,131 stories: 985 identical, 146 with a line-height change only, no size, weight
+or letter-spacing change, largest shift 2.5px. Stories, docs and deprecated components are not in
+this pass.
+
 ## 2026-12-22
 
 ### Leading is its own ladder, numbered like spacing, and every type step carries a default

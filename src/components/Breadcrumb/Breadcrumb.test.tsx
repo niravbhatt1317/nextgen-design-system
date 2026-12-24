@@ -216,7 +216,7 @@ describe('Breadcrumb', () => {
 
     it('is set in the drawer title’s 14 on a 20 line, seven either side of the chevron', () => {
       render(<Breadcrumb variant="drawer" items={DRAWER} onBack={vi.fn()} />);
-      expect(nav()).toHaveClass('mdt-text-sm', 'mdt-leading-5', 'mdt-gap-space-250');
+      expect(nav()).toHaveClass('mdt-text-size-body-large', 'mdt-leading-500', 'mdt-gap-space-250');
       expect(nav().querySelector('[data-slot="breadcrumb-trail"]')).toHaveClass('mdt-gap-[7px]');
       expect(items()[1]).toHaveClass('mdt-gap-[7px]');
     });

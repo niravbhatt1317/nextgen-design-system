@@ -26,7 +26,7 @@ export const tagPillVariants = cva(
   [
     'mdt-inline-flex mdt-shrink-0 mdt-items-center',
     'mdt-h-7 mdt-gap-space-200',
-    'mdt-whitespace-nowrap mdt-text-xs mdt-font-medium',
+    'mdt-whitespace-nowrap mdt-text-size-body-small mdt-font-medium',
     // No border. The edge sat a full step darker than the fill, which made the
     // chip read as a dark-edged object rather than a soft one - and on a white
     // page that is heavier still. The fill alone carries the shape at 1.22

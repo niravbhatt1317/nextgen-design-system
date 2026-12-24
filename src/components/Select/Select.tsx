@@ -39,7 +39,7 @@ const OPTION_ITEM_BASE_CLASSES =
 /* every option takes 8 above and below, one line or two (Pranjal, 2026-10-16: "8 of padding top and bottom per option" -
  * what the console has drawn since) */
 const OPTION_ITEM_STYLE_CLASSES =
-  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-sm mdt-outline-none';
+  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none';
 /* the option's prefix and words: they take the room the tick slot leaves and may shrink, so the words can end in "…" */
 const OPTION_LEAD_CLASSES = 'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-space-200';
 /* THE CLOSED FIELD'S VALUE (Pranjal, 2026-10-16: "only show the selection" + "and truncate it"): the chosen label alone,
@@ -130,7 +130,7 @@ function OptionContent({
       {option.description && (
         <span
           id={descriptionId}
-          className="mdt-mt-space-050 mdt-max-w-full mdt-truncate mdt-text-xs mdt-text-[hsl(var(--mdt-option-subtext))]"
+          className="mdt-mt-space-050 mdt-max-w-full mdt-truncate mdt-text-size-body-small mdt-text-[hsl(var(--mdt-option-subtext))]"
         >
           {option.description}
         </span>
@@ -260,9 +260,9 @@ export const selectTriggerVariants = cva(
       },
       size: {
         /* 14, not 13: the ladder's reading text, in the 32 box (2026-09-17). */
-        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-sm',
-        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-base',
+        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-size-body-large',
+        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-size-body-large',
+        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-size-heading-small',
       },
       hasError: {
         true: 'mdt-border-destructive hover:mdt-border-destructive',
@@ -371,7 +371,10 @@ function renderSingleSelectMode(props: {
   return (
     <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {label && (
-        <label htmlFor={selectId} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+        <label
+          htmlFor={selectId}
+          className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
+        >
           {label}
           {/* Radix puts aria-required on the trigger, so the mark stays quiet */}
           {required && <RequiredMark announce={false} />}
@@ -497,7 +500,7 @@ function renderSingleSelectMode(props: {
               })}
 
               {filteredOptions.length === 0 && (
-                <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
                   {renderEmpty ? renderEmpty() : emptyMessage}
                 </div>
               )}
@@ -509,7 +512,7 @@ function renderSingleSelectMode(props: {
       {error && (
         <p
           id={errorId}
-          className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+          className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
           role="alert"
         >
           {/* the alert mark, 12, before the message (K-Field-10) */}
@@ -523,7 +526,7 @@ function renderSingleSelectMode(props: {
         </p>
       )}
       {!error && helperText && (
-        <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+        <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
           {helperText}
         </p>
       )}
@@ -627,7 +630,7 @@ function renderPill(
   const pillContent = (
     <span
       key={option.value}
-      className="mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-xs mdt-font-medium mdt-text-neutral-90"
+      className="mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90"
     >
       {option.avatar && (
         <img src={option.avatar} alt={option.label} className="mdt-h-4 mdt-w-4 mdt-rounded-full" />
@@ -699,7 +702,7 @@ function renderSelectedValueDisplay(props: {
           )}
         {/* the "+N" never shrinks: a pill gives way to it */}
         {selectedOptions.length > _maxPills && (
-          <span className="mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-space-150 mdt-text-xs mdt-font-medium mdt-text-neutral-90">
+          <span className="mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-space-150 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90">
             {_overflowLabel(selectedOptions.length - _maxPills)}
           </span>
         )}
@@ -931,7 +934,7 @@ function renderSelectAllButton(props: {
       <button
         type="button"
         onClick={handleSelectAll}
-        className="mdt-hover:underline mdt-w-full mdt-text-left mdt-text-sm mdt-text-primary"
+        className="mdt-hover:underline mdt-w-full mdt-text-left mdt-text-size-body-large mdt-text-primary"
       >
         Select all ({enabledCount})
       </button>
@@ -954,7 +957,7 @@ function renderLoadMoreButton(props: { _loadMore: () => Promise<void> }): ReactN
             console.error('Failed to load more options:', err);
           });
         }}
-        className="mdt-hover:underline mdt-w-full mdt-text-center mdt-text-sm mdt-text-primary"
+        className="mdt-hover:underline mdt-w-full mdt-text-center mdt-text-size-body-large mdt-text-primary"
       >
         Load more...
       </button>
@@ -977,7 +980,7 @@ function renderHelperOrError(props: {
     return (
       <p
         id={errorId}
-        className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+        className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
         role="alert"
       >
         {/* the alert mark, 12, before the message (K-Field-10) */}
@@ -989,7 +992,7 @@ function renderHelperOrError(props: {
 
   if (helperText) {
     return (
-      <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+      <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
         {helperText}
       </p>
     );
@@ -1011,7 +1014,7 @@ function renderSelectLabel(props: {
   if (!label) return null;
 
   return (
-    <label htmlFor={selectId} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+    <label htmlFor={selectId} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
       {label}
       {/* the multi trigger is a plain button with no required state of its own, so the mark says it */}
       {required && <RequiredMark />}
@@ -1169,7 +1172,7 @@ function renderMultiSelectOptionsContent(props: {
 
   if (_loading) {
     return (
-      <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
         Loading...
       </div>
     );
@@ -1177,7 +1180,7 @@ function renderMultiSelectOptionsContent(props: {
 
   if (displayOptions.length === 0) {
     return (
-      <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
         {renderEmpty ? renderEmpty() : emptyMessage}
       </div>
     );
@@ -1188,7 +1191,7 @@ function renderMultiSelectOptionsContent(props: {
       <>
         {groupedOptions.map((group) => (
           <div key={group.label} className="mdt-py-space-100">
-            <div className="mdt-px-space-200 mdt-py-space-150 mdt-text-xs mdt-font-semibold mdt-text-muted-foreground">
+            <div className="mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-small mdt-font-semibold mdt-text-muted-foreground">
               {group.label}
             </div>
             {group.options.map((option) => {

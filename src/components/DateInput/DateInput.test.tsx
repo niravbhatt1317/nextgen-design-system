@@ -63,7 +63,7 @@ describe('DateInput', () => {
       /* It borrows the Input's box, so the form ladder reaches it too
        * (Pranjal, 2026-09-17): 14, not 13, in the same 32 slot. */
       render(<DateInput aria-label="Expires on" />);
-      expect(field()).toHaveClass('mdt-h-8', 'mdt-rounded-lg', 'mdt-text-sm');
+      expect(field()).toHaveClass('mdt-h-8', 'mdt-rounded-lg', 'mdt-text-size-body-large');
     });
 
     it('takes the other two heights', () => {

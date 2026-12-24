@@ -11,7 +11,7 @@ import { cn } from '../../utils/cn';
 export const TITLE_CHOICE = cn(
   'mdt-inline-flex mdt-h-8 mdt-items-center mdt-gap-space-150 mdt-whitespace-nowrap',
   '-mdt-ml-space-200 mdt-border-0 mdt-bg-transparent mdt-px-space-200',
-  'mdt-text-sm mdt-font-semibold mdt-leading-5 mdt-text-inherit',
+  'mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-inherit',
   'mdt-cursor-pointer mdt-transition-colors mdt-duration-100',
   'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none'
 );

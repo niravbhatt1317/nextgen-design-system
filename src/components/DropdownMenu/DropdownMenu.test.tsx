@@ -195,7 +195,7 @@ describe('DropdownMenu', () => {
         'mdt-px-space-250',
         'mdt-py-space-0',
         'mdt-gap-space-250',
-        'mdt-text-[13px]',
+        'mdt-text-size-body',
         'mdt-font-medium',
         'mdt-text-neutral-150',
         'data-[highlighted]:mdt-bg-neutral-10',
@@ -204,7 +204,7 @@ describe('DropdownMenu', () => {
       }
       expect(item).not.toHaveClass('focus:mdt-text-foreground');
       expect(item).not.toHaveClass('mdt-rounded-sm');
-      expect(item).not.toHaveClass('mdt-text-sm');
+      expect(item).not.toHaveClass('mdt-text-size-body-large');
     });
 
     it('the box has corners 10, 6 inside, a neutral-30 hairline and the lg shadow', async () => {

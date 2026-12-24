@@ -97,14 +97,14 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
         </span>
         <span className="mdt-flex mdt-min-w-0 mdt-flex-auto mdt-flex-col mdt-gap-space-050 mdt-pr-space-100">
           <span
-            className="mdt-inline-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-200 mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-foreground"
+            className="mdt-inline-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-200 mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground"
             data-slot="pick-card-title"
           >
             {title}
           </span>
           {hasDescription ? (
             <span
-              className="mdt-truncate mdt-text-xs mdt-leading-450 mdt-text-faint"
+              className="mdt-truncate mdt-text-size-body-small mdt-leading-450 mdt-text-faint"
               data-slot="pick-card-description"
             >
               {description}
@@ -127,7 +127,7 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
           />
           <span
             className={cn(
-              'mdt-col-start-1 mdt-row-start-1 mdt-whitespace-nowrap mdt-text-[13px] mdt-font-medium mdt-leading-5 mdt-text-foreground',
+              'mdt-col-start-1 mdt-row-start-1 mdt-whitespace-nowrap mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-foreground',
               'mdt-underline mdt-underline-offset-[3px] mdt-opacity-0',
               'group-hover:mdt-opacity-100 group-focus-visible:mdt-opacity-100',
               FADE

@@ -62,9 +62,9 @@ const LABEL_INK: Record<StepLook, string> = {
 };
 
 const DISC_SIZE: Record<AcrossLayout, string> = {
-  stacked: 'mdt-h-8 mdt-w-8 mdt-border-2 mdt-text-[13px]',
-  inline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-xs',
-  underline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-xs',
+  stacked: 'mdt-h-8 mdt-w-8 mdt-border-2 mdt-text-size-body',
+  inline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small',
+  underline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small',
 };
 
 const MARK_SIZE: Record<AcrossLayout, 'sm' | 'xs'> = {
@@ -97,15 +97,15 @@ const KEEPS_BOLD_ROOM = [
 
 /** How one step's label sits beside its disc, per layout. */
 const LABEL_FLOW: Record<AcrossLayout, ClassValue> = {
-  stacked: 'mdt-text-[13px]',
+  stacked: 'mdt-text-size-body',
   // Must not wrap - its steps sit on one row and a broken word breaks the row.
-  inline: ['mdt-whitespace-nowrap mdt-text-sm', ...KEEPS_BOLD_ROOM],
+  inline: ['mdt-whitespace-nowrap mdt-text-size-body-large', ...KEEPS_BOLD_ROOM],
   // Owns a column, so it truncates rather than pushing its neighbours around.
   // Truncating clips to the label's box, and the hover's dashed line sits 4px
   // under the words - below the 20px line. 6px of room under the words to paint
   // in, handed straight back as a negative margin, so the line shows and
   // nothing in the row moves.
-  underline: 'mdt-truncate mdt-text-sm mdt-pb-space-150 -mdt-mb-space-150',
+  underline: 'mdt-truncate mdt-text-size-body-large mdt-pb-space-150 -mdt-mb-space-150',
 };
 
 /**
@@ -219,15 +219,19 @@ const stepBody = ({ step, index, model, shown }: AcrossStepProps): ReactNode => 
     <StepLabel
       label={step.label}
       model={model}
-      // `leading-snug` first: a later text size replaces it, as it always has here.
-      className={['mdt-leading-snug', LABEL_FLOW[shown]]}
+      // the size brings its own line height; the snug ratio that stood here was always replaced by it
+      className={[LABEL_FLOW[shown]]}
       ink={LABEL_INK}
       dataText={shown === 'inline' && typeof step.label === 'string' ? step.label : undefined}
     />
     {shown === 'stacked' && step.description !== undefined && step.description !== '' ? (
       <span
         data-slot="stepper-description"
-        className={cn('mdt-text-xs mdt-leading-400', SETTLES, DESCRIPTION_LOOK[model.look])}
+        className={cn(
+          'mdt-text-size-body-small mdt-leading-400',
+          SETTLES,
+          DESCRIPTION_LOOK[model.look]
+        )}
       >
         {step.description}
       </span>

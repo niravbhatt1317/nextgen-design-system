@@ -112,7 +112,10 @@ describe('Slider', () => {
   describe('rendering', () => {
     it('draws the name, the track and the value on the handle', () => {
       render(<Slider label="Session timeout" unit=" min " min={15} max={240} value={60} />);
-      expect(screen.getByText('Session timeout')).toHaveClass('mdt-text-sm', 'mdt-font-medium');
+      expect(screen.getByText('Session timeout')).toHaveClass(
+        'mdt-text-size-body-large',
+        'mdt-font-medium'
+      );
       expect(track()).toHaveAttribute('aria-label', 'Session timeout');
       expect(track()).toHaveAttribute('aria-valuetext', '60 min');
       expect(track()).toHaveValue('60');
@@ -188,7 +191,7 @@ describe('Slider', () => {
     it('writes the hint under the name', () => {
       render(<Slider label="Session" min={1} max={9} value={3} hint="Signs a person out." />);
       expect(screen.getByText('Signs a person out.')).toHaveClass(
-        'mdt-text-xs',
+        'mdt-text-size-body-small',
         'mdt-text-neutral-60'
       );
     });

@@ -6,7 +6,7 @@ import type { FormMessageProps } from './Form.types';
 /**
  * FormMessage variants using Class Variance Authority (CVA)
  */
-export const formMessageVariants = cva(['mdt-text-xs mdt-font-medium'], {
+export const formMessageVariants = cva(['mdt-text-size-body-small mdt-font-medium'], {
   variants: {
     /**
      * Text color of the message

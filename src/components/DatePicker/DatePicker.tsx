@@ -109,11 +109,11 @@ const HOVER = 'hover:mdt-bg-[color:hsl(var(--mdt-overlay-hover))]';
 const NAV = cn(HOVER, 'hover:mdt-text-neutral-90');
 const TITLE = cn(
   HOVER,
-  'mdt-gap-space-100 mdt-px-space-200 mdt-text-sm mdt-font-semibold mdt-leading-none mdt-text-foreground hover:mdt-text-foreground'
+  'mdt-gap-space-100 mdt-px-space-200 mdt-text-size-body-large mdt-font-semibold mdt-leading-flat mdt-text-foreground hover:mdt-text-foreground'
 );
 /* a cell: a day, a month, a year - 36 high, corners 8, 13 / 500 in the secondary ink, figures of one width */
 const CELL =
-  'mdt-flex mdt-h-9 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-bg-transparent mdt-p-space-0 mdt-text-[13px] mdt-font-medium mdt-leading-none mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
+  'mdt-flex mdt-h-9 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-bg-transparent mdt-p-space-0 mdt-text-size-body mdt-font-medium mdt-leading-flat mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
 const CELL_OK = cn('mdt-cursor-pointer mdt-text-neutral-90', HOVER);
 const CELL_OUT = 'mdt-text-faint';
 const CELL_OFF = 'mdt-cursor-default mdt-text-faint mdt-opacity-50';
@@ -379,7 +379,7 @@ export function DatePicker({
                 {title.text}
               </Button>
             ) : (
-              <span className="mdt-inline-flex mdt-h-7 mdt-items-center mdt-px-space-200 mdt-text-sm mdt-font-semibold mdt-leading-none mdt-text-foreground">
+              <span className="mdt-inline-flex mdt-h-7 mdt-items-center mdt-px-space-200 mdt-text-size-body-large mdt-font-semibold mdt-leading-flat mdt-text-foreground">
                 {title.text}
               </span>
             )}
@@ -405,7 +405,7 @@ export function DatePicker({
                 <div
                   key={w}
                   aria-hidden
-                  className="mdt-flex mdt-h-6 mdt-items-center mdt-justify-center mdt-text-[11px] mdt-font-medium mdt-leading-none mdt-text-faint"
+                  className="mdt-flex mdt-h-6 mdt-items-center mdt-justify-center mdt-text-size-caption mdt-font-medium mdt-leading-flat mdt-text-faint"
                 >
                   {w}
                 </div>
@@ -527,12 +527,12 @@ export function DatePicker({
             )}
           >
             <div className="mdt-border-0 mdt-border-b mdt-border-solid mdt-border-neutral-30 mdt-px-space-400 mdt-pb-space-300 mdt-pt-space-400">
-              <div className="mdt-text-sm mdt-font-semibold mdt-leading-500 mdt-text-foreground">
+              <div className="mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-foreground">
                 {draftDay
                   ? `${WEEKDAYS_SHORT[weekday(draftDay)] ?? ''}, ${String(draftDay.d)} ${MONTHS_SHORT[draftDay.mo] ?? ''}`
                   : 'No day yet'}
               </div>
-              <div className="mdt-mt-space-025 mdt-text-xs mdt-leading-450 mdt-text-faint">
+              <div className="mdt-mt-space-025 mdt-text-size-body-small mdt-leading-450 mdt-text-faint">
                 Local time · 24-hour
               </div>
             </div>

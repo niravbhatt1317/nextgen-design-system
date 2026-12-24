@@ -149,8 +149,8 @@ describe('CodeWell', () => {
       // the well 4px taller while masked and shrink the moment it was revealed.
       render(<CodeWell maskable>{CMD}</CodeWell>);
       const dots = screen.getByTestId('secret-dots-bullets').parentElement;
-      expect(dots).toHaveClass('mdt-text-xs');
-      expect(screen.getByTestId(BODY)).toHaveClass('mdt-text-xs');
+      expect(dots).toHaveClass('mdt-text-size-body-small');
+      expect(screen.getByTestId(BODY)).toHaveClass('mdt-text-size-body-small');
     });
   });
 

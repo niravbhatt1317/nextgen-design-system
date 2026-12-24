@@ -31,9 +31,9 @@ export const comboboxTriggerVariants = cva(
         outline: 'mdt-border mdt-border-input',
       },
       size: {
-        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-xs',
-        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-base',
+        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-size-body-small',
+        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-size-body-large',
+        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-size-heading-small',
       },
       hasError: {
         true: 'mdt-border-destructive',
@@ -236,7 +236,10 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
     return (
       <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
-          <label htmlFor={comboboxId} className="mdt-text-sm mdt-font-medium mdt-text-foreground">
+          <label
+            htmlFor={comboboxId}
+            className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
+          >
             {label}
             {required && <RequiredMark />}
           </label>
@@ -323,7 +326,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                     placeholder={searchPlaceholder}
                     className={cn(
                       'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300',
-                      'mdt-text-sm mdt-outline-none',
+                      'mdt-text-size-body-large mdt-outline-none',
                       'placeholder:mdt-text-muted-foreground',
                       'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50'
                     )}
@@ -331,7 +334,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                 </div>
                 <CommandPrimitive.List className="mdt-max-h-[300px] mdt-overflow-y-auto mdt-overflow-x-hidden mdt-p-space-100">
                   {filteredOptions.length === 0 && (
-                    <CommandPrimitive.Empty className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                    <CommandPrimitive.Empty className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
                       {typeof emptyMessage === 'function'
                         ? emptyMessage(search.trim())
                         : emptyMessage}
@@ -357,7 +360,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                         {...(option.disabled ? { disabled: true } : {})}
                         className={cn(
                           'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm',
-                          'mdt-px-space-200 mdt-py-space-150 mdt-text-sm mdt-outline-none',
+                          'mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-outline-none',
                           'mdt-text-foreground',
                           'hover:mdt-bg-neutral-10',
                           "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-50",
@@ -374,7 +377,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                             <div className="mdt-flex mdt-flex-1 mdt-flex-col">
                               <span>{option.label}</span>
                               {option.description && (
-                                <span className="mdt-text-xs mdt-text-muted-foreground">
+                                <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                                   {option.description}
                                 </span>
                               )}
@@ -402,12 +405,12 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
         </PopoverPrimitive.Root>
 
         {error && (
-          <p id={errorId} className="mdt-text-xs mdt-text-destructive" role="alert">
+          <p id={errorId} className="mdt-text-size-body-small mdt-text-destructive" role="alert">
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

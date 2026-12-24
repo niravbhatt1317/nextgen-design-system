@@ -220,7 +220,7 @@ const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
           )}
           <span
             className={cn(
-              'mdt-shrink-0 mdt-px-space-200 mdt-text-sm mdt-text-muted-foreground',
+              'mdt-shrink-0 mdt-px-space-200 mdt-text-size-body-large mdt-text-muted-foreground',
               labelClassName
             )}
           >
@@ -260,7 +260,7 @@ const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
             )}
             <span
               className={cn(
-                'mdt-shrink-0 mdt-whitespace-nowrap mdt-px-space-300 mdt-py-space-200 mdt-text-sm mdt-text-muted-foreground',
+                'mdt-shrink-0 mdt-whitespace-nowrap mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large mdt-text-muted-foreground',
                 labelClassName
               )}
             >

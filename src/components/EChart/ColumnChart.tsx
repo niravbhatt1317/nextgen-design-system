@@ -6,6 +6,7 @@ import { bandAxis, hiddenTwin, hoverBand } from './likenessParts';
 import { pillOverBand } from './chartTheme';
 import type { ChartPalette } from './chartTheme';
 import type { ColumnChartColumn, ColumnChartProps } from '../Chart/Chart.types';
+import { CHART_SIZE, CHART_WEIGHT } from './chartType';
 
 /**
  * How much of the plot is kept clear above the tallest column.
@@ -44,7 +45,7 @@ const build =
         data: cols.map((c) => c.label),
         axisTick: { show: false },
         axisLine: { lineStyle: { color: p.line } },
-        axisLabel: { color: p.mutedText, fontSize: 12, margin: 6, interval: 0 },
+        axisLabel: { color: p.mutedText, fontSize: CHART_SIZE.bodySmall, margin: 6, interval: 0 },
       },
       {
         /* The marker's own axis. A category axis cannot put a line BETWEEN two columns — asked
@@ -87,7 +88,7 @@ const build =
           position: 'top',
           distance: 4,
           fontSize: fill ? 14 : 12,
-          fontWeight: 600,
+          fontWeight: CHART_WEIGHT.semibold,
           color: p.text,
         },
         data: cols.map((c) => ({
@@ -114,7 +115,7 @@ const build =
                 label: {
                   formatter: marker.label,
                   color: p.mutedText,
-                  fontSize: 11,
+                  fontSize: CHART_SIZE.caption,
                   position: 'end' as const,
                   align: 'left' as const,
                   padding: [0, 0, 0, 6],

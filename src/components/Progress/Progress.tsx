@@ -117,7 +117,7 @@ function Legend({ items }: { readonly items: ProgressLegendItem[] }) {
   return (
     <div
       data-slot="progress-legend"
-      className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-x-space-400 mdt-gap-y-space-150 mdt-text-xs mdt-text-muted-foreground"
+      className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-x-space-400 mdt-gap-y-space-150 mdt-text-size-body-small mdt-text-muted-foreground"
     >
       {items.map((item, i) => (
         <span
@@ -274,7 +274,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
           <Caption
             caption={above}
             slot="progress-above"
-            className="mdt-text-[13px] mdt-font-medium mdt-text-foreground"
+            className="mdt-text-size-body mdt-font-medium mdt-text-foreground"
           />
         ) : null}
 
@@ -284,7 +284,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
           <Caption
             caption={below}
             slot="progress-below"
-            className="mdt-text-xs mdt-text-muted-foreground"
+            className="mdt-text-size-body-small mdt-text-muted-foreground"
           />
         ) : null}
 
@@ -377,7 +377,7 @@ const ProgressBreakdown = forwardRef<HTMLDivElement, ProgressBreakdownProps>(
           <Caption
             caption={above}
             slot="progress-above"
-            className="mdt-text-[13px] mdt-font-medium mdt-text-foreground"
+            className="mdt-text-size-body mdt-font-medium mdt-text-foreground"
           />
         ) : null}
 
@@ -405,7 +405,7 @@ const ProgressBreakdown = forwardRef<HTMLDivElement, ProgressBreakdownProps>(
           <Caption
             caption={below}
             slot="progress-below"
-            className="mdt-text-xs mdt-text-muted-foreground"
+            className="mdt-text-size-body-small mdt-text-muted-foreground"
           />
         ) : null}
 

@@ -112,8 +112,8 @@
   background: hsl(var(--mdt-primary));
   color: hsl(var(--mdt-primary-foreground));
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--mdt-font-size-body-small);
+  font-weight: var(--mdt-font-weight-semibold);
   line-height: var(--mdt-leading-450);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -160,10 +160,10 @@ button.mdt-slider__tag:focus-visible {
 .mdt-slider__tag-input {
   all: unset;
   text-align: right;
-  font-weight: 600;
+  font-weight: var(--mdt-font-weight-semibold);
 }
 .mdt-slider__tag-unit {
-  font-weight: 500;
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-neutral-90));
 }
 
@@ -195,9 +195,9 @@ button.mdt-slider__tag:focus-visible {
   background: hsl(var(--mdt-neutral-20));
   color: hsl(var(--mdt-foreground));
   font-family: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-semibold);
+  line-height: var(--mdt-leading-400);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   cursor: pointer;
@@ -235,14 +235,14 @@ button.mdt-slider__tag:focus-visible {
   top: 12px;
   left: 0;
   transform: translateX(-50%);
-  font-size: 11px;
+  font-size: var(--mdt-font-size-caption);
   line-height: 1;
   color: hsl(var(--mdt-muted-foreground));
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .mdt-slider__num[data-end='end'] {
-  font-weight: 500;
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-foreground) / 0.72);
 }
 .mdt-slider__word {

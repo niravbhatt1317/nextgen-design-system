@@ -6,8 +6,8 @@
 
 /* the quiet second line: a share, a note, "current" */
 .mdt-chart-note {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
   font-variant-numeric: tabular-nums;
 }
@@ -22,8 +22,8 @@
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
 }
 .mdt-chart-axis--inset,
@@ -73,16 +73,16 @@
   opacity: 0.8;
 }
 .mdt-chart-col__n {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-foreground));
   font-variant-numeric: tabular-nums;
   margin-bottom: 4px;
 }
 .mdt-chart-col__n[data-zero] {
   color: hsl(var(--mdt-muted-foreground));
-  font-weight: 500;
+  font-weight: var(--mdt-font-weight-medium);
 }
 .mdt-chart-cols-x {
   display: grid;
@@ -91,8 +91,8 @@
   gap: 8px;
   margin-top: 6px;
   text-align: center;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
 }
 /* fill (Pranjal 2026-10-26): the columns fill the card, the count on each, at most 64 wide; the marker's dashed line */
@@ -123,12 +123,12 @@
   border-radius: 6px 6px 0 0;
 }
 .mdt-chart-cols-wrap--fill .mdt-chart-col__n {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
+  font-size: var(--mdt-font-size-body-large);
+  line-height: var(--mdt-leading-500);
+  font-weight: var(--mdt-font-weight-semibold);
 }
 .mdt-chart-cols-wrap--fill .mdt-chart-col__n[data-zero] {
-  font-weight: 500;
+  font-weight: var(--mdt-font-weight-medium);
 }
 .mdt-chart-cols__mark {
   position: absolute;
@@ -142,8 +142,8 @@
   position: absolute;
   top: 0;
   left: 6px;
-  font-size: 11px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-caption);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
   white-space: nowrap;
 }
@@ -165,8 +165,8 @@
   border-radius: 6px;
   background: transparent;
   text-align: left;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--mdt-font-size-body);
+  line-height: var(--mdt-leading-500);
   color: hsl(var(--mdt-foreground));
   cursor: pointer;
 }
@@ -247,8 +247,8 @@
   display: inline-flex;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
 }
 .mdt-chart-legend span {
@@ -314,8 +314,8 @@
   width: 34px;
   text-align: right;
   transform: translateY(-50%);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
   font-variant-numeric: tabular-nums;
 }
@@ -406,8 +406,8 @@
   width: 32px;
   text-align: right;
   transform: translateY(-50%);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
   font-variant-numeric: tabular-nums;
 }
@@ -432,9 +432,9 @@
   z-index: 1;
   white-space: nowrap;
   pointer-events: none;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-chart-crit));
 }
 .mdt-chart-histo__bin {
@@ -504,9 +504,9 @@ button.mdt-chart-histo__bin:focus-visible {
 .mdt-chart-heat th {
   padding: 4px 8px;
   text-align: right;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-muted-foreground));
 }
 .mdt-chart-heat th:first-child {
@@ -516,12 +516,12 @@ button.mdt-chart-histo__bin:focus-visible {
 .mdt-chart-heat td {
   height: 40px;
   padding: 0 8px;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: var(--mdt-font-size-body);
+  line-height: var(--mdt-leading-500);
   font-variant-numeric: tabular-nums;
 }
 .mdt-chart-heat td:first-child {
-  font-weight: 500;
+  font-weight: var(--mdt-font-weight-medium);
 }
 .mdt-chart-heat__n {
   text-align: right;
@@ -558,8 +558,8 @@ button.mdt-chart-histo__bin:focus-visible {
   outline-offset: -2px;
 }
 .mdt-chart-heat__c button span {
-  font-size: 12px;
-  line-height: 14px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-350);
   color: hsl(var(--mdt-muted-foreground));
 }
 /* on the two darkest shades the quiet grey loses its contrast - the share reads in the full ink there */
@@ -596,8 +596,8 @@ button.mdt-chart-histo__bin:focus-visible {
   align-items: center;
   gap: 2px;
   margin-top: 8px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
 }
 .mdt-chart-ramp i {
@@ -660,9 +660,9 @@ button.mdt-chart-histo__bin:focus-visible {
   padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 400;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
+  font-weight: var(--mdt-font-weight-regular);
   color: hsl(var(--mdt-neutral-90));
   transition:
     background-color 0.12s,
@@ -764,17 +764,17 @@ button.mdt-chart-histo__bin:focus-visible {
   min-width: 0;
 }
 .mdt-chart-stack-nm__t {
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body);
+  line-height: var(--mdt-leading-500);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-foreground));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .mdt-chart-stack-nm__s {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-neutral-90));
   font-variant-numeric: tabular-nums;
   overflow: hidden;
@@ -797,9 +797,9 @@ button.mdt-chart-histo__bin:focus-visible {
   display: grid;
   place-items: center;
   background-clip: content-box;
-  font-size: 12px;
+  font-size: var(--mdt-font-size-body-small);
   line-height: 1;
-  font-weight: 600;
+  font-weight: var(--mdt-font-weight-semibold);
   font-variant-numeric: tabular-nums;
   overflow: hidden;
   white-space: nowrap;
@@ -845,8 +845,8 @@ button.mdt-chart-histo__bin:focus-visible {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -860,8 +860,8 @@ button.mdt-chart-histo__bin:focus-visible {
 .mdt-chart-stack-cap {
   margin: 2px 0 0 calc(var(--mdt-chart-stack-name) + var(--mdt-chart-stack-gap));
   text-align: center;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-muted-foreground));
 }
 /* the column beside: the row named again, then "40 crashing · 1.9% · 184 restarts" on one line */
@@ -876,9 +876,9 @@ button.mdt-chart-histo__bin:focus-visible {
 }
 .mdt-chart-stack-side-name {
   max-width: 100%;
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body);
+  line-height: var(--mdt-leading-500);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-foreground));
   overflow: hidden;
   text-overflow: ellipsis;
@@ -886,8 +886,8 @@ button.mdt-chart-histo__bin:focus-visible {
 }
 .mdt-chart-stack-side-fig {
   max-width: 100%;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-body-small);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-neutral-90));
   font-variant-numeric: tabular-nums;
   overflow: hidden;
@@ -896,7 +896,7 @@ button.mdt-chart-histo__bin:focus-visible {
 }
 .mdt-chart-stack-lead[data-bad] {
   color: hsl(var(--mdt-chart-crit));
-  font-weight: 500;
+  font-weight: var(--mdt-font-weight-medium);
 }
 .mdt-chart-stack-lead[data-bad]::before {
   content: '';

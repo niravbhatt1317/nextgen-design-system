@@ -452,7 +452,7 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
                 // or the close button, which centres on a line, sits above it.
                 // Measured at 2px out before this.
                 'mdt--ml-1 mdt-flex mdt-h-5 mdt-items-center mdt-gap-space-100 mdt-rounded-sm mdt-px-space-100',
-                'mdt-text-sm mdt-text-muted-foreground mdt-transition-colors hover:mdt-text-foreground',
+                'mdt-text-size-body-large mdt-text-muted-foreground mdt-transition-colors hover:mdt-text-foreground',
                 'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
               )}
             >
@@ -693,7 +693,7 @@ const DialogTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, D
       ref={ref}
       className={cn(
         // 16/24, the console's dialog title = the drawer title (Kevin 2026-10-13; it was 18 on a tight line)
-        'mdt-text-base mdt-font-semibold mdt-leading-6 mdt-tracking-tight',
+        'mdt-text-size-heading-small mdt-font-semibold mdt-leading-600 mdt-tracking-tight',
         tag !== undefined && [
           'mdt-flex mdt-items-center mdt-gap-space-200',
           // 6 under a title that carries a tag, against 8 under one that does
@@ -722,7 +722,7 @@ const DialogDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('mdt-text-sm mdt-text-muted-foreground', className)}
+    className={cn('mdt-text-size-body-large mdt-text-muted-foreground', className)}
     {...props}
   />
 ));

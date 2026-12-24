@@ -19,7 +19,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../Too
  * component.
  */
 export const codeWellVariants = cva(
-  'mdt-block mdt-w-full mdt-rounded-md mdt-font-mono mdt-text-xs',
+  'mdt-block mdt-w-full mdt-rounded-md mdt-font-mono mdt-text-size-body-small',
   {
     variants: {
       /**
@@ -114,7 +114,7 @@ export interface CodeWellProps extends Omit<
 }
 
 const CONTROL =
-  'mdt-rounded-sm mdt-px-space-200 mdt-py-space-100 mdt-text-xs mdt-font-medium mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring';
+  'mdt-rounded-sm mdt-px-space-200 mdt-py-space-100 mdt-text-size-body-small mdt-font-medium mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring';
 
 const CONTROL_SURFACE: Record<CodeWellSurface, string> = {
   light: 'mdt-text-muted-foreground hover:mdt-bg-background hover:mdt-text-foreground',

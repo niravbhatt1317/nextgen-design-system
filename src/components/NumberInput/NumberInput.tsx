@@ -102,7 +102,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     return (
       <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
-          <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <label htmlFor={id} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             {label}
           </label>
         )}
@@ -142,7 +142,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
              * to the word, 13 in the faint ink, 12 from the edge. Clicks pass through to the field. */
             <span
               id={unitId}
-              className="mdt-pointer-events-none mdt-absolute mdt-inset-y-px mdt-right-3 mdt-flex mdt-items-center mdt-whitespace-nowrap mdt-border-l mdt-border-neutral-30 mdt-pl-[11px] mdt-text-[13px] mdt-leading-none mdt-text-faint"
+              className="mdt-pointer-events-none mdt-absolute mdt-inset-y-px mdt-right-3 mdt-flex mdt-items-center mdt-whitespace-nowrap mdt-border-l mdt-border-neutral-30 mdt-pl-[11px] mdt-text-size-body mdt-leading-flat mdt-text-faint"
             >
               {unit}
             </span>
@@ -178,7 +178,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10) */}
@@ -192,7 +192,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

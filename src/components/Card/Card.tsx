@@ -218,7 +218,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
         <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100 mdt-self-center">
           {heading !== undefined ? (
             <HeadingTag
-              className="mdt-m-space-0 mdt-text-base mdt-font-semibold mdt-leading-500 mdt-tracking-tight"
+              className="mdt-m-space-0 mdt-text-size-heading-small mdt-font-semibold mdt-leading-500 mdt-tracking-tight"
               data-testid="card-header-heading"
             >
               {heading}

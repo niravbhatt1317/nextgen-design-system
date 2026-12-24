@@ -70,11 +70,11 @@ export const avatarVariants = cva(
        * collapsed two rungs of the ladder into one. "W" measures 11.0px wide at
        * 20/500, inside a 56px box. (Nirav, 2026-12-22.) */
       size: {
-        xs: 'mdt-h-5 mdt-w-5 mdt-text-[11px] [&>svg]:mdt-size-3',
-        sm: 'mdt-h-6 mdt-w-6 mdt-text-[11px] [&>svg]:mdt-size-3.5',
-        md: 'mdt-h-8 mdt-w-8 mdt-text-xs [&>svg]:mdt-size-4',
-        lg: 'mdt-h-10 mdt-w-10 mdt-text-base [&>svg]:mdt-size-5',
-        xl: 'mdt-h-14 mdt-w-14 mdt-text-xl [&>svg]:mdt-size-6',
+        xs: 'mdt-h-5 mdt-w-5 mdt-text-size-caption [&>svg]:mdt-size-3',
+        sm: 'mdt-h-6 mdt-w-6 mdt-text-size-caption [&>svg]:mdt-size-3.5',
+        md: 'mdt-h-8 mdt-w-8 mdt-text-size-body-small [&>svg]:mdt-size-4',
+        lg: 'mdt-h-10 mdt-w-10 mdt-text-size-heading-small [&>svg]:mdt-size-5',
+        xl: 'mdt-h-14 mdt-w-14 mdt-text-size-heading [&>svg]:mdt-size-6',
       },
       /* THE SQUARE'S CORNERS are the IconTile's: 6, and 12 at 56 - the radius
        * the console's identity marks used at the top of a drawer (Pranjal,

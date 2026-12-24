@@ -41,7 +41,7 @@ const LABEL_INK: Record<StepLook, string> = {
 };
 
 /** The rail's disc: 24 across, a 1.5px edge, a 12px number. */
-const DISC_SIZE = 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-xs';
+const DISC_SIZE = 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small';
 
 /** The row: disc, then the text, 12px apart - the same box whether or not it is a button. */
 const ROW = 'mdt-w-full mdt-items-start mdt-gap-space-300 mdt-text-left';
@@ -56,14 +56,14 @@ const railBody = (step: StepperStep, index: number, model: StepModel): ReactNode
       <StepLabel
         label={step.label}
         model={model}
-        className="mdt-text-sm mdt-leading-450"
+        className="mdt-text-size-body-large mdt-leading-450"
         ink={LABEL_INK}
       />
       {step.description !== undefined && step.description !== '' ? (
         <span
           data-slot="stepper-description"
           className={cn(
-            'mdt-truncate mdt-text-xs mdt-leading-400',
+            'mdt-truncate mdt-text-size-body-small mdt-leading-400',
             SETTLES,
             DESCRIPTION_LOOK[model.look]
           )}

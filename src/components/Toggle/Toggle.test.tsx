@@ -53,7 +53,7 @@ describe('Toggle', () => {
       const toggle = screen.getByRole('button');
       expect(toggle).toHaveClass('mdt-h-8');
       expect(toggle).toHaveClass('mdt-px-space-200');
-      expect(toggle).toHaveClass('mdt-text-xs');
+      expect(toggle).toHaveClass('mdt-text-size-body-small');
     });
 
     it('renders medium size (default)', () => {
@@ -61,7 +61,7 @@ describe('Toggle', () => {
       const toggle = screen.getByRole('button');
       expect(toggle).toHaveClass('mdt-h-9');
       expect(toggle).toHaveClass('mdt-px-space-300');
-      expect(toggle).toHaveClass('mdt-text-sm');
+      expect(toggle).toHaveClass('mdt-text-size-body-large');
     });
 
     it('renders large size', () => {
@@ -69,7 +69,7 @@ describe('Toggle', () => {
       const toggle = screen.getByRole('button');
       expect(toggle).toHaveClass('mdt-h-10');
       expect(toggle).toHaveClass('mdt-px-space-400');
-      expect(toggle).toHaveClass('mdt-text-base');
+      expect(toggle).toHaveClass('mdt-text-size-heading-small');
     });
   });
 

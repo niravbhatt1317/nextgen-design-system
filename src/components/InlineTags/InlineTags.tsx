@@ -32,7 +32,7 @@ const FOCUS_RING =
 const ADD_CLASSES = [
   'mdt-inline-flex mdt-h-7 mdt-shrink-0 mdt-items-center mdt-gap-space-150 mdt-rounded-lg mdt-pl-space-250 mdt-pr-space-300',
   'mdt-border mdt-border-dashed mdt-border-[color:var(--mdt-badge-info-ink)] mdt-bg-transparent',
-  'mdt-cursor-pointer mdt-text-xs mdt-font-medium mdt-text-[color:var(--mdt-badge-info-ink)] mdt-transition-colors',
+  'mdt-cursor-pointer mdt-text-size-body-small mdt-font-medium mdt-text-[color:var(--mdt-badge-info-ink)] mdt-transition-colors',
   'hover:mdt-border-solid hover:mdt-bg-[var(--mdt-badge-info-fill)]',
   FOCUS_RING,
 ];
@@ -210,11 +210,13 @@ const InlineTags = forwardRef<HTMLDivElement, InlineTagsProps>(
                         </TagPill>
                       ))}
                       {more > 0 ? (
-                        <span className="mdt-pl-space-050 mdt-text-xs mdt-text-muted-foreground">{`+${String(more)}`}</span>
+                        <span className="mdt-pl-space-050 mdt-text-size-body-small mdt-text-muted-foreground">{`+${String(more)}`}</span>
                       ) : null}
                     </>
                   ) : (
-                    <span className="mdt-text-[13px] mdt-text-muted-foreground">{emptyLabel}</span>
+                    <span className="mdt-text-size-body mdt-text-muted-foreground">
+                      {emptyLabel}
+                    </span>
                   ))}
               </button>
             </PopoverTrigger>

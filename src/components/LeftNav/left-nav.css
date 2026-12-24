@@ -125,14 +125,14 @@
   outline: 0;
   background: transparent;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--mdt-font-size-body);
   color: hsl(var(--mdt-foreground));
 }
 .snv-srch input::placeholder {
   color: hsl(var(--mdt-muted-foreground));
 }
 .snv-kbd {
-  font-size: 12px;
+  font-size: var(--mdt-font-size-body-small);
   color: hsl(var(--mdt-muted-foreground));
   letter-spacing: var(--mdt-tracking-caps);
   flex: 0 0 auto;
@@ -196,7 +196,7 @@
   cursor: pointer;
   text-align: left;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--mdt-font-size-body-large);
   color: hsl(var(--mdt-nav-text) / var(--mdt-nav-rest-alpha));
   margin-bottom: 2px;
 }
@@ -278,8 +278,8 @@
   height: 24px;
   margin: 18px 2px 2px;
   padding: 0 2px;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body-small);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-nav-label));
 }
 .snv-body > .snv-label:first-child {
@@ -388,9 +388,9 @@
 
 /* ── the "soon" badge: neutral fill, no outline, full strength on the faded row ── */
 .snv-soon {
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 16px;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-medium);
+  line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-nav-text));
   opacity: 0.7;
   background: hsl(var(--mdt-nav-soon-bg));
@@ -496,8 +496,8 @@
 
 /* the flyout: a collapsed collection's boards on hover */
 .snv-flyhead {
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body-small);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-nav-label));
   padding: 4px 8px 6px;
 }
@@ -536,14 +536,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 12px;
+  font-weight: var(--mdt-font-weight-semibold);
+  font-size: var(--mdt-font-size-body-small);
   flex: 0 0 auto;
 }
 .ogsw-nm {
   display: block;
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--mdt-font-weight-semibold);
+  font-size: var(--mdt-font-size-body);
   line-height: var(--mdt-leading-400);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -551,7 +551,7 @@
 }
 .ogsw-sub {
   display: block;
-  font-size: 11px;
+  font-size: var(--mdt-font-size-caption);
   color: hsl(var(--mdt-muted-foreground));
   overflow: hidden;
   text-overflow: ellipsis;
@@ -565,7 +565,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  font-size: 13px;
+  font-size: var(--mdt-font-size-body);
 }
 
 /* Where you ARE — information, never a control. */
@@ -587,8 +587,8 @@
   background: hsl(var(--mdt-info));
   color: hsl(var(--mdt-info-foreground));
   flex: 0 0 auto;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-semibold);
 }
 .ogsw-ht {
   min-width: 0;
@@ -596,8 +596,8 @@
 }
 .ogsw-hn {
   display: block;
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--mdt-font-weight-semibold);
+  font-size: var(--mdt-font-size-body);
   line-height: var(--mdt-leading-400);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -605,8 +605,8 @@
 }
 .ogsw-hs {
   display: block;
-  font-size: 11px;
-  font-weight: 400;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-regular);
   color: hsl(var(--mdt-muted-foreground));
   line-height: var(--mdt-leading-350);
 }
@@ -623,8 +623,8 @@
 .ogsw-count {
   flex: 1;
   min-width: 0;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-muted-foreground));
 }
 .ogsw-gbtn {
@@ -674,7 +674,7 @@
   min-width: 0;
   border: 0;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--mdt-font-size-body);
   color: hsl(var(--mdt-foreground));
   background: transparent;
 }
@@ -740,8 +740,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-semibold);
   flex: 0 0 auto;
 }
 .ogsw-who {
@@ -750,8 +750,8 @@
 }
 .ogsw-n {
   display: block;
-  font-weight: 400;
-  font-size: 12px;
+  font-weight: var(--mdt-font-weight-regular);
+  font-size: var(--mdt-font-size-body-small);
   line-height: var(--mdt-leading-400);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -763,8 +763,8 @@
   align-items: center;
   gap: 3px;
   color: hsl(var(--mdt-info));
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-semibold);
   flex: 0 0 auto;
   margin-left: 11px;
 }
@@ -773,7 +773,7 @@
 }
 .ogsw-empty {
   padding: 14px 12px;
-  font-size: 12px;
+  font-size: var(--mdt-font-size-body-small);
   color: hsl(var(--mdt-muted-foreground));
 }
 
@@ -812,8 +812,8 @@
   flex: 0 0 auto;
 }
 .ogsw-fn {
-  font-weight: 500;
-  font-size: 12px;
+  font-weight: var(--mdt-font-weight-medium);
+  font-size: var(--mdt-font-size-body-small);
   flex: 1;
   min-width: 0;
 }
@@ -845,7 +845,7 @@
 .ogsw-mail {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--mdt-font-size-body-small);
   color: hsl(var(--mdt-muted-foreground));
   overflow: hidden;
   text-overflow: ellipsis;
@@ -874,15 +874,15 @@
   height: 32px;
   padding: 0 10px;
   font: inherit;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-caption);
+  font-weight: var(--mdt-font-weight-medium);
   color: hsl(var(--mdt-muted-foreground));
   cursor: pointer;
 }
 .ogsw-tseg button.ogsw-on {
   background: hsl(var(--mdt-popover));
   color: hsl(var(--mdt-foreground));
-  font-weight: 600;
+  font-weight: var(--mdt-font-weight-semibold);
 }
 
 /* …then Log out, sectioned off on its own, red with a light-red hover. */
@@ -905,8 +905,8 @@
   border-radius: 6px;
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body-small);
+  font-weight: var(--mdt-font-weight-medium);
   text-align: left;
   color: hsl(var(--mdt-nav-danger));
 }
@@ -921,7 +921,7 @@
   justify-content: center;
   gap: 5px;
   padding: 10px 12px;
-  font-size: 11px;
+  font-size: var(--mdt-font-size-caption);
   color: hsl(var(--mdt-muted-foreground) / 0.65);
   flex: 0 0 auto;
   /* its own grey band at the foot of the switcher (Pranjal 2026-10-06: "keep the powered by motadata in grey area") */
@@ -1002,7 +1002,7 @@
   border-radius: 8px;
   background: transparent;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--mdt-font-size-body-small);
   color: hsl(var(--mdt-muted-foreground));
   flex: 0 0 auto;
   min-width: 0;

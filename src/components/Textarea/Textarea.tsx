@@ -35,9 +35,9 @@ export const textareaVariants = cva(
        */
       size: {
         /* 14, not 13: the ladder's reading text (2026-09-17). */
-        sm: 'mdt-min-h-[80px] mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
-        md: 'mdt-min-h-[100px] mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
-        lg: 'mdt-min-h-[120px] mdt-px-space-400 mdt-py-space-300 mdt-text-base',
+        sm: 'mdt-min-h-[80px] mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large',
+        md: 'mdt-min-h-[100px] mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large',
+        lg: 'mdt-min-h-[120px] mdt-px-space-400 mdt-py-space-300 mdt-text-size-heading-small',
       },
       /**
        * Visual style variant of the textarea
@@ -134,7 +134,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
-          <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <label htmlFor={id} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             {label}
             {/* the asterisk in the danger red, 3 after the label - as the Input and the console draw it (K-Field-05);
              * the textarea's own `required` tells a screen reader, so the mark stays quiet */}
@@ -166,7 +166,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10) */}
@@ -180,7 +180,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

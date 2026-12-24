@@ -17,9 +17,9 @@ const capVariants = cva(
   {
     variants: {
       size: {
-        sm: 'mdt-h-4 mdt-min-w-4 mdt-rounded-sm mdt-px-space-100 mdt-text-xs',
-        md: 'mdt-h-5 mdt-min-w-5 mdt-rounded mdt-px-space-100 mdt-text-xs',
-        lg: 'mdt-h-6 mdt-min-w-6 mdt-rounded-md mdt-px-space-150 mdt-text-sm',
+        sm: 'mdt-h-4 mdt-min-w-4 mdt-rounded-sm mdt-px-space-100 mdt-text-size-body-small',
+        md: 'mdt-h-5 mdt-min-w-5 mdt-rounded mdt-px-space-100 mdt-text-size-body-small',
+        lg: 'mdt-h-6 mdt-min-w-6 mdt-rounded-md mdt-px-space-150 mdt-text-size-body-large',
       },
       variant: { outline: 'mdt-border', filled: '' },
       tone: { default: '', inverted: '' },
@@ -160,7 +160,7 @@ const Kbd = forwardRef<HTMLElement, KbdProps>(
           key={`${String(key)}-${String(index)}`}
           aria-hidden
           className={cn(
-            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-none',
+            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-flat',
             // A joined cap carries the surface; the glyphs inside it are bare.
             !joined && capVariants({ size, variant, tone }),
             // After the surface, never before: the cap's own ink is a text

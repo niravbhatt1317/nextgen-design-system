@@ -230,7 +230,7 @@ describe('IconTile brand tone', () => {
     render(<IconTile tone="brand" size="xl" shape="square" icon={<>OCI</>} data-testid="plate" />);
     const plate = screen.getByTestId('plate');
     expect(plate).toHaveTextContent('OCI');
-    expect(plate).toHaveClass('mdt-text-xs', 'mdt-font-semibold');
+    expect(plate).toHaveClass('mdt-text-size-body-small', 'mdt-font-semibold');
     expect(plate.className).toContain('--mdt-black');
   });
 });

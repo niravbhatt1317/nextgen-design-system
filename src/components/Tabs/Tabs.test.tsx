@@ -448,9 +448,9 @@ describe('the icon and the count (K-Tabs-13, 14, 20)', () => {
       'mdt-h-[18px]',
       'mdt-min-w-[18px]',
       'mdt-rounded-[9px]',
-      'mdt-text-[11px]',
+      'mdt-text-size-caption',
       'mdt-font-semibold',
-      'mdt-leading-none'
+      'mdt-leading-flat'
     );
     expect(tab('Grants').lastElementChild).toBe(count);
   });

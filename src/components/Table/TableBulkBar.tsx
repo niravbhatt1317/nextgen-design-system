@@ -66,7 +66,7 @@ const TableBulkBar = forwardRef<HTMLDivElement, TableBulkBarProps>(function Tabl
         className={cn(
           'mdt-absolute mdt-bottom-[62px] mdt-left-1/2 mdt-z-[6] -mdt-translate-x-1/2',
           'mdt-inline-flex mdt-h-12 mdt-items-center mdt-gap-space-150 mdt-whitespace-nowrap mdt-rounded-xl mdt-py-space-0 mdt-pl-space-400 mdt-pr-space-200',
-          'mdt-bg-neutral-150 mdt-text-[13px] mdt-font-semibold mdt-leading-none mdt-text-primary-foreground mdt-shadow-[0_12px_32px_rgba(29,43,62,0.25)]',
+          'mdt-bg-neutral-150 mdt-text-size-body mdt-font-semibold mdt-leading-flat mdt-text-primary-foreground mdt-shadow-[0_12px_32px_rgba(29,43,62,0.25)]',
           className
         )}
         {...props}

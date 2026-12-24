@@ -59,13 +59,13 @@ const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps>(
           'mdt-flex mdt-h-9 mdt-w-full mdt-min-w-0',
           'mdt-rounded-md mdt-border mdt-border-input',
           'mdt-bg-transparent mdt-px-space-300 mdt-py-space-100',
-          'mdt-text-base mdt-text-foreground',
+          'mdt-text-size-heading-small mdt-text-foreground',
           SHADOW_TRANSITION,
-          'file:mdt-border-0 file:mdt-bg-transparent file:mdt-text-sm file:mdt-font-medium file:mdt-text-foreground',
+          'file:mdt-border-0 file:mdt-bg-transparent file:mdt-text-size-body-large file:mdt-font-medium file:mdt-text-foreground',
           'placeholder:mdt-text-muted-foreground',
           FOCUS_OUTLINE_NONE,
           DISABLED_CLASSES,
-          'md:mdt-text-sm',
+          'md:mdt-text-size-body-large',
           // Padding adjustments for addons
           'group-has-[[data-position="inline-start"]]:mdt-pl-space-900',
           'group-has-[[data-position="inline-end"]]:mdt-pr-space-900',
@@ -97,7 +97,7 @@ const InputGroupAddon = forwardRef<HTMLDivElement, InputGroupAddonProps>(
         data-position={align}
         className={cn(
           INLINE_FLEX_CENTER,
-          'mdt-text-sm mdt-text-muted-foreground',
+          'mdt-text-size-body-large mdt-text-muted-foreground',
           // Inline positioning (icons inside input)
           isInline && [
             'mdt-absolute mdt-z-10',
@@ -137,7 +137,7 @@ const InputGroupText = forwardRef<HTMLSpanElement, InputGroupTextProps>(
           INLINE_FLEX_CENTER,
           'mdt-h-9 mdt-whitespace-nowrap mdt-rounded-md',
           'mdt-border mdt-border-input mdt-bg-muted',
-          'mdt-px-space-300 mdt-text-sm mdt-text-muted-foreground',
+          'mdt-px-space-300 mdt-text-size-body-large mdt-text-muted-foreground',
           // Remove border radius on attached side
           align === INLINE_START && ROUNDED_R_NONE_BORDER_R,
           align === INLINE_END && ROUNDED_L_NONE_BORDER_L,
@@ -168,7 +168,7 @@ const InputGroupButton = forwardRef<HTMLButtonElement, InputGroupButtonProps>(
           INLINE_FLEX_CENTER,
           'mdt-h-9 mdt-whitespace-nowrap mdt-rounded-md',
           'mdt-border mdt-border-input mdt-bg-background',
-          'mdt-px-space-400 mdt-text-sm mdt-font-medium mdt-text-foreground',
+          'mdt-px-space-400 mdt-text-size-body-large mdt-font-medium mdt-text-foreground',
           SHADOW_TRANSITION,
           'hover:mdt-bg-muted hover:mdt-text-foreground',
           FOCUS_OUTLINE_NONE,
@@ -199,12 +199,12 @@ const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaPro
           'mdt-flex mdt-min-h-[60px] mdt-w-full mdt-min-w-0',
           'mdt-rounded-md mdt-border mdt-border-input',
           'mdt-bg-transparent mdt-px-space-300 mdt-py-space-200',
-          'mdt-text-base mdt-text-foreground',
+          'mdt-text-size-heading-small mdt-text-foreground',
           SHADOW_TRANSITION,
           'placeholder:mdt-text-muted-foreground',
           FOCUS_OUTLINE_NONE,
           DISABLED_CLASSES,
-          'md:mdt-text-sm',
+          'md:mdt-text-size-body-large',
           className
         )}
         ref={ref}

@@ -114,8 +114,8 @@ const RadioGroup = forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Root>,
 RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
 
 const SEGMENT_SIZES: Record<RadioSize, string> = {
-  sm: 'mdt-h-8 mdt-px-space-300 mdt-text-[13px]',
-  md: 'mdt-h-9 mdt-px-space-350 mdt-text-sm',
+  sm: 'mdt-h-8 mdt-px-space-300 mdt-text-size-body',
+  md: 'mdt-h-9 mdt-px-space-350 mdt-text-size-body-large',
 };
 
 /**
