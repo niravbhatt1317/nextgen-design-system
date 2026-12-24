@@ -174,14 +174,14 @@ export const RowPage = ({
       <SheetSection title="Section 2">
         <ol className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-3 mdt-p-0">
           {[1, 2, 3].map((n) => (
-            <li key={n} className="mdt-flex mdt-gap-3 mdt-text-sm mdt-leading-5">
+            <li key={n} className="mdt-flex mdt-gap-3 mdt-text-size-body-large mdt-leading-500">
               <span
                 aria-hidden
                 className={`mdt-mt-1.5 mdt-size-2 mdt-shrink-0 mdt-rounded-full ${n === 3 ? 'mdt-bg-primary' : 'mdt-bg-neutral-40'}`}
               />
               <span className="mdt-flex mdt-flex-col">
                 <span>Event {n}</span>
-                <span className="mdt-text-[13px] mdt-text-faint">{DUMMY}</span>
+                <span className="mdt-text-size-body mdt-text-faint">{DUMMY}</span>
               </span>
             </li>
           ))}

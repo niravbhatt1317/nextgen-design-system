@@ -61,7 +61,9 @@ const Group = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 export const Default: Story = {
@@ -251,7 +253,9 @@ export const LongLabels: Story = {
         Infrastructure and platform
       </TagPill>
       <TagPill onRemove={args.onRemove}>Infrastructure and platform</TagPill>
-      <p className="mdt-text-xs mdt-text-muted-foreground">Cut off above, loose below.</p>
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+        Cut off above, loose below.
+      </p>
     </div>
   ),
 };
@@ -264,7 +268,9 @@ export const InPlace: Story = {
   parameters: { controls: { disable: true }, layout: 'padded' },
   render: (args) => (
     <div className="mdt-flex mdt-w-full mdt-max-w-xl mdt-flex-col mdt-gap-3">
-      <p className="mdt-text-xs mdt-text-muted-foreground">Applied to payments-gateway</p>
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+        Applied to payments-gateway
+      </p>
       <Row>
         <TagPill icon={<Icon name="tag" />} onRemove={args.onRemove}>
           Infrastructure
@@ -278,7 +284,7 @@ export const InPlace: Story = {
         </TagPill>
         <TagPill readOnly>Owned by IAM</TagPill>
       </Row>
-      <p className="mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
         The last one is read-only — applied by a policy, not by a person, so there is nothing to
         remove.
       </p>

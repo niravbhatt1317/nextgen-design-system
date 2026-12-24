@@ -72,7 +72,7 @@ const FormBlock = ({
   children: ReactNode;
 }) => (
   <div className="mdt-flex mdt-flex-col mdt-gap-4">
-    <h4 className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-sm mdt-font-semibold mdt-leading-5 mdt-text-foreground">
+    <h4 className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-foreground">
       {title}
       {badge !== undefined && (
         <Badge size="sm" tone="warning">
@@ -201,8 +201,10 @@ const SwitchRow = ({
   <div className="mdt-px-4 mdt-py-3">
     <div className="mdt-flex mdt-items-center mdt-gap-3">
       <div className="mdt-min-w-0 mdt-flex-1">
-        <div className="mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-foreground">{title}</div>
-        <div className="mdt-text-[13px] mdt-leading-5 mdt-text-faint">{line}</div>
+        <div className="mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground">
+          {title}
+        </div>
+        <div className="mdt-text-size-body mdt-leading-500 mdt-text-faint">{line}</div>
       </div>
       <MotadataSwitch size="sm" aria-label={title} checked={on} onCheckedChange={onChange} />
     </div>
@@ -224,8 +226,10 @@ const SunkRow = ({
 }) => (
   <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-lg mdt-bg-secondary mdt-px-4 mdt-py-3">
     <div className="mdt-min-w-0 mdt-flex-1">
-      <div className="mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-foreground">{title}</div>
-      <div className="mdt-text-[13px] mdt-leading-5 mdt-text-faint">{line}</div>
+      <div className="mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground">
+        {title}
+      </div>
+      <div className="mdt-text-size-body mdt-leading-500 mdt-text-faint">{line}</div>
     </div>
     <MotadataSwitch size="sm" aria-label={title} checked={on} onCheckedChange={onChange} />
   </div>
@@ -260,8 +264,10 @@ const CheckRow = ({
         className="mdt-mt-0.5"
       />
       <label htmlFor={id} className="mdt-min-w-0 mdt-flex-1">
-        <div className="mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-foreground">{title}</div>
-        <div className="mdt-text-[13px] mdt-leading-5 mdt-text-faint">{line}</div>
+        <div className="mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground">
+          {title}
+        </div>
+        <div className="mdt-text-size-body mdt-leading-500 mdt-text-faint">{line}</div>
       </label>
     </div>
     {children}
@@ -286,7 +292,7 @@ const Bleed = ({ children }: { children: ReactNode }) => {
 };
 
 const Label13 = ({ children }: { children: ReactNode }) => (
-  <div className="mdt-text-[13px] mdt-font-medium mdt-leading-5 mdt-text-foreground">
+  <div className="mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-foreground">
     {children}
   </div>
 );
@@ -330,7 +336,7 @@ const OptionsField = ({
         {options.map((option) => (
           <div
             key={option}
-            className="mdt-flex mdt-items-center mdt-gap-2 mdt-px-4 mdt-py-2 mdt-text-sm"
+            className="mdt-flex mdt-items-center mdt-gap-2 mdt-px-4 mdt-py-2 mdt-text-size-body-large"
           >
             <span className="mdt-flex-1">{option}</span>
             <Button
@@ -526,7 +532,7 @@ export const AttributeBody = ({ type, stage, lead }: BodyProps & { type: string 
               }}
             >
               {clientSees && (
-                <div className="mdt-ml-7 mdt-mt-3 mdt-flex mdt-items-center mdt-justify-between mdt-rounded-md mdt-bg-secondary mdt-px-3 mdt-py-2 mdt-text-sm">
+                <div className="mdt-ml-7 mdt-mt-3 mdt-flex mdt-items-center mdt-justify-between mdt-rounded-md mdt-bg-secondary mdt-px-3 mdt-py-2 mdt-text-size-body-large">
                   <span>Can edit</span>
                   <MotadataSwitch
                     size="sm"
@@ -606,7 +612,7 @@ export const ChoiceBody = ({ stage, lead }: BodyProps) => {
   return (
     <>
       <SheetBody lead={lead}>
-        <h3 className="mdt-mb-3 mdt-text-base mdt-font-semibold mdt-leading-6 mdt-text-foreground">
+        <h3 className="mdt-mb-3 mdt-text-size-heading-small mdt-font-semibold mdt-leading-600 mdt-text-foreground">
           Where should this department live?
         </h3>
         <SelectableCardGroup
@@ -628,7 +634,7 @@ export const ChoiceBody = ({ stage, lead }: BodyProps) => {
         </SelectableCardGroup>
         <div className="mdt-mt-5 mdt-flex mdt-flex-col mdt-gap-5">
           {place === 'top' ? (
-            <p className="mdt-flex mdt-gap-3 mdt-text-[13px] mdt-leading-5">
+            <p className="mdt-flex mdt-gap-3 mdt-text-size-body mdt-leading-500">
               <span className="mdt-text-neutral-90">Location</span>
               <span>Organization level · no parent department</span>
             </p>
@@ -690,7 +696,9 @@ const OptionStep = ({ option, onPick }: { option: string; onPick: (o: string) =>
   return (
     <>
       <div className="mdt-mb-3 mdt-flex mdt-items-center mdt-justify-between mdt-gap-2">
-        <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-5">Choose an option</h3>
+        <h3 className="mdt-text-size-body-large mdt-font-semibold mdt-leading-500">
+          Choose an option
+        </h3>
         <Button variant="outline" size="sm" leftIcon={<Icon name="plus" />}>
           Create option
         </Button>
@@ -779,7 +787,7 @@ export const StepperBody = ({ stage, lead }: BodyProps) => {
                 <CodeWell copyable value={DUMMY}>
                   {DUMMY}
                 </CodeWell>
-                <p className="mdt-text-[13px] mdt-leading-5 mdt-text-faint">{DUMMY}</p>
+                <p className="mdt-text-size-body mdt-leading-500 mdt-text-faint">{DUMMY}</p>
               </>
             ) : (
               <ActionCard
@@ -853,7 +861,7 @@ export const ListBody = ({
   onOpenRow: (row: string) => void;
 }) => (
   <SheetBody lead={lead}>
-    <p className="mdt-mb-3.5 mdt-text-[13px] mdt-leading-5 mdt-text-faint">4 rows · {DUMMY}</p>
+    <p className="mdt-mb-3.5 mdt-text-size-body mdt-leading-500 mdt-text-faint">4 rows · {DUMMY}</p>
     <List>
       {ROWS.map((row, i) => (
         <Row
@@ -898,7 +906,7 @@ export const DecisionBody = ({
           lines={[[DUMMY, DUMMY, DUMMY]]}
         />
         <SheetSection className="mdt-mt-5" title="What happens">
-          <ul className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-2 mdt-p-0 mdt-text-sm mdt-leading-5">
+          <ul className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-2 mdt-p-0 mdt-text-size-body-large mdt-leading-500">
             {[1, 2, 3].map((n) => (
               <li key={n} className="mdt-flex mdt-gap-2.5">
                 <Icon

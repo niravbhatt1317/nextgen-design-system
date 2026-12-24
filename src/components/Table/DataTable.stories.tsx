@@ -246,7 +246,7 @@ function UsersTable(
         {...props}
         rows={rows}
       />
-      {note && <p className="mdt-text-sm mdt-text-muted-foreground">{note}</p>}
+      {note && <p className="mdt-text-size-body-large mdt-text-muted-foreground">{note}</p>}
     </div>
   );
 }
@@ -513,12 +513,12 @@ export const SelectedOnALongPage: Story = {
         /* the band the card docks under: the frame publishes its line, as the console's page frame does */
         style={{ scrollbarWidth: 'none', '--mdt-thead-top': '60px' } as React.CSSProperties}
       >
-        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-h-[60px] mdt-items-center mdt-border-b mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-6 mdt-text-sm mdt-text-muted-foreground">
+        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-h-[60px] mdt-items-center mdt-border-b mdt-border-solid mdt-border-divider mdt-bg-background mdt-px-6 mdt-text-size-body-large mdt-text-muted-foreground">
           Access · Users
         </div>
         <div className="mdt-px-6 mdt-pb-6 mdt-pt-6">
-          <h1 className="mdt-m-0 mdt-text-xl mdt-font-semibold">Users</h1>
-          <p className="mdt-mb-5 mdt-mt-1 mdt-text-xs mdt-text-muted-foreground">
+          <h1 className="mdt-m-0 mdt-text-size-heading mdt-font-semibold">Users</h1>
+          <p className="mdt-mb-5 mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
             Everyone with a sign-in, across every organisation you can see.
           </p>
           <div className="mdt-mb-6 mdt-grid mdt-grid-cols-3 mdt-gap-4">
@@ -527,8 +527,10 @@ export const SelectedOnALongPage: Story = {
                 key={k}
                 className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-card mdt-p-5"
               >
-                <div className="mdt-text-xs mdt-text-muted-foreground">{k}</div>
-                <div className="mdt-mt-1 mdt-text-2xl mdt-font-semibold mdt-tabular-nums">{v}</div>
+                <div className="mdt-text-size-body-small mdt-text-muted-foreground">{k}</div>
+                <div className="mdt-mt-1 mdt-text-size-display mdt-font-semibold mdt-tabular-nums">
+                  {v}
+                </div>
               </div>
             ))}
           </div>
@@ -611,7 +613,7 @@ const agentName = {
   cell: (a: SampleAgent) => (
     <div className="mdt-flex mdt-flex-col">
       <span className="mdt-font-medium">{a.host}</span>
-      <span className="mdt-text-xs mdt-text-neutral-90">
+      <span className="mdt-text-size-body-small mdt-text-neutral-90">
         {a.ip} · {a.os}
       </span>
     </div>
@@ -685,7 +687,10 @@ function AgentsPanel() {
               }}
             />
             {opened && (
-              <p className="mdt-m-0 mdt-text-sm mdt-text-muted-foreground" role="status">
+              <p
+                className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground"
+                role="status"
+              >
                 Opened {opened}. The agent&apos;s details open here.
               </p>
             )}
@@ -914,14 +919,14 @@ function GroupedCredentials() {
               />
             </div>
             {typesShown.length === 0 ? (
-              <div className="mdt-px-2.5 mdt-py-2 mdt-text-[13px] mdt-text-neutral-60">
+              <div className="mdt-px-2.5 mdt-py-2 mdt-text-size-body mdt-text-neutral-60">
                 No matches
               </div>
             ) : (
               typesShown.map((t) => (
                 <DropdownMenuCheckboxItem
                   key={t.id}
-                  className="mdt-min-h-[34px] mdt-gap-2.5 mdt-pl-2 mdt-pr-2 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
+                  className="mdt-min-h-[34px] mdt-gap-2.5 mdt-pl-2 mdt-pr-2 mdt-text-size-body mdt-font-medium [&>span:first-child]:mdt-hidden"
                   checked={tf.includes(t.id)}
                   onCheckedChange={() => {
                     tickType(t.id);
@@ -937,7 +942,7 @@ function GroupedCredentials() {
                     aria-hidden="true"
                   />
                   <span className="mdt-min-w-0 mdt-flex-1 mdt-truncate">{t.short}</span>
-                  <span className="mdt-text-xs mdt-text-muted-foreground">
+                  <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                     {CREDS.filter((c) => c.type === t.id).length}
                   </span>
                 </DropdownMenuCheckboxItem>
@@ -1003,7 +1008,7 @@ function GroupedCredentials() {
                             tone="blue"
                             icon={<Icon name={FAMILY_ICON[g.t.family] ?? 'box'} />}
                           />
-                          <span className="mdt-truncate mdt-text-xs mdt-font-medium mdt-leading-450 mdt-text-foreground">
+                          <span className="mdt-truncate mdt-text-size-body-small mdt-font-medium mdt-leading-450 mdt-text-foreground">
                             {c.ref}
                           </span>
                         </span>
@@ -1100,7 +1105,7 @@ function NotifyMatrix() {
     <div className="mdt-flex mdt-w-[760px] mdt-max-w-full mdt-flex-col mdt-gap-3">
       <label
         htmlFor={switchId}
-        className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-[13px] mdt-font-medium mdt-text-neutral-90"
+        className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
       >
         <MotadataSwitch id={switchId} checked={autoProvision} onCheckedChange={setAutoProvision} />
         Auto-provision findings

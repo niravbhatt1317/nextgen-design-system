@@ -242,14 +242,14 @@ function Demo({
             onApply={setApplied}
           />
         </span>
-        <span className="mdt-ml-auto mdt-text-xs mdt-text-neutral-90">
+        <span className="mdt-ml-auto mdt-text-size-body-small mdt-text-neutral-90">
           {count ? String(count) + (count === 1 ? ' filter · ' : ' filters · ') : ''}
           {shown.length} of {PEOPLE.length} people
         </span>
       </div>
-      <table className="mdt-w-full mdt-border-collapse mdt-text-[13px]">
+      <table className="mdt-w-full mdt-border-collapse mdt-text-size-body">
         <thead>
-          <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
+          <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
             {['Name', 'Role', 'Team', 'Source', 'Organization', 'Tags'].map((h) => (
               <th
                 key={h}

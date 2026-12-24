@@ -227,7 +227,7 @@ export const DrawerStage = ({
             <div
               key={t.id}
               role="status"
-              className="mdt-absolute mdt-left-4 mdt-rounded-md mdt-bg-neutral-150 mdt-px-3 mdt-py-2 mdt-text-[13px] mdt-text-background mdt-shadow-md"
+              className="mdt-absolute mdt-left-4 mdt-rounded-md mdt-bg-neutral-150 mdt-px-3 mdt-py-2 mdt-text-size-body mdt-text-background mdt-shadow-md"
               style={{ bottom: 16 + i * 44, zIndex: 60 }}
             >
               {t.text}
@@ -235,7 +235,7 @@ export const DrawerStage = ({
           ))}
         </div>
       </div>
-      <p className="mdt-mt-2 mdt-text-xs mdt-text-neutral-90" aria-live="polite">
+      <p className="mdt-mt-2 mdt-text-size-body-small mdt-text-neutral-90" aria-live="polite">
         <b className="mdt-font-medium mdt-text-foreground">{drawerW}</b> wide · inset {inset}
         {note !== undefined && <> · {note}</>}
         {fit.scale < 0.995 && (

@@ -98,7 +98,7 @@ const meta: Meta<typeof MotadataSwitch> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const CAPTION = 'mdt-text-xs mdt-text-muted-foreground';
+const CAPTION = 'mdt-text-size-body-small mdt-text-muted-foreground';
 
 const SIZES = [
   { size: 'sm', caption: 'sm · 20 × 36 · thumb 16' },
@@ -289,14 +289,16 @@ export const Controlled: Story = {
             onCheckedChange={setChecked}
             aria-label="Controlled switch"
           />
-          <span className="mdt-text-sm mdt-text-muted-foreground">{checked ? 'On' : 'Off'}</span>
+          <span className="mdt-text-size-body-large mdt-text-muted-foreground">
+            {checked ? 'On' : 'Off'}
+          </span>
         </div>
         <button
           type="button"
           onClick={() => {
             setChecked(!checked);
           }}
-          className="mdt-rounded mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90"
+          className="mdt-rounded mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90"
         >
           Toggle from outside
         </button>
@@ -321,11 +323,13 @@ export const SettingsPanel: Story = {
           <div className="mdt-space-y-0.5">
             <label
               htmlFor="email-notifications"
-              className="mdt-text-sm mdt-font-medium mdt-text-foreground"
+              className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
             >
               Email notifications
             </label>
-            <p className="mdt-text-xs mdt-text-muted-foreground">Receive notifications via email</p>
+            <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+              Receive notifications via email
+            </p>
           </div>
           <MotadataSwitch id="email-notifications" defaultChecked />
         </div>
@@ -333,11 +337,11 @@ export const SettingsPanel: Story = {
           <div className="mdt-space-y-0.5">
             <label
               htmlFor="push-notifications"
-              className="mdt-text-sm mdt-font-medium mdt-text-foreground"
+              className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
             >
               Push notifications
             </label>
-            <p className="mdt-text-xs mdt-text-muted-foreground">
+            <p className="mdt-text-size-body-small mdt-text-muted-foreground">
               Receive push notifications on your device
             </p>
           </div>
@@ -347,20 +351,25 @@ export const SettingsPanel: Story = {
           <div className="mdt-space-y-0.5">
             <label
               htmlFor="sms-notifications"
-              className="mdt-text-sm mdt-font-medium mdt-text-foreground"
+              className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
             >
               SMS notifications
             </label>
-            <p className="mdt-text-xs mdt-text-muted-foreground">Receive notifications via SMS</p>
+            <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+              Receive notifications via SMS
+            </p>
           </div>
           <MotadataSwitch id="sms-notifications" />
         </div>
         <div className="mdt-flex mdt-items-center mdt-justify-between">
           <div className="mdt-space-y-0.5">
-            <label htmlFor="marketing" className="mdt-text-sm mdt-font-medium mdt-text-foreground">
+            <label
+              htmlFor="marketing"
+              className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
+            >
               Marketing emails
             </label>
-            <p className="mdt-text-xs mdt-text-muted-foreground">
+            <p className="mdt-text-size-body-small mdt-text-muted-foreground">
               Receive updates about new features
             </p>
           </div>
@@ -457,7 +466,7 @@ export const FormIntegration: Story = {
         <button
           type="submit"
           disabled={!formData.twoFactor}
-          className="mdt-w-full mdt-rounded mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90 disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50"
+          className="mdt-w-full mdt-rounded mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90 disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50"
         >
           Continue
         </button>
@@ -475,7 +484,9 @@ export const AllStates: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <h4 className="mdt-mb-3 mdt-text-sm mdt-font-medium mdt-text-foreground">Sizes</h4>
+        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+          Sizes
+        </h4>
         <div className="mdt-flex mdt-gap-4">
           <div className="mdt-flex mdt-flex-col mdt-gap-2">
             <MotadataSwitch size="sm" aria-label="Small unchecked" />
@@ -493,7 +504,9 @@ export const AllStates: Story = {
       </div>
 
       <div>
-        <h4 className="mdt-mb-3 mdt-text-sm mdt-font-medium mdt-text-foreground">Disabled</h4>
+        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+          Disabled
+        </h4>
         <div className="mdt-flex mdt-gap-4">
           <MotadataSwitch disabled aria-label="Disabled unchecked" />
           <MotadataSwitch disabled defaultChecked aria-label="Disabled checked" />

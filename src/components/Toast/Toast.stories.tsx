@@ -158,8 +158,12 @@ const Row = ({
 }: Readonly<{ label: string; note?: string; children: React.ReactNode }>) => (
   <div className="mdt-flex mdt-flex-col mdt-gap-2">
     <div className="mdt-flex mdt-flex-col mdt-gap-0.5">
-      <span className="mdt-text-sm mdt-font-semibold mdt-text-foreground">{label}</span>
-      {note ? <span className="mdt-text-xs mdt-text-muted-foreground">{note}</span> : null}
+      <span className="mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+        {label}
+      </span>
+      {note ? (
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">{note}</span>
+      ) : null}
     </div>
     <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2">{children}</div>
   </div>

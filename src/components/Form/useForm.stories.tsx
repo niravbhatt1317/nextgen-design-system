@@ -27,7 +27,8 @@ type Story = StoryObj<typeof meta>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const PANEL = 'mdt-flex mdt-max-w-md mdt-flex-col mdt-gap-4';
-const READOUT = 'mdt-rounded-md mdt-bg-muted mdt-p-3 mdt-font-mono mdt-text-xs mdt-text-foreground';
+const READOUT =
+  'mdt-rounded-md mdt-bg-muted mdt-p-3 mdt-font-mono mdt-text-size-body-small mdt-text-foreground';
 
 /** The hook's state, shown as it is. Every story ends with one of these. */
 const Readout = ({ rows }: { rows: readonly (readonly [string, boolean | string])[] }) => (
@@ -168,7 +169,7 @@ const DependsDemo = () => {
             form.setValue('all', next);
           }}
         />
-        <span className="mdt-text-sm">All organizations</span>
+        <span className="mdt-text-size-body-large">All organizations</span>
       </div>
       <Form id="depends" onSubmit={form.handleSubmit}>
         <Input label="Organizations" {...form.field('orgs')} />

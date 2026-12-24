@@ -282,7 +282,7 @@ export const DeleteWithReplacement: Story = {
             <div className="mdt-flex mdt-flex-col mdt-gap-2.5">
               <span
                 id="holders-mode"
-                className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90"
+                className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
               >
                 How should its holders be handled?
               </span>

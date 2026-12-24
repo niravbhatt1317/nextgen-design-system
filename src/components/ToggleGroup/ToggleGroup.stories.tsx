@@ -179,7 +179,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-items-start mdt-gap-4">
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Small</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Small</span>
         <ToggleGroup type="single" size="sm" defaultValue="center">
           <ToggleGroupItem value="left" aria-label="Align left">
             <Icon name="align-left" aria-hidden />
@@ -193,7 +193,7 @@ export const Sizes: Story = {
         </ToggleGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Medium (default)</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Medium (default)</span>
         <ToggleGroup type="single" size="md" defaultValue="center">
           <ToggleGroupItem value="left" aria-label="Align left">
             <Icon name="align-left" aria-hidden />
@@ -207,7 +207,7 @@ export const Sizes: Story = {
         </ToggleGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Large</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Large</span>
         <ToggleGroup type="single" size="lg" defaultValue="center">
           <ToggleGroupItem value="left" aria-label="Align left">
             <Icon name="align-left" aria-hidden />
@@ -231,7 +231,7 @@ export const VerticalOrientation: Story = {
   render: () => (
     <div className="mdt-flex mdt-gap-8">
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Default</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Default</span>
         <ToggleGroup type="single" orientation="vertical" defaultValue="inbox">
           <ToggleGroupItem value="inbox" aria-label="Inbox">
             <Icon name="inbox" aria-hidden />
@@ -248,7 +248,7 @@ export const VerticalOrientation: Story = {
         </ToggleGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Outline</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Outline</span>
         <ToggleGroup type="single" orientation="vertical" variant="outline" defaultValue="inbox">
           <ToggleGroupItem value="inbox" aria-label="Inbox">
             <Icon name="inbox" aria-hidden />
@@ -275,7 +275,9 @@ export const Disabled: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-4">
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Entire group disabled</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+          Entire group disabled
+        </span>
         <ToggleGroup type="single" defaultValue="center" disabled>
           <ToggleGroupItem value="left" aria-label="Align left">
             <Icon name="align-left" aria-hidden />
@@ -289,7 +291,9 @@ export const Disabled: Story = {
         </ToggleGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-1">
-        <span className="mdt-text-xs mdt-text-muted-foreground">Individual item disabled</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+          Individual item disabled
+        </span>
         <ToggleGroup type="single" defaultValue="left">
           <ToggleGroupItem value="left" aria-label="Align left">
             <Icon name="align-left" aria-hidden />
@@ -341,7 +345,7 @@ export const Controlled: Story = {
             <Icon name="align-right" aria-hidden />
           </ToggleGroupItem>
         </ToggleGroup>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Selected: <span className="mdt-font-medium mdt-text-foreground">{value || 'none'}</span>
         </p>
       </div>
@@ -369,7 +373,7 @@ export const ControlledMultiple: Story = {
             <Icon name="underline" aria-hidden />
           </ToggleGroupItem>
         </ToggleGroup>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Selected:{' '}
           <span className="mdt-font-medium mdt-text-foreground">
             {values.length > 0 ? values.join(', ') : 'none'}
@@ -387,7 +391,9 @@ export const AllVariants: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <h4 className="mdt-text-sm mdt-font-medium mdt-text-foreground">Default Variant</h4>
+        <h4 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+          Default Variant
+        </h4>
         <div className="mdt-flex mdt-gap-4">
           <ToggleGroup type="single" variant="default" defaultValue="center">
             <ToggleGroupItem value="left" aria-label="Align left">
@@ -408,7 +414,9 @@ export const AllVariants: Story = {
         </div>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <h4 className="mdt-text-sm mdt-font-medium mdt-text-foreground">Outline Variant</h4>
+        <h4 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+          Outline Variant
+        </h4>
         <div className="mdt-flex mdt-gap-4">
           <ToggleGroup type="single" variant="outline" defaultValue="center">
             <ToggleGroupItem value="left" aria-label="Align left">
@@ -474,7 +482,7 @@ export const TextEditorToolbar: Story = {
             </ToggleGroup>
           </div>
         </div>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Formatting: {formatting.length > 0 ? formatting.join(', ') : 'none'} | Alignment:{' '}
           {alignment}
         </p>
@@ -493,7 +501,9 @@ export const ViewSwitcher: Story = {
     return (
       <div className="mdt-flex mdt-flex-col mdt-gap-4">
         <div className="mdt-flex mdt-items-center mdt-justify-between mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-4">
-          <span className="mdt-text-sm mdt-font-medium mdt-text-foreground">Projects</span>
+          <span className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+            Projects
+          </span>
           <ToggleGroup type="single" variant="outline" value={view} onValueChange={setView}>
             <ToggleGroupItem value="list" aria-label="List view">
               <Icon name="list" aria-hidden />
@@ -506,7 +516,7 @@ export const ViewSwitcher: Story = {
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Current view: {view}</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Current view: {view}</p>
       </div>
     );
   },

@@ -41,8 +41,8 @@ function CopyNotification({ message, onClose }: { message: string | null; onClos
         borderRadius: '8px',
         backgroundColor: 'hsl(var(--mdt-success))',
         color: 'hsl(var(--mdt-success-foreground))',
-        fontSize: '14px',
-        fontWeight: 500,
+        fontSize: 'var(--mdt-font-size-body-large)',
+        fontWeight: 'var(--mdt-font-weight-medium)',
         boxShadow: 'var(--mdt-shadow-lg)',
         animation: 'slideDown 0.3s ease-out',
       }}
@@ -122,11 +122,11 @@ function IconGalleryComponent() {
             onChange={(e) => {
               setSearchQuery(e.target.value);
             }}
-            className="mdt-h-9 mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-pl-9 mdt-pr-3 mdt-text-sm mdt-text-foreground placeholder:mdt-text-muted-foreground focus:mdt-outline-none focus:mdt-ring-2 focus:mdt-ring-ring"
+            className="mdt-h-9 mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-pl-9 mdt-pr-3 mdt-text-size-body-large mdt-text-foreground placeholder:mdt-text-muted-foreground focus:mdt-outline-none focus:mdt-ring-2 focus:mdt-ring-ring"
             aria-label="Search icons"
           />
         </div>
-        <span className="mdt-whitespace-nowrap mdt-text-sm mdt-text-muted-foreground">
+        <span className="mdt-whitespace-nowrap mdt-text-size-body-large mdt-text-muted-foreground">
           {filteredIcons.length} of {iconNames.length} icons
         </span>
       </div>
@@ -155,13 +155,13 @@ function IconGalleryComponent() {
       ) : (
         <div className="mdt-flex mdt-flex-col mdt-items-center mdt-justify-center mdt-py-12 mdt-text-muted-foreground">
           <Icon name="search" size="xl" color="muted" aria-hidden />
-          <p className="mdt-mt-2 mdt-text-sm">No icons found for "{searchQuery}"</p>
+          <p className="mdt-mt-2 mdt-text-size-body-large">No icons found for "{searchQuery}"</p>
           <button
             type="button"
             onClick={() => {
               setSearchQuery('');
             }}
-            className="mdt-mt-2 mdt-text-sm mdt-text-primary hover:mdt-underline"
+            className="mdt-mt-2 mdt-text-size-body-large mdt-text-primary hover:mdt-underline"
           >
             Clear search
           </button>
@@ -287,23 +287,23 @@ export const Sizes: Story = {
     <div className="mdt-flex mdt-items-end mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="user" size="xs" aria-label="Extra small user icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">xs (12px)</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">xs (12px)</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="user" size="sm" aria-label="Small user icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">sm (16px)</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">sm (16px)</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="user" size="md" aria-label="Medium user icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">md (20px)</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">md (20px)</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="user" size="lg" aria-label="Large user icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">lg (24px)</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">lg (24px)</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="user" size="xl" aria-label="Extra large user icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">xl (32px)</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">xl (32px)</span>
       </div>
     </div>
   ),
@@ -317,19 +317,19 @@ export const CustomSize: Story = {
     <div className="mdt-flex mdt-items-end mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="settings" size={18} aria-label="18px settings icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">18px</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">18px</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="settings" size={28} aria-label="28px settings icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">28px</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">28px</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="settings" size={48} aria-label="48px settings icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">48px</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">48px</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="settings" size={64} aria-label="64px settings icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">64px</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">64px</span>
       </div>
     </div>
   ),
@@ -343,19 +343,19 @@ export const Colors: Story = {
     <div className="mdt-flex mdt-flex-wrap mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="current" aria-label="Current color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">current</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">current</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="primary" aria-label="Primary color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">primary</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">primary</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="secondary" aria-label="Secondary color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">secondary</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">secondary</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="success" aria-label="Success color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">success</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">success</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon
@@ -364,19 +364,19 @@ export const Colors: Story = {
           color="destructive"
           aria-label="Destructive color check icon"
         />
-        <span className="mdt-text-xs mdt-text-muted-foreground">destructive</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">destructive</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="warning" aria-label="Warning color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">warning</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">warning</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="info" aria-label="Info color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">info</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">info</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="check" size="lg" color="muted" aria-label="Muted color check icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">muted</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">muted</span>
       </div>
     </div>
   ),
@@ -411,7 +411,9 @@ export const StrokeLadder: Story = {
 
     const row = (label: string, flat: number | undefined) => (
       <div className="mdt-flex mdt-items-end mdt-gap-8">
-        <span className="mdt-w-28 mdt-shrink-0 mdt-text-xs mdt-text-muted-foreground">{label}</span>
+        <span className="mdt-w-28 mdt-shrink-0 mdt-text-size-body-small mdt-text-muted-foreground">
+          {label}
+        </span>
         {sizes.map((s) => (
           <div key={s.size} className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <div className="mdt-flex mdt-items-end mdt-gap-3" style={{ minHeight: 32 }}>
@@ -425,7 +427,7 @@ export const StrokeLadder: Story = {
                 />
               ))}
             </div>
-            <span className="mdt-text-[11px] mdt-text-muted-foreground">
+            <span className="mdt-text-size-caption mdt-text-muted-foreground">
               {s.size} · {s.px}px · {flat ?? s.stroke}
             </span>
           </div>
@@ -437,7 +439,7 @@ export const StrokeLadder: Story = {
       <div className="mdt-flex mdt-flex-col mdt-gap-8">
         {row('the ladder', undefined)}
         {row('flat 1.5', 1.5)}
-        <div className="mdt-text-xs mdt-text-muted-foreground">
+        <div className="mdt-text-size-body-small mdt-text-muted-foreground">
           <p className="mdt-mb-2 mdt-font-medium mdt-text-foreground">
             Rendered line and peak ink, measured at 1x
           </p>
@@ -509,19 +511,19 @@ export const StrokeWidth: Story = {
     <div className="mdt-flex mdt-items-end mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="search" size="xl" strokeWidth={1} aria-label="Thin stroke search icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">strokeWidth: 1</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">strokeWidth: 1</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="search" size="xl" strokeWidth={2} aria-label="Normal stroke search icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">strokeWidth: 2</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">strokeWidth: 2</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="search" size="xl" strokeWidth={3} aria-label="Bold stroke search icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">strokeWidth: 3</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">strokeWidth: 3</span>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
         <Icon name="search" size="xl" strokeWidth={4} aria-label="Extra bold stroke search icon" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">strokeWidth: 4</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">strokeWidth: 4</span>
       </div>
     </div>
   ),
@@ -534,14 +536,14 @@ export const InButtons: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-4">
       <button
-        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-text-sm mdt-font-medium mdt-text-primary-foreground hover:mdt-bg-primary/90"
+        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-text-size-body-large mdt-font-medium mdt-text-primary-foreground hover:mdt-bg-primary/90"
         aria-label="Add new item"
       >
         <Icon name="plus" size="sm" aria-hidden />
         Add Item
       </button>
       <button
-        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-text-sm mdt-font-medium mdt-text-foreground hover:mdt-bg-muted"
+        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-text-size-body-large mdt-font-medium mdt-text-foreground hover:mdt-bg-muted"
         aria-label="Search"
       >
         <Icon name="search" size="sm" aria-hidden />
@@ -565,19 +567,19 @@ export const InListItems: Story = {
     <div className="mdt-w-64 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card">
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-border-b mdt-border-border mdt-p-3 hover:mdt-bg-muted">
         <Icon name="home" size="sm" color="muted" aria-hidden />
-        <span className="mdt-text-sm mdt-text-foreground">Home</span>
+        <span className="mdt-text-size-body-large mdt-text-foreground">Home</span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-border-b mdt-border-border mdt-p-3 hover:mdt-bg-muted">
         <Icon name="user" size="sm" color="muted" aria-hidden />
-        <span className="mdt-text-sm mdt-text-foreground">Profile</span>
+        <span className="mdt-text-size-body-large mdt-text-foreground">Profile</span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-border-b mdt-border-border mdt-p-3 hover:mdt-bg-muted">
         <Icon name="settings" size="sm" color="muted" aria-hidden />
-        <span className="mdt-text-sm mdt-text-foreground">Settings</span>
+        <span className="mdt-text-size-body-large mdt-text-foreground">Settings</span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-p-3 hover:mdt-bg-muted">
         <Icon name="bell" size="sm" color="muted" aria-hidden />
-        <span className="mdt-text-sm mdt-text-foreground">Notifications</span>
+        <span className="mdt-text-size-body-large mdt-text-foreground">Notifications</span>
       </div>
     </div>
   ),
@@ -591,19 +593,21 @@ export const WithStatusColors: Story = {
     <div className="mdt-flex mdt-flex-col mdt-gap-4">
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-lg mdt-border mdt-border-success mdt-bg-green-10 mdt-p-3">
         <Icon name="check" size="md" color="success" aria-hidden />
-        <span className="mdt-text-sm mdt-text-green-80">Operation successful</span>
+        <span className="mdt-text-size-body-large mdt-text-green-80">Operation successful</span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-lg mdt-border mdt-border-destructive mdt-bg-red-10 mdt-p-3">
         <Icon name="x" size="md" color="destructive" aria-hidden />
-        <span className="mdt-text-sm mdt-text-red-80">Operation failed</span>
+        <span className="mdt-text-size-body-large mdt-text-red-80">Operation failed</span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-lg mdt-border mdt-border-warning mdt-bg-orange-10 mdt-p-3">
         <Icon name="bell" size="md" color="warning" aria-hidden />
-        <span className="mdt-text-sm mdt-text-orange-80">Warning: Check your settings</span>
+        <span className="mdt-text-size-body-large mdt-text-orange-80">
+          Warning: Check your settings
+        </span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-lg mdt-border mdt-border-info mdt-bg-blue-10 mdt-p-3">
         <Icon name="file" size="md" color="info" aria-hidden />
-        <span className="mdt-text-sm mdt-text-blue-80">New file uploaded</span>
+        <span className="mdt-text-size-body-large mdt-text-blue-80">New file uploaded</span>
       </div>
     </div>
   ),
@@ -616,13 +620,13 @@ export const Navigation: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-2">
       <button
-        className="mdt-inline-flex mdt-items-center mdt-gap-2 mdt-rounded-md mdt-p-2 mdt-text-sm mdt-text-foreground hover:mdt-bg-muted"
+        className="mdt-inline-flex mdt-items-center mdt-gap-2 mdt-rounded-md mdt-p-2 mdt-text-size-body-large mdt-text-foreground hover:mdt-bg-muted"
         aria-label="Navigate forward"
       >
         <Icon name="chevron-right" size="sm" aria-hidden />
         <span>Next Page</span>
       </button>
-      <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-size-body-large mdt-text-muted-foreground">
         <Icon name="home" size="sm" aria-hidden />
         <span>/</span>
         <Icon name="chevron-right" size="xs" aria-hidden />
@@ -642,13 +646,13 @@ export const DecorativeIcons: Story = {
     <div className="mdt-flex mdt-flex-col mdt-gap-4">
       <div className="mdt-flex mdt-items-center mdt-gap-2">
         <Icon name="user" size="md" aria-hidden />
-        <span className="mdt-text-sm mdt-text-foreground">
+        <span className="mdt-text-size-body-large mdt-text-foreground">
           The icon here is decorative because the text already conveys the meaning
         </span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-2">
         <Icon name="check" size="md" color="success" aria-label="Completed task" />
-        <span className="mdt-text-sm mdt-text-foreground">
+        <span className="mdt-text-size-body-large mdt-text-foreground">
           This icon has aria-label because it conveys additional meaning
         </span>
       </div>
@@ -664,10 +668,10 @@ export const CustomSvgFromUrl: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div>
-        <h4 className="mdt-mb-3 mdt-text-sm mdt-font-medium mdt-text-foreground">
+        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
           Custom SVG from URL (src prop)
         </h4>
-        <p className="mdt-mb-4 mdt-text-xs mdt-text-muted-foreground">
+        <p className="mdt-mb-4 mdt-text-size-body-small mdt-text-muted-foreground">
           Use the src prop to load SVGs from external URLs or local paths. The icon will be fetched,
           cached, and rendered with full styling support.
         </p>
@@ -679,7 +683,7 @@ export const CustomSvgFromUrl: Story = {
               color="destructive"
               aria-label="Heart icon from CDN"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">CDN URL</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">CDN URL</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -688,7 +692,7 @@ export const CustomSvgFromUrl: Story = {
               color="warning"
               aria-label="Star icon from CDN"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">CDN URL</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">CDN URL</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -697,14 +701,16 @@ export const CustomSvgFromUrl: Story = {
               color="info"
               aria-label="Globe icon from CDN"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">CDN URL</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">CDN URL</span>
           </div>
         </div>
       </div>
 
       <div className="mdt-rounded-lg mdt-border mdt-border-border mdt-bg-muted/30 mdt-p-4">
-        <h5 className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-foreground">Usage Example:</h5>
-        <pre className="mdt-text-xs mdt-text-muted-foreground">
+        <h5 className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-foreground">
+          Usage Example:
+        </h5>
+        <pre className="mdt-text-size-body-small mdt-text-muted-foreground">
           {`// From CDN
 <Icon src="https://cdn.example.com/icon.svg" />
 
@@ -726,7 +732,9 @@ export const CustomSvgVariants: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div>
-        <h4 className="mdt-mb-3 mdt-text-sm mdt-font-medium mdt-text-foreground">Size Variants</h4>
+        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+          Size Variants
+        </h4>
         <div className="mdt-flex mdt-items-end mdt-gap-6">
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -734,7 +742,7 @@ export const CustomSvgVariants: Story = {
               size="xs"
               aria-label="Extra small rocket"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">xs</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">xs</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -742,7 +750,7 @@ export const CustomSvgVariants: Story = {
               size="sm"
               aria-label="Small rocket"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">sm</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">sm</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -750,7 +758,7 @@ export const CustomSvgVariants: Story = {
               size="md"
               aria-label="Medium rocket"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">md</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">md</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -758,7 +766,7 @@ export const CustomSvgVariants: Story = {
               size="lg"
               aria-label="Large rocket"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">lg</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">lg</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -766,13 +774,15 @@ export const CustomSvgVariants: Story = {
               size="xl"
               aria-label="Extra large rocket"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">xl</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">xl</span>
           </div>
         </div>
       </div>
 
       <div>
-        <h4 className="mdt-mb-3 mdt-text-sm mdt-font-medium mdt-text-foreground">Color Variants</h4>
+        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+          Color Variants
+        </h4>
         <div className="mdt-flex mdt-flex-wrap mdt-gap-6">
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -781,7 +791,7 @@ export const CustomSvgVariants: Story = {
               color="primary"
               aria-label="Primary zap"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">primary</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">primary</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -790,7 +800,7 @@ export const CustomSvgVariants: Story = {
               color="success"
               aria-label="Success zap"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">success</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">success</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -799,7 +809,7 @@ export const CustomSvgVariants: Story = {
               color="destructive"
               aria-label="Destructive zap"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">destructive</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">destructive</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -808,7 +818,7 @@ export const CustomSvgVariants: Story = {
               color="warning"
               aria-label="Warning zap"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">warning</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">warning</span>
           </div>
           <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
             <Icon
@@ -817,7 +827,7 @@ export const CustomSvgVariants: Story = {
               color="info"
               aria-label="Info zap"
             />
-            <span className="mdt-text-xs mdt-text-muted-foreground">info</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">info</span>
           </div>
         </div>
       </div>
@@ -832,26 +842,26 @@ export const RegisteredVsCustom: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-rounded-lg mdt-border mdt-border-border mdt-p-4">
-        <h4 className="mdt-mb-4 mdt-text-sm mdt-font-medium mdt-text-foreground">
+        <h4 className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
           Comparison: name prop vs src prop
         </h4>
         <div className="mdt-grid mdt-grid-cols-2 mdt-gap-8">
           <div>
-            <h5 className="mdt-mb-3 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">
+            <h5 className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
               Registered Icon (name prop)
             </h5>
             <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-md mdt-bg-muted/50 mdt-p-3">
               <Icon name="user" size="lg" color="primary" aria-label="Registered user icon" />
               <div>
-                <code className="mdt-text-xs">{`<Icon name="user" />`}</code>
-                <p className="mdt-mt-1 mdt-text-xs mdt-text-muted-foreground">
+                <code className="mdt-text-size-body-small">{`<Icon name="user" />`}</code>
+                <p className="mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
                   Type-safe, tree-shakeable, instant render
                 </p>
               </div>
             </div>
           </div>
           <div>
-            <h5 className="mdt-mb-3 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">
+            <h5 className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
               Custom SVG (src prop)
             </h5>
             <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-md mdt-bg-muted/50 mdt-p-3">
@@ -862,8 +872,8 @@ export const RegisteredVsCustom: Story = {
                 aria-label="Custom user icon from URL"
               />
               <div>
-                <code className="mdt-text-xs">{`<Icon src="..." />`}</code>
-                <p className="mdt-mt-1 mdt-text-xs mdt-text-muted-foreground">
+                <code className="mdt-text-size-body-small">{`<Icon src="..." />`}</code>
+                <p className="mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
                   Flexible, dynamic, fetched & cached
                 </p>
               </div>

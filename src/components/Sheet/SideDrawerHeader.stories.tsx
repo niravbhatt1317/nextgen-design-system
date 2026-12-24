@@ -176,7 +176,7 @@ export const AllKinds: Story = {
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       {KINDS.map(({ name, Kind }) => (
         <section key={name} data-kind={name}>
-          <p className="mdt-mb-2 mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">{name}</p>
+          <p className="mdt-mb-2 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">{name}</p>
           <Strip part="sheet-header">
             <Kind />
           </Strip>

@@ -33,7 +33,7 @@ export const Default: Story = {};
 const Cell = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div className="mdt-flex mdt-w-28 mdt-flex-col mdt-items-center mdt-gap-2">
     <div className="mdt-flex mdt-h-10 mdt-items-center">{children}</div>
-    <span className="mdt-text-xs mdt-text-muted-foreground">{label}</span>
+    <span className="mdt-text-size-body-small mdt-text-muted-foreground">{label}</span>
   </div>
 );
 
@@ -102,7 +102,7 @@ export const InUse: Story = {
       </div>
 
       <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3">
-        <p className="mdt-text-xs mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">
           In a row of Lucide icons — the line mark matches the weight
         </p>
         <div className="mdt-flex mdt-items-center mdt-gap-4">

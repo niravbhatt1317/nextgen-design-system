@@ -140,7 +140,7 @@ export const GapSizes: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Gap: none</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">Gap: none</p>
         <Stack gap="none">
           <DemoBox>Item 1</DemoBox>
           <DemoBox>Item 2</DemoBox>
@@ -149,7 +149,7 @@ export const GapSizes: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Gap: xs (4px)</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">Gap: xs (4px)</p>
         <Stack gap="xs">
           <DemoBox>Item 1</DemoBox>
           <DemoBox>Item 2</DemoBox>
@@ -158,7 +158,7 @@ export const GapSizes: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Gap: sm (8px)</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">Gap: sm (8px)</p>
         <Stack gap="sm">
           <DemoBox>Item 1</DemoBox>
           <DemoBox>Item 2</DemoBox>
@@ -167,7 +167,7 @@ export const GapSizes: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Gap: md (16px)</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">Gap: md (16px)</p>
         <Stack gap="md">
           <DemoBox>Item 1</DemoBox>
           <DemoBox>Item 2</DemoBox>
@@ -176,7 +176,7 @@ export const GapSizes: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Gap: lg (24px)</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">Gap: lg (24px)</p>
         <Stack gap="lg">
           <DemoBox>Item 1</DemoBox>
           <DemoBox>Item 2</DemoBox>
@@ -185,7 +185,7 @@ export const GapSizes: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Gap: xl (32px)</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">Gap: xl (32px)</p>
         <Stack gap="xl">
           <DemoBox>Item 1</DemoBox>
           <DemoBox>Item 2</DemoBox>
@@ -207,15 +207,21 @@ export const WithDivider: Story = {
       <>
         <div className="mdt-p-4">
           <h3 className="mdt-font-semibold">Section 1</h3>
-          <p className="mdt-text-sm mdt-text-secondary-foreground">Content for section 1</p>
+          <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+            Content for section 1
+          </p>
         </div>
         <div className="mdt-p-4">
           <h3 className="mdt-font-semibold">Section 2</h3>
-          <p className="mdt-text-sm mdt-text-secondary-foreground">Content for section 2</p>
+          <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+            Content for section 2
+          </p>
         </div>
         <div className="mdt-p-4">
           <h3 className="mdt-font-semibold">Section 3</h3>
-          <p className="mdt-text-sm mdt-text-secondary-foreground">Content for section 3</p>
+          <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+            Content for section 3
+          </p>
         </div>
       </>
     ),
@@ -233,16 +239,16 @@ export const HorizontalWithDivider: Story = {
     children: (
       <>
         <div className="mdt-text-center">
-          <div className="mdt-text-2xl mdt-font-bold">1.2K</div>
-          <div className="mdt-text-sm mdt-text-secondary-foreground">Followers</div>
+          <div className="mdt-text-size-display mdt-font-bold">1.2K</div>
+          <div className="mdt-text-size-body-large mdt-text-secondary-foreground">Followers</div>
         </div>
         <div className="mdt-text-center">
-          <div className="mdt-text-2xl mdt-font-bold">543</div>
-          <div className="mdt-text-sm mdt-text-secondary-foreground">Following</div>
+          <div className="mdt-text-size-display mdt-font-bold">543</div>
+          <div className="mdt-text-size-body-large mdt-text-secondary-foreground">Following</div>
         </div>
         <div className="mdt-text-center">
-          <div className="mdt-text-2xl mdt-font-bold">89</div>
-          <div className="mdt-text-sm mdt-text-secondary-foreground">Posts</div>
+          <div className="mdt-text-size-display mdt-font-bold">89</div>
+          <div className="mdt-text-size-body-large mdt-text-secondary-foreground">Posts</div>
         </div>
       </>
     ),
@@ -256,14 +262,18 @@ export const CenteredAlignment: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Align: center, Justify: center</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          Align: center, Justify: center
+        </p>
         <Stack align="center" justify="center" className="mdt-h-40 mdt-bg-muted">
           <DemoBox>Centered Content</DemoBox>
         </Stack>
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Horizontal - Justify: between</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          Horizontal - Justify: between
+        </p>
         <Stack direction="horizontal" justify="between" className="mdt-bg-muted mdt-p-4">
           <DemoBox>Left</DemoBox>
           <DemoBox>Right</DemoBox>
@@ -271,7 +281,9 @@ export const CenteredAlignment: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Horizontal - Justify: evenly</p>
+        <p className="mdt-mb-2 mdt-text-size-body-large mdt-font-medium">
+          Horizontal - Justify: evenly
+        </p>
         <Stack direction="horizontal" justify="evenly" className="mdt-bg-muted mdt-p-4">
           <DemoBox>One</DemoBox>
           <DemoBox>Two</DemoBox>
@@ -313,7 +325,10 @@ export const FormLayout: Story = {
   render: () => (
     <Stack gap="lg" className="mdt-w-96">
       <div>
-        <label htmlFor="stackFullName" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="stackFullName"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Full Name
         </label>
         <input
@@ -325,7 +340,10 @@ export const FormLayout: Story = {
       </div>
 
       <div>
-        <label htmlFor="stackEmail" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="stackEmail"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Email
         </label>
         <input
@@ -337,7 +355,10 @@ export const FormLayout: Story = {
       </div>
 
       <div>
-        <label htmlFor="stackMessage" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="stackMessage"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Message
         </label>
         <textarea
@@ -349,10 +370,10 @@ export const FormLayout: Story = {
       </div>
 
       <Stack direction="horizontal" justify="end" gap="sm">
-        <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+        <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
           Cancel
         </button>
-        <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90">
+        <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90">
           Submit
         </button>
       </Stack>
@@ -368,18 +389,24 @@ export const CardList: Story = {
     <Stack divider gap="none" className="mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border">
       <div className="mdt-p-4">
         <h4 className="mdt-font-medium">Notification 1</h4>
-        <p className="mdt-text-sm mdt-text-secondary-foreground">You have a new message</p>
-        <span className="mdt-text-xs mdt-text-secondary-foreground">2 min ago</span>
+        <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+          You have a new message
+        </p>
+        <span className="mdt-text-size-body-small mdt-text-secondary-foreground">2 min ago</span>
       </div>
       <div className="mdt-p-4">
         <h4 className="mdt-font-medium">Notification 2</h4>
-        <p className="mdt-text-sm mdt-text-secondary-foreground">New comment on your post</p>
-        <span className="mdt-text-xs mdt-text-secondary-foreground">1 hour ago</span>
+        <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+          New comment on your post
+        </p>
+        <span className="mdt-text-size-body-small mdt-text-secondary-foreground">1 hour ago</span>
       </div>
       <div className="mdt-p-4">
         <h4 className="mdt-font-medium">Notification 3</h4>
-        <p className="mdt-text-sm mdt-text-secondary-foreground">Someone liked your photo</p>
-        <span className="mdt-text-xs mdt-text-secondary-foreground">3 hours ago</span>
+        <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+          Someone liked your photo
+        </p>
+        <span className="mdt-text-size-body-small mdt-text-secondary-foreground">3 hours ago</span>
       </div>
     </Stack>
   ),
@@ -414,29 +441,35 @@ export const NestedStacks: Story = {
           <div className="mdt-text-center">
             <div className="mdt-mx-auto mdt-mb-2 mdt-h-20 mdt-w-20 mdt-rounded-full mdt-bg-primary" />
             <h4 className="mdt-font-semibold">John Doe</h4>
-            <p className="mdt-text-sm mdt-text-secondary-foreground">Software Engineer</p>
+            <p className="mdt-text-size-body-large mdt-text-secondary-foreground">
+              Software Engineer
+            </p>
           </div>
 
           <Stack direction="horizontal" justify="around" gap="sm">
             <div className="mdt-text-center">
               <div className="mdt-font-bold">1.2K</div>
-              <div className="mdt-text-xs mdt-text-secondary-foreground">Posts</div>
+              <div className="mdt-text-size-body-small mdt-text-secondary-foreground">Posts</div>
             </div>
             <div className="mdt-text-center">
               <div className="mdt-font-bold">5.4K</div>
-              <div className="mdt-text-xs mdt-text-secondary-foreground">Followers</div>
+              <div className="mdt-text-size-body-small mdt-text-secondary-foreground">
+                Followers
+              </div>
             </div>
             <div className="mdt-text-center">
               <div className="mdt-font-bold">890</div>
-              <div className="mdt-text-xs mdt-text-secondary-foreground">Following</div>
+              <div className="mdt-text-size-body-small mdt-text-secondary-foreground">
+                Following
+              </div>
             </div>
           </Stack>
 
           <Stack direction="horizontal" gap="sm">
-            <button className="mdt-flex-1 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground">
+            <button className="mdt-flex-1 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground">
               Follow
             </button>
-            <button className="mdt-flex-1 mdt-rounded-md mdt-border mdt-border-input mdt-px-4 mdt-py-2 mdt-text-sm">
+            <button className="mdt-flex-1 mdt-rounded-md mdt-border mdt-border-input mdt-px-4 mdt-py-2 mdt-text-size-body-large">
               Message
             </button>
           </Stack>

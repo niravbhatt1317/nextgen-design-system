@@ -278,7 +278,9 @@ export const Clickable: Story = {
             }}
           />
         </div>
-        {clicked && <p className="mdt-text-sm mdt-text-muted-foreground">Clicked: {clicked}</p>}
+        {clicked && (
+          <p className="mdt-text-size-body-large mdt-text-muted-foreground">Clicked: {clicked}</p>
+        )}
       </div>
     );
   },
@@ -377,7 +379,7 @@ export const SidebarNav: Story = {
 
     return (
       <div className="mdt-flex mdt-h-96 mdt-w-64 mdt-flex-col mdt-gap-1 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-3">
-        <h3 className="mdt-mb-2 mdt-px-3 mdt-text-sm mdt-font-semibold mdt-text-foreground">
+        <h3 className="mdt-mb-2 mdt-px-3 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
           Navigation
         </h3>
         <Item
@@ -408,7 +410,7 @@ export const SidebarNav: Story = {
           }}
         />
         <div className="mdt-my-2 mdt-h-px mdt-bg-border" />
-        <h3 className="mdt-mb-2 mdt-px-3 mdt-text-sm mdt-font-semibold mdt-text-foreground">
+        <h3 className="mdt-mb-2 mdt-px-3 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
           Account
         </h3>
         <Item
@@ -441,7 +443,7 @@ export const CustomContent: Story = {
       <Item>
         <div className="mdt-flex mdt-w-full mdt-items-center mdt-justify-between">
           <span>Custom Layout</span>
-          <span className="mdt-rounded mdt-bg-primary mdt-px-2 mdt-py-0.5 mdt-text-xs mdt-text-primary-foreground">
+          <span className="mdt-rounded mdt-bg-primary mdt-px-2 mdt-py-0.5 mdt-text-size-body-small mdt-text-primary-foreground">
             New
           </span>
         </div>
@@ -452,7 +454,7 @@ export const CustomContent: Story = {
             <UserIcon />
             <span>With Badge</span>
           </div>
-          <span className="mdt-rounded-full mdt-bg-destructive mdt-px-2 mdt-py-0.5 mdt-text-xs mdt-text-destructive-foreground">
+          <span className="mdt-rounded-full mdt-bg-destructive mdt-px-2 mdt-py-0.5 mdt-text-size-body-small mdt-text-destructive-foreground">
             3
           </span>
         </div>
@@ -484,7 +486,7 @@ export const KeyboardNavigation: Story = {
         <Item icon={<SettingsIcon />} label="Second Item" description="Use keyboard to navigate" />
         <Item icon={<FileIcon />} label="Third Item" description="Press Enter or Space" />
       </div>
-      <p className="mdt-max-w-xs mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-max-w-xs mdt-text-size-body-small mdt-text-muted-foreground">
         Try using Tab to navigate between items, then press Enter or Space to activate them.
       </p>
     </div>

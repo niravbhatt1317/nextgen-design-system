@@ -50,7 +50,9 @@ const Group = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 const PEOPLE = ['Sarah Johnson', 'Ravi Patel', 'Mei Chen', 'Tom Green', 'Ana Silva', 'Ken Watts'];

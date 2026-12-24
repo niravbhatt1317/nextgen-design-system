@@ -43,7 +43,7 @@ export const CardVariant: Story = {
       <Checkbox id="feature1" variant="card">
         <div>
           <div className="mdt-font-medium">Email Notifications</div>
-          <div className="mdt-text-sm mdt-text-muted-foreground">
+          <div className="mdt-text-size-body-large mdt-text-muted-foreground">
             Receive email updates about your account activity
           </div>
         </div>
@@ -52,7 +52,7 @@ export const CardVariant: Story = {
       <Checkbox id="feature2" variant="card">
         <div>
           <div className="mdt-font-medium">SMS Notifications</div>
-          <div className="mdt-text-sm mdt-text-muted-foreground">
+          <div className="mdt-text-size-body-large mdt-text-muted-foreground">
             Receive SMS alerts for important updates
           </div>
         </div>
@@ -61,7 +61,7 @@ export const CardVariant: Story = {
       <Checkbox id="feature3" variant="card">
         <div>
           <div className="mdt-font-medium">Push Notifications</div>
-          <div className="mdt-text-sm mdt-text-muted-foreground">
+          <div className="mdt-text-size-body-large mdt-text-muted-foreground">
             Get push notifications on your mobile device
           </div>
         </div>
@@ -102,7 +102,7 @@ export const CardWithCheckbox: Story = {
         <div className="mdt-flex mdt-flex-1 mdt-items-start mdt-justify-between">
           <div className="mdt-flex-1">
             <div className="mdt-font-medium mdt-text-foreground">Email Notifications</div>
-            <div className="mdt-text-sm mdt-text-muted-foreground">
+            <div className="mdt-text-size-body-large mdt-text-muted-foreground">
               Receive email updates about your account activity and important changes.
             </div>
           </div>
@@ -113,12 +113,12 @@ export const CardWithCheckbox: Story = {
         <div className="mdt-flex mdt-flex-1 mdt-items-start mdt-justify-between">
           <div className="mdt-flex-1">
             <div className="mdt-font-medium mdt-text-foreground">SMS Alerts</div>
-            <div className="mdt-text-sm mdt-text-muted-foreground">
+            <div className="mdt-text-size-body-large mdt-text-muted-foreground">
               Get text messages for critical alerts and security updates.
             </div>
           </div>
           <div className="mdt-ml-4 mdt-shrink-0 mdt-text-muted-foreground">
-            <span className="mdt-text-xs">Premium</span>
+            <span className="mdt-text-size-body-small">Premium</span>
           </div>
         </div>
       </Checkbox>
@@ -127,7 +127,7 @@ export const CardWithCheckbox: Story = {
         <div className="mdt-flex mdt-flex-1 mdt-items-start">
           <div className="mdt-flex-1">
             <div className="mdt-font-medium mdt-text-foreground">Push Notifications</div>
-            <div className="mdt-text-sm mdt-text-muted-foreground">
+            <div className="mdt-text-size-body-large mdt-text-muted-foreground">
               Receive push notifications on your mobile device.
             </div>
           </div>
@@ -138,7 +138,7 @@ export const CardWithCheckbox: Story = {
         <div className="mdt-flex mdt-flex-1 mdt-items-start">
           <div className="mdt-flex-1">
             <div className="mdt-font-medium mdt-text-foreground">Marketing Communications</div>
-            <div className="mdt-text-sm mdt-text-muted-foreground">
+            <div className="mdt-text-size-body-large mdt-text-muted-foreground">
               Receive promotional offers, product updates, and newsletters.
             </div>
           </div>
@@ -193,7 +193,7 @@ export const Chips: Story = {
         <Checkbox>Email</Checkbox>
         <Checkbox>Printing</Checkbox>
       </CheckboxGroup>
-      <p className="mdt-text-xs mdt-text-muted-foreground">Choose as many as apply.</p>
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">Choose as many as apply.</p>
     </div>
   ),
 };
@@ -228,7 +228,7 @@ export const ChipSizes: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Medium · 32px
         </p>
         <CheckboxGroup label="Priority">
@@ -238,7 +238,7 @@ export const ChipSizes: Story = {
         </CheckboxGroup>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Small · 28px
         </p>
         <CheckboxGroup size="sm" label="Priority">
@@ -297,7 +297,7 @@ export const ChipsInteractive: Story = {
               </Checkbox>
             ))}
           </CheckboxGroup>
-          <p className="mdt-text-xs mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-small mdt-text-muted-foreground">
             {chosen.length === 0 ? 'Nothing chosen yet.' : `Chosen: ${chosen.join(', ')}`}
           </p>
         </div>
@@ -322,7 +322,7 @@ export const ChipsVersusTags: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           TagPill — 24px, a pill, carries a cross
         </p>
         <div className="mdt-flex mdt-gap-2">
@@ -331,7 +331,7 @@ export const ChipsVersusTags: Story = {
         </div>
       </div>
       <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Chip — 32px, rounded, carries a tick
         </p>
         <CheckboxGroup label="Affected services">

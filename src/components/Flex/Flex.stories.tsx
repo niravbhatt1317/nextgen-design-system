@@ -78,7 +78,7 @@ type Story = StoryObj<typeof meta>;
 
 // Helper component for demo items
 const FlexItem = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+  <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
     {children}
   </div>
 );
@@ -106,7 +106,7 @@ export const Directions: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Row (horizontal)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Row (horizontal)</p>
         <Flex direction="row" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -115,7 +115,7 @@ export const Directions: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Column (vertical)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Column (vertical)</p>
         <Flex direction="col" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -124,7 +124,7 @@ export const Directions: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Row reverse</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Row reverse</p>
         <Flex direction="row-reverse" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -133,7 +133,7 @@ export const Directions: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Column reverse</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Column reverse</p>
         <Flex direction="col-reverse" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -151,7 +151,7 @@ export const JustifyContent: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Start</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Start</p>
         <Flex justify="start" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -159,7 +159,7 @@ export const JustifyContent: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Center</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Center</p>
         <Flex justify="center" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -167,7 +167,7 @@ export const JustifyContent: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">End</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">End</p>
         <Flex justify="end" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -175,7 +175,7 @@ export const JustifyContent: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Between</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Between</p>
         <Flex justify="between" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -184,7 +184,7 @@ export const JustifyContent: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Around</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Around</p>
         <Flex justify="around" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -193,7 +193,7 @@ export const JustifyContent: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Evenly</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Evenly</p>
         <Flex justify="evenly" gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -211,7 +211,7 @@ export const AlignItems: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Start</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Start</p>
         <Flex
           align="start"
           gap="md"
@@ -224,7 +224,7 @@ export const AlignItems: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Center</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Center</p>
         <Flex
           align="center"
           gap="md"
@@ -237,7 +237,7 @@ export const AlignItems: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">End</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">End</p>
         <Flex
           align="end"
           gap="md"
@@ -250,19 +250,19 @@ export const AlignItems: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Stretch</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Stretch</p>
         <Flex
           align="stretch"
           gap="md"
           className="mdt-h-24 mdt-border mdt-border-dashed mdt-border-border"
         >
-          <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
             1
           </div>
-          <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
             2
           </div>
-          <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
             3
           </div>
         </Flex>
@@ -278,7 +278,7 @@ export const Gaps: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">No gap</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">No gap</p>
         <Flex gap="none">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -287,7 +287,7 @@ export const Gaps: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Small gap (8px)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Small gap (8px)</p>
         <Flex gap="sm">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -296,7 +296,7 @@ export const Gaps: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Medium gap (16px)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Medium gap (16px)</p>
         <Flex gap="md">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -305,7 +305,7 @@ export const Gaps: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Large gap (24px)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Large gap (24px)</p>
         <Flex gap="lg">
           <FlexItem>1</FlexItem>
           <FlexItem>2</FlexItem>
@@ -323,7 +323,7 @@ export const Wrapping: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">No wrap (overflow)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">No wrap (overflow)</p>
         <Flex wrap="nowrap" gap="md" className="mdt-w-80">
           <FlexItem>Item 1</FlexItem>
           <FlexItem>Item 2</FlexItem>
@@ -333,7 +333,7 @@ export const Wrapping: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Wrap</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Wrap</p>
         <Flex wrap="wrap" gap="md" className="mdt-w-80">
           <FlexItem>Item 1</FlexItem>
           <FlexItem>Item 2</FlexItem>
@@ -360,20 +360,20 @@ export const Header: Story = {
       <div className="mdt-text-lg mdt-font-bold">Logo</div>
       <Flex as={'nav' as any} gap="lg" align="center">
         {/* eslint-enable @typescript-eslint/no-explicit-any */}
-        <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+        <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
           Home
         </button>
-        <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+        <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
           About
         </button>
-        <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+        <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
           Services
         </button>
-        <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+        <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
           Contact
         </button>
       </Flex>
-      <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground">
+      <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground">
         Sign In
       </button>
     </Flex>
@@ -392,9 +392,11 @@ export const CenteredCard: Story = {
       gap="md"
       className="mdt-h-64 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card"
     >
-      <div className="mdt-text-2xl mdt-font-bold">Welcome</div>
-      <p className="mdt-text-sm mdt-text-muted-foreground">This content is perfectly centered</p>
-      <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground">
+      <div className="mdt-text-size-display mdt-font-bold">Welcome</div>
+      <p className="mdt-text-size-body-large mdt-text-muted-foreground">
+        This content is perfectly centered
+      </p>
+      <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground">
         Get Started
       </button>
     </Flex>
@@ -408,30 +410,30 @@ export const ButtonGroup: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Horizontal button group</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Horizontal button group</p>
         <Flex gap="sm">
-          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
             Cancel
           </button>
-          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
             Save Draft
           </button>
-          <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90">
+          <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90">
             Publish
           </button>
         </Flex>
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Vertical button group</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Vertical button group</p>
         <Flex direction="col" gap="sm" className="mdt-w-48">
-          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
             Edit Profile
           </button>
-          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
             Settings
           </button>
-          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+          <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
             Log Out
           </button>
         </Flex>
@@ -451,19 +453,19 @@ export const FormActions: Story = {
         <input
           type="text"
           placeholder="Full Name"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
         />
         <input
           type="email"
           placeholder="Email"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
         />
       </div>
       <Flex justify="end" gap="sm">
-        <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+        <button className="mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
           Cancel
         </button>
-        <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90">
+        <button className="mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90">
           Create
         </button>
       </Flex>
@@ -478,10 +480,10 @@ export const SidebarLayout: Story = {
   render: () => (
     <Flex gap="md" className="mdt-h-64">
       <aside className="mdt-w-48 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-muted mdt-p-4">
-        <p className="mdt-text-sm mdt-font-medium">Sidebar</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Sidebar</p>
       </aside>
       <main className="mdt-flex-1 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-        <p className="mdt-text-sm">Main Content</p>
+        <p className="mdt-text-size-body-large">Main Content</p>
       </main>
     </Flex>
   ),
@@ -505,7 +507,7 @@ export const TagList: Story = {
       ].map((tag) => (
         <span
           key={tag}
-          className="mdt-rounded-md mdt-bg-secondary mdt-px-3 mdt-py-1 mdt-text-sm mdt-text-secondary-foreground"
+          className="mdt-rounded-md mdt-bg-secondary mdt-px-3 mdt-py-1 mdt-text-size-body-large mdt-text-secondary-foreground"
         >
           {tag}
         </span>
@@ -521,13 +523,13 @@ export const AsList: Story = {
   render: () => (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <Flex as={'ul' as any} direction="col" gap="sm">
-      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-3 mdt-text-sm">
+      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-3 mdt-text-size-body-large">
         List item 1
       </li>
-      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-3 mdt-text-sm">
+      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-3 mdt-text-size-body-large">
         List item 2
       </li>
-      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-3 mdt-text-sm">
+      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-3 mdt-text-size-body-large">
         List item 3
       </li>
     </Flex>

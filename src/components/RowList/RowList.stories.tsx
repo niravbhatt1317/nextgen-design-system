@@ -70,7 +70,7 @@ const Frame = ({ width = 320, children }: { width?: number; children: ReactNode 
 );
 
 const Caption = ({ children }: { children: ReactNode }) => (
-  <div className="mdt-mb-2 mdt-text-xs mdt-text-muted-foreground">{children}</div>
+  <div className="mdt-mb-2 mdt-text-size-body-small mdt-text-muted-foreground">{children}</div>
 );
 
 const chevron = <Icon name="chevron-right" size={16} className="mdt-text-neutral-60" />;

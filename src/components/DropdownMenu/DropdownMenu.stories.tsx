@@ -139,7 +139,7 @@ export const WithAHeading: Story = {
         <DropdownMenuLabel>Sort by</DropdownMenuLabel>
         <DropdownMenuItem>
           Name
-          <span className="mdt-ml-auto mdt-text-sm" aria-label="ascending">
+          <span className="mdt-ml-auto mdt-text-size-body-large" aria-label="ascending">
             {'↑'}
           </span>
         </DropdownMenuItem>

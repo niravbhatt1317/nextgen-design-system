@@ -79,7 +79,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-3 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 const Stack = ({ children }: { children: React.ReactNode }) => (
@@ -182,7 +184,7 @@ export const WhenSomethingGoesWrong: Story = {
           { label: 'Review' },
         ]}
       />
-      <p className="mdt-rounded-lg mdt-border mdt-border-destructive/40 mdt-bg-destructive/5 mdt-px-3.5 mdt-py-3 mdt-text-sm mdt-text-foreground">
+      <p className="mdt-rounded-lg mdt-border mdt-border-destructive/40 mdt-bg-destructive/5 mdt-px-3.5 mdt-py-3 mdt-text-size-body-large mdt-text-foreground">
         <span className="mdt-font-semibold">Could not reach the connector.</span> The host answered
         but rejected the credentials — check the service account has read access.
       </p>
@@ -264,7 +266,7 @@ export const Clickable: Story = {
           >
             Next
           </Button>
-          <span className="mdt-text-xs mdt-text-muted-foreground">
+          <span className="mdt-text-size-body-small mdt-text-muted-foreground">
             Finished steps are clickable. Try tabbing to them.
           </span>
         </div>
@@ -367,7 +369,7 @@ export const InAWizard: Story = {
         />
 
         <div className="mdt-my-7 mdt-flex mdt-min-h-[132px] mdt-flex-col mdt-gap-3 mdt-rounded-lg mdt-bg-muted/40 mdt-p-5">
-          <p className="mdt-text-sm mdt-font-semibold mdt-text-foreground">
+          <p className="mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
             Step {at + 1} — {IMPORT[at]?.label}
           </p>
           <div className="mdt-h-2 mdt-w-2/5 mdt-rounded-full mdt-bg-muted" />
@@ -463,7 +465,7 @@ export const VerticalStates: Story = {
   render: () => (
     <div className="mdt-flex mdt-flex-wrap mdt-gap-8">
       <div className="mdt-w-[280px] mdt-p-4">
-        <p className="mdt-mb-3 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">
+        <p className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
           clickable - current 1, reached 2
         </p>
         <Stepper
@@ -476,7 +478,7 @@ export const VerticalStates: Story = {
         />
       </div>
       <div className="mdt-w-[280px] mdt-p-4">
-        <p className="mdt-mb-3 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">
+        <p className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
           read only - no onStepSelect
         </p>
         <Stepper

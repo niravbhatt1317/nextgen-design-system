@@ -90,8 +90,8 @@ export const CopyTipIconOnly: Story = {
   name: 'CopyTip · icon only',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-pt-10 mdt-text-sm mdt-text-foreground">
-      <span className="mdt-font-mono mdt-text-xs">agt-7f3c91e2</span>
+    <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-pt-10 mdt-text-size-body-large mdt-text-foreground">
+      <span className="mdt-font-mono mdt-text-size-body-small">agt-7f3c91e2</span>
       {/* in its own slot, as the console's code blocks hold it - CopyTip's inline anchor is not a flex item there */}
       <span>
         <CopyTip text="agt-7f3c91e2">

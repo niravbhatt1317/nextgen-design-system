@@ -298,7 +298,7 @@ export const Controlled: Story = {
             </svg>
             Bold
           </Toggle>
-          <p className="mdt-text-sm mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             State: {pressed ? 'Pressed' : 'Not pressed'}
           </p>
         </div>

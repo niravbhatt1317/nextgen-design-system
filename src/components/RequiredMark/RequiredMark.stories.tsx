@@ -39,7 +39,10 @@ type Story = StoryObj<typeof meta>;
 /** After the words of a label you draw yourself. */
 export const Default: Story = {
   render: (args) => (
-    <span className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90" data-testid="hand-label">
+    <span
+      className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
+      data-testid="hand-label"
+    >
       Organization name
       <RequiredMark {...args} />
     </span>

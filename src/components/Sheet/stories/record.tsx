@@ -303,7 +303,7 @@ export const DrawerTabs = ({
 const kpi = (n: number) => ({
   label: `KPI card ${String(n)}`,
   value: (
-    <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
+    <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
       1,234
     </span>
   ),
@@ -476,7 +476,7 @@ const ModuleRow = ({
   const sid = `module-switch-${item.replace(/\s+/g, '-').toLowerCase()}`;
   const name = (
     <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-2">
-      <span className="mdt-truncate mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-neutral-130">
+      <span className="mdt-truncate mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
         {item}
       </span>
       {core && (
@@ -489,19 +489,19 @@ const ModuleRow = ({
   const healthCell = (
     <span
       data-state={state}
-      className={`mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-text-[13px] mdt-leading-5 ${health.ink}`}
+      className={`mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-text-size-body mdt-leading-500 ${health.ink}`}
     >
       <span aria-hidden className={`mdt-size-2 mdt-shrink-0 mdt-rounded-full ${health.dot}`} />
       {health.word}
     </span>
   );
   const enable = core ? (
-    <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-rounded-md mdt-px-1 mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-50">
+    <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-rounded-md mdt-px-1 mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-50">
       <Icon name="lock" size={14} aria-hidden />
       Always on
     </span>
   ) : (
-    <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-rounded-md mdt-px-1 mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-90">
+    <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-rounded-md mdt-px-1 mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-90">
       <MotadataSwitch
         id={sid}
         size="sm"

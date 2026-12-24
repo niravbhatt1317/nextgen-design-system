@@ -48,13 +48,13 @@ export const InContext: Story = {
     <div className="mdt-flex mdt-w-80 mdt-flex-col mdt-gap-5">
       <div>
         <Label>Connection</Label>
-        <div className="mdt-mt-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3 mdt-text-sm mdt-text-foreground">
+        <div className="mdt-mt-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3 mdt-text-size-body-large mdt-text-foreground">
           10.4.22.9 · port 22
         </div>
       </div>
       <div>
         <Label>Credentials</Label>
-        <div className="mdt-mt-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3 mdt-text-sm mdt-text-foreground">
+        <div className="mdt-mt-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3 mdt-text-size-body-large mdt-text-foreground">
           svc-monitoring
         </div>
       </div>
@@ -75,7 +75,7 @@ export const Semantics: Story = {
       <Label as="h4">h4 — a sub-heading</Label>
       <fieldset className="mdt-border mdt-border-border mdt-p-3">
         <Label as="legend">legend — naming a fieldset</Label>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Fields go here</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Fields go here</p>
       </fieldset>
     </div>
   ),

@@ -19,13 +19,15 @@ const FLAT = Array.from({ length: 48 }, () => 12);
 
 const Row = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="mdt-mb-6">
-    <h3 className="mdt-mb-2 mdt-text-sm mdt-font-semibold mdt-text-foreground">{title}</h3>
+    <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+      {title}
+    </h3>
     <div className="mdt-flex mdt-flex-wrap mdt-items-end mdt-gap-6">{children}</div>
   </section>
 );
 const Cell = ({ name, children }: { name: string; children: ReactNode }) => (
   <div className="mdt-flex mdt-w-40 mdt-flex-col mdt-gap-1">
-    <span className="mdt-text-xs mdt-text-muted-foreground">{name}</span>
+    <span className="mdt-text-size-body-small mdt-text-muted-foreground">{name}</span>
     {children}
   </div>
 );

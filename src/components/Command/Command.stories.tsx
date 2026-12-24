@@ -96,17 +96,17 @@ export const Dialog: Story = {
 
     return (
       <>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Press{' '}
           <kbd className="mdt-pointer-events-none mdt-inline-flex mdt-h-5 mdt-select-none mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-bg-muted mdt-px-1.5 mdt-font-mono mdt-text-size-caption mdt-font-medium mdt-text-foreground mdt-opacity-100">
-            <span className="mdt-text-xs">⌘</span>K
+            <span className="mdt-text-size-body-small">⌘</span>K
           </kbd>
         </p>
         <button
           onClick={() => {
             setOpen(true);
           }}
-          className="mdt-mt-4 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90"
+          className="mdt-mt-4 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90"
         >
           Open Command Menu
         </button>
@@ -258,7 +258,7 @@ export const WithSelection: Story = {
           </CommandList>
         </Command>
         {selectedCommand && (
-          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-4 mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-4 mdt-text-size-body-large">
             <span className="mdt-font-medium">Selected: </span>
             <span className="mdt-font-mono mdt-text-primary">{selectedCommand}</span>
           </div>
@@ -335,8 +335,8 @@ export const CustomEmptyState: Story = {
       <CommandList>
         <CommandEmpty>
           <div className="mdt-py-6 mdt-text-center">
-            <p className="mdt-text-sm mdt-text-muted-foreground">No commands found.</p>
-            <p className="mdt-mt-1 mdt-text-xs mdt-text-muted-foreground">
+            <p className="mdt-text-size-body-large mdt-text-muted-foreground">No commands found.</p>
+            <p className="mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
               Try searching for something else.
             </p>
           </div>

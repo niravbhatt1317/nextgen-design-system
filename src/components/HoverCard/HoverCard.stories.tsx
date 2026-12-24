@@ -216,7 +216,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <div className="mdt-p-8">
-      <p className="mdt-text-sm">
+      <p className="mdt-text-size-body-large">
         Hover over{' '}
         <HoverCard>
           <HoverCardTrigger asChild>
@@ -230,12 +230,12 @@ export const Default: Story = {
                 <span className="mdt-text-lg mdt-font-semibold">N</span>
               </div>
               <div className="mdt-space-y-1">
-                <h4 className="mdt-text-sm mdt-font-semibold">@nextjs</h4>
-                <p className="mdt-text-sm mdt-text-muted-foreground">
+                <h4 className="mdt-text-size-body-large mdt-font-semibold">@nextjs</h4>
+                <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                   The React Framework - created and maintained by @vercel.
                 </p>
                 <div className="mdt-flex mdt-items-center mdt-pt-2">
-                  <span className="mdt-text-xs mdt-text-muted-foreground">
+                  <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                     Joined December 2021
                   </span>
                 </div>
@@ -256,7 +256,7 @@ export const Default: Story = {
 export const WithAvatar: Story = {
   render: () => (
     <div className="mdt-p-8">
-      <p className="mdt-text-sm">
+      <p className="mdt-text-size-body-large">
         Check out{' '}
         <HoverCard>
           <HoverCardTrigger asChild>
@@ -268,15 +268,15 @@ export const WithAvatar: Story = {
             <div className="mdt-flex mdt-gap-4">
               <div className="mdt-h-14 mdt-w-14 mdt-overflow-hidden mdt-rounded-full mdt-bg-muted">
                 <div className="mdt-flex mdt-h-full mdt-w-full mdt-items-center mdt-justify-center mdt-bg-gradient-to-br mdt-from-purple-400 mdt-to-pink-600 mdt-text-white">
-                  <span className="mdt-text-xl mdt-font-bold">S</span>
+                  <span className="mdt-text-size-heading mdt-font-bold">S</span>
                 </div>
               </div>
               <div className="mdt-flex-1 mdt-space-y-1">
-                <h4 className="mdt-text-sm mdt-font-semibold">shadcn</h4>
-                <p className="mdt-text-sm mdt-text-muted-foreground">
+                <h4 className="mdt-text-size-body-large mdt-font-semibold">shadcn</h4>
+                <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                   Building UI components with Radix UI and Tailwind CSS.
                 </p>
-                <div className="mdt-flex mdt-gap-4 mdt-pt-2 mdt-text-xs mdt-text-muted-foreground">
+                <div className="mdt-flex mdt-gap-4 mdt-pt-2 mdt-text-size-body-small mdt-text-muted-foreground">
                   <div>
                     <span className="mdt-font-semibold mdt-text-foreground">2.5k</span> followers
                   </div>
@@ -303,16 +303,16 @@ export const WithArrow: Story = {
     <div className="mdt-flex mdt-items-center mdt-justify-center mdt-p-16">
       <HoverCard>
         <HoverCardTrigger asChild>
-          <span className="mdt-inline-flex mdt-cursor-help mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-border-border mdt-bg-secondary mdt-px-3 mdt-py-2 mdt-text-sm mdt-font-medium hover:mdt-bg-secondary/80">
+          <span className="mdt-inline-flex mdt-cursor-help mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-border-border mdt-bg-secondary mdt-px-3 mdt-py-2 mdt-text-size-body-large mdt-font-medium hover:mdt-bg-secondary/80">
             Hover for details
-            <span className="mdt-text-xs">ⓘ</span>
+            <span className="mdt-text-size-body-small">ⓘ</span>
           </span>
         </HoverCardTrigger>
         <HoverCardContent>
           <HoverCardArrow />
           <div className="mdt-space-y-2">
             <h4 className="mdt-font-semibold">Feature Preview</h4>
-            <p className="mdt-text-sm mdt-text-muted-foreground">
+            <p className="mdt-text-size-body-large mdt-text-muted-foreground">
               This hover card includes an arrow pointing to the trigger element for better visual
               connection.
             </p>
@@ -334,7 +334,7 @@ export const Sides: Story = {
           <Button variant="outline">Top</Button>
         </HoverCardTrigger>
         <HoverCardContent side="top">
-          <p className="mdt-text-sm">Content appears above the trigger</p>
+          <p className="mdt-text-size-body-large">Content appears above the trigger</p>
         </HoverCardContent>
       </HoverCard>
 
@@ -344,7 +344,7 @@ export const Sides: Story = {
             <Button variant="outline">Left</Button>
           </HoverCardTrigger>
           <HoverCardContent side="left">
-            <p className="mdt-text-sm">Content appears on the left</p>
+            <p className="mdt-text-size-body-large">Content appears on the left</p>
           </HoverCardContent>
         </HoverCard>
 
@@ -353,7 +353,7 @@ export const Sides: Story = {
             <Button variant="outline">Right</Button>
           </HoverCardTrigger>
           <HoverCardContent side="right">
-            <p className="mdt-text-sm">Content appears on the right</p>
+            <p className="mdt-text-size-body-large">Content appears on the right</p>
           </HoverCardContent>
         </HoverCard>
       </div>
@@ -363,7 +363,7 @@ export const Sides: Story = {
           <Button variant="outline">Bottom (default)</Button>
         </HoverCardTrigger>
         <HoverCardContent side="bottom">
-          <p className="mdt-text-sm">Content appears below the trigger</p>
+          <p className="mdt-text-size-body-large">Content appears below the trigger</p>
         </HoverCardContent>
       </HoverCard>
     </div>
@@ -381,7 +381,7 @@ export const Alignments: Story = {
           <Button variant="outline">Align Start</Button>
         </HoverCardTrigger>
         <HoverCardContent align="start">
-          <p className="mdt-text-sm">Aligned to the start of the trigger</p>
+          <p className="mdt-text-size-body-large">Aligned to the start of the trigger</p>
         </HoverCardContent>
       </HoverCard>
 
@@ -390,7 +390,7 @@ export const Alignments: Story = {
           <Button variant="outline">Align Center (default)</Button>
         </HoverCardTrigger>
         <HoverCardContent align="center">
-          <p className="mdt-text-sm">Centered with the trigger</p>
+          <p className="mdt-text-size-body-large">Centered with the trigger</p>
         </HoverCardContent>
       </HoverCard>
 
@@ -399,7 +399,7 @@ export const Alignments: Story = {
           <Button variant="outline">Align End</Button>
         </HoverCardTrigger>
         <HoverCardContent align="end">
-          <p className="mdt-text-sm">Aligned to the end of the trigger</p>
+          <p className="mdt-text-size-body-large">Aligned to the end of the trigger</p>
         </HoverCardContent>
       </HoverCard>
     </div>
@@ -417,8 +417,8 @@ export const CustomDelays: Story = {
           <Button variant="outline">Fast (100ms)</Button>
         </HoverCardTrigger>
         <HoverCardContent>
-          <p className="mdt-text-sm">Opens and closes quickly</p>
-          <p className="mdt-text-xs mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large">Opens and closes quickly</p>
+          <p className="mdt-text-size-body-small mdt-text-muted-foreground">
             openDelay: 100ms, closeDelay: 100ms
           </p>
         </HoverCardContent>
@@ -429,8 +429,8 @@ export const CustomDelays: Story = {
           <Button variant="outline">Default (700ms/300ms)</Button>
         </HoverCardTrigger>
         <HoverCardContent>
-          <p className="mdt-text-sm">Standard timing</p>
-          <p className="mdt-text-xs mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large">Standard timing</p>
+          <p className="mdt-text-size-body-small mdt-text-muted-foreground">
             openDelay: 700ms, closeDelay: 300ms
           </p>
         </HoverCardContent>
@@ -441,8 +441,8 @@ export const CustomDelays: Story = {
           <Button variant="outline">Slow (1500ms/500ms)</Button>
         </HoverCardTrigger>
         <HoverCardContent>
-          <p className="mdt-text-sm">Opens and closes slowly</p>
-          <p className="mdt-text-xs mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large">Opens and closes slowly</p>
+          <p className="mdt-text-size-body-small mdt-text-muted-foreground">
             openDelay: 1500ms, closeDelay: 500ms
           </p>
         </HoverCardContent>
@@ -468,13 +468,15 @@ export const RepositoryInfo: Story = {
             </div>
             <div className="mdt-flex-1">
               <h4 className="mdt-font-semibold">facebook/react</h4>
-              <p className="mdt-text-xs mdt-text-muted-foreground">Public repository</p>
+              <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+                Public repository
+              </p>
             </div>
           </div>
-          <p className="mdt-text-sm mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             A declarative, efficient, and flexible JavaScript library for building user interfaces.
           </p>
-          <div className="mdt-flex mdt-gap-4 mdt-text-xs mdt-text-muted-foreground">
+          <div className="mdt-flex mdt-gap-4 mdt-text-size-body-small mdt-text-muted-foreground">
             <div className="mdt-flex mdt-items-center mdt-gap-1">
               <span className="mdt-h-2 mdt-w-2 mdt-rounded-full mdt-bg-blue-500" />
               TypeScript
@@ -493,7 +495,7 @@ export const RepositoryInfo: Story = {
  */
 export const InlineText: Story = {
   render: () => (
-    <div className="mdt-max-w-md mdt-text-sm">
+    <div className="mdt-max-w-md mdt-text-size-body-large">
       <p>
         The project was created by{' '}
         <HoverCard>
@@ -508,8 +510,10 @@ export const InlineText: Story = {
                 J
               </div>
               <div>
-                <h4 className="mdt-text-sm mdt-font-semibold">John Doe</h4>
-                <p className="mdt-text-xs mdt-text-muted-foreground">Senior Developer</p>
+                <h4 className="mdt-text-size-body-large mdt-font-semibold">John Doe</h4>
+                <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+                  Senior Developer
+                </p>
               </div>
             </div>
           </HoverCardContent>
@@ -527,8 +531,8 @@ export const InlineText: Story = {
                 S
               </div>
               <div>
-                <h4 className="mdt-text-sm mdt-font-semibold">Sarah Smith</h4>
-                <p className="mdt-text-xs mdt-text-muted-foreground">Lead Designer</p>
+                <h4 className="mdt-text-size-body-large mdt-font-semibold">Sarah Smith</h4>
+                <p className="mdt-text-size-body-small mdt-text-muted-foreground">Lead Designer</p>
               </div>
             </div>
           </HoverCardContent>
@@ -550,11 +554,11 @@ export const CustomStyling: Story = {
       </HoverCardTrigger>
       <HoverCardContent className="mdt-w-96 mdt-border-2 mdt-border-primary mdt-bg-gradient-to-br mdt-from-primary/5 mdt-to-transparent">
         <div className="mdt-space-y-3">
-          <div className="mdt-inline-flex mdt-rounded-full mdt-bg-primary mdt-px-3 mdt-py-1 mdt-text-xs mdt-font-semibold mdt-text-primary-foreground">
+          <div className="mdt-inline-flex mdt-rounded-full mdt-bg-primary mdt-px-3 mdt-py-1 mdt-text-size-body-small mdt-font-semibold mdt-text-primary-foreground">
             PRO
           </div>
           <h4 className="mdt-text-lg mdt-font-bold">Unlock Premium Features</h4>
-          <p className="mdt-text-sm mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             Get access to advanced analytics, priority support, and exclusive templates.
           </p>
           <Button className="mdt-w-full">Upgrade Now</Button>

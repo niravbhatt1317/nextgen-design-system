@@ -298,7 +298,7 @@ export const PickCardFolds: Story = {
     return (
       <Box>
         <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <span id="ship-label" className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <span id="ship-label" className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             How it ships
           </span>
           {open ? (

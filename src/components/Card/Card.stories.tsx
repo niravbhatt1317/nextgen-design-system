@@ -154,7 +154,7 @@ const Ground = ({ surface, tinted }: { surface: CardSurface; tinted?: boolean })
     className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-2"
     data-ground={tinted ? 'tinted' : 'page'}
   >
-    <span className="mdt-text-xs mdt-leading-4 mdt-text-neutral-60">
+    <span className="mdt-text-size-body-small mdt-leading-400 mdt-text-neutral-60">
       {tinted ? 'On a tinted area' : 'On the page'}
     </span>
     <div
@@ -185,17 +185,19 @@ export const Surfaces: Story = {
           style={{ gridTemplateColumns: 'minmax(0, 268px) minmax(0, 1fr) minmax(0, 1fr)' }}
         >
           <div className="mdt-min-w-0">
-            <h3 className="mdt-m-0 mdt-text-sm mdt-font-semibold mdt-leading-5">{look.name}</h3>
-            <p className="mdt-m-0 mdt-mt-1 mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">
+            <h3 className="mdt-m-0 mdt-text-size-body-large mdt-font-semibold mdt-leading-500">
+              {look.name}
+            </h3>
+            <p className="mdt-m-0 mdt-mt-1 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
               {look.says}
             </p>
             {look.warns ? (
-              <p className="mdt-m-0 mdt-mt-2 mdt-text-[13px] mdt-leading-5 mdt-text-orange-80">
+              <p className="mdt-m-0 mdt-mt-2 mdt-text-size-body mdt-leading-500 mdt-text-orange-80">
                 {look.warns}
               </p>
             ) : null}
             <dl
-              className="mdt-m-0 mdt-mt-2.5 mdt-grid mdt-gap-x-3 mdt-gap-y-0.5 mdt-text-xs mdt-leading-[18px]"
+              className="mdt-m-0 mdt-mt-2.5 mdt-grid mdt-gap-x-3 mdt-gap-y-0.5 mdt-text-size-body-small mdt-leading-450"
               style={{ gridTemplateColumns: 'auto minmax(0, 1fr)' }}
             >
               {look.facts.map(([k, v]) => (
@@ -346,8 +348,10 @@ export const Padding: Story = {
       {INSETS.map(({ padding, name, says }) => (
         <Card key={padding} padding={padding} data-inset={padding}>
           <CardBody>
-            <span className="mdt-block mdt-text-sm mdt-font-semibold mdt-leading-5">{name}</span>
-            <span className="mdt-block mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">
+            <span className="mdt-block mdt-text-size-body-large mdt-font-semibold mdt-leading-500">
+              {name}
+            </span>
+            <span className="mdt-block mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
               {says}
             </span>
           </CardBody>
@@ -372,7 +376,7 @@ export const AnInsetPanel: Story = {
         />
         <CardBody>
           <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-bg-secondary mdt-p-3">
-            <p className="mdt-m-0 mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
+            <p className="mdt-m-0 mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
               Last 30 days
             </p>
             {[
@@ -461,7 +465,7 @@ export const Collapsible: Story = {
 const ROW = [
   'mdt-group mdt-relative mdt-box-border mdt-grid mdt-w-auto mdt-cursor-pointer mdt-grid-cols-[32px_minmax(0,1fr)_auto]',
   'mdt-items-center mdt-gap-x-4 mdt-gap-y-3 -mdt-mx-2.5 mdt-rounded-[8px] mdt-border-0 mdt-bg-transparent',
-  'mdt-py-2.5 mdt-pl-2.5 mdt-pr-[18px] mdt-text-left mdt-font-[inherit] mdt-text-sm mdt-leading-500 mdt-text-foreground',
+  'mdt-py-2.5 mdt-pl-2.5 mdt-pr-[18px] mdt-text-left mdt-font-[inherit] mdt-text-size-body-large mdt-leading-500 mdt-text-foreground',
   'hover:mdt-bg-accent focus-visible:mdt-bg-accent',
   'focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:-mdt-outline-offset-2 focus-visible:mdt-outline-ring',
   "before:[&+&]:mdt-absolute before:[&+&]:mdt-left-2.5 before:[&+&]:mdt-right-2.5 before:[&+&]:mdt-top-0 before:[&+&]:mdt-content-['']",
@@ -508,16 +512,16 @@ export const ProblemCard: Story = {
                   icon={<Icon name="alert-triangle" size={16} />}
                 />
                 <span className="mdt-flex mdt-min-w-0 mdt-flex-col">
-                  <span className="mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-5 mdt-text-foreground">
+                  <span className="mdt-truncate mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-foreground">
                     <span className="mdt-font-semibold">{count}</span> {title}
                   </span>
-                  <span className="mdt-truncate mdt-text-xs mdt-leading-4 mdt-text-faint">
+                  <span className="mdt-truncate mdt-text-size-body-small mdt-leading-400 mdt-text-faint">
                     {detail}
                   </span>
                 </span>
                 <span
                   aria-hidden="true"
-                  className="mdt-whitespace-nowrap mdt-text-[13px] mdt-font-medium mdt-leading-5 mdt-text-neutral-90 mdt-underline mdt-underline-offset-[3px] mdt-opacity-0 group-hover:mdt-opacity-100 group-focus-visible:mdt-opacity-100"
+                  className="mdt-whitespace-nowrap mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-neutral-90 mdt-underline mdt-underline-offset-[3px] mdt-opacity-0 group-hover:mdt-opacity-100 group-focus-visible:mdt-opacity-100"
                 >
                   View
                 </span>
@@ -549,8 +553,8 @@ export const OrgCard: Story = {
           <Icon name="building" size={20} aria-hidden />
         </span>
         <span className="mdt-flex mdt-min-w-0 mdt-flex-col">
-          <span className="mdt-text-sm mdt-font-medium">MSP owner organization</span>
-          <span className="mdt-mt-px mdt-text-xs mdt-leading-450 mdt-text-faint">
+          <span className="mdt-text-size-body-large mdt-font-medium">MSP owner organization</span>
+          <span className="mdt-mt-px mdt-text-size-body-small mdt-leading-450 mdt-text-faint">
             Owned in the active frame; its access can still reach client organizations below.
           </span>
         </span>
@@ -579,7 +583,7 @@ const ModuleRow = ({ name, core }: { name: string; core?: boolean }) => (
       style={{ gridTemplateColumns: 'minmax(0, 1fr) 120px 168px 128px' }}
     >
       <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-2">
-        <span className="mdt-truncate mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-neutral-150">
+        <span className="mdt-truncate mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-neutral-150">
           {name}
         </span>
         {core ? (
@@ -594,12 +598,12 @@ const ModuleRow = ({ name, core }: { name: string; core?: boolean }) => (
         </Badge>
       </span>
       {core ? (
-        <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-px-1 mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-70">
+        <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-px-1 mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-70">
           <Icon name="lock" size={14} aria-hidden />
           Always on
         </span>
       ) : (
-        <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-px-1 mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-90">
+        <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-px-1 mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-90">
           <MotadataSwitch size="sm" defaultChecked aria-label={name} />
           Enabled
         </span>
@@ -636,7 +640,7 @@ export const ContactStrip: Story = {
         {
           label: 'Email',
           value: (
-            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-leading-500">
+            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-size-body mdt-leading-500">
               sarah.johnson@acme.com
             </span>
           ),
@@ -644,7 +648,7 @@ export const ContactStrip: Story = {
         {
           label: 'Phone number',
           value: (
-            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-leading-500">
+            <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-size-body mdt-leading-500">
               +1 415 555 0142
             </span>
           ),

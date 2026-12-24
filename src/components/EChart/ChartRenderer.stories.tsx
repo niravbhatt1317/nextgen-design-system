@@ -64,7 +64,7 @@ const SPARK = Array.from({ length: 48 }, (_, i) => Math.round(30 + 9 * Math.sin(
 
 const Panel = ({ name, children }: { name: string; children: ReactNode }) => (
   <section className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-4">
-    <h3 className="mdt-text-sm mdt-font-medium mdt-text-foreground">{name}</h3>
+    <h3 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">{name}</h3>
     {children}
   </section>
 );

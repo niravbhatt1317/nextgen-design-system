@@ -55,7 +55,9 @@ const ControlledDemo = (args: PhoneInputProps) => {
           setPhone(joined);
         }}
       />
-      <span className="mdt-text-xs mdt-text-muted-foreground">Stored: {phone || '(empty)'}</span>
+      <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+        Stored: {phone || '(empty)'}
+      </span>
     </div>
   );
 };

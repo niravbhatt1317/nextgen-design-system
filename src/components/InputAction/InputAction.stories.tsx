@@ -200,7 +200,7 @@ function StoredSecretField({ label }: { label: string }) {
       style={{ paddingRight: 236 }}
       endAdornment={
         <span className="mdt-inline-flex mdt-items-center">
-          <span className="mdt-mr-2.5 mdt-whitespace-nowrap mdt-text-xs mdt-leading-none mdt-text-faint">
+          <span className="mdt-mr-2.5 mdt-whitespace-nowrap mdt-text-size-body-small mdt-leading-flat mdt-text-faint">
             Stored · write-only
           </span>
           <InputAction

@@ -43,7 +43,9 @@ const Group = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 export const Default: Story = {};
@@ -207,8 +209,10 @@ export const AlongsideContent: Story = {
             size="lg"
           />
           <div className="mdt-flex mdt-flex-col">
-            <span className="mdt-text-sm mdt-font-medium mdt-text-foreground">{r.title}</span>
-            <span className="mdt-text-xs mdt-text-muted-foreground">{r.meta}</span>
+            <span className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+              {r.title}
+            </span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">{r.meta}</span>
           </div>
         </div>
       ))}

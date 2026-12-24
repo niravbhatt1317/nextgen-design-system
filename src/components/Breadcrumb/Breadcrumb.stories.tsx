@@ -69,7 +69,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Note = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mt-3 mdt-text-xs mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mt-3 mdt-text-size-body-small mdt-text-muted-foreground">{children}</p>
 );
 
 const PageDemo = () => {

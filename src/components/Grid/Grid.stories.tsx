@@ -90,7 +90,7 @@ type Story = StoryObj<typeof meta>;
 
 // Helper component for demo items
 const GridItem = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+  <div className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
     {children}
   </div>
 );
@@ -121,7 +121,7 @@ export const Columns: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">2 Columns</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">2 Columns</p>
         <Grid columns={2}>
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -131,7 +131,7 @@ export const Columns: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">3 Columns</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">3 Columns</p>
         <Grid columns={3}>
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -143,7 +143,7 @@ export const Columns: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">4 Columns</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">4 Columns</p>
         <Grid columns={4}>
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -162,7 +162,7 @@ export const Gaps: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Small gap (8px)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Small gap (8px)</p>
         <Grid columns={3} gap="sm">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -171,7 +171,7 @@ export const Gaps: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Medium gap (16px)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Medium gap (16px)</p>
         <Grid columns={3} gap="md">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -180,7 +180,7 @@ export const Gaps: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Large gap (24px)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Large gap (24px)</p>
         <Grid columns={3} gap="lg">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -198,7 +198,9 @@ export const AsymmetricGaps: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Large horizontal, small vertical</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">
+          Large horizontal, small vertical
+        </p>
         <Grid columns={3} gapX="lg" gapY="sm">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -210,7 +212,9 @@ export const AsymmetricGaps: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Small horizontal, large vertical</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">
+          Small horizontal, large vertical
+        </p>
         <Grid columns={3} gapX="sm" gapY="lg">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -231,7 +235,9 @@ export const Alignment: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Justify center, align start</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">
+          Justify center, align start
+        </p>
         <Grid columns={3} justify="center" align="start" className="mdt-h-40">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -240,7 +246,9 @@ export const Alignment: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Justify end, align center</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">
+          Justify end, align center
+        </p>
         <Grid columns={3} justify="end" align="center" className="mdt-h-40">
           <GridItem>1</GridItem>
           <GridItem>2</GridItem>
@@ -263,7 +271,7 @@ export const CardGrid: Story = {
           className="mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6 mdt-shadow-sm"
         >
           <h3 className="mdt-mb-2 mdt-text-lg mdt-font-semibold">Card {i + 1}</h3>
-          <p className="mdt-text-sm mdt-text-muted-foreground">
+          <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             This is a card component in a grid layout.
           </p>
         </div>
@@ -281,7 +289,7 @@ export const ImageGallery: Story = {
       {Array.from({ length: 8 }, (_, i) => (
         <div
           key={i}
-          className="mdt-flex mdt-aspect-square mdt-items-center mdt-justify-center mdt-rounded-lg mdt-bg-muted mdt-text-sm mdt-text-muted-foreground"
+          className="mdt-flex mdt-aspect-square mdt-items-center mdt-justify-center mdt-rounded-lg mdt-bg-muted mdt-text-size-body-large mdt-text-muted-foreground"
         >
           Image {i + 1}
         </div>
@@ -298,17 +306,17 @@ export const Dashboard: Story = {
     <Grid columns={4} rows={3} gap="md" className="mdt-h-96">
       <div className="mdt-col-span-3 mdt-row-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
         <h3 className="mdt-mb-2 mdt-text-lg mdt-font-semibold">Main Chart</h3>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Large chart area</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Large chart area</p>
       </div>
 
       <div className="mdt-row-span-3 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-        <h3 className="mdt-mb-2 mdt-text-base mdt-font-semibold">Sidebar</h3>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Quick stats</p>
+        <h3 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Sidebar</h3>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Quick stats</p>
       </div>
 
       <div className="mdt-col-span-3 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-        <h3 className="mdt-mb-2 mdt-text-base mdt-font-semibold">Recent Activity</h3>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Activity feed</p>
+        <h3 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Recent Activity</h3>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Activity feed</p>
       </div>
     </Grid>
   ),
@@ -322,37 +330,37 @@ export const ProductGrid: Story = {
     <Grid columns={6} gap="md">
       <div className="mdt-col-span-2 mdt-row-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
         <h3 className="mdt-mb-2 mdt-text-lg mdt-font-semibold">Featured Product</h3>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Large featured item</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Large featured item</p>
       </div>
 
       <div className="mdt-col-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
-        <h4 className="mdt-mb-1 mdt-text-sm mdt-font-medium">Product 1</h4>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Description</p>
+        <h4 className="mdt-mb-1 mdt-text-size-body-large mdt-font-medium">Product 1</h4>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">Description</p>
       </div>
 
       <div className="mdt-col-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
-        <h4 className="mdt-mb-1 mdt-text-sm mdt-font-medium">Product 2</h4>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Description</p>
+        <h4 className="mdt-mb-1 mdt-text-size-body-large mdt-font-medium">Product 2</h4>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">Description</p>
       </div>
 
       <div className="mdt-col-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
-        <h4 className="mdt-mb-1 mdt-text-sm mdt-font-medium">Product 3</h4>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Description</p>
+        <h4 className="mdt-mb-1 mdt-text-size-body-large mdt-font-medium">Product 3</h4>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">Description</p>
       </div>
 
       <div className="mdt-col-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
-        <h4 className="mdt-mb-1 mdt-text-sm mdt-font-medium">Product 4</h4>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Description</p>
+        <h4 className="mdt-mb-1 mdt-text-size-body-large mdt-font-medium">Product 4</h4>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">Description</p>
       </div>
 
       <div className="mdt-col-span-3 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
-        <h4 className="mdt-mb-1 mdt-text-sm mdt-font-medium">Product 5</h4>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Wide item</p>
+        <h4 className="mdt-mb-1 mdt-text-size-body-large mdt-font-medium">Product 5</h4>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">Wide item</p>
       </div>
 
       <div className="mdt-col-span-3 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
-        <h4 className="mdt-mb-1 mdt-text-sm mdt-font-medium">Product 6</h4>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Wide item</p>
+        <h4 className="mdt-mb-1 mdt-text-size-body-large mdt-font-medium">Product 6</h4>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">Wide item</p>
       </div>
     </Grid>
   ),
@@ -365,7 +373,7 @@ export const AutoFlowDense: Story = {
   render: () => (
     <div className="mdt-space-y-8">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Normal flow (with gaps)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Normal flow (with gaps)</p>
         <Grid columns={4} gap="md">
           <div className="mdt-col-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
             Wide
@@ -378,7 +386,7 @@ export const AutoFlowDense: Story = {
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Dense flow (fills gaps)</p>
+        <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Dense flow (fills gaps)</p>
         <Grid columns={4} gap="md" autoFlow="dense">
           <div className="mdt-col-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-4">
             Wide
@@ -400,73 +408,91 @@ export const FormLayout: Story = {
   render: () => (
     <Grid columns={2} gap="md" className="mdt-max-w-2xl">
       <div className="mdt-col-span-2">
-        <label htmlFor="fullName" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="fullName"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Full Name
         </label>
         <input
           id="fullName"
           type="text"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
           placeholder="John Doe"
         />
       </div>
 
       <div>
-        <label htmlFor="email" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="email"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Email
         </label>
         <input
           id="email"
           type="email"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
           placeholder="john@example.com"
         />
       </div>
 
       <div>
-        <label htmlFor="phone" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="phone"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Phone
         </label>
         <input
           id="phone"
           type="tel"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
           placeholder="+1 (555) 000-0000"
         />
       </div>
 
       <div className="mdt-col-span-2">
-        <label htmlFor="address" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="address"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Address
         </label>
         <input
           id="address"
           type="text"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
           placeholder="123 Main St"
         />
       </div>
 
       <div>
-        <label htmlFor="city" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="city"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           City
         </label>
         <input
           id="city"
           type="text"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
           placeholder="New York"
         />
       </div>
 
       <div>
-        <label htmlFor="zipCode" className="mdt-mb-1 mdt-block mdt-text-sm mdt-font-medium">
+        <label
+          htmlFor="zipCode"
+          className="mdt-mb-1 mdt-block mdt-text-size-body-large mdt-font-medium"
+        >
           Zip Code
         </label>
         <input
           id="zipCode"
           type="text"
-          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+          className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-size-body-large"
           placeholder="10001"
         />
       </div>
@@ -481,13 +507,13 @@ export const AsList: Story = {
   render: () => (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     <Grid as={'ul' as any} columns={3} gap="md">
-      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
         List item 1
       </li>
-      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
         List item 2
       </li>
-      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-sm">
+      <li className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-muted mdt-p-4 mdt-text-center mdt-text-size-body-large">
         List item 3
       </li>
     </Grid>

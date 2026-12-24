@@ -248,7 +248,10 @@ export const WithForm: Story = {
             />
             <div className="mdt-flex mdt-items-center mdt-gap-2">
               <Checkbox id="notifications" />
-              <label htmlFor="notifications" className="mdt-text-sm mdt-text-foreground">
+              <label
+                htmlFor="notifications"
+                className="mdt-text-size-body-large mdt-text-foreground"
+              >
                 Enable email notifications
               </label>
             </div>
@@ -319,14 +322,16 @@ export const FilterPanel: Story = {
           </SheetHeader>
           <div className="mdt-mt-6 mdt-space-y-6">
             <div className="mdt-space-y-3">
-              <h4 className="mdt-text-sm mdt-font-medium mdt-text-foreground">Status</h4>
+              <h4 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+                Status
+              </h4>
               <div className="mdt-space-y-2">
                 {statusFilters.map((status) => (
                   <div key={status} className="mdt-flex mdt-items-center mdt-gap-2">
                     <Checkbox id={`status-${status}`} />
                     <label
                       htmlFor={`status-${status}`}
-                      className="mdt-cursor-pointer mdt-text-sm mdt-text-foreground"
+                      className="mdt-cursor-pointer mdt-text-size-body-large mdt-text-foreground"
                     >
                       {status}
                     </label>
@@ -341,7 +346,9 @@ export const FilterPanel: Story = {
               placeholder="Select category"
             />
             <div className="mdt-space-y-2">
-              <h4 className="mdt-text-sm mdt-font-medium mdt-text-foreground">Price Range</h4>
+              <h4 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+                Price Range
+              </h4>
               <div className="mdt-flex mdt-gap-2">
                 <Input type="number" placeholder="Min" />
                 <Input type="number" placeholder="Max" />
@@ -546,7 +553,9 @@ const TabsBandDrawer = () => {
           </Tabs>
         </SheetBand>
         <SheetBody>
-          <p className="mdt-text-sm mdt-text-neutral-90">The {active.label} tab&apos;s content.</p>
+          <p className="mdt-text-size-body-large mdt-text-neutral-90">
+            The {active.label} tab&apos;s content.
+          </p>
         </SheetBody>
         <SheetFooter start={<CancelInFooter />}>
           <ActionButton>Save changes</ActionButton>
@@ -595,7 +604,7 @@ const StepperBandDrawer = () => {
           </div>
         </SheetBand>
         <SheetBody>
-          <p className="mdt-text-sm mdt-text-neutral-90">
+          <p className="mdt-text-size-body-large mdt-text-neutral-90">
             Step {current + 1}: {STEPS[current]?.label}
           </p>
         </SheetBody>
@@ -673,7 +682,7 @@ export const DrawerFooterSlots: Story = {
             <SheetTitle>Saved views</SheetTitle>
           </SheetHeader>
           <SheetBody>
-            <p className="mdt-text-sm mdt-text-neutral-90">
+            <p className="mdt-text-size-body-large mdt-text-neutral-90">
               Nothing to save here - only a way out.
             </p>
           </SheetBody>

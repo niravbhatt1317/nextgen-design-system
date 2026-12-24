@@ -123,7 +123,7 @@ export const TryIt: Story = {
     return (
       <div className="mdt-max-w-[460px]">
         <Upload {...args} sender={sender} />
-        <p className="mdt-mt-4 mdt-text-xs mdt-leading-500 mdt-text-muted-foreground">
+        <p className="mdt-mt-4 mdt-text-size-body-small mdt-leading-500 mdt-text-muted-foreground">
           <b className="mdt-text-foreground">Things to try.</b> Drop a few files at once. Cancel one
           while its bar is still moving. Every third upload fails on purpose, so keep going to see
           the reason and the Retry. Add a sixth and it tells you the limit. For a picture with a
@@ -153,7 +153,7 @@ export const PicksItsOwnImage: Story = {
   render: (args) => (
     <div className="mdt-max-w-[460px]">
       <Upload {...args} />
-      <p className="mdt-mt-3 mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-mt-3 mdt-text-size-body-small mdt-text-muted-foreground">
         Pick a real picture. Hover it once it lands.
       </p>
     </div>
@@ -201,7 +201,7 @@ export const RefusesWhatItShould: Story = {
   render: (args) => (
     <div className="mdt-max-w-[460px]">
       <Upload {...args} />
-      <p className="mdt-mt-3 mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-mt-3 mdt-text-size-body-small mdt-text-muted-foreground">
         Try a .png, a file over 2 MB, or four files at once.
       </p>
     </div>
@@ -241,7 +241,7 @@ export const YouOwnTheList: Story = {
               setItems((prev) => prev.filter((f) => f.id !== id));
             }}
           />
-          <p className="mdt-mt-3 mdt-text-xs mdt-text-muted-foreground">
+          <p className="mdt-mt-3 mdt-text-size-body-small mdt-text-muted-foreground">
             Same field, but every change goes through your own state.
           </p>
         </div>
@@ -383,7 +383,7 @@ export const OneImage: Story = {
   render: (args) => (
     <div className="mdt-max-w-[460px]">
       <Upload {...args} />
-      <p className="mdt-mt-3 mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-mt-3 mdt-text-size-body-small mdt-text-muted-foreground">
         Hover the picture: it blurs and offers Change and Remove. The blur is the whole treatment -
         no dark panel over the top. Both buttons work: Remove clears the field, Change opens the
         picker.

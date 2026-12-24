@@ -56,7 +56,7 @@ const COLUMNS = ['Default', 'Filled', 'Disabled', 'Held', 'Error'] as const;
 function Row({ kind, cells }: { kind: string; cells: React.ReactNode[] }) {
   return (
     <>
-      <div className="mdt-flex mdt-items-center mdt-text-sm mdt-font-medium mdt-text-foreground">
+      <div className="mdt-flex mdt-items-center mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
         {kind}
       </div>
       {cells.map((cell, i) => (
@@ -94,7 +94,7 @@ function Matrix() {
       {COLUMNS.map((c) => (
         <div
           key={c}
-          className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90"
+          className="mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90"
         >
           {c}
         </div>
@@ -171,7 +171,7 @@ function Matrix() {
             locked
             aria-label="Search grants"
           />,
-          <div key="d" className="mdt-pt-2 mdt-text-xs mdt-text-neutral-70">
+          <div key="d" className="mdt-pt-2 mdt-text-size-body-small mdt-text-neutral-70">
             — a search has no error
           </div>,
         ]}

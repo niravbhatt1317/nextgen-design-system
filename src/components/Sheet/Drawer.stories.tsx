@@ -287,7 +287,7 @@ const AccessProfileEdit = () => {
   return (
     <EditPage id="edit-access-profile" form={form}>
       <div className="mdt-flex mdt-flex-col mdt-gap-5">
-        <p className="mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">
+        <p className="mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
           Change the name, the roles or the reach. Everyone who holds it sees the change; each
           holder keeps their own end.
         </p>
@@ -300,10 +300,10 @@ const AccessProfileEdit = () => {
           {...form.field('roles')}
         />
         <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <span className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <span className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             Organization access *
           </span>
-          <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-text-sm">
+          <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-text-size-body-large">
             <MotadataSwitch
               id="all-orgs"
               checked={form.values.all}
@@ -503,7 +503,7 @@ export const ProfileDrawer: Story = {
                 </>
               }
             >
-              <div className="mdt-grid mdt-grid-cols-2 mdt-divide-x mdt-divide-border mdt-rounded-xl mdt-bg-secondary mdt-py-3 mdt-text-[13px]">
+              <div className="mdt-grid mdt-grid-cols-2 mdt-divide-x mdt-divide-border mdt-rounded-xl mdt-bg-secondary mdt-py-3 mdt-text-size-body">
                 <div className="mdt-flex mdt-flex-col mdt-gap-1 mdt-px-4">
                   <span className="mdt-text-neutral-90">Email</span>
                   <span className="mdt-font-medium">sarah.johnson@company.com</span>

@@ -81,7 +81,7 @@ type Story = StoryObj<typeof meta>;
 /* ── shared pieces ─────────────────────────────────────────────────────── */
 
 const Text = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-m-0 mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">{children}</p>
+  <p className="mdt-m-0 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">{children}</p>
 );
 
 /** The Users drawer's five tabs (K-Tabs-15): About · Grants 3 · Teams 2 · Effective permissions · Sessions. */
@@ -245,7 +245,7 @@ const MatrixCell = ({ type, state }: { type: TabsType; state: MatrixState }) => 
 };
 
 const HEAD =
-  'mdt-bg-neutral-10 mdt-px-4 mdt-py-3 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90';
+  'mdt-bg-neutral-10 mdt-px-4 mdt-py-3 mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90';
 const CELL = 'mdt-flex mdt-items-end mdt-border-t mdt-border-divider mdt-px-4 mdt-py-5';
 
 /**
@@ -278,10 +278,10 @@ export const States: Story = {
           <>
             <div
               key={`${type}-kind`}
-              className={`${CELL} mdt-flex-col mdt-items-start mdt-justify-center mdt-text-[13px] mdt-font-medium mdt-text-primary`}
+              className={`${CELL} mdt-flex-col mdt-items-start mdt-justify-center mdt-text-size-body mdt-font-medium mdt-text-primary`}
             >
               {type === 'underline' ? 'Underline' : 'Filled'}
-              <span className="mdt-text-xs mdt-font-normal mdt-text-neutral-90">
+              <span className="mdt-text-size-body-small mdt-font-normal mdt-text-neutral-90">
                 {type === 'underline' ? 'the default' : 'track 32, chip 26'}
               </span>
             </div>
@@ -397,7 +397,7 @@ const EDGE_ROWS: { active: string; caption: string }[] = [
 /** One strip of the option B story, with the text under it on the same edge. */
 const EdgeRow = ({ active, caption }: { active: string; caption: string }) => (
   <div className="mdt-flex mdt-flex-col mdt-gap-2">
-    <p className="mdt-m-0 mdt-text-xs mdt-text-neutral-90">{caption}</p>
+    <p className="mdt-m-0 mdt-text-size-body-small mdt-text-neutral-90">{caption}</p>
     <Tabs defaultValue={active}>
       <TabsList>
         {EDGE_TABS.map((tab) => (

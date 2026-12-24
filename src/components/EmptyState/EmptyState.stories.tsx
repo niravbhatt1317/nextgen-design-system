@@ -87,7 +87,9 @@ export const CustomIcon: Story = {
 export const InADrawerSection: Story = {
   render: () => (
     <div className="mdt-max-w-lg mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-6">
-      <div className="mdt-text-sm mdt-font-semibold mdt-text-foreground">Invitations</div>
+      <div className="mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+        Invitations
+      </div>
       <div className="mdt-mt-2">
         <EmptyState
           icon="mail"

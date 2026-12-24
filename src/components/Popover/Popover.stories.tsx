@@ -89,8 +89,8 @@ export const EmptyCard: Story = {
       </PopoverTrigger>
       <PopoverContent>
         <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <h4 className="mdt-m-0 mdt-text-sm mdt-font-medium">Dimensions</h4>
-          <p className="mdt-m-0 mdt-text-sm mdt-text-muted-foreground">
+          <h4 className="mdt-m-0 mdt-text-size-body-large mdt-font-medium">Dimensions</h4>
+          <p className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground">
             Set the dimensions for the layer.
           </p>
         </div>
@@ -107,8 +107,10 @@ export const TheSurface: Story = {
   render: () => (
     <div className="mdt-flex mdt-items-start mdt-gap-6">
       <div className="mdt-flex mdt-w-56 mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-neutral-30 mdt-bg-card mdt-p-4">
-        <h4 className="mdt-m-0 mdt-text-sm mdt-font-medium">A card</h4>
-        <p className="mdt-m-0 mdt-text-sm mdt-text-muted-foreground">--mdt-card, with its edge.</p>
+        <h4 className="mdt-m-0 mdt-text-size-body-large mdt-font-medium">A card</h4>
+        <p className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground">
+          --mdt-card, with its edge.
+        </p>
       </div>
       <Popover defaultOpen>
         <PopoverTrigger asChild>
@@ -116,8 +118,10 @@ export const TheSurface: Story = {
         </PopoverTrigger>
         <PopoverContent align="start" sideOffset={8}>
           <div className="mdt-flex mdt-flex-col mdt-gap-2">
-            <h4 className="mdt-m-0 mdt-text-sm mdt-font-medium">The overlay surface</h4>
-            <p className="mdt-m-0 mdt-text-sm mdt-text-muted-foreground">
+            <h4 className="mdt-m-0 mdt-text-size-body-large mdt-font-medium">
+              The overlay surface
+            </h4>
+            <p className="mdt-m-0 mdt-text-size-body-large mdt-text-muted-foreground">
               --mdt-popover: white in light, neutral-150 in dark, the hairline visible on it.
             </p>
           </div>

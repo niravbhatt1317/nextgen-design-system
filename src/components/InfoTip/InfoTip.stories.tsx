@@ -54,7 +54,7 @@ export const InContext: Story = {
   render: () => (
     <div className="mdt-flex mdt-w-[24rem] mdt-flex-col mdt-gap-6">
       <div className="mdt-flex mdt-items-center mdt-gap-1">
-        <h3 className="mdt-m-0 mdt-text-base mdt-font-semibold mdt-text-foreground">
+        <h3 className="mdt-m-0 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
           Security policy
         </h3>
         <InfoTip label="About Security policy">
@@ -63,7 +63,7 @@ export const InContext: Story = {
         </InfoTip>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-1">
-        <span className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">Entity ID</span>
+        <span className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">Entity ID</span>
         <InfoTip label="About Entity ID">
           The name your identity provider knows OneOps by. Paste it into the provider&apos;s SAML
           settings.
@@ -84,7 +84,7 @@ export const HoveredOnATintedCard: Story = {
   },
   render: () => (
     <div className="mdt-flex mdt-w-[24rem] mdt-items-center mdt-gap-1 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-feedback-danger-border mdt-bg-feedback-danger-bg mdt-p-4">
-      <h3 className="mdt-m-0 mdt-text-sm mdt-font-semibold mdt-text-foreground">
+      <h3 className="mdt-m-0 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
         Retire this agent
       </h3>
       <InfoTip label="About retiring">

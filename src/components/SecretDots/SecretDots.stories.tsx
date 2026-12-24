@@ -48,11 +48,15 @@ export const FixedLength: Story = {
     <div className="mdt-flex mdt-flex-col mdt-gap-3">
       <div className="mdt-flex mdt-items-center mdt-gap-4">
         <SecretDots label="Hidden four-character secret" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">masking a 4-character value</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+          masking a 4-character value
+        </span>
       </div>
       <div className="mdt-flex mdt-items-center mdt-gap-4">
         <SecretDots label="Hidden sixty-character secret" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">masking a 60-character value</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+          masking a 60-character value
+        </span>
       </div>
     </div>
   ),
@@ -67,7 +71,7 @@ export const InContext: Story = {
       <Label>Secret</Label>
       <div className="mdt-mt-2 mdt-flex mdt-items-center mdt-justify-between">
         <SecretDots label="Hidden credential secret" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Local store</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Local store</span>
       </div>
     </div>
   ),

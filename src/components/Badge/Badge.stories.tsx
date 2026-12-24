@@ -88,11 +88,11 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
       style={{
         width: 120,
         flex: 'none',
-        fontSize: 11,
+        fontSize: 'var(--mdt-font-size-caption)',
         letterSpacing: 'var(--mdt-tracking-caps)',
         textTransform: 'uppercase',
         color: 'hsl(var(--mdt-muted-foreground))',
-        fontWeight: 600,
+        fontWeight: 'var(--mdt-font-weight-semibold)',
       }}
     >
       {label}
@@ -366,7 +366,15 @@ export const InPlace: Story = {
       ['Olivia Jones', 'olivia.jones@company.com', 'danger', 'Expired', SCIM, 'SCIM'],
     ];
     return (
-      <div style={{ display: 'grid', gap: 18, maxWidth: 720, color: ink, fontSize: 14 }}>
+      <div
+        style={{
+          display: 'grid',
+          gap: 18,
+          maxWidth: 720,
+          color: ink,
+          fontSize: 'var(--mdt-font-size-body-large)',
+        }}
+      >
         <div>
           {rows.map(([name, mail, tone, status, palette, source]) => (
             <div
@@ -379,8 +387,10 @@ export const InPlace: Story = {
                 borderBottom: line,
               }}
             >
-              <span style={{ flex: 1, fontWeight: 500 }}>{name}</span>
-              <span style={{ width: 200, color: muted, fontSize: 13 }}>{mail}</span>
+              <span style={{ flex: 1, fontWeight: 'var(--mdt-font-weight-medium)' }}>{name}</span>
+              <span style={{ width: 200, color: muted, fontSize: 'var(--mdt-font-size-body)' }}>
+                {mail}
+              </span>
               <Badge size="sm" tone={tone} dot>
                 {status}
               </Badge>
@@ -405,7 +415,7 @@ export const InPlace: Story = {
             padding: '0 8px',
             color: muted,
             opacity: 0.55,
-            fontSize: 13,
+            fontSize: 'var(--mdt-font-size-body)',
           }}
         >
           <span style={{ flex: 1 }}>Permissions</span>
@@ -413,7 +423,14 @@ export const InPlace: Story = {
             Soon
           </Badge>
         </div>
-        <div style={{ display: 'flex', gap: 18, borderBottom: line, fontSize: 13 }}>
+        <div
+          style={{
+            display: 'flex',
+            gap: 18,
+            borderBottom: line,
+            fontSize: 'var(--mdt-font-size-body)',
+          }}
+        >
           <span
             style={{
               display: 'flex',
@@ -444,7 +461,9 @@ export const InPlace: Story = {
           </span>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-          <span style={{ color: muted, fontSize: 12 }}>TagPill, not Badge:</span>
+          <span style={{ color: muted, fontSize: 'var(--mdt-font-size-body-small)' }}>
+            TagPill, not Badge:
+          </span>
           {filters.map((f) => (
             <TagPill
               key={f}
@@ -457,7 +476,7 @@ export const InPlace: Story = {
             </TagPill>
           ))}
           {filters.length === 0 ? (
-            <span style={{ color: muted, fontSize: 13 }}>No filters</span>
+            <span style={{ color: muted, fontSize: 'var(--mdt-font-size-body)' }}>No filters</span>
           ) : null}
         </div>
       </div>

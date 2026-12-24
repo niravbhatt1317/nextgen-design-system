@@ -333,7 +333,7 @@ export const Controlled: Story = {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Page {currentPage} of {totalPages}
         </p>
       </div>
@@ -399,7 +399,7 @@ export const LinksOrButtons: Story = {
     return (
       <div className="mdt-flex mdt-flex-col mdt-gap-6">
         <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <p className="mdt-text-sm mdt-font-medium">With an href - anchors</p>
+          <p className="mdt-text-size-body-large mdt-font-medium">With an href - anchors</p>
           <Pagination>
             <PaginationContent>
               <PaginationItem>
@@ -421,7 +421,9 @@ export const LinksOrButtons: Story = {
         </div>
 
         <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <p className="mdt-text-sm mdt-font-medium">Without one - buttons, page {page}</p>
+          <p className="mdt-text-size-body-large mdt-font-medium">
+            Without one - buttons, page {page}
+          </p>
           <Pagination>
             <PaginationContent>
               <PaginationItem>

@@ -135,7 +135,7 @@ export const Headings: Story = {
               sortable
               movable
               resizable
-              menu={<span className="mdt-px-2 mdt-text-xs">Menu items go here</span>}
+              menu={<span className="mdt-px-2 mdt-text-size-body-small">Menu items go here</span>}
             />
             <TableHead
               columnKey="contact"
@@ -143,7 +143,7 @@ export const Headings: Story = {
               width={200}
               movable
               resizable
-              menu={<span className="mdt-px-2 mdt-text-xs">Menu items go here</span>}
+              menu={<span className="mdt-px-2 mdt-text-size-body-small">Menu items go here</span>}
             />
             <TableHead
               columnKey="status"
@@ -154,7 +154,7 @@ export const Headings: Story = {
               resizable
               filtered
               glyph={<Icon name="loader" size={14} />}
-              menu={<span className="mdt-px-2 mdt-text-xs">Menu items go here</span>}
+              menu={<span className="mdt-px-2 mdt-text-size-body-small">Menu items go here</span>}
             />
           </tr>
         </TableHeader>
@@ -369,7 +369,7 @@ export const Skeleton: Story = {
 /** The cells the Users list uses: the person, the contact chips, teams with a "+N", a missing value. Every pill is Badge. */
 export const Cells: Story = {
   render: () => (
-    <div className="mdt-grid mdt-grid-cols-[160px_1fr] mdt-items-center mdt-gap-x-6 mdt-gap-y-4 mdt-text-xs">
+    <div className="mdt-grid mdt-grid-cols-[160px_1fr] mdt-items-center mdt-gap-x-6 mdt-gap-y-4 mdt-text-size-body-small">
       <span className="mdt-text-muted-foreground">Person, owner</span>
       <PersonCell name="Sarah Johnson" owner />
       <span className="mdt-text-muted-foreground">Person, invited</span>
@@ -450,7 +450,7 @@ export const DocksOnScroll: Story = {
       >
         <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-bg-neutral-10 mdt-px-6">
           <div className="mdt-flex mdt-h-[72px] mdt-items-center">
-            <h1 className="mdt-m-0 mdt-text-xl mdt-font-semibold">Users</h1>
+            <h1 className="mdt-m-0 mdt-text-size-heading mdt-font-semibold">Users</h1>
           </div>
           <Toolbar className="mdt-h-12">
             <ToolbarSection>
@@ -470,9 +470,13 @@ export const DocksOnScroll: Story = {
                 key={k}
                 className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-background mdt-p-5"
               >
-                <div className="mdt-text-xs mdt-text-muted-foreground">{k}</div>
-                <div className="mdt-mt-1 mdt-text-2xl mdt-font-semibold mdt-tabular-nums">{v}</div>
-                <div className="mdt-mt-1 mdt-text-xs mdt-text-muted-foreground">{note}</div>
+                <div className="mdt-text-size-body-small mdt-text-muted-foreground">{k}</div>
+                <div className="mdt-mt-1 mdt-text-size-display mdt-font-semibold mdt-tabular-nums">
+                  {v}
+                </div>
+                <div className="mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
+                  {note}
+                </div>
               </div>
             ))}
           </div>
@@ -614,7 +618,14 @@ export const TheLeadColumn: Story = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         {both.map((v) => (
           <div key={v.caption} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div style={{ fontSize: 12, color: 'hsl(var(--mdt-neutral-90))' }}>{v.caption}</div>
+            <div
+              style={{
+                fontSize: 'var(--mdt-font-size-body-small)',
+                color: 'hsl(var(--mdt-neutral-90))',
+              }}
+            >
+              {v.caption}
+            </div>
             <Table label={v.caption}>
               <TableViewport tableWidth={620} label={v.caption}>
                 <TableColGroup widths={[60, 240, 200]} tail={0} />

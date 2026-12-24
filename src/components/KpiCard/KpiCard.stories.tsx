@@ -259,7 +259,10 @@ export const Clickable: Story = {
             }}
           />
         </Row>
-        <p className="mdt-m-0 mdt-text-xs mdt-text-muted-foreground" aria-live="polite">
+        <p
+          className="mdt-m-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          aria-live="polite"
+        >
           {note}
         </p>
       </div>
@@ -424,7 +427,10 @@ export const GroupClickable: Story = {
             { label: 'Expired links', value: 2, hint: 'this month' },
           ]}
         />
-        <p className="mdt-m-0 mdt-text-xs mdt-text-muted-foreground" aria-live="polite">
+        <p
+          className="mdt-m-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          aria-live="polite"
+        >
           {note}
         </p>
       </div>
@@ -457,7 +463,7 @@ export const Filled: Story = {
 const line = (text: string, ink?: 'success' | 'warning' | 'danger' | 'faint') => (
   <span
     className={cn(
-      'mdt-block mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500',
+      'mdt-block mdt-truncate mdt-text-size-body mdt-font-medium mdt-leading-500',
       ink === 'faint' && 'mdt-text-faint'
     )}
     style={ink && ink !== 'faint' ? { color: `var(--mdt-badge-${ink}-ink)` } : undefined}
@@ -468,7 +474,7 @@ const line = (text: string, ink?: 'success' | 'warning' | 'danger' | 'faint') =>
 
 /** A pill on the same line box as the text lines, centred, so it sits level with its neighbours. */
 const pill = (children: React.ReactNode) => (
-  <span className="mdt-flex mdt-h-[1.5em] mdt-items-center mdt-text-[13px]">{children}</span>
+  <span className="mdt-flex mdt-h-[1.5em] mdt-items-center mdt-text-size-body">{children}</span>
 );
 
 /**
@@ -509,7 +515,10 @@ export const FilledGroup: Story = {
             { label: 'Coverage', value: line('34%', 'danger') },
           ]}
         />
-        <p className="mdt-m-0 mdt-text-xs mdt-text-muted-foreground" aria-live="polite">
+        <p
+          className="mdt-m-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          aria-live="polite"
+        >
           {note}
         </p>
         <KpiCard

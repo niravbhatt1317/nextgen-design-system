@@ -89,12 +89,14 @@ const Notes = () => (
         className="mdt-grid mdt-gap-x-8 mdt-gap-y-2 mdt-py-5 sm:mdt-grid-cols-[180px_minmax(0,1fr)]"
       >
         <dt className="mdt-flex mdt-flex-col mdt-gap-1">
-          <b className="mdt-text-base mdt-font-semibold mdt-leading-6 mdt-text-foreground">
+          <b className="mdt-text-size-heading-small mdt-font-semibold mdt-leading-600 mdt-text-foreground">
             {n.name}
           </b>
-          <span className={`mdt-font-mono mdt-text-xs mdt-leading-5 ${PINK}`}>{n.measure}</span>
+          <span className={`mdt-font-mono mdt-text-size-body-small mdt-leading-500 ${PINK}`}>
+            {n.measure}
+          </span>
         </dt>
-        <dd className="mdt-m-0 mdt-text-sm mdt-leading-6 mdt-text-neutral-90 [&_b]:mdt-font-semibold [&_b]:mdt-text-foreground">
+        <dd className="mdt-m-0 mdt-text-size-body-large mdt-leading-600 mdt-text-neutral-90 [&_b]:mdt-font-semibold [&_b]:mdt-text-foreground">
           {n.text}
         </dd>
       </div>
@@ -351,7 +353,7 @@ export const AnatomyFigure = () => {
             style={{ top: t.line, width: WIDTH * scale + 16 }}
           />
           <span
-            className="mdt-absolute mdt-flex mdt-flex-col mdt-gap-0.5 mdt-font-mono mdt-text-xs mdt-leading-4"
+            className="mdt-absolute mdt-flex mdt-flex-col mdt-gap-0.5 mdt-font-mono mdt-text-size-body-small mdt-leading-400"
             style={{ top: t.top, left: WIDTH * scale + 20, width: TAGS_W - 20 }}
           >
             <b className={`mdt-font-semibold ${PINK}`}>— {t.name}</b>
@@ -367,10 +369,10 @@ export const AnatomyFigure = () => {
 export const Anatomy = () => (
   <div className="mdt-flex mdt-flex-col mdt-gap-8 mdt-font-sans">
     <div className="mdt-max-w-3xl">
-      <h2 className="mdt-m-0 mdt-text-3xl mdt-font-semibold mdt-leading-900 mdt-tracking-tight mdt-text-foreground">
+      <h2 className="mdt-m-0 mdt-text-size-display-large mdt-font-semibold mdt-leading-900 mdt-tracking-tight mdt-text-foreground">
         Four sections, top to bottom
       </h2>
-      <p className="mdt-mt-3 mdt-text-base mdt-leading-7 mdt-text-neutral-90">
+      <p className="mdt-mt-3 mdt-text-size-heading-small mdt-leading-700 mdt-text-neutral-90">
         The header and the footer are fixed. Everything between them is one scroller: banners, the
         header section, the tab strip and the body. The tab strip sticks to the top of the scroller
         once what is above it has scrolled off.

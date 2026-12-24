@@ -67,7 +67,9 @@ const Stack = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 export const Default: Story = {
@@ -222,7 +224,7 @@ export const ActionPlacement: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="mdt-flex mdt-max-w-sm mdt-flex-col mdt-gap-5">
-      <p className="mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
         Shown in a narrow column, which is where the difference actually matters.
       </p>
       <div>
@@ -425,11 +427,11 @@ export const LongMessage: Story = {
 /** The frame a page puts its strips in: edge to edge, under the breadcrumb band, above the heading. */
 const PageTop = ({ children }: { children: React.ReactNode }) => (
   <div className="mdt-w-full mdt-bg-background">
-    <div className="mdt-flex mdt-h-12 mdt-items-center mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-px-6 mdt-text-sm mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-h-12 mdt-items-center mdt-border-0 mdt-border-b mdt-border-solid mdt-border-divider mdt-px-6 mdt-text-size-body-large mdt-text-muted-foreground">
       Collector Fleet
     </div>
     <div className="mdt-flex mdt-flex-col">{children}</div>
-    <div className="mdt-px-6 mdt-py-5 mdt-text-2xl mdt-font-semibold mdt-text-foreground">
+    <div className="mdt-px-6 mdt-py-5 mdt-text-size-display mdt-font-semibold mdt-text-foreground">
       Collector Fleet
     </div>
   </div>

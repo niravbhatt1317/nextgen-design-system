@@ -37,16 +37,20 @@ export const Compare = ({ atomId }: { atomId: string }) => {
     <div className="mdt-flex mdt-flex-col mdt-gap-6">
       <header className="mdt-flex mdt-flex-col mdt-gap-2">
         <div className="mdt-flex mdt-items-center mdt-gap-3">
-          <h2 className="mdt-text-xl mdt-font-semibold mdt-text-foreground">{row.type}</h2>
-          <span className="mdt-rounded-sm mdt-bg-muted mdt-px-2 mdt-py-0.5 mdt-text-xs mdt-text-muted-foreground">
+          <h2 className="mdt-text-size-heading mdt-font-semibold mdt-text-foreground">
+            {row.type}
+          </h2>
+          <span className="mdt-rounded-sm mdt-bg-muted mdt-px-2 mdt-py-0.5 mdt-text-size-body-small mdt-text-muted-foreground">
             {row.category}
           </span>
-          <span className="mdt-text-xs mdt-text-muted-foreground">
+          <span className="mdt-text-size-body-small mdt-text-muted-foreground">
             built by {built.length} of 4
           </span>
         </div>
         {row.note ? (
-          <p className="mdt-max-w-3xl mdt-text-sm mdt-text-muted-foreground">{row.note}</p>
+          <p className="mdt-max-w-3xl mdt-text-size-body-large mdt-text-muted-foreground">
+            {row.note}
+          </p>
         ) : null}
       </header>
 
@@ -64,9 +68,11 @@ export const Compare = ({ atomId }: { atomId: string }) => {
                   style={{ background: sys.color }}
                   aria-hidden="true"
                 />
-                <span className="mdt-text-sm mdt-font-medium mdt-text-foreground">{sys.label}</span>
+                <span className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+                  {sys.label}
+                </span>
                 {specs.length === 0 ? (
-                  <span className="mdt-text-xs mdt-text-muted-foreground">
+                  <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                     &mdash; did not build this
                   </span>
                 ) : null}
@@ -79,7 +85,7 @@ export const Compare = ({ atomId }: { atomId: string }) => {
                       {isEmptyCanvas(spec.html) ? (
                         <p
                           style={{
-                            fontSize: 13,
+                            fontSize: 'var(--mdt-font-size-body)',
                             color: 'hsl(var(--mdt-orange-80))',
                             background: 'hsl(var(--mdt-feedback-warning-bg))',
                             border: '1px solid hsl(var(--mdt-feedback-warning-border))',

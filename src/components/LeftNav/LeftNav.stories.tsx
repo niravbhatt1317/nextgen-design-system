@@ -324,7 +324,12 @@ function WorkspaceDemo({
                 setCollapsed(!collapsed);
               }}
             />
-            <span style={{ fontSize: 13, color: 'hsl(var(--mdt-muted-foreground))' }}>
+            <span
+              style={{
+                fontSize: 'var(--mdt-font-size-body)',
+                color: 'hsl(var(--mdt-muted-foreground))',
+              }}
+            >
               {FLOOR_TITLE[view]}
             </span>
           </header>
@@ -334,7 +339,7 @@ function WorkspaceDemo({
               display: 'grid',
               placeItems: 'center',
               color: 'hsl(var(--mdt-muted-foreground))',
-              fontSize: 13,
+              fontSize: 'var(--mdt-font-size-body)',
             }}
           >
             {view === 'workspace' ? 'Selected: ' : 'Page: '}

@@ -40,7 +40,9 @@ type Story = StoryObj<typeof meta>;
 /** A labelled row, so the specimens below stay readable. */
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="mdt-flex mdt-items-center mdt-gap-4">
-    <span className="mdt-w-44 mdt-shrink-0 mdt-text-xs mdt-text-muted-foreground">{label}</span>
+    <span className="mdt-w-44 mdt-shrink-0 mdt-text-size-body-small mdt-text-muted-foreground">
+      {label}
+    </span>
     <div className="mdt-flex mdt-items-center mdt-gap-4">{children}</div>
   </div>
 );
@@ -147,7 +149,7 @@ export const Usage: Story = {
   render: () => (
     <div className="mdt-flex mdt-w-[34rem] mdt-flex-col mdt-gap-8">
       <div className="mdt-flex mdt-flex-col mdt-gap-3">
-        <p className="mdt-text-xs mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">
           In a button — <code>shortcut</code>, not a nested <code>&lt;Kbd&gt;</code>
         </p>
         <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3">
@@ -163,7 +165,7 @@ export const Usage: Story = {
       </div>
 
       <div className="mdt-flex mdt-flex-col mdt-gap-3">
-        <p className="mdt-text-xs mdt-text-muted-foreground">In a menu row</p>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">In a menu row</p>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">Open menu</Button>
@@ -187,7 +189,7 @@ export const Usage: Story = {
       </div>
 
       <div className="mdt-flex mdt-flex-col mdt-gap-3">
-        <p className="mdt-text-xs mdt-text-muted-foreground">In a search field</p>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">In a search field</p>
         <div className="mdt-relative">
           <Input placeholder="Search…" aria-label="Search" className="mdt-pr-16" />
           <Kbd
@@ -200,7 +202,7 @@ export const Usage: Story = {
       </div>
 
       <div className="mdt-flex mdt-flex-col mdt-gap-3">
-        <p className="mdt-text-xs mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">
           In a legend — here the keys are the information, so they are announced
         </p>
         <dl className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3">
@@ -211,7 +213,7 @@ export const Usage: Story = {
             { keys: ['g', 'g'], what: 'Jump to the top' },
           ].map((row) => (
             <div key={row.what} className="mdt-flex mdt-items-center mdt-justify-between">
-              <dt className="mdt-text-sm">{row.what}</dt>
+              <dt className="mdt-text-size-body-large">{row.what}</dt>
               <dd>
                 <Kbd keys={row.keys} variant="filled" size="sm" />
               </dd>

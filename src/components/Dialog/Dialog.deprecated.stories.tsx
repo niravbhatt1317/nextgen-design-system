@@ -132,7 +132,7 @@ export const NoCloseButton: Story = {
         </DialogHeader>
         <DialogBody>
           <div className="mdt-max-h-[200px] mdt-overflow-y-auto mdt-py-4">
-            <p className="mdt-text-sm mdt-text-muted-foreground">
+            <p className="mdt-text-size-body-large mdt-text-muted-foreground">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
               incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
               exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -163,7 +163,7 @@ export const Controlled: Story = {
 
     return (
       <div className="mdt-flex mdt-flex-col mdt-gap-4">
-        <div className="mdt-text-sm mdt-text-muted-foreground">
+        <div className="mdt-text-size-body-large mdt-text-muted-foreground">
           Dialog is: {open ? 'Open' : 'Closed'}
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
@@ -215,7 +215,7 @@ export const ScrollableContent: Story = {
             {Array.from({ length: 10 }, (_, i) => (
               <div key={i} className="mdt-mb-4">
                 <h4 className="mdt-font-semibold">Section {i + 1}</h4>
-                <p className="mdt-text-sm mdt-text-muted-foreground">
+                <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
                   incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
                   exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
@@ -300,11 +300,13 @@ export const CustomWidth: Story = {
           <div className="mdt-grid mdt-grid-cols-2 mdt-gap-4 mdt-py-4">
             <div className="mdt-rounded mdt-border mdt-p-4">
               <h4 className="mdt-font-semibold">Column 1</h4>
-              <p className="mdt-text-sm mdt-text-muted-foreground">Content for the first column.</p>
+              <p className="mdt-text-size-body-large mdt-text-muted-foreground">
+                Content for the first column.
+              </p>
             </div>
             <div className="mdt-rounded mdt-border mdt-p-4">
               <h4 className="mdt-font-semibold">Column 2</h4>
-              <p className="mdt-text-sm mdt-text-muted-foreground">
+              <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                 Content for the second column.
               </p>
             </div>

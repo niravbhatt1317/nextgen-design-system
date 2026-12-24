@@ -5,7 +5,9 @@ import type { SegmentGaugePart } from './SegmentGauge.types';
 
 const Row = ({ title, children }: { title: string; children: ReactNode }) => (
   <section className="mdt-mb-6">
-    <h3 className="mdt-mb-2 mdt-text-sm mdt-font-semibold mdt-text-foreground">{title}</h3>
+    <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+      {title}
+    </h3>
     <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-8">{children}</div>
   </section>
 );
