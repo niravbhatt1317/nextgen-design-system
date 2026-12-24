@@ -84,6 +84,13 @@ export default {
             'Spacing',
             'Table columns',
             'Typography',
+            [
+              'Overview',
+              'Type scale',
+              'Weight and line height',
+              'Using type',
+              'Rulings and exceptions',
+            ],
           ],
           'Layout',
           'New Components',
