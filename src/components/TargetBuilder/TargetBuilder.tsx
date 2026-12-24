@@ -154,7 +154,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
       {label && (
         <span
           id={labelId}
-          className="mdt-text-[13px] mdt-font-medium mdt-leading-450 mdt-text-neutral-90"
+          className="mdt-text-size-body mdt-font-medium mdt-leading-450 mdt-text-neutral-90"
         >
           {label}
         </span>
@@ -246,7 +246,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
                   </>
                 ) : (
                   <>
-                    <span className="mdt-min-w-0 mdt-max-w-full mdt-truncate mdt-font-mono mdt-text-xs mdt-font-medium mdt-leading-400 mdt-text-foreground">
+                    <span className="mdt-min-w-0 mdt-max-w-full mdt-truncate mdt-font-mono mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-foreground">
                       {isFile ? (entry.file ?? 'file.csv') : (entry.value ?? '')}
                     </span>
                     {!isFile && (
@@ -327,7 +327,7 @@ const TargetBuilder = forwardRef<HTMLDivElement, TargetBuilderProps>(function Ta
           {def?.field === 'file' && (
             /* on the field's 32 line, centred with the select and Upload beside it - the row starts at the top so a
              * field's error line can grow under it (Ronak, 2026-10-28: "align vertical center with dropdown") */
-            <div className="mdt-flex mdt-min-h-8 mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-text-xs mdt-leading-450 mdt-text-muted-foreground">
+            <div className="mdt-flex mdt-min-h-8 mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-text-size-body-small mdt-leading-450 mdt-text-muted-foreground">
               {fileHint}
             </div>
           )}

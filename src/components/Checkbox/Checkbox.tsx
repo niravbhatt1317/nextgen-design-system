@@ -91,7 +91,7 @@ export const checkboxVariants = cva([], {
       chip: [
         'mdt-group mdt-inline-flex mdt-items-center mdt-gap-space-150 mdt-align-middle',
         'mdt-rounded-lg mdt-border mdt-border-input mdt-bg-transparent',
-        'mdt-font-medium mdt-leading-none mdt-text-muted-foreground',
+        'mdt-font-medium mdt-leading-flat mdt-text-muted-foreground',
         'mdt-cursor-pointer mdt-whitespace-nowrap',
         'mdt-transition-[background-color,border-color,color] mdt-duration-150',
         'hover:mdt-border-muted-foreground hover:mdt-bg-secondary hover:mdt-text-foreground',
@@ -144,8 +144,8 @@ const CheckboxGroupContext = createContext<CheckboxGroupContextValue>({
  * "press the cross to remove this".
  */
 const CHIP_SIZES: Record<CheckboxSize, string> = {
-  sm: 'mdt-h-7 mdt-px-space-250 mdt-text-[13px]',
-  md: 'mdt-h-8 mdt-px-space-300 mdt-text-sm',
+  sm: 'mdt-h-7 mdt-px-space-250 mdt-text-size-body',
+  md: 'mdt-h-8 mdt-px-space-300 mdt-text-size-body-large',
 };
 
 /**

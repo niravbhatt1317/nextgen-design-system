@@ -56,7 +56,7 @@ const COLUMNS = ['Default', 'Filled', 'Disabled', 'Held', 'Error'] as const;
 function Row({ kind, cells }: { kind: string; cells: React.ReactNode[] }) {
   return (
     <>
-      <div className="mdt-flex mdt-items-center mdt-text-sm mdt-font-medium mdt-text-foreground">
+      <div className="mdt-flex mdt-items-center mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
         {kind}
       </div>
       {cells.map((cell, i) => (
@@ -89,12 +89,12 @@ function Matrix() {
   const single = (v: string | string[] | null) => (Array.isArray(v) ? (v[0] ?? null) : v);
   const many = (v: string | string[] | null) => (Array.isArray(v) ? v : v === null ? [] : [v]);
   return (
-    <div className="mdt-grid mdt-grid-cols-[120px_repeat(5,220px)] mdt-gap-x-6 mdt-gap-y-7">
+    <div className="mdt-grid mdt-grid-cols-[120px_repeat(5,220px)] mdt-gap-x-space-600 mdt-gap-y-space-700">
       <div />
       {COLUMNS.map((c) => (
         <div
           key={c}
-          className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90"
+          className="mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90"
         >
           {c}
         </div>
@@ -147,7 +147,7 @@ function Matrix() {
               <button
                 type="button"
                 aria-label="Clear search"
-                className="mdt-flex mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-neutral-70"
+                className="mdt-flex mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-neutral-70"
                 onClick={() => {
                   setSearch('');
                 }}
@@ -171,7 +171,7 @@ function Matrix() {
             locked
             aria-label="Search grants"
           />,
-          <div key="d" className="mdt-pt-2 mdt-text-xs mdt-text-neutral-70">
+          <div key="d" className="mdt-pt-space-200 mdt-text-size-body-small mdt-text-neutral-70">
             — a search has no error
           </div>,
         ]}
@@ -277,7 +277,7 @@ function Matrix() {
             showPills
             searchable
           />,
-          <div key="b" className="mdt-flex mdt-flex-col mdt-gap-3">
+          <div key="b" className="mdt-flex mdt-flex-col mdt-gap-space-300">
             <Select
               mode="multiple"
               label="Owner"

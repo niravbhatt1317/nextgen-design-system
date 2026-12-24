@@ -32,7 +32,7 @@ const INSET_INDENT = 'mdt-pl-space-800';
 const MENU_BOX_CLASSES =
   'mdt-z-50 mdt-min-w-[8rem] mdt-overflow-hidden mdt-rounded-[10px] mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-p-space-150 mdt-text-popover-foreground mdt-shadow-lg';
 const MENU_ITEM_BASE_CLASSES =
-  'mdt-relative mdt-flex mdt-min-h-[34px] mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-250 mdt-rounded-[7px] mdt-px-space-250 mdt-py-space-0 mdt-text-[13px] mdt-font-medium mdt-text-neutral-150 mdt-outline-none';
+  'mdt-relative mdt-flex mdt-min-h-[34px] mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-250 mdt-rounded-[7px] mdt-px-space-250 mdt-py-space-0 mdt-text-size-body mdt-font-medium mdt-text-neutral-150 mdt-outline-none';
 const MENU_ITEM_GLYPH_CLASSES = '[&>svg]:mdt-size-4 [&>svg]:mdt-shrink-0';
 const MENU_ITEM_TRANSITION_CLASSES = 'mdt-transition-colors';
 const MENU_ITEM_FOCUS_CLASSES = 'data-[highlighted]:mdt-bg-neutral-10 focus:mdt-bg-neutral-10';
@@ -251,7 +251,7 @@ const DropdownMenuLabel = forwardRef<
   <DropdownMenuPrimitive.Label
     ref={ref}
     className={cn(
-      'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-50',
+      'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-50',
       inset && INSET_INDENT,
       className
     )}
@@ -281,7 +281,10 @@ DropdownMenuSeparator.displayName = 'DropdownMenuSeparator';
 const DropdownMenuShortcut = ({ className, ...props }: DropdownMenuShortcutProps) => {
   return (
     <span
-      className={cn('mdt-ml-auto mdt-text-xs mdt-tracking-caps mdt-opacity-60', className)}
+      className={cn(
+        'mdt-ml-auto mdt-text-size-body-small mdt-tracking-caps mdt-opacity-60',
+        className
+      )}
       {...props}
     />
   );

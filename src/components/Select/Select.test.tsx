@@ -1896,7 +1896,7 @@ describe('Select - every field is one line', () => {
       'mdt-truncate',
       'mdt-max-w-full',
       'mdt-mt-space-050',
-      'mdt-text-xs',
+      'mdt-text-size-body-small',
       'mdt-text-[hsl(var(--mdt-option-subtext))]'
     );
     expect(description).not.toHaveClass('mdt-text-muted-foreground');

@@ -40,7 +40,7 @@ const FlagMark = ({
     <span
       aria-hidden="true"
       data-phone-flag-tile=""
-      className="mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-neutral-10 mdt-text-[10px] mdt-font-semibold mdt-leading-none mdt-tracking-caps mdt-text-foreground mdt-shadow-[0_0_0_1px_hsl(var(--mdt-foreground)/0.08)]"
+      className="mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-neutral-10 mdt-text-[10px] mdt-font-semibold mdt-leading-flat mdt-tracking-caps mdt-text-foreground mdt-shadow-[0_0_0_1px_hsl(var(--mdt-foreground)/0.08)]"
     >
       {(code || '—').slice(0, 2)}
     </span>
@@ -195,7 +195,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                 {sel && (
                   <span
                     aria-hidden="true"
-                    className="mdt-whitespace-nowrap mdt-text-[13px] mdt-tabular-nums mdt-leading-none mdt-text-foreground"
+                    className="mdt-whitespace-nowrap mdt-text-size-body mdt-tabular-nums mdt-leading-flat mdt-text-foreground"
                   >
                     +{sel.dial}
                   </span>
@@ -209,7 +209,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
             renderOption={({ option, selected }) => (
               <span
                 data-selected={selected || undefined}
-                className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-space-250 mdt-text-[13px] mdt-leading-450"
+                className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-space-250 mdt-text-size-body mdt-leading-450"
               >
                 <FlagMark code={option.value} renderFlag={renderFlag} />
                 <span className="mdt-min-w-0 mdt-flex-auto mdt-truncate mdt-text-foreground">

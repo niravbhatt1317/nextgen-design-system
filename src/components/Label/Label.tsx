@@ -23,8 +23,8 @@ export const labelVariants = cva(
   {
     variants: {
       size: {
-        sm: 'mdt-text-xs',
-        md: 'mdt-text-sm',
+        sm: 'mdt-text-size-body-small',
+        md: 'mdt-text-size-body-large',
       },
     },
     defaultVariants: { size: 'sm' },

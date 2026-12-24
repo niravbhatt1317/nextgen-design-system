@@ -168,15 +168,15 @@ const ActionCard = forwardRef<HTMLDivElement, ActionCardProps>(function ActionCa
           className={cn(
             'mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200',
             compact
-              ? 'mdt-text-xs mdt-font-medium mdt-leading-450 mdt-text-neutral-130'
-              : cn('mdt-text-sm mdt-font-medium mdt-leading-5', titleTone)
+              ? 'mdt-text-size-body-small mdt-font-medium mdt-leading-450 mdt-text-neutral-130'
+              : cn('mdt-text-size-body-large mdt-font-medium mdt-leading-500', titleTone)
           )}
         >
           {name}
           {badge}
         </div>
         {description !== undefined && (
-          <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-text-xs mdt-leading-450 mdt-text-faint">
+          <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-text-size-body-small mdt-leading-450 mdt-text-faint">
             {Array.isArray(description) ? metaLine(description) : description}
           </div>
         )}

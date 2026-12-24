@@ -10,7 +10,7 @@ export const itemVariants = cva(
   [
     'mdt-flex mdt-items-center mdt-gap-space-300',
     'mdt-rounded-md mdt-px-space-300 mdt-py-space-200',
-    'mdt-text-sm mdt-font-medium',
+    'mdt-text-size-body-large mdt-font-medium',
     'mdt-transition-colors',
     'focus-visible:mdt-outline-none focus-visible:mdt-ring-2',
     'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
@@ -24,9 +24,9 @@ export const itemVariants = cva(
         destructive: 'mdt-text-destructive hover:mdt-bg-destructive/10',
       },
       size: {
-        sm: 'mdt-gap-space-200 mdt-px-space-200 mdt-py-space-100 mdt-text-xs',
-        md: 'mdt-gap-space-300 mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
-        lg: 'mdt-gap-space-300 mdt-px-space-400 mdt-py-space-300 mdt-text-base',
+        sm: 'mdt-gap-space-200 mdt-px-space-200 mdt-py-space-100 mdt-text-size-body-small',
+        md: 'mdt-gap-space-300 mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large',
+        lg: 'mdt-gap-space-300 mdt-px-space-400 mdt-py-space-300 mdt-text-size-heading-small',
       },
       clickable: {
         true: 'mdt-cursor-pointer',
@@ -103,9 +103,9 @@ const Item = forwardRef<HTMLDivElement, ItemProps>(
           {icon && <span className="mdt-flex-shrink-0">{icon}</span>}
           {label || description ? (
             <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-050">
-              {label && <span className="mdt-leading-none">{label}</span>}
+              {label && <span className="mdt-leading-flat">{label}</span>}
               {description && (
-                <span className="mdt-text-xs mdt-leading-none mdt-text-muted-foreground">
+                <span className="mdt-text-size-body-small mdt-leading-flat mdt-text-muted-foreground">
                   {description}
                 </span>
               )}
@@ -134,9 +134,9 @@ const Item = forwardRef<HTMLDivElement, ItemProps>(
         {icon && <span className="mdt-flex-shrink-0">{icon}</span>}
         {label || description ? (
           <div className="mdt-flex mdt-flex-1 mdt-flex-col mdt-gap-space-050">
-            {label && <span className="mdt-leading-none">{label}</span>}
+            {label && <span className="mdt-leading-flat">{label}</span>}
             {description && (
-              <span className="mdt-text-xs mdt-leading-none mdt-text-muted-foreground">
+              <span className="mdt-text-size-body-small mdt-leading-flat mdt-text-muted-foreground">
                 {description}
               </span>
             )}

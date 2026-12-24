@@ -16,6 +16,7 @@ import {
 } from '../Dialog';
 import { Icon } from '../Icon';
 import { Input } from '../Input';
+import { Text } from '../Text';
 import type { ConfirmDialogProps, ConfirmDialogWidth } from './ConfirmDialog.types';
 
 /*
@@ -46,12 +47,11 @@ const WIDTH: Record<ConfirmDialogWidth, string> = {
 const BIN_VERB = /^(delete|remove|permanently delete)\b/i;
 
 /**
- * The body's reading: 14 / 1.5 in the reading ink (neutral-90). A name in
- * `<b>` or `<strong>` takes the heading ink (neutral-150) at 600, as the
+ * The body's reading: 14 / 1.5 in the reading ink (neutral-90) - the size and the ink are props on the
+ * `Text` that takes this. A name in `<b>` or `<strong>` takes the heading ink (neutral-150) at 600, as the
  * console's `strong` style draws it.
  */
 const BODY = cn(
-  'mdt-text-sm mdt-leading-500 mdt-text-neutral-90',
   '[&_b]:mdt-font-semibold [&_b]:mdt-text-neutral-150',
   '[&_strong]:mdt-font-semibold [&_strong]:mdt-text-neutral-150'
 );
@@ -137,6 +137,11 @@ function ConfirmDialogPanel({
   }
 
   const hasBody = hasContent(children);
+  const reading = (
+    <Text as="div" size="body-large" tone="secondary" className={BODY}>
+      {children}
+    </Text>
+  );
 
   return (
     <>
@@ -154,22 +159,25 @@ function ConfirmDialogPanel({
               // Without a description line, the body is what the dialog is about, so it becomes
               // the dialog's description for a screen reader.
               (description === undefined ? (
-                <DialogDescription asChild>
-                  <div className={BODY}>{children}</div>
-                </DialogDescription>
+                <DialogDescription asChild>{reading}</DialogDescription>
               ) : (
-                <div className={BODY}>{children}</div>
+                reading
               ))}
             {needsWord && (
               <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
                 {/* The label as the library Field draws its own (13 / 500, neutral-90), with the word
                  * itself lifted to the heading ink - the console's "Type <b>delete</b> to confirm". */}
-                <label
+                <Text
+                  as="label"
                   htmlFor={fieldId}
-                  className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90"
+                  size="body"
+                  // the line it has always sat on: the dialog body's own 1.5, so 19.5 and not the step's 20
+                  leading="inherit"
+                  weight="medium"
+                  tone="secondary"
                 >
                   Type <b className="mdt-font-bold mdt-text-neutral-150">{typedWord}</b> to confirm
-                </label>
+                </Text>
                 <Input
                   id={fieldId}
                   ref={(node) => {

@@ -86,7 +86,7 @@ const SEGS: { key: Seg; word: string }[] = [
    reading from the left, as a column dropped alone under a field does (the select lists read so). The plain and the
    picked looks share no class the other must beat. */
 const ROW =
-  'mdt-flex mdt-h-8 mdt-w-full mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-px-space-200 mdt-py-space-0 mdt-text-[13px] mdt-leading-none mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
+  'mdt-flex mdt-h-8 mdt-w-full mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-px-space-200 mdt-py-space-0 mdt-text-size-body mdt-leading-flat mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
 const ROW_PLAIN =
   'mdt-bg-transparent mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-[color:hsl(var(--mdt-overlay-hover))]';
 const ROW_PICKED =
@@ -120,7 +120,7 @@ function Column({
   };
   return (
     <div className="mdt-flex mdt-h-60 mdt-w-28 mdt-flex-col">
-      <div className="mdt-px-space-500 mdt-pb-space-100 mdt-pt-space-250 mdt-text-left mdt-text-xs mdt-text-faint">
+      <div className="mdt-px-space-500 mdt-pb-space-100 mdt-pt-space-250 mdt-text-left mdt-text-size-body-small mdt-text-faint">
         {label}
       </div>
       <div
@@ -288,7 +288,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
         <label
           id={labelId}
           htmlFor={daysId}
-          className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90"
+          className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
         >
           {label}
         </label>
@@ -365,9 +365,9 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
                   }
                 }}
                 /* a bare number: no box of its own, the spin arrows hidden, 13 in the frame's ink and weight */
-                className="mdt-w-full mdt-min-w-0 mdt-flex-auto mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-[13px] mdt-tabular-nums mdt-text-inherit mdt-outline-none [appearance:textfield] placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed [&::-webkit-inner-spin-button]:mdt-appearance-none [&::-webkit-outer-spin-button]:mdt-appearance-none"
+                className="mdt-w-full mdt-min-w-0 mdt-flex-auto mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-size-body mdt-tabular-nums mdt-text-inherit mdt-outline-none [appearance:textfield] placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed [&::-webkit-inner-spin-button]:mdt-appearance-none [&::-webkit-outer-spin-button]:mdt-appearance-none"
               />
-              <span className="mdt-shrink-0 mdt-select-none mdt-whitespace-nowrap mdt-text-[13px] mdt-leading-none mdt-text-faint">
+              <span className="mdt-shrink-0 mdt-select-none mdt-whitespace-nowrap mdt-text-size-body mdt-leading-flat mdt-text-faint">
                 {word}
               </span>
             </label>
@@ -422,7 +422,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       {error && (
         <p
           id={errorId}
-          className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+          className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
           role="alert"
         >
           {/* the alert mark, 12, on the first line (K-Field-10) */}
@@ -437,7 +437,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
       )}
       {!error && carried && (
         <p
-          className="mdt-flex mdt-animate-fade-in mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-neutral-60"
+          className="mdt-flex mdt-animate-fade-in mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-neutral-60"
           role="status"
         >
           <Icon name="info" size={12} className="mdt-mt-space-050 mdt-shrink-0" aria-hidden />
@@ -445,7 +445,7 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
         </p>
       )}
       {!error && !carried && helperText && (
-        <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+        <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
           {helperText}
         </p>
       )}

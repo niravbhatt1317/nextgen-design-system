@@ -210,13 +210,13 @@ const PageHero = forwardRef<HTMLDivElement, PageHeroProps>(
                   {icon}
                 </span>
               ) : null}
-              <h1 className="mdt-truncate mdt-text-xl mdt-font-semibold mdt-leading-600 mdt-text-foreground">
+              <h1 className="mdt-truncate mdt-text-size-heading mdt-font-semibold mdt-leading-600 mdt-text-foreground">
                 {title}
               </h1>
               {badge}
             </div>
             {subtitle !== undefined && subtitle !== null ? (
-              <div className="mdt-mt-space-100 mdt-max-w-[720px] mdt-text-xs mdt-leading-450 mdt-text-muted-foreground">
+              <div className="mdt-mt-space-100 mdt-max-w-[720px] mdt-text-size-body-small mdt-leading-450 mdt-text-muted-foreground">
                 {subtitle}
               </div>
             ) : null}

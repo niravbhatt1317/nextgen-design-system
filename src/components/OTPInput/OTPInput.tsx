@@ -221,9 +221,9 @@ const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
                * scale. It went DOWN to 16, not up to 20, because lg is already 20 -
                * the opposite answer to Avatar's xl, for the same reason: the free
                * neighbour is the one the ladder has not taken. (Nirav, 2026-12-22.) */
-              size === 'sm' && 'mdt-h-9 mdt-w-9 mdt-text-sm',
-              size === 'md' && 'mdt-h-12 mdt-w-12 mdt-text-base',
-              size === 'lg' && 'mdt-h-14 mdt-w-14 mdt-text-xl'
+              size === 'sm' && 'mdt-h-9 mdt-w-9 mdt-text-size-body-large',
+              size === 'md' && 'mdt-h-12 mdt-w-12 mdt-text-size-heading-small',
+              size === 'lg' && 'mdt-h-14 mdt-w-14 mdt-text-size-heading'
             )}
           />
         ))}

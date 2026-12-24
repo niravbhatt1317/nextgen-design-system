@@ -44,7 +44,7 @@ const HoverCardPortal = HoverCardPrimitive.Portal;
  *       <img src="avatar.jpg" className="mdt-h-12 mdt-w-12 mdt-rounded-full" />
  *       <div>
  *         <h4 className="mdt-font-semibold">Username</h4>
- *         <p className="mdt-text-sm mdt-text-muted-foreground">Bio text here</p>
+ *         <p className="mdt-text-size-body-large mdt-text-muted-foreground">Bio text here</p>
  *       </div>
  *     </div>
  *   </HoverCardContent>

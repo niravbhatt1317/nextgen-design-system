@@ -16,6 +16,7 @@ import type {
   StackedBarsSide,
 } from '../Chart/Chart.types';
 import '../Chart/chart.css';
+import { CHART_SIZE, CHART_WEIGHT } from './chartType';
 
 /* ── The row, out of `chart.css` ──────────────────────────────────────────────
    `.mdt-chart-stack-row` is 54px tall and holds a 22px bar; the name column is
@@ -146,8 +147,19 @@ const build =
                 : `{n|${name}}\n{t|on ${formatCount(r.total)} ${nounFor(r.total, unit)}}`;
             },
             rich: {
-              n: { fontSize: 13, fontWeight: 500, color: p.text, lineHeight: 20, align: 'left' },
-              t: { fontSize: 12, color: p.captionInk, lineHeight: 16, align: 'left' },
+              n: {
+                fontSize: CHART_SIZE.body,
+                fontWeight: CHART_WEIGHT.medium,
+                color: p.text,
+                lineHeight: 20,
+                align: 'left',
+              },
+              t: {
+                fontSize: CHART_SIZE.bodySmall,
+                color: p.captionInk,
+                lineHeight: 16,
+                align: 'left',
+              },
             },
           },
         },
@@ -201,8 +213,8 @@ const build =
             /* the count belongs to its segment and is not a target of its own */
             silent: true,
             position: 'inside' as const,
-            fontSize: 12,
-            fontWeight: 600,
+            fontSize: CHART_SIZE.bodySmall,
+            fontWeight: CHART_WEIGHT.semibold,
             color: p.ground,
             formatter: ({ dataIndex }: { dataIndex: number }) =>
               formatCount(rows[dataIndex]?.values[g.key] ?? 0),

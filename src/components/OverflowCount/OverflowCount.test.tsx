@@ -53,7 +53,11 @@ describe('OverflowCount', () => {
     it('is quiet muted 12px text with no pill, the same as the TagList +N', () => {
       render(<OverflowCount items={['Network']} />);
       const el = screen.getByTestId(COUNTER);
-      expect(el).toHaveClass('mdt-text-xs', 'mdt-text-muted-foreground', 'mdt-bg-transparent');
+      expect(el).toHaveClass(
+        'mdt-text-size-body-small',
+        'mdt-text-muted-foreground',
+        'mdt-bg-transparent'
+      );
       expect(el).toHaveClass('mdt-border-0', 'mdt-p-space-0');
     });
 

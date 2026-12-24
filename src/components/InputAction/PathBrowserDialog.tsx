@@ -92,7 +92,7 @@ function PathBrowserDialog({
         {/* the console header: its hairline in neutral-20, 2 between the title and the store line (the library's 8 is
          * the gap of a title over a sentence; this line is the title's caption) */}
         <DialogHeader className="mdt-space-y-space-050 mdt-border-divider">
-          <DialogTitle className="mdt-text-base mdt-leading-6">{title}</DialogTitle>
+          <DialogTitle className="mdt-text-size-heading-small mdt-leading-600">{title}</DialogTitle>
           {subtitle !== undefined ? (
             <DialogDescription className="mdt-text-neutral-50">{subtitle}</DialogDescription>
           ) : null}
@@ -139,7 +139,7 @@ function PathBrowserDialog({
             />
           ) : null}
 
-          <div className="mdt-mt-space-250 mdt-text-[11px] mdt-leading-400 mdt-text-neutral-50">
+          <div className="mdt-mt-space-250 mdt-text-size-caption mdt-leading-400 mdt-text-neutral-50">
             Selected path:{' '}
             {selected ? (
               <span className="mdt-font-mono mdt-text-neutral-130">{selected}</span>

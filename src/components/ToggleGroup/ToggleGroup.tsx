@@ -99,9 +99,9 @@ export const toggleGroupItemVariants = cva(
        * Size variant
        */
       size: {
-        sm: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-100 mdt-px-space-200 mdt-text-xs [&_svg]:mdt-h-3.5 [&_svg]:mdt-w-3.5',
-        md: 'mdt-h-8 mdt-min-w-8 mdt-gap-space-150 mdt-px-space-300 mdt-text-sm [&_svg]:mdt-h-4 [&_svg]:mdt-w-4',
-        lg: 'mdt-h-10 mdt-min-w-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-base [&_svg]:mdt-h-5 [&_svg]:mdt-w-5',
+        sm: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-100 mdt-px-space-200 mdt-text-size-body-small [&_svg]:mdt-h-3.5 [&_svg]:mdt-w-3.5',
+        md: 'mdt-h-8 mdt-min-w-8 mdt-gap-space-150 mdt-px-space-300 mdt-text-size-body-large [&_svg]:mdt-h-4 [&_svg]:mdt-w-4',
+        lg: 'mdt-h-10 mdt-min-w-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-size-heading-small [&_svg]:mdt-h-5 [&_svg]:mdt-w-5',
       },
       /**
        * Full width item

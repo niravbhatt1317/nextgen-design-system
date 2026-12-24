@@ -83,11 +83,13 @@ describe('EmptyState', () => {
     it('sets the title 13 / 600 in foreground ink, the line 12 in muted ink', () => {
       render(<EmptyState title="Title" description="Line" />);
       const title = screen.getByText('Title').className;
-      expect(title).toContain('mdt-text-[13px]');
+      expect(title).toContain('mdt-text-size-body');
+      expect(title).toContain('mdt-leading-450');
       expect(title).toContain('mdt-font-semibold');
       expect(title).toContain('mdt-text-foreground');
       const line = screen.getByText('Line').className;
-      expect(line).toContain('mdt-text-xs');
+      expect(line).toContain('mdt-text-size-body-small');
+      expect(line).toContain('mdt-leading-450');
       expect(line).toContain('mdt-text-muted-foreground');
       expect(line).toContain('mdt-max-w-[360px]');
     });

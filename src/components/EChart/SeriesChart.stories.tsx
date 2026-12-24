@@ -294,8 +294,8 @@ export const PickARange: Story = {
   render: function Render() {
     const [range, setRange] = useState<readonly [number, number] | null>([30, 37]);
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <span className="mdt-text-sm mdt-text-muted-foreground" aria-live="polite">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+        <span className="mdt-text-size-body-large mdt-text-muted-foreground" aria-live="polite">
           {range === null
             ? 'No range picked: drag across the bars.'
             : `Picked ${BINS[range[0]] ?? ''} to ${BINS[range[1]] ?? ''}`}{' '}

@@ -738,8 +738,8 @@ const SheetTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, Sh
         ref={ref}
         className={cn(
           layout === 'drawer'
-            ? 'mdt-min-w-0 mdt-flex-1 mdt-text-sm mdt-font-semibold mdt-leading-5 mdt-text-neutral-150'
-            : 'mdt-text-base mdt-font-semibold mdt-text-foreground',
+            ? 'mdt-min-w-0 mdt-flex-1 mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-neutral-150'
+            : 'mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground',
           className
         )}
         {...props}
@@ -758,7 +758,7 @@ const SheetDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('mdt-text-sm mdt-text-muted-foreground', className)}
+    className={cn('mdt-text-size-body-large mdt-text-muted-foreground', className)}
     {...props}
   />
 ));

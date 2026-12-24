@@ -196,7 +196,7 @@ const SearchableComponent = () => {
               </SidebarItem>
             ))
           ) : (
-            <div className="mdt-px-3 mdt-py-2 mdt-text-sm mdt-text-foreground">
+            <div className="mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large mdt-text-foreground">
               No results found
             </div>
           )}
@@ -302,7 +302,7 @@ export const WithActionButtons: Story = {
             action={
               <button
                 type="button"
-                className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                 aria-label="Add project"
               >
                 <svg
@@ -323,7 +323,7 @@ export const WithActionButtons: Story = {
             action={
               <button
                 type="button"
-                className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                 aria-label="More options"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -347,7 +347,7 @@ export const WithActionButtons: Story = {
             action={
               <button
                 type="button"
-                className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                 aria-label="More options"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -385,7 +385,7 @@ export const WithActionButtons: Story = {
  */
 export const WithCustomBorders: Story = {
   render: () => (
-    <div className="mdt-flex mdt-gap-4">
+    <div className="mdt-flex mdt-gap-space-400">
       <Sidebar>
         <SidebarHeader icon="AI" showBorder>
           With Border
@@ -453,7 +453,7 @@ export const FigmaDesign: Story = {
               <>
                 <button
                   type="button"
-                  className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                  className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                   aria-label="Search"
                 >
                   <svg
@@ -471,7 +471,7 @@ export const FigmaDesign: Story = {
                 </button>
                 <button
                   type="button"
-                  className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                  className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                   aria-label="Grid view"
                 >
                   <svg
@@ -547,7 +547,7 @@ export const FigmaDesign: Story = {
             >
               <path d="M3 10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM8.5 10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM15.5 8.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
             </svg>
-            <span className="mdt-ml-1">More</span>
+            <span className="mdt-ml-space-100">More</span>
           </SidebarItem>
         </SidebarSection>
 
@@ -569,7 +569,7 @@ export const FigmaDesign: Story = {
               <>
                 <button
                   type="button"
-                  className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                  className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                   aria-label="More options"
                   onClick={fn()}
                 >
@@ -584,7 +584,7 @@ export const FigmaDesign: Story = {
                 </button>
                 <button
                   type="button"
-                  className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                  className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                   aria-label="Add"
                   onClick={fn()}
                 >
@@ -665,7 +665,7 @@ export const FigmaDesign: Story = {
             >
               <path d="M3 10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM8.5 10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM15.5 8.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
             </svg>
-            <span className="mdt-ml-1">More</span>
+            <span className="mdt-ml-space-100">More</span>
           </SidebarItem>
           <SidebarItem
             icon={
@@ -694,7 +694,7 @@ export const FigmaDesign: Story = {
             >
               <path d="M3 10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM8.5 10a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM15.5 8.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
             </svg>
-            <span className="mdt-ml-1">More</span>
+            <span className="mdt-ml-space-100">More</span>
           </SidebarItem>
         </SidebarCollapse>
 
@@ -761,8 +761,8 @@ const InteractiveExampleComponent = () => {
                   setSelectedProject(project.name);
                 }}
               >
-                <div className="mdt-flex mdt-items-center mdt-gap-2">
-                  <div className="mdt-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-primary mdt-text-xs mdt-text-primary-foreground">
+                <div className="mdt-flex mdt-items-center mdt-gap-space-200">
+                  <div className="mdt-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-primary mdt-text-size-body-small mdt-text-primary-foreground">
                     {project.icon}
                   </div>
                   <span>{project.name}</span>
@@ -797,19 +797,21 @@ const InteractiveExampleComponent = () => {
               </SidebarItem>
             ))
           ) : (
-            <div className="mdt-px-3 mdt-py-2 mdt-text-sm mdt-text-foreground">No items found</div>
+            <div className="mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large mdt-text-foreground">
+              No items found
+            </div>
           )}
         </SidebarSection>
 
         {/* Collapsible Collections */}
         <SidebarCollapse title="Collections" defaultOpen>
           <SidebarItem
-            icon={<div className="mdt-text-xs">I</div>}
+            icon={<div className="mdt-text-size-body-small">I</div>}
             action={
               <>
                 <button
                   type="button"
-                  className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                  className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                   aria-label="More options"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -826,7 +828,7 @@ const InteractiveExampleComponent = () => {
                 </button>
                 <button
                   type="button"
-                  className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+                  className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
                   aria-label="Add item"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -851,7 +853,7 @@ const InteractiveExampleComponent = () => {
           </SidebarItem>
           <SidebarItem
             nested
-            icon={<span className="mdt-text-xs">📋</span>}
+            icon={<span className="mdt-text-size-body-small">📋</span>}
             onClick={() => {
               /* Active Alerts Board clicked */
             }}
@@ -860,7 +862,7 @@ const InteractiveExampleComponent = () => {
           </SidebarItem>
           <SidebarItem
             nested
-            icon={<span className="mdt-text-xs">🏠</span>}
+            icon={<span className="mdt-text-size-body-small">🏠</span>}
             onClick={() => {
               /* Incident War Room clicked */
             }}
@@ -1023,7 +1025,7 @@ export const DataDriven: Story = {
             {
               id: 'c1',
               label: 'Incident Response',
-              icon: <div className="mdt-text-xs">I</div>,
+              icon: <div className="mdt-text-size-body-small">I</div>,
               onClick: () => {
                 /* Incident Response */
               },

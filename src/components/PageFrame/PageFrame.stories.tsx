@@ -26,44 +26,47 @@ const Stack = ({ children }: { children: ReactNode }): ReactNode => (
 /** The navigation rail — the only global chrome, and it never scrolls away. */
 const Rail = (): ReactNode => (
   <aside className="mdt-flex mdt-w-64 mdt-flex-none mdt-flex-col mdt-border-r mdt-border-border mdt-bg-muted/30">
-    <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-border-b mdt-border-border mdt-p-3">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-border-b mdt-border-border mdt-p-space-300">
       <Blank w={28} h={28} />
       <Stack>
         <Blank w={98} h={9} />
-        <span className="mdt-mt-1.5 mdt-block">
+        <span className="mdt-mt-space-150 mdt-block">
           <Blank w={60} h={7} />
         </span>
       </Stack>
     </div>
-    <div className="mdt-p-3">
-      <div className="mdt-flex mdt-h-[34px] mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-px-2.5">
+    <div className="mdt-p-space-300">
+      <div className="mdt-flex mdt-h-[34px] mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-px-space-250">
         <Blank w={16} h={16} />
         <Blank w={74} />
       </div>
     </div>
-    <nav className="mdt-flex-1 mdt-overflow-auto mdt-px-3">
+    <nav className="mdt-flex-1 mdt-overflow-auto mdt-px-space-300">
       {[52, null, null, null, 66, null, null].map((label, i) =>
         label === null ? (
           <div
             key={`row-${String(i)}`}
-            className="mdt-mb-px mdt-flex mdt-min-h-8 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-px-2.5"
+            className="mdt-mb-space-025 mdt-flex mdt-min-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-md mdt-px-space-250"
           >
             <Blank w={15} h={15} />
             <Blank w={[38, 32, 84, 76, 66][i % 5] ?? 40} />
           </div>
         ) : (
-          <div key={`lab-${String(i)}`} className="mdt-px-2 mdt-pb-1 mdt-pt-2.5">
+          <div
+            key={`lab-${String(i)}`}
+            className="mdt-px-space-200 mdt-pb-space-100 mdt-pt-space-250"
+          >
             <Blank w={label} h={6} />
           </div>
         )
       )}
     </nav>
-    <div className="mdt-border-t mdt-border-border mdt-p-3">
-      <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-2">
+    <div className="mdt-border-t mdt-border-border mdt-p-space-300">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-200">
         <Blank w={26} h={26} round />
         <Stack>
           <Blank w={82} />
-          <span className="mdt-mt-1.5 mdt-block">
+          <span className="mdt-mt-space-150 mdt-block">
             <Blank w={56} h={7} />
           </span>
         </Stack>
@@ -81,7 +84,7 @@ const Shell = ({ children }: { children: ReactNode }): ReactNode => (
 );
 
 const Crumbs = (): ReactNode => (
-  <div className="mdt-flex mdt-items-center mdt-gap-2">
+  <div className="mdt-flex mdt-items-center mdt-gap-space-200">
     <Blank w={48} />
     <span className="mdt-h-1 mdt-w-1 mdt-flex-none mdt-rounded-full mdt-bg-muted" />
     <Blank w={34} />
@@ -98,7 +101,7 @@ const Actions = (): ReactNode => (
 );
 
 const KpiStripBlank = (): ReactNode => (
-  <div className="mdt-grid mdt-grid-cols-4 mdt-gap-3">
+  <div className="mdt-grid mdt-grid-cols-4 mdt-gap-space-300">
     {[
       [40, 54, 68],
       [46, 40, 76],
@@ -107,13 +110,13 @@ const KpiStripBlank = (): ReactNode => (
     ].map((tile) => (
       <div
         key={String(tile[0])}
-        className="mdt-rounded-[10px] mdt-border mdt-border-border mdt-p-3.5"
+        className="mdt-rounded-[10px] mdt-border mdt-border-border mdt-p-space-350"
       >
         <Blank w={tile[0] ?? 40} h={7} />
-        <span className="mdt-mt-1.5 mdt-block">
+        <span className="mdt-mt-space-150 mdt-block">
           <Blank w={tile[1] ?? 40} h={20} />
         </span>
-        <span className="mdt-mt-1.5 mdt-block">
+        <span className="mdt-mt-space-150 mdt-block">
           <Blank w={tile[2] ?? 60} h={7} />
         </span>
       </div>
@@ -123,14 +126,14 @@ const KpiStripBlank = (): ReactNode => (
 
 const ToolbarBlanks = (): ReactNode => (
   <>
-    <div className="mdt-flex mdt-h-8 mdt-w-[290px] mdt-flex-none mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-border mdt-px-3">
+    <div className="mdt-flex mdt-h-8 mdt-w-[290px] mdt-flex-none mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-border mdt-px-space-300">
       <Blank w={14} h={14} round />
       <Blank w={84} />
     </div>
     {[38, 30, 64].map((w) => (
       <div
         key={w}
-        className="mdt-flex mdt-h-8 mdt-flex-none mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-border mdt-pl-3 mdt-pr-2.5"
+        className="mdt-flex mdt-h-8 mdt-flex-none mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-border mdt-pl-space-300 mdt-pr-space-250"
       >
         <Blank w={w} />
         <Blank w={9} h={5} />
@@ -151,8 +154,8 @@ const TabBlanks = (): ReactNode => (
         key={String(w)}
         className={
           active === true
-            ? 'mdt-flex mdt-items-center mdt-gap-1.5 mdt-border-b-2 mdt-border-foreground'
-            : 'mdt-flex mdt-items-center mdt-gap-1.5 mdt-border-b-2 mdt-border-transparent'
+            ? 'mdt-flex mdt-items-center mdt-gap-space-150 mdt-border-b-2 mdt-border-foreground'
+            : 'mdt-flex mdt-items-center mdt-gap-space-150 mdt-border-b-2 mdt-border-transparent'
         }
       >
         <Blank w={typeof w === 'number' ? w : 44} />
@@ -164,7 +167,7 @@ const TabBlanks = (): ReactNode => (
 /** The primary surface: a card whose header row pins at `--mdt-thead-top`. */
 const TableBlank = ({ rows = 8 }: { rows?: number }): ReactNode => (
   <div className="mdt-flex mdt-flex-none mdt-flex-col mdt-overflow-hidden mdt-rounded-[10px] mdt-border mdt-border-border">
-    <div className="mdt-flex mdt-h-10 mdt-items-center mdt-gap-4 mdt-border-b mdt-border-border mdt-bg-muted/40 mdt-px-4">
+    <div className="mdt-flex mdt-h-10 mdt-items-center mdt-gap-space-400 mdt-border-b mdt-border-border mdt-bg-muted/40 mdt-px-space-400">
       {[44, 38, 40, 58].map((w) => (
         <span key={w} className="mdt-flex-1">
           <Blank w={w} h={7} />
@@ -181,9 +184,9 @@ const TableBlank = ({ rows = 8 }: { rows?: number }): ReactNode => (
       return (
         <div
           key={`r${String(i)}`}
-          className="mdt-flex mdt-h-[54px] mdt-items-center mdt-gap-4 mdt-border-b mdt-border-border/60 mdt-px-4"
+          className="mdt-flex mdt-h-[54px] mdt-items-center mdt-gap-space-400 mdt-border-b mdt-border-border/60 mdt-px-space-400"
         >
-          <span className="mdt-flex mdt-flex-1 mdt-items-center mdt-gap-2.5">
+          <span className="mdt-flex mdt-flex-1 mdt-items-center mdt-gap-space-250">
             <Blank w={26} h={26} round />
             <Blank w={widths[0] ?? 100} h={9} />
           </span>
@@ -204,7 +207,7 @@ const TableBlank = ({ rows = 8 }: { rows?: number }): ReactNode => (
 
 /** A page banner: a standing condition on the whole page, above the numbers. */
 const BannerBlank = (): ReactNode => (
-  <div className="mdt-flex mdt-flex-none mdt-items-center mdt-gap-2.5 mdt-rounded-lg mdt-border mdt-border-orange-30 mdt-bg-orange-10 mdt-px-3.5 mdt-py-2.5">
+  <div className="mdt-flex mdt-flex-none mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-orange-30 mdt-bg-orange-10 mdt-px-space-350 mdt-py-space-250">
     <span className="mdt-size-1.5 mdt-flex-none mdt-rounded-full mdt-bg-orange-60" />
     <Blank w={318} />
   </div>
@@ -219,7 +222,7 @@ const ChipBlanks = (): ReactNode => (
     ].map(([a, b]) => (
       <span
         key={String(a)}
-        className="mdt-flex mdt-h-7 mdt-flex-none mdt-items-center mdt-gap-1.5 mdt-rounded-lg mdt-border mdt-border-blue-30 mdt-bg-blue-10 mdt-pl-3 mdt-pr-1.5"
+        className="mdt-flex mdt-h-7 mdt-flex-none mdt-items-center mdt-gap-space-150 mdt-rounded-lg mdt-border mdt-border-blue-30 mdt-bg-blue-10 mdt-pl-space-300 mdt-pr-space-150"
       >
         <Blank w={a ?? 30} h={7} />
         <Blank w={b ?? 30} h={7} />
@@ -234,7 +237,7 @@ const ChipBlanks = (): ReactNode => (
 
 /** The empty state fills the surface and nothing more. */
 const EmptyBlank = (): ReactNode => (
-  <div className="mdt-flex mdt-flex-none mdt-flex-col mdt-items-center mdt-gap-3 mdt-rounded-[10px] mdt-border mdt-border-border mdt-px-5 mdt-py-14">
+  <div className="mdt-flex mdt-flex-none mdt-flex-col mdt-items-center mdt-gap-space-300 mdt-rounded-[10px] mdt-border mdt-border-border mdt-px-space-500 mdt-py-14">
     <span className="mdt-size-11 mdt-rounded-[10px] mdt-border-2 mdt-border-dashed mdt-border-border" />
     <Blank w={168} h={10} />
     <Blank w={232} />
@@ -243,7 +246,7 @@ const EmptyBlank = (): ReactNode => (
 
 /** Paging, inside the table's own footer, pinned to the bottom of the view. */
 const PagerBlank = (): ReactNode => (
-  <div className="mdt-sticky mdt-bottom-0 mdt-z-[19] mdt-flex mdt-flex-none mdt-items-center mdt-gap-3 mdt-border-t mdt-border-divider mdt-bg-background mdt-px-4 mdt-py-2">
+  <div className="mdt-sticky mdt-bottom-0 mdt-z-[19] mdt-flex mdt-flex-none mdt-items-center mdt-gap-space-300 mdt-border-t mdt-border-divider mdt-bg-background mdt-px-space-400 mdt-py-space-200">
     <Blank w={72} h={7} />
     <span className="mdt-flex-1" />
     <Blank w={28} h={7} />
@@ -284,7 +287,7 @@ const ExpandingTable = ({ rows = 16 }: { rows?: number }): ReactNode => (
           {[44, 38, 40, 58].map((w) => (
             <th
               key={w}
-              className="mdt-sticky mdt-top-0 mdt-z-[30] mdt-h-10 mdt-border-b mdt-border-divider mdt-bg-neutral-10 mdt-px-4 mdt-text-left dark:mdt-bg-neutral-140"
+              className="mdt-sticky mdt-top-0 mdt-z-[30] mdt-h-10 mdt-border-b mdt-border-divider mdt-bg-neutral-10 mdt-px-space-400 mdt-text-left dark:mdt-bg-neutral-140"
             >
               <Blank w={w} h={7} />
             </th>
@@ -301,19 +304,19 @@ const ExpandingTable = ({ rows = 16 }: { rows?: number }): ReactNode => (
           ][i % 4] ?? [100, 56, 60, 70];
           return (
             <tr key={`r${String(i)}`} className="mdt-h-[54px] mdt-border-b mdt-border-divider">
-              <td className="mdt-px-4">
-                <span className="mdt-flex mdt-items-center mdt-gap-2.5">
+              <td className="mdt-px-space-400">
+                <span className="mdt-flex mdt-items-center mdt-gap-space-250">
                   <Blank w={26} h={26} round />
                   <Blank w={widths[0] ?? 100} h={9} />
                 </span>
               </td>
-              <td className="mdt-px-4">
+              <td className="mdt-px-space-400">
                 <Blank w={widths[1] ?? 56} h={20} round />
               </td>
-              <td className="mdt-px-4">
+              <td className="mdt-px-space-400">
                 <Blank w={widths[2] ?? 60} />
               </td>
-              <td className="mdt-px-4">
+              <td className="mdt-px-space-400">
                 <Blank w={widths[3] ?? 70} />
               </td>
             </tr>
@@ -398,7 +401,7 @@ export const TheWholeStack: Story = {
           subtitle={
             <>
               <Blank w={432} />
-              <span className="mdt-mt-1.5 mdt-block">
+              <span className="mdt-mt-space-150 mdt-block">
                 <Blank w={268} />
               </span>
             </>
@@ -545,7 +548,7 @@ export const TabBarAndToolbarTogether: Story = {
           <TabBlanks />
         </PageBand>
         <PageSurface>
-          <div className="mdt-flex mdt-h-11 mdt-flex-none mdt-items-center mdt-gap-2.5">
+          <div className="mdt-flex mdt-h-11 mdt-flex-none mdt-items-center mdt-gap-space-250">
             <ToolbarBlanks />
           </div>
           <TableBlank rows={8} />

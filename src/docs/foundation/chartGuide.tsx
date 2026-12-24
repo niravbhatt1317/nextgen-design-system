@@ -19,16 +19,21 @@ import { Note, Title, mono } from './colorLab';
 import type { CSSProperties, ReactNode } from 'react';
 
 const MUTED = 'hsl(var(--mdt-muted-foreground))';
+const SEMIBOLD = 'var(--mdt-font-weight-semibold)';
 
 const prose: CSSProperties = {
   margin: '0 0 14px',
-  fontSize: 13,
+  fontSize: 'var(--mdt-font-size-body)',
   maxWidth: '72ch',
   lineHeight: 'var(--mdt-leading-500)',
   color: MUTED,
 };
 
-const h2: CSSProperties = { fontSize: 15, fontWeight: 600, margin: '28px 0 8px' };
+const h2: CSSProperties = {
+  fontSize: 'var(--mdt-font-size-heading-small)',
+  fontWeight: SEMIBOLD,
+  margin: '28px 0 8px',
+};
 
 const card: CSSProperties = {
   border: '1px solid hsl(var(--mdt-border))',
@@ -102,18 +107,35 @@ const TREE: [Branch, Branch] = [
 
 const LeafBox = ({ leaf }: { leaf: Leaf }): ReactNode => (
   <div style={{ minWidth: 0 }}>
-    <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 2 }}>{leaf.name}</div>
+    <div style={{ fontSize: 'var(--mdt-font-size-body)', fontWeight: SEMIBOLD, marginBottom: 2 }}>
+      {leaf.name}
+    </div>
     <p style={{ ...prose, margin: '0 0 8px' }}>{leaf.what}</p>
     <p style={{ ...prose, margin: '0 0 8px', fontStyle: 'italic' }}>e.g. {leaf.example}</p>
-    <div style={{ fontSize: 12.5, fontWeight: 600, marginBottom: 2 }}>→ {leaf.reach}</div>
-    <code style={{ ...mono, fontSize: 11.5, color: MUTED }}>{leaf.token}</code>
+    <div
+      style={{ fontSize: 'var(--mdt-font-size-body-small)', fontWeight: SEMIBOLD, marginBottom: 2 }}
+    >
+      → {leaf.reach}
+    </div>
+    <code style={{ ...mono, fontSize: 'var(--mdt-font-size-code)', color: MUTED }}>
+      {leaf.token}
+    </code>
   </div>
 );
 
 const BranchCard = ({ branch }: { branch: Branch }): ReactNode => (
   <section style={card}>
-    <div style={{ fontSize: 14.5, fontWeight: 700 }}>{branch.family}</div>
-    <div style={{ fontSize: 12.5, color: MUTED, marginBottom: 4 }}>{branch.kind}</div>
+    <div
+      style={{
+        fontSize: 'var(--mdt-font-size-body-large)',
+        fontWeight: 'var(--mdt-font-weight-semibold)',
+      }}
+    >
+      {branch.family}
+    </div>
+    <div style={{ fontSize: 'var(--mdt-font-size-body-small)', color: MUTED, marginBottom: 4 }}>
+      {branch.kind}
+    </div>
     <p style={{ ...prose, margin: '0 0 14px' }}>{branch.blurb}</p>
     <div
       style={{

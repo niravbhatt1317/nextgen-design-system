@@ -33,7 +33,10 @@ function PersonCell({ name, avatar, owner = false, muted = false, className }: P
           name={name}
           initials={name.charAt(0)}
           size="md"
-          className={cn('mdt-shrink-0 mdt-text-xs mdt-font-semibold', muted && 'mdt-opacity-70')}
+          className={cn(
+            'mdt-shrink-0 mdt-text-size-body-small mdt-font-semibold',
+            muted && 'mdt-opacity-70'
+          )}
         />
       )}
       <span

@@ -18,7 +18,7 @@ bury the handful of hooks that are the whole point of this file. They are still
 searchable, which is what matters: `npm run find -- selectable rows` finds the
 story that already exists. They are in `capability-catalog.json` in full.
 
-1683 capabilities: 419 components, 42 hooks, 110 utilities, 1112 stories
+1700 capabilities: 421 components, 42 hooks, 111 utilities, 1126 stories
 
 ## Components
 
@@ -139,6 +139,7 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `FormLabel` | Form | FormLabel component for form field labels with optional required indicator. |
 | `FormMessage` | Form | FormMessage component for displaying error messages and helper text. |
 | `Grid` | Grid | Grid component for creating CSS Grid layouts. |
+| `Heading` | Heading | Heading - a title on the type scale, where the level says what it means and the size says how big it looks. |
 | `HeatTable` | Chart | HeatTable - groups by problems as a table of shaded cells, each shaded against the whole's rate (lighter is better, darker worse), with the ramp named under it. |
 | `Histogram` | EChart | How a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. |
 | `HistogramOld` | Chart | HistogramOld - how a group spreads for one reading against its budget: bar height is how many, across is the reading, every bar past the budget's dashed line red. |
@@ -410,6 +411,7 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `TagPill` | TagPill | TagPill - a label a person put there and can take away. |
 | `TagPillOld` | TagPillOld | TagPillOld - a label a person put there and can take away. |
 | `TargetBuilder` | TargetBuilder | TargetBuilder - a list of targets built one at a time: pick a type, type the value, Add. |
+| `Text` | Text | _undocumented_ |
 | `Textarea` | Textarea | Textarea component with support for labels, error states, and character counting. |
 | `TextareaOld2` | TextareaOld2 | Kept for side-by-side review while products move across; the removal version is the design owner's to set. |
 | `Timeline` | RowList | Timeline - an audit trail or history, newest first: a dot per event joined by a thin rail, what happened with who or why under it, and when at the right end. |
@@ -600,6 +602,7 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `toneForName` | Avatar | Picks a tone from a name, so one person is always one colour. |
 | `toneForNameOld2` | AvatarOld2 | Picks a tone from a name, so one person is always one colour. |
 | `trailFor` | Sheet | The crumbs a page shows in the title row, by page. |
+| `truncateClass` | Text | The truncation class for a `truncate` prop: `true` is one line. |
 | `validateSelection` | Upload | Check a selection before any of it becomes a row. |
 | `weekday` | DatePicker | The day of the week, 0 = Sunday. |
 | `withHeadroom` | EChart | Leave `by` worth of air above the largest reading on every value axis. |

@@ -39,7 +39,7 @@ describe('AddPill', () => {
         'mdt-h-5',
         'mdt-px-space-200',
         'mdt-gap-space-100',
-        'mdt-text-xs',
+        'mdt-text-size-body-small',
         'mdt-font-medium'
       );
     });

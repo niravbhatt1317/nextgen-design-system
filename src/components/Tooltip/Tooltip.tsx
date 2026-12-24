@@ -88,7 +88,7 @@ const TooltipContent = forwardRef<
           align={align}
           className={cn(
             'tt mdt-z-50 mdt-rounded-lg mdt-bg-inverse mdt-p-space-300', // 8 radius, 12 on every side (Pranjal 2026-10-03),
-            'mdt-text-xs mdt-leading-4 mdt-text-inverse-foreground',
+            'mdt-text-size-body-small mdt-leading-400 mdt-text-inverse-foreground',
             fromLeft ? 'mdt-text-left' : 'mdt-text-center',
             className
           )}
@@ -109,7 +109,7 @@ const TooltipContent = forwardRef<
           )}
           {hint !== undefined && (
             /* E-01, 10 on a 14 line. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
-            <span className="tt-hint mdt-mt-space-025 mdt-block mdt-text-[10px] mdt-leading-[14px] mdt-opacity-[0.62]">
+            <span className="tt-hint mdt-mt-space-025 mdt-block mdt-text-[10px] mdt-leading-350 mdt-opacity-[0.62]">
               {hint}
             </span>
           )}

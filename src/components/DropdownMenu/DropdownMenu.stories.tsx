@@ -59,7 +59,7 @@ const RowActionsButton = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<
         type="button"
         aria-label="Row actions"
         {...props}
-        className="mdt-inline-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90"
+        className="mdt-inline-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90"
       >
         <Icon name="more-vertical" size={16} />
       </button>
@@ -139,7 +139,7 @@ export const WithAHeading: Story = {
         <DropdownMenuLabel>Sort by</DropdownMenuLabel>
         <DropdownMenuItem>
           Name
-          <span className="mdt-ml-auto mdt-text-sm" aria-label="ascending">
+          <span className="mdt-ml-auto mdt-text-size-body-large" aria-label="ascending">
             {'↑'}
           </span>
         </DropdownMenuItem>

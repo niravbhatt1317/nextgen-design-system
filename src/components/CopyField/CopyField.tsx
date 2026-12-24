@@ -73,7 +73,7 @@ const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(function CopyField(
     >
       {hasLabel ? (
         <div className="mdt-flex mdt-min-h-[22px] mdt-items-center mdt-gap-space-100">
-          <span id={labelId} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <span id={labelId} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             {label}
           </span>
           {info}
@@ -96,7 +96,7 @@ const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(function CopyField(
         ) : (
           <span
             className={cn(
-              'mdt-min-w-0 mdt-flex-1 mdt-truncate mdt-text-xs mdt-text-foreground',
+              'mdt-min-w-0 mdt-flex-1 mdt-truncate mdt-text-size-body-small mdt-text-foreground',
               mono && 'mdt-font-mono'
             )}
             title={value}

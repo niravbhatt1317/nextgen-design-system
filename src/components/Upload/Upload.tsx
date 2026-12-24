@@ -88,7 +88,7 @@ const LAYER = 'mdt-col-start-1 mdt-row-start-1 mdt-flex mdt-flex-col mdt-items-c
 const ACTION_LOOK = cn(
   'mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-space-200 mdt-px-space-400',
   'mdt-rounded-md mdt-border mdt-border-input mdt-bg-background',
-  'mdt-text-sm mdt-font-medium mdt-text-foreground',
+  'mdt-text-size-body-large mdt-font-medium mdt-text-foreground',
   // `hover:`, never `group-hover:`. The group is the whole box, so a group hover
   // would leave the action filled from the moment the cursor arrived anywhere on
   // it - the button read as pressed before anyone had pressed it.
@@ -110,7 +110,7 @@ const ACTION_LOOK = cn(
 const OVERLAY_ACTION = cn(
   'mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-space-200 mdt-px-space-400',
   'mdt-rounded-md mdt-border mdt-border-input mdt-bg-background',
-  'mdt-text-sm mdt-font-medium mdt-text-foreground mdt-shadow-sm',
+  'mdt-text-size-body-large mdt-font-medium mdt-text-foreground mdt-shadow-sm',
   'mdt-transition-[background-color,border-color,box-shadow] mdt-duration-150',
   'hover:mdt-border-neutral-100 hover:mdt-bg-muted hover:mdt-shadow-md',
   'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2'
@@ -235,13 +235,13 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
         )}
 
         <span className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100">
-          <span className="mdt-truncate mdt-text-sm mdt-font-medium">{item.name}</span>
+          <span className="mdt-truncate mdt-text-size-body-large mdt-font-medium">{item.name}</span>
 
           {failed ? (
             // Red at token strength measures 3.62 as words on a dark page. Badge
             // and Button already work around it the same way - the token for
             // fills, a lighter ramp step for text.
-            <span role="alert" className="mdt-text-xs mdt-text-destructive">
+            <span role="alert" className="mdt-text-size-body-small mdt-text-destructive">
               {reason}
             </span>
           ) : null}
@@ -263,14 +263,14 @@ const UploadFileRow = forwardRef<HTMLDivElement, UploadFileRowProps>(
                   style={{ width: `${String(Math.min(100, Math.max(0, item.progress ?? 0)))}%` }}
                 />
               </span>
-              <span className="mdt-shrink-0 mdt-text-xs mdt-text-muted-foreground">
+              <span className="mdt-shrink-0 mdt-text-size-body-small mdt-text-muted-foreground">
                 {String(Math.round(item.progress ?? 0))}%
               </span>
             </span>
           ) : null}
 
           {status === 'done' && item.size !== undefined ? (
-            <span className="mdt-text-xs mdt-text-muted-foreground">
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">
               {formatFileSize(item.size)}
             </span>
           ) : null}
@@ -359,9 +359,9 @@ function UploadBox({
         size="lg"
         className={cn(dragging && 'mdt-bg-foreground mdt-text-background')}
       />
-      <span className="mdt-text-sm mdt-text-foreground">{label}</span>
+      <span className="mdt-text-size-body-large mdt-text-foreground">{label}</span>
       {supporting !== undefined && supporting !== null ? (
-        <span className="mdt-text-xs mdt-opacity-80">{supporting}</span>
+        <span className="mdt-text-size-body-small mdt-opacity-80">{supporting}</span>
       ) : null}
     </>
   );
@@ -588,11 +588,11 @@ function UploadList({ items, listLabel, full, maxFiles, rowHandlers }: UploadLis
   return (
     <>
       <div className="mdt-mt-space-200 mdt-flex mdt-items-baseline mdt-justify-between mdt-gap-space-300">
-        <span className="mdt-text-[13px] mdt-font-medium mdt-text-foreground">{listLabel}</span>
+        <span className="mdt-text-size-body mdt-font-medium mdt-text-foreground">{listLabel}</span>
         {maxFiles !== undefined ? (
           <span
             className={cn(
-              'mdt-shrink-0 mdt-text-xs',
+              'mdt-shrink-0 mdt-text-size-body-small',
               full ? 'mdt-font-medium mdt-text-foreground' : 'mdt-text-muted-foreground'
             )}
           >
@@ -636,7 +636,7 @@ function UploadHint({
       id={id}
       {...(isError ? { role: 'alert' as const } : {})}
       className={cn(
-        'mdt-m-space-0 mdt-flex mdt-min-h-[18px] mdt-items-start mdt-gap-space-150 mdt-text-xs',
+        'mdt-m-space-0 mdt-flex mdt-min-h-[18px] mdt-items-start mdt-gap-space-150 mdt-text-size-body-small',
         isError ? 'mdt-text-destructive' : 'mdt-text-muted-foreground'
       )}
     >

@@ -2,6 +2,7 @@ import { forwardRef, useContext } from 'react';
 import { cn } from '../../utils/cn';
 import { KpiCard } from '../KpiCard';
 import type { KpiMetricProps } from '../KpiCard';
+import { Text } from '../Text';
 import { SheetFrameContext } from './Sheet';
 import type { SheetFigure, SheetFiguresProps } from './Sheet.types';
 import './sheetFigures.css';
@@ -15,8 +16,6 @@ const MOST = 4;
  * 12/500 in the secondary ink, the value 13/500 on a 1.5 line in the reading ink 8 under it, a hairline between
  * segments 12 clear of the edges. A figure that needs looking at keeps its tone on the number, as the fleet's
  * FigValue does. A figure with `onOpen` is the card's clickable segment, with the card's own cue. */
-const VALUE =
-  'mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500';
 const INK: Record<NonNullable<SheetFigure['tone']>, string> = {
   neutral: 'mdt-text-neutral-130',
   warning: 'mdt-text-[var(--mdt-badge-warning-ink)]',
@@ -26,9 +25,16 @@ const INK: Record<NonNullable<SheetFigure['tone']>, string> = {
 const metricOf = ({ label, value, tone = 'neutral', onOpen }: SheetFigure): KpiMetricProps => ({
   label,
   value: (
-    <span data-slot="sheet-figure-value" data-tone={tone} className={cn(VALUE, INK[tone])}>
+    <Text
+      size="body"
+      weight="medium"
+      truncate
+      data-slot="sheet-figure-value"
+      data-tone={tone}
+      className={cn('mdt-min-w-0', INK[tone])}
+    >
       {value}
-    </span>
+    </Text>
   ),
   /* the segments share the strip's width: no floor (the card's 174 is for number cards) */
   minWidth: 0,

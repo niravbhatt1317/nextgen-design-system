@@ -280,7 +280,7 @@ const PopoverQuickFilter = forwardRef<
           </div>
         )}
         {shown.length === 0 ? (
-          <div className="mdt-px-space-250 mdt-py-space-200 mdt-text-[13px] mdt-text-neutral-60">
+          <div className="mdt-px-space-250 mdt-py-space-200 mdt-text-size-body mdt-text-neutral-60">
             No matches
           </div>
         ) : (
@@ -289,7 +289,7 @@ const PopoverQuickFilter = forwardRef<
               key={o.value}
               /* THE ROW CARRIES A CHECKBOX (Pranjal, 2026-09-12: "i need checkboxes here"): which values are on, and
                  that several can be, at a glance. The menu's own tick is hidden in favour of the box. */
-              className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
+              className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body mdt-font-medium [&>span:first-child]:mdt-hidden"
               checked={picked.has(o.value)}
               onSelect={(e) => {
                 e.preventDefault();

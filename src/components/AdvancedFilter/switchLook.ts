@@ -15,7 +15,7 @@ import { cn } from '@/utils';
  * primary ink */
 const SWITCH_INK = cn(
   'mdt-inline-flex mdt-cursor-pointer mdt-items-center mdt-gap-space-150',
-  'mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-text-primary',
+  'mdt-text-size-body mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-text-primary',
   '[&>svg]:mdt-text-neutral-70 hover:[&>svg]:mdt-text-primary',
   'focus-visible:mdt-outline-none'
 );

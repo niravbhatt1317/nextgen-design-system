@@ -125,14 +125,14 @@ describe('Callout', () => {
 
     it('takes both sizes', () => {
       const { container: small } = render(<Callout size="sm">Body</Callout>);
-      expect(root(small).className).toContain('mdt-text-xs');
+      expect(root(small).className).toContain('mdt-text-size-body-small');
       const { container: medium } = render(<Callout size="md">Body</Callout>);
-      expect(root(medium).className).toContain('mdt-text-sm');
+      expect(root(medium).className).toContain('mdt-text-size-body-large');
     });
 
     it('defaults to md, which matches body copy', () => {
       const { container } = render(<Callout>Body</Callout>);
-      expect(root(container).className).toContain('mdt-text-sm');
+      expect(root(container).className).toContain('mdt-text-size-body-large');
     });
 
     it('carries no shadow, because it does not float', () => {

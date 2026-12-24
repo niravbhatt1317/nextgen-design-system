@@ -25,7 +25,7 @@ export const toolbarButtonVariants = cva(
     'mdt-relative mdt-inline-flex mdt-h-8 mdt-shrink-0 mdt-items-center mdt-gap-space-150',
     'mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background',
     // 13px is the console's toolbar type: between the library's 12 and 14.
-    'mdt-whitespace-nowrap mdt-text-[13px] mdt-font-medium mdt-leading-none mdt-text-neutral-90',
+    'mdt-whitespace-nowrap mdt-text-size-body mdt-font-medium mdt-leading-flat mdt-text-neutral-90',
     'mdt-transition-colors',
     '[&_svg]:mdt-pointer-events-none [&_svg]:mdt-size-3.5 [&_svg]:mdt-shrink-0',
     // hover and keyboard focus: the ground lifts one step, the edge turns slate

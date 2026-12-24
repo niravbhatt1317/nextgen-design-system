@@ -28,8 +28,8 @@ export const calloutVariants = cva(
     variants: {
       tone: FEEDBACK_SURFACE,
       size: {
-        sm: 'mdt-gap-space-250 mdt-px-space-300 mdt-py-space-250 mdt-text-xs mdt-leading-450',
-        md: 'mdt-gap-space-300 mdt-px-space-400 mdt-py-space-300 mdt-text-sm mdt-leading-500',
+        sm: 'mdt-gap-space-250 mdt-px-space-300 mdt-py-space-250 mdt-text-size-body-small mdt-leading-450',
+        md: 'mdt-gap-space-300 mdt-px-space-400 mdt-py-space-300 mdt-text-size-body-large mdt-leading-500',
       },
       variant: {
         tinted: '',
@@ -71,8 +71,8 @@ const LINE_BOX: Record<CalloutSize, string> = {
 };
 
 const TITLE_SIZE: Record<CalloutSize, string> = {
-  sm: 'mdt-text-xs',
-  md: 'mdt-text-sm',
+  sm: 'mdt-text-size-body-small',
+  md: 'mdt-text-size-body-large',
 };
 
 /**

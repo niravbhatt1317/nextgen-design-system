@@ -157,8 +157,8 @@ const Rung = ({
       <span
         style={{
           display: 'block',
-          fontSize: 11,
-          fontWeight: 600,
+          fontSize: 'var(--mdt-font-size-caption)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
           color: isInk ? 'hsl(var(--mdt-blue-60))' : 'hsl(var(--mdt-muted-foreground))',
         }}
       >
@@ -189,13 +189,27 @@ const Ladder = ({ family }: { family: Family }): ReactNode => (
         marginBottom: 8,
       }}
     >
-      <span style={{ fontSize: 14, fontWeight: 600 }}>{family.name}</span>
-      <span style={{ fontSize: 12, color: 'hsl(var(--mdt-muted-foreground))' }}>{family.role}</span>
+      <span
+        style={{
+          fontSize: 'var(--mdt-font-size-body-large)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+        }}
+      >
+        {family.name}
+      </span>
+      <span
+        style={{
+          fontSize: 'var(--mdt-font-size-body-small)',
+          color: 'hsl(var(--mdt-muted-foreground))',
+        }}
+      >
+        {family.role}
+      </span>
       {family.added ? (
         <span
           style={{
-            fontSize: 11,
-            fontWeight: 500,
+            fontSize: 'var(--mdt-font-size-caption)',
+            fontWeight: 'var(--mdt-font-weight-medium)',
             padding: '2px 8px',
             borderRadius: 999,
             background: 'hsl(var(--mdt-indigo-10))',
@@ -206,7 +220,13 @@ const Ladder = ({ family }: { family: Family }): ReactNode => (
         </span>
       ) : null}
       {family.ink !== null ? (
-        <span style={{ ...mono, fontSize: 11, color: 'hsl(var(--mdt-muted-foreground))' }}>
+        <span
+          style={{
+            ...mono,
+            fontSize: 'var(--mdt-font-size-caption)',
+            color: 'hsl(var(--mdt-muted-foreground))',
+          }}
+        >
           text at −{family.ink}
         </span>
       ) : null}
@@ -292,7 +312,14 @@ export const WhatEachShadeIsFor: Story = {
         What each shade is for
       </Title>
       <div style={{ overflowX: 'auto' }}>
-        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 560, fontSize: 13.5 }}>
+        <table
+          style={{
+            borderCollapse: 'collapse',
+            width: '100%',
+            minWidth: 560,
+            fontSize: 'var(--mdt-font-size-body)',
+          }}
+        >
           <thead>
             <tr>
               {['', 'Step', 'Job', 'What you draw with it'].map((h) => (
@@ -300,8 +327,8 @@ export const WhatEachShadeIsFor: Story = {
                   key={h}
                   style={{
                     textAlign: 'left',
-                    fontSize: 11,
-                    fontWeight: 600,
+                    fontSize: 'var(--mdt-font-size-caption)',
+                    fontWeight: 'var(--mdt-font-weight-semibold)',
                     letterSpacing: 'var(--mdt-tracking-caps)',
                     textTransform: 'uppercase',
                     color: 'hsl(var(--mdt-muted-foreground))',
@@ -350,7 +377,7 @@ export const WhatEachShadeIsFor: Story = {
                     style={{
                       padding: '9px 14px 9px 0',
                       borderBottom: '1px solid hsl(var(--mdt-border) / 0.5)',
-                      fontWeight: 600,
+                      fontWeight: 'var(--mdt-font-weight-semibold)',
                     }}
                   >
                     {job[0]}
@@ -403,8 +430,8 @@ export const TextOnATint: Story = {
                   gap: 6,
                   padding: '4px 11px',
                   borderRadius: 6,
-                  fontSize: 12.5,
-                  fontWeight: 500,
+                  fontSize: 'var(--mdt-font-size-body-small)',
+                  fontWeight: 'var(--mdt-font-weight-medium)',
                   background: tint,
                   color: ink,
                 }}
@@ -418,7 +445,7 @@ export const TextOnATint: Story = {
                   display: 'block',
                   marginTop: 4,
                   fontSize: 'var(--mdt-font-size-caption)',
-                  fontWeight: 600,
+                  fontWeight: 'var(--mdt-font-weight-semibold)',
                   color: passes ? 'hsl(var(--mdt-green-80))' : 'hsl(var(--mdt-red-70))',
                 }}
               >
@@ -479,7 +506,14 @@ export const StillDisagreed: Story = {
           Where the console and the library disagree
         </Title>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 620, fontSize: 13 }}>
+          <table
+            style={{
+              borderCollapse: 'collapse',
+              width: '100%',
+              minWidth: 620,
+              fontSize: 'var(--mdt-font-size-body)',
+            }}
+          >
             <thead>
               <tr>
                 {['Token', 'This library', 'The console', 'Apart'].map((h) => (
@@ -487,8 +521,8 @@ export const StillDisagreed: Story = {
                     key={h}
                     style={{
                       textAlign: 'left',
-                      fontSize: 11,
-                      fontWeight: 600,
+                      fontSize: 'var(--mdt-font-size-caption)',
+                      fontWeight: 'var(--mdt-font-weight-semibold)',
                       letterSpacing: 'var(--mdt-tracking-caps)',
                       textTransform: 'uppercase',
                       color: 'hsl(var(--mdt-muted-foreground))',
@@ -507,7 +541,7 @@ export const StillDisagreed: Story = {
                   <td
                     style={{
                       ...mono,
-                      fontWeight: 600,
+                      fontWeight: 'var(--mdt-font-weight-semibold)',
                       padding: '9px 14px 9px 0',
                       borderBottom: '1px solid hsl(var(--mdt-border) / 0.5)',
                     }}
@@ -539,13 +573,13 @@ export const StillDisagreed: Story = {
                           border: '1px solid hsl(var(--mdt-border))',
                         }}
                       />
-                      <span style={{ ...mono, fontSize: 11.5 }}>{hex}</span>
+                      <span style={{ ...mono, fontSize: 'var(--mdt-font-size-code)' }}>{hex}</span>
                     </td>
                   ))}
                   <td
                     style={{
                       ...mono,
-                      fontWeight: 600,
+                      fontWeight: 'var(--mdt-font-weight-semibold)',
                       fontVariantNumeric: 'tabular-nums',
                       padding: '9px 14px 9px 0',
                       borderBottom: '1px solid hsl(var(--mdt-border) / 0.5)',
@@ -560,7 +594,13 @@ export const StillDisagreed: Story = {
             </tbody>
           </table>
         </div>
-        <p style={{ marginTop: 12, fontSize: 12.5, color: 'hsl(var(--mdt-muted-foreground))' }}>
+        <p
+          style={{
+            marginTop: 12,
+            fontSize: 'var(--mdt-font-size-body-small)',
+            color: 'hsl(var(--mdt-muted-foreground))',
+          }}
+        >
           Plus {SLIGHT} more that differ only slightly — rounding and near-misses, but still two
           answers to the same name.
         </p>

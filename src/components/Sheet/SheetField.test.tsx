@@ -21,14 +21,15 @@ describe('SheetField - the fact row', () => {
   it('reads the value in the reading ink and the label in the secondary ink, both 13 / 20', () => {
     render(<SheetField label="Email">sarah@company.com</SheetField>);
     const label = screen.getByText('Email');
-    expect(label).toHaveClass('mdt-text-[13px]', 'mdt-leading-500', 'mdt-text-neutral-90');
+    // the body step is 13 on its own 20 line, so no leading class is written
+    expect(label).toHaveClass('mdt-text-size-body', 'mdt-text-neutral-90');
     const value = screen.getByText('sarah@company.com');
     expect(value).toHaveClass(
       'mdt-flex',
       'mdt-flex-wrap',
       'mdt-gap-space-150',
+      'mdt-text-size-body',
       'mdt-font-medium',
-      'mdt-leading-500',
       'mdt-text-neutral-150'
     );
   });

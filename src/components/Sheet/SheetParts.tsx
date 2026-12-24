@@ -1,7 +1,9 @@
 import { forwardRef, useContext } from 'react';
 import { cn } from '../../utils/cn';
 import { metaLine } from '../_internal/MetaLine/metaLine';
+import { Heading } from '../Heading';
 import { InfoTip } from '../InfoTip';
+import { Text } from '../Text';
 import { SheetDividersContext, SheetFrameContext } from './Sheet';
 import type {
   SheetFieldProps,
@@ -60,22 +62,24 @@ const SheetIdentity = forwardRef<HTMLDivElement, SheetIdentityProps>(
           <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100">
             <div className="mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200">
               {/* the name 16/600 in the heading ink, as the drawer's title and its section heads */}
-              <span className="mdt-truncate mdt-text-base mdt-font-semibold mdt-leading-6 mdt-text-neutral-150">
+              <Text size="heading-small" weight="semibold" tone="primary" truncate>
                 {name}
-              </span>
+              </Text>
               {status}
             </div>
             {lines?.map((line, i) => (
-              <div
+              <Text
+                as="div"
+                size="body"
                 // eslint-disable-next-line react/no-array-index-key -- the lines are positional and never reorder
                 key={i}
                 /* 13 in the drawers' muted ink (the console's `t.muted`, #8FA0BD - neutral-50 here), the parts split by
                  * a 1 × 14 hairline in neutral-40 with 8 each side (the agent and collector drawers' line); whole parts
                  * wrap onto the next line when the words are short of room (beside the actions at 560) */
-                className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-text-[13px] mdt-leading-5 mdt-text-neutral-50 [&>span]:mdt-whitespace-nowrap"
+                className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-text-neutral-50 [&>span]:mdt-whitespace-nowrap"
               >
                 {Array.isArray(line) ? metaLine(line, { rule: 'strong' }) : line}
-              </div>
+              </Text>
             ))}
           </div>
           {hasActions && (
@@ -141,15 +145,20 @@ const SheetSection = forwardRef<HTMLElement, SheetSectionProps>(
           data-slot="sheet-section-head"
           className="mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-gap-space-300"
         >
-          <h3 className="mdt-text-sm mdt-font-semibold mdt-leading-500 mdt-text-neutral-150">
+          <Heading level={3} tone="primary">
             {title}
-          </h3>
+          </Heading>
           {action}
         </div>
         {hint !== undefined && (
-          <p className="mdt-mt-space-100 mdt-text-xs mdt-leading-450 mdt-text-neutral-70">
+          <Text
+            as="p"
+            size="body-small"
+            leading="450"
+            className="mdt-mt-space-100 mdt-text-neutral-70"
+          >
             {hint}
-          </p>
+          </Text>
         )}
         {children !== undefined && (
           <div
@@ -225,15 +234,25 @@ const SheetField = forwardRef<HTMLDivElement, SheetFieldProps>(
         )}
         {...props}
       >
-        <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-100 mdt-text-[13px] mdt-leading-500 mdt-text-neutral-90">
+        <Text
+          size="body"
+          tone="secondary"
+          className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-100"
+        >
           {htmlFor === undefined ? label : <label htmlFor={htmlFor}>{label}</label>}
           {info !== undefined && info !== null ? (
             <InfoTip label={infoLabel ?? named}>{info}</InfoTip>
           ) : null}
-        </span>
-        <div className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-150 mdt-text-[13px] mdt-font-medium mdt-leading-500 mdt-text-neutral-150">
+        </Text>
+        <Text
+          as="div"
+          size="body"
+          weight="medium"
+          tone="primary"
+          className="mdt-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-150"
+        >
           {children ?? '-'}
-        </div>
+        </Text>
       </div>
     );
   }

@@ -24,9 +24,9 @@ describe('SheetSection - the console drawer section', () => {
   it('sets the heading 14/600 on a 20 line in the title ink', () => {
     render(<SheetSection title="Health" />);
     expect(screen.getByRole('heading', { name: 'Health' })).toHaveClass(
-      'mdt-text-sm',
+      // the body-large step is 14 on its own 20 line, so no leading class is written
+      'mdt-text-size-body-large',
       'mdt-font-semibold',
-      'mdt-leading-500',
       'mdt-text-neutral-150'
     );
   });
@@ -35,7 +35,7 @@ describe('SheetSection - the console drawer section', () => {
     render(<SheetSection title="Health" hint="The last 24 hours." />);
     expect(screen.getByText('The last 24 hours.')).toHaveClass(
       'mdt-mt-space-100',
-      'mdt-text-xs',
+      'mdt-text-size-body-small',
       'mdt-leading-450',
       'mdt-text-neutral-70'
     );
