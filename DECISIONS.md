@@ -77,6 +77,27 @@ and drawers; it was 19.5px and is 20. The 85 converted lines, and every other li
 conversion with the ratio it had before, are in `docs/LEADING-CONVERSION-RECORD.md` and the JSON
 beside it.
 
+### Text and Heading are built, shaped by what the product measured
+
+**Nirav.** A first design with fixed defaults was tested before anything was built: every text on
+the console's 68 pages and this library's 1,131 stories was measured, and three console screens and
+six library files were migrated onto a prototype. It fitted 8% of the console's self-styled text.
+Sizes and weights matched; colour and line height did not. "Do build now and then again test and
+will make that 6 changes again if needed or if any new comes in."
+
+- **Weight and ink default to `inherit`.** Most text sits inside a part that already chose them.
+- **The inks are the rulebook's** (C-45 to C-47): `primary` neutral-150, `secondary` neutral-90,
+  `muted`, `faint`, `foreground`. No colour was added.
+- **`leading` reaches every ladder step, and `inherit`.** A size still brings its own line height.
+- **`Text` reaches 16px; `Heading` separates level from size**, is always semibold, and can draw a
+  span or div that keeps the heading role.
+- **No margin reset except on a paragraph and a heading; refs are forwarded.**
+- **Re-tested the same way:** 75% of the console's self-styled text fits with props alone (94% of
+  inline-styled, 42% of CSS-class-styled); the same nine files went from 12 conversions without a
+  type override to 38.
+- **Not for CSS-class screens yet.** Where another stylesheet restyles a class by its ancestor, a
+  converted element breaks that page; that needs a change in the console first.
+
 ---
 
 ## 2026-12-22

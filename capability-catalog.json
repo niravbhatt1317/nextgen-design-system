@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1683,
+  "capabilityCount": 1700,
   "counts": {
-    "story": 1112,
-    "component": 419,
-    "utility": 110,
+    "story": 1126,
+    "component": 421,
+    "utility": 111,
     "hook": 42
   },
   "capabilities": [
@@ -638,6 +638,16 @@
       "propDocs": ""
     },
     {
+      "name": "AsLabel",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / AsLabel",
+      "doc": "New Components/Text AsLabel",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "AsLink",
       "kind": "story",
       "file": "src/components/Button/Button.stories.tsx",
@@ -664,6 +674,16 @@
       "area": "Grid",
       "summary": "Story: Layout/Grid / AsList",
       "doc": "Layout/Grid AsList",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "AsSpan",
+      "kind": "story",
+      "file": "src/components/Heading/Heading.stories.tsx",
+      "area": "Heading",
+      "summary": "Story: New Components/Heading / AsSpan",
+      "doc": "New Components/Heading AsSpan",
       "props": [],
       "propDocs": ""
     },
@@ -3605,6 +3625,16 @@
     {
       "name": "Default",
       "kind": "story",
+      "file": "src/components/Heading/Heading.stories.tsx",
+      "area": "Heading",
+      "summary": "Story: New Components/Heading / Default",
+      "doc": "New Components/Heading Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
       "file": "src/components/HoverCard/HoverCard.stories.tsx",
       "area": "HoverCard",
       "summary": "Story: Components/HoverCard / Default",
@@ -4019,6 +4049,16 @@
       "area": "TargetBuilder",
       "summary": "Story: New Components/TargetBuilder / Default",
       "doc": "New Components/TargetBuilder Default",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Default",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Default",
+      "doc": "New Components/Text Default",
       "props": [],
       "propDocs": ""
     },
@@ -6295,6 +6335,28 @@
       "propDocs": ""
     },
     {
+      "name": "Heading",
+      "kind": "component",
+      "file": "src/components/Heading/Heading.tsx",
+      "area": "Heading",
+      "summary": "Heading - a title on the type scale, where the level says what it means and the size says how big it looks.",
+      "doc": "Heading - a title on the type scale, where the level says what it means and the size says how big it looks. Always semibold: a heading takes its rank from size, never from weight (T-19), so there is no weight prop. The tight letter spacing comes with the three display sizes and can be asked for below them. `as` draws a span or div for a title inside an element that cannot hold a heading tag; it keeps the heading role and level for a screen reader, unless `semantic` is turned off (a title inside a button may not be a heading). A prop wins over `className`, as in `Text`. ```tsx <Heading level={1}>Credential profiles</Heading> <Heading level={2} size=\"body-large\" tone=\"primary\">Identity and protocol</Heading> ```",
+      "props": [
+        "children",
+        "level",
+        "size",
+        "tone",
+        "leading",
+        "tight",
+        "truncate",
+        "as",
+        "semantic",
+        "keepMargin",
+        "className"
+      ],
+      "propDocs": "What the heading means: 1 to 6 draws h1 to h6. It does not choose the size. How big it looks: body 13/20, body-large 14/20, heading-small 16/24, heading 20/28, display 24/32, display-large 30/36, display-xlarge 32/36. The ink. `inherit` writes no colour. A leading step, to depart from the size's own line height. The tight letter spacing. Keeps one line with an ellipsis. Draws a span or div that still announces as a heading of this level - for a title inside an element that cannot hold a heading tag. With `as`: whether it announces as a heading. Turn it off where a heading is not allowed, such as a title inside a button. Leaves the heading's own margin alone, for when a class of yours gives it one. Classes of your own. A prop you pass wins over a class here that sets the same thing; a class here wins over a default you did not pass."
+    },
+    {
       "name": "HeadingOnly",
       "kind": "story",
       "file": "src/components/PageFrame/PageFrame.stories.tsx",
@@ -7919,6 +7981,16 @@
       "propDocs": ""
     },
     {
+      "name": "Leading",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Leading",
+      "doc": "New Components/Text Leading",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "LeadingSlot",
       "kind": "story",
       "file": "src/components/TagPill/TagPill.stories.tsx",
@@ -8136,6 +8208,16 @@
       "area": "Stacked bars",
       "summary": "Story: New Components/Chart/Stacked bars / LegendSwitch",
       "doc": "New Components/Chart/Stacked bars LegendSwitch",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Levels",
+      "kind": "story",
+      "file": "src/components/Heading/Heading.stories.tsx",
+      "area": "Heading",
+      "summary": "Story: New Components/Heading / Levels",
+      "doc": "New Components/Heading Levels",
       "props": [],
       "propDocs": ""
     },
@@ -12550,6 +12632,16 @@
     {
       "name": "Sizes",
       "kind": "story",
+      "file": "src/components/Heading/Heading.stories.tsx",
+      "area": "Heading",
+      "summary": "Story: New Components/Heading / Sizes",
+      "doc": "New Components/Heading Sizes",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Sizes",
+      "kind": "story",
       "file": "src/components/Icon/Icon.stories.tsx",
       "area": "Icon",
       "summary": "Story: New Components/Icon / Sizes",
@@ -12674,6 +12766,16 @@
       "area": "Switch Old",
       "summary": "Story: Deprecated 2/Switch Old / Sizes",
       "doc": "Deprecated 2/Switch Old Sizes",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Sizes",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Sizes",
+      "doc": "New Components/Text Sizes",
       "props": [],
       "propDocs": ""
     },
@@ -14825,6 +14927,16 @@
       "propDocs": "The value of the tab. Must be unique within the Tabs component. A glyph before the label. A prop rather than something you put in `children` so the spacing is the same on every tab in the product. Hand-placing it meant each caller picked their own margin, and they did not agree. A count or status after the label - usually a `Badge`. Pairs with `icon`: a tab can carry a glyph, a label and a count all at once, which is the shape most navigation actually needs. Shows a close control on the tab. For tab bars the person builds themselves - a set of open documents, a saved view per tab - rather than fixed navigation. Fixed sections should not be closable; there is nothing to put back. Called when the close control is used. What a screen reader says for the close control. Falls back to \"Close <label>\" when the tab's label is plain text. Visual style variant (should match TabsListOld2 variant) Whether the tab trigger should take full width Whether the tab is disabled"
     },
     {
+      "name": "Tabular",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Tabular",
+      "doc": "New Components/Text Tabular",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "TagList",
       "kind": "component",
       "file": "src/components/Table/TableCells.tsx",
@@ -14914,6 +15026,29 @@
         "fileHint"
       ],
       "propDocs": "The types offered in the picker, in order. The targets added so far, drawn as rows above the add row. Called with the whole new list after an Add, a Save on a row, or a Remove. The field's label over the builder - \"Include targets\", \"Exclusions\". The type the picker opens on, and returns to after each Add. Left empty, the picker shows `placeholder` until a type is chosen. Called when the picked type changes - by hand, or back to `defaultKind` after an Add. The picker's placeholder while no type is picked. @default 'Add a target - choose a type…' The badge tone on every row: `info` for targets that are included, `danger` for exclusions. A `file` kind's Upload: return the chosen file's name to add it as an entry, or nothing to add none. Left unset, Upload adds `<kind>.csv`. The line beside Upload for a `file` kind. @default 'Single-column CSV - one entry per row, no header.'"
+    },
+    {
+      "name": "Text",
+      "kind": "component",
+      "file": "src/components/Text/Text.tsx",
+      "area": "Text",
+      "summary": "",
+      "doc": "",
+      "props": [
+        "children",
+        "size",
+        "className",
+        "weight",
+        "tone",
+        "leading",
+        "as",
+        "truncate",
+        "tabular",
+        "tight",
+        "keepMargin",
+        "htmlFor"
+      ],
+      "propDocs": "The type step. Each brings its own line height: caption 11/16, body-small 12/16, body 13/20, body-large 14/20, heading-small 16/24, code 12/18 in the mono face. `inherit` sets neither, for text that only needs a weight or ink. Classes of your own. A prop you pass wins over a class here that sets the same thing; a class here wins over a default you did not pass. `inherit` writes no weight, so the text keeps its parent's. `bold` has one job: a word made strong inside a sentence. The ink. `inherit` writes no colour. A leading step, to depart from the size's own line height; `inherit` hands it back to the parent (inside a table cell or a button). The element drawn. `true` keeps one line with an ellipsis; `2` or `3` clamps to that many lines. Fixed-width figures, for numbers in a column. The tight letter spacing, for a title drawn as a span. Leaves a paragraph's own margin alone. A paragraph is reset to no margin by default; set this when a class of yours gives it one. With `as=\"label\"`: the id of the control this labels."
     },
     {
       "name": "Text",
@@ -15556,6 +15691,16 @@
       "propDocs": ""
     },
     {
+      "name": "Tones",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Tones",
+      "doc": "New Components/Text Tones",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "Toolbar",
       "kind": "component",
       "file": "src/components/Toolbar/Toolbar.tsx",
@@ -15863,6 +16008,36 @@
       "area": "Select Old",
       "summary": "Story: Deprecated 2/Select Old / TriggerVariants",
       "doc": "Deprecated 2/Select Old TriggerVariants",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Truncate",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Truncate",
+      "doc": "New Components/Text Truncate",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "truncateClass",
+      "kind": "utility",
+      "file": "src/components/Text/textStyles.ts",
+      "area": "Text",
+      "summary": "The truncation class for a `truncate` prop: `true` is one line.",
+      "doc": "The truncation class for a `truncate` prop: `true` is one line.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Truncated",
+      "kind": "story",
+      "file": "src/components/Heading/Heading.stories.tsx",
+      "area": "Heading",
+      "summary": "Story: New Components/Heading / Truncated",
+      "doc": "New Components/Heading Truncated",
       "props": [],
       "propDocs": ""
     },
@@ -16773,6 +16948,16 @@
       "area": "DatePicker",
       "summary": "The day of the week, 0 = Sunday.",
       "doc": "The day of the week, 0 = Sunday.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "Weights",
+      "kind": "story",
+      "file": "src/components/Text/Text.stories.tsx",
+      "area": "Text",
+      "summary": "Story: New Components/Text / Weights",
+      "doc": "New Components/Text Weights",
       "props": [],
       "propDocs": ""
     },
@@ -18093,6 +18278,16 @@
       "area": "TargetBuilder",
       "summary": "Story: New Components/TargetBuilder / WithTargets",
       "doc": "New Components/TargetBuilder WithTargets",
+      "props": [],
+      "propDocs": ""
+    },
+    {
+      "name": "WithText",
+      "kind": "story",
+      "file": "src/components/Heading/Heading.stories.tsx",
+      "area": "Heading",
+      "summary": "Story: New Components/Heading / WithText",
+      "doc": "New Components/Heading WithText",
       "props": [],
       "propDocs": ""
     },

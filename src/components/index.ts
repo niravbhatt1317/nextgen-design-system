@@ -1418,3 +1418,17 @@ export type {
   StackedBarsSide,
   StackedBarsProps,
 } from './Chart';
+
+// Text and Heading — type on the scale as components (2026-12-24)
+export { Text, textVariants } from './Text';
+export type {
+  TextElement,
+  TextLeading,
+  TextProps,
+  TextSize,
+  TextTone,
+  TextTruncate,
+  TextWeight,
+} from './Text';
+export { Heading } from './Heading';
+export type { HeadingLevel, HeadingProps, HeadingSize } from './Heading';
