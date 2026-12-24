@@ -236,7 +236,7 @@ export const CardLoadingState: Story = {
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4">
         <Spinner size="lg" variant="primary" />
         <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-1">
-          <h3 className="mdt-text-lg mdt-font-semibold mdt-text-card-foreground">
+          <h3 className="mdt-text-size-heading-small mdt-font-semibold mdt-text-card-foreground">
             Loading Content
           </h3>
           <p className="mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">

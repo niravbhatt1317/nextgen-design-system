@@ -315,7 +315,7 @@ export const Controlled: Story = {
 export const SettingsPanel: Story = {
   render: () => (
     <div className="mdt-w-80 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-6">
-      <h3 className="mdt-mb-4 mdt-text-lg mdt-font-semibold mdt-text-foreground">
+      <h3 className="mdt-mb-4 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
         Notification Settings
       </h3>
       <div className="mdt-space-y-4">
@@ -405,7 +405,7 @@ export const FormIntegration: Story = {
         onSubmit={handleSubmit}
         className="mdt-w-96 mdt-space-y-4 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-6"
       >
-        <h3 className="mdt-mb-4 mdt-text-lg mdt-font-semibold mdt-text-foreground">
+        <h3 className="mdt-mb-4 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
           Sign-in and mail
         </h3>
 

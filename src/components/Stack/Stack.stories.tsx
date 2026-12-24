@@ -239,15 +239,15 @@ export const HorizontalWithDivider: Story = {
     children: (
       <>
         <div className="mdt-text-center">
-          <div className="mdt-text-size-display mdt-font-bold">1.2K</div>
+          <div className="mdt-text-size-display mdt-font-semibold">1.2K</div>
           <div className="mdt-text-size-body-large mdt-text-secondary-foreground">Followers</div>
         </div>
         <div className="mdt-text-center">
-          <div className="mdt-text-size-display mdt-font-bold">543</div>
+          <div className="mdt-text-size-display mdt-font-semibold">543</div>
           <div className="mdt-text-size-body-large mdt-text-secondary-foreground">Following</div>
         </div>
         <div className="mdt-text-center">
-          <div className="mdt-text-size-display mdt-font-bold">89</div>
+          <div className="mdt-text-size-display mdt-font-semibold">89</div>
           <div className="mdt-text-size-body-large mdt-text-secondary-foreground">Posts</div>
         </div>
       </>
@@ -436,7 +436,7 @@ export const NestedStacks: Story = {
   render: () => (
     <Stack gap="lg" className="mdt-w-96">
       <div className="mdt-rounded-lg mdt-border mdt-border-border mdt-p-4">
-        <h3 className="mdt-mb-4 mdt-text-lg mdt-font-bold">Profile Card</h3>
+        <h3 className="mdt-mb-4 mdt-text-size-heading-small mdt-font-semibold">Profile Card</h3>
         <Stack gap="md">
           <div className="mdt-text-center">
             <div className="mdt-mx-auto mdt-mb-2 mdt-h-20 mdt-w-20 mdt-rounded-full mdt-bg-primary" />
@@ -448,17 +448,17 @@ export const NestedStacks: Story = {
 
           <Stack direction="horizontal" justify="around" gap="sm">
             <div className="mdt-text-center">
-              <div className="mdt-font-bold">1.2K</div>
+              <div className="mdt-font-semibold">1.2K</div>
               <div className="mdt-text-size-body-small mdt-text-secondary-foreground">Posts</div>
             </div>
             <div className="mdt-text-center">
-              <div className="mdt-font-bold">5.4K</div>
+              <div className="mdt-font-semibold">5.4K</div>
               <div className="mdt-text-size-body-small mdt-text-secondary-foreground">
                 Followers
               </div>
             </div>
             <div className="mdt-text-center">
-              <div className="mdt-font-bold">890</div>
+              <div className="mdt-font-semibold">890</div>
               <div className="mdt-text-size-body-small mdt-text-secondary-foreground">
                 Following
               </div>

@@ -227,7 +227,7 @@ export const Default: Story = {
           <HoverCardContent>
             <div className="mdt-flex mdt-gap-4">
               <div className="mdt-flex mdt-h-12 mdt-w-12 mdt-items-center mdt-justify-center mdt-rounded-full mdt-bg-primary mdt-text-primary-foreground">
-                <span className="mdt-text-lg mdt-font-semibold">N</span>
+                <span className="mdt-text-size-heading-small mdt-font-semibold">N</span>
               </div>
               <div className="mdt-space-y-1">
                 <h4 className="mdt-text-size-body-large mdt-font-semibold">@nextjs</h4>
@@ -268,7 +268,7 @@ export const WithAvatar: Story = {
             <div className="mdt-flex mdt-gap-4">
               <div className="mdt-h-14 mdt-w-14 mdt-overflow-hidden mdt-rounded-full mdt-bg-muted">
                 <div className="mdt-flex mdt-h-full mdt-w-full mdt-items-center mdt-justify-center mdt-bg-gradient-to-br mdt-from-purple-400 mdt-to-pink-600 mdt-text-white">
-                  <span className="mdt-text-size-heading mdt-font-bold">S</span>
+                  <span className="mdt-text-size-heading mdt-font-semibold">S</span>
                 </div>
               </div>
               <div className="mdt-flex-1 mdt-space-y-1">
@@ -464,7 +464,7 @@ export const RepositoryInfo: Story = {
         <div className="mdt-space-y-3">
           <div className="mdt-flex mdt-items-start mdt-gap-2">
             <div className="mdt-flex mdt-h-10 mdt-w-10 mdt-items-center mdt-justify-center mdt-rounded-md mdt-bg-blue-500 mdt-text-white">
-              <span className="mdt-text-lg mdt-font-bold">R</span>
+              <span className="mdt-text-size-heading-small mdt-font-semibold">R</span>
             </div>
             <div className="mdt-flex-1">
               <h4 className="mdt-font-semibold">facebook/react</h4>
@@ -557,7 +557,7 @@ export const CustomStyling: Story = {
           <div className="mdt-inline-flex mdt-rounded-full mdt-bg-primary mdt-px-3 mdt-py-1 mdt-text-size-body-small mdt-font-semibold mdt-text-primary-foreground">
             PRO
           </div>
-          <h4 className="mdt-text-lg mdt-font-bold">Unlock Premium Features</h4>
+          <h4 className="mdt-text-size-heading-small mdt-font-semibold">Unlock Premium Features</h4>
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             Get access to advanced analytics, priority support, and exclusive templates.
           </p>

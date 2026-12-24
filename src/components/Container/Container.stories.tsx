@@ -73,7 +73,7 @@ export const Default: Story = {
   args: {
     children: (
       <div className="mdt-rounded-lg mdt-border-2 mdt-border-dashed mdt-border-border mdt-bg-muted mdt-p-8 mdt-text-center">
-        <h2 className="mdt-text-size-display mdt-font-bold mdt-text-foreground">
+        <h2 className="mdt-text-size-display mdt-font-semibold mdt-text-foreground">
           Container Content
         </h2>
         <p className="mdt-mt-2 mdt-text-muted-foreground">
@@ -209,7 +209,7 @@ export const SemanticHTML: Story = {
     <div className="mdt-space-y-6">
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <Container as={'section' as any} maxWidth="lg" paddingY="lg" className="mdt-bg-muted">
-        <h2 className="mdt-text-size-heading mdt-font-bold mdt-text-foreground">
+        <h2 className="mdt-text-size-heading mdt-font-semibold mdt-text-foreground">
           Section Container
         </h2>
         <p className="mdt-mt-2 mdt-text-muted-foreground">
@@ -219,7 +219,7 @@ export const SemanticHTML: Story = {
 
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <Container as={'article' as any} maxWidth="md" padding="lg" className="mdt-bg-accent">
-        <h2 className="mdt-text-size-heading mdt-font-bold mdt-text-foreground">
+        <h2 className="mdt-text-size-heading mdt-font-semibold mdt-text-foreground">
           Article Container
         </h2>
         <p className="mdt-mt-2 mdt-text-muted-foreground">
@@ -230,7 +230,7 @@ export const SemanticHTML: Story = {
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <Container as={'main' as any} maxWidth="xl" padding="lg">
         <div className="mdt-rounded-lg mdt-border mdt-border-border mdt-p-6">
-          <h2 className="mdt-text-size-heading mdt-font-bold mdt-text-foreground">
+          <h2 className="mdt-text-size-heading mdt-font-semibold mdt-text-foreground">
             Main Container
           </h2>
           <p className="mdt-mt-2 mdt-text-muted-foreground">
@@ -251,7 +251,7 @@ export const NotCentered: Story = {
     centered: false,
     children: (
       <div className="mdt-rounded-lg mdt-border-2 mdt-border-dashed mdt-border-border mdt-bg-muted mdt-p-8">
-        <h2 className="mdt-text-size-heading mdt-font-bold mdt-text-foreground">
+        <h2 className="mdt-text-size-heading mdt-font-semibold mdt-text-foreground">
           Left-aligned Container
         </h2>
         <p className="mdt-mt-2 mdt-text-muted-foreground">
@@ -269,7 +269,7 @@ export const NestedContainers: Story = {
   render: () => (
     <Container maxWidth="2xl" padding="lg" className="mdt-bg-accent">
       <div className="mdt-mb-4 mdt-text-center">
-        <h2 className="mdt-text-size-display mdt-font-bold">Outer Container (2xl)</h2>
+        <h2 className="mdt-text-size-display mdt-font-semibold">Outer Container (2xl)</h2>
       </div>
       <Container maxWidth="lg" padding="md" className="mdt-bg-background">
         <div className="mdt-mb-4 mdt-text-center">
@@ -277,7 +277,7 @@ export const NestedContainers: Story = {
         </div>
         <Container maxWidth="sm" padding="sm" className="mdt-bg-muted">
           <div className="mdt-text-center">
-            <h4 className="mdt-text-lg mdt-font-medium">Inner Container (sm)</h4>
+            <h4 className="mdt-text-size-heading-small mdt-font-medium">Inner Container (sm)</h4>
             <p className="mdt-mt-2 mdt-text-size-body-large mdt-text-muted-foreground">
               Containers can be nested for complex layouts.
             </p>
@@ -296,12 +296,12 @@ export const FullWidthImage: Story = {
     <div className="mdt-space-y-8">
       <Container maxWidth="full" padding="none">
         <div className="mdt-flex mdt-h-64 mdt-items-center mdt-justify-center mdt-bg-gradient-to-r mdt-from-primary mdt-to-secondary mdt-text-primary-foreground">
-          <h2 className="mdt-text-size-display-large mdt-font-bold">Full Width Hero Banner</h2>
+          <h2 className="mdt-text-size-display-large mdt-font-semibold">Full Width Hero Banner</h2>
         </div>
       </Container>
 
       <Container maxWidth="lg">
-        <h3 className="mdt-text-size-display mdt-font-bold">Regular Content</h3>
+        <h3 className="mdt-text-size-display mdt-font-semibold">Regular Content</h3>
         <p className="mdt-mt-4 mdt-text-muted-foreground">
           This content is in a regular container below the full-width banner.
         </p>

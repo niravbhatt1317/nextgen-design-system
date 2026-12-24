@@ -392,7 +392,7 @@ export const ringOption =
                  is centred on its own line instead, which left it 5.5 high — measured. The padding
                  drops it onto the same baseline, and the 1 on the left is the original's `dx`. */
               pc: {
-                fontSize: 15,
+                fontSize: CHART_SIZE.bodyLarge,
                 fontWeight: CHART_WEIGHT.medium,
                 color: p.text,
                 padding: [11, 0, 0, 1],

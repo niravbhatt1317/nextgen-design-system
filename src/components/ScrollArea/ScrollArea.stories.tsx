@@ -470,7 +470,7 @@ export const ImageGallery: Story = {
                   image.aspectRatio === 'portrait' ? 'mdt-h-48' : 'mdt-h-32'
                 }`}
               >
-                <span className="mdt-text-size-display mdt-font-bold mdt-text-primary">
+                <span className="mdt-text-size-display mdt-font-semibold mdt-text-primary">
                   {image.id}
                 </span>
               </div>

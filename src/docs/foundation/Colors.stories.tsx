@@ -312,7 +312,14 @@ export const WhatEachShadeIsFor: Story = {
         What each shade is for
       </Title>
       <div style={{ overflowX: 'auto' }}>
-        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 560, fontSize: 13.5 }}>
+        <table
+          style={{
+            borderCollapse: 'collapse',
+            width: '100%',
+            minWidth: 560,
+            fontSize: 'var(--mdt-font-size-body)',
+          }}
+        >
           <thead>
             <tr>
               {['', 'Step', 'Job', 'What you draw with it'].map((h) => (
@@ -423,7 +430,7 @@ export const TextOnATint: Story = {
                   gap: 6,
                   padding: '4px 11px',
                   borderRadius: 6,
-                  fontSize: 12.5,
+                  fontSize: 'var(--mdt-font-size-body-small)',
                   fontWeight: 'var(--mdt-font-weight-medium)',
                   background: tint,
                   color: ink,
@@ -566,7 +573,7 @@ export const StillDisagreed: Story = {
                           border: '1px solid hsl(var(--mdt-border))',
                         }}
                       />
-                      <span style={{ ...mono, fontSize: 11.5 }}>{hex}</span>
+                      <span style={{ ...mono, fontSize: 'var(--mdt-font-size-code)' }}>{hex}</span>
                     </td>
                   ))}
                   <td
@@ -587,7 +594,13 @@ export const StillDisagreed: Story = {
             </tbody>
           </table>
         </div>
-        <p style={{ marginTop: 12, fontSize: 12.5, color: 'hsl(var(--mdt-muted-foreground))' }}>
+        <p
+          style={{
+            marginTop: 12,
+            fontSize: 'var(--mdt-font-size-body-small)',
+            color: 'hsl(var(--mdt-muted-foreground))',
+          }}
+        >
           Plus {SLIGHT} more that differ only slightly — rounding and near-misses, but still two
           answers to the same name.
         </p>

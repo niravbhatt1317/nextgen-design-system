@@ -21,7 +21,7 @@ export const DeprecationBanner = ({ componentName, deprecationInfo }: Deprecatio
           ⚠️
         </div>
         <div className="mdt-flex-1">
-          <h3 className="mdt-mb-space-200 mdt-text-lg mdt-font-bold mdt-text-orange-900">
+          <h3 className="mdt-mb-space-200 mdt-text-size-heading-small mdt-font-semibold mdt-text-orange-900">
             Deprecated Component
           </h3>
           <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-text-orange-800">

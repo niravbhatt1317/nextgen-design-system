@@ -116,6 +116,26 @@ Measured over all 1,131 stories: 985 identical, 146 with a line-height change on
 or letter-spacing change, largest shift 2.5px. Stories, docs and deprecated components are not in
 this pass.
 
+### The off-scale leftovers in stories and docs move to the nearest step
+
+Nirav, 2026-12-24, after a page showing each value as drawn and on the steps either side: "i will go
+woth wha you recommend fro each and do that, except fro the 15px per-cent sign make it 14px."
+
+The rename left values the scale has no step for. All but one were in stories and docs pages, not in
+a shipped component. Ruled:
+
+- **18px demo titles → 16** (`size-heading-small`), 19 uses. They are titles inside a card or panel,
+  and the library's own Card and Dialog titles are 16.
+- **36px in the Typography doc's code samples → 32** (`size-display-xlarge`), 2 uses.
+- **15px section headings in the chart colour docs → 16**, 9 uses.
+- **Half-pixel sizes round down**: 14.5 → 14, 13.5 → 13, 12.5 → 12, and the 11.5 table header → 11.
+  The four 11.5 uses that are monospace token names and hex codes go to 12, the code step.
+- **The ring chart's per-cent sign: 15 → 14.** The one shipped value, and the one place the
+  recommendation (16) was not taken.
+- **Weight 700 on headings → 600**: the 2 inline uses, and the 33 demo headings and figures that
+  wore the bold class. Bold keeps its one job. The "B" on the Button group's bold-format button
+  stays bold, because bold is what it depicts.
+
 ## 2026-12-22
 
 ### Leading is its own ladder, numbered like spacing, and every type step carries a default

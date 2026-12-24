@@ -357,7 +357,7 @@ export const Header: Story = {
       align="center"
       className="mdt-border-b mdt-border-border mdt-bg-background mdt-px-6 mdt-py-4"
     >
-      <div className="mdt-text-lg mdt-font-bold">Logo</div>
+      <div className="mdt-text-size-heading-small mdt-font-semibold">Logo</div>
       <Flex as={'nav' as any} gap="lg" align="center">
         {/* eslint-enable @typescript-eslint/no-explicit-any */}
         <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
@@ -392,7 +392,7 @@ export const CenteredCard: Story = {
       gap="md"
       className="mdt-h-64 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card"
     >
-      <div className="mdt-text-size-display mdt-font-bold">Welcome</div>
+      <div className="mdt-text-size-display mdt-font-semibold">Welcome</div>
       <p className="mdt-text-size-body-large mdt-text-muted-foreground">
         This content is perfectly centered
       </p>
@@ -448,7 +448,7 @@ export const ButtonGroup: Story = {
 export const FormActions: Story = {
   render: () => (
     <div className="mdt-w-full mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-      <h3 className="mdt-mb-4 mdt-text-lg mdt-font-semibold">Create Account</h3>
+      <h3 className="mdt-mb-4 mdt-text-size-heading-small mdt-font-semibold">Create Account</h3>
       <div className="mdt-mb-4 mdt-space-y-4">
         <input
           type="text"

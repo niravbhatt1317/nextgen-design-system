@@ -217,7 +217,7 @@ const th: CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
   borderBottom: '1px solid hsl(var(--mdt-border))',
-  fontSize: 11.5,
+  fontSize: 'var(--mdt-font-size-caption)',
   fontWeight: 'var(--mdt-font-weight-semibold)',
   letterSpacing: 'var(--mdt-tracking-caps)',
   textTransform: 'uppercase',
@@ -347,7 +347,11 @@ const Group = ({
   return (
     <section style={{ marginBottom: 34 }}>
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 4px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
       >
         {heading}
       </h2>
@@ -455,7 +459,11 @@ const SwitchProof = (): ReactNode => {
   return (
     <section style={{ marginBottom: 34 }}>
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 4px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
       >
         See it work
       </h2>
@@ -523,7 +531,7 @@ const WhichColour = (): ReactNode => (
           <tr key={j.question}>
             <td style={{ ...td, fontWeight: 'var(--mdt-font-weight-semibold)' }}>{j.question}</td>
             <td style={td}>{j.use}</td>
-            <td style={{ ...td, ...mono, fontSize: 11.5 }}>{j.token}</td>
+            <td style={{ ...td, ...mono, fontSize: 'var(--mdt-font-size-code)' }}>{j.token}</td>
             <td style={{ ...td, color: 'hsl(var(--mdt-muted-foreground))' }}>{j.example}</td>
           </tr>
         ))}
@@ -544,7 +552,11 @@ export const Overview: Story = {
       </Title>
       <WhichColour />
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 10px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 10px',
+        }}
       >
         The three rules
       </h2>
@@ -573,7 +585,7 @@ export const Overview: Story = {
       </Note>
       <h2
         style={{
-          fontSize: 15,
+          fontSize: 'var(--mdt-font-size-heading-small)',
           fontWeight: 'var(--mdt-font-weight-semibold)',
           margin: '26px 0 10px',
         }}
@@ -746,7 +758,11 @@ export const Themes: Story = {
       </Note>
       <SwitchProof />
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 10px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 10px',
+        }}
       >
         Which theme to use
       </h2>
@@ -825,7 +841,9 @@ export const Furniture: Story = {
                     </div>
                   </td>
                   <td style={td}>{row.job}</td>
-                  <td style={{ ...td, ...mono, fontSize: 11.5 }}>{row.where}</td>
+                  <td style={{ ...td, ...mono, fontSize: 'var(--mdt-font-size-code)' }}>
+                    {row.where}
+                  </td>
                 </tr>
               );
             })}
@@ -871,7 +889,11 @@ export const Gaps: Story = {
         Gaps
       </Title>
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 4px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
       >
         1 — nothing shows &ldquo;above or below&rdquo;
       </h2>
@@ -882,7 +904,11 @@ export const Gaps: Story = {
         ruled but not built.
       </p>
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 4px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
       >
         2 — the third theme is missing
       </h2>
@@ -896,7 +922,11 @@ export const Gaps: Story = {
         than deciding.
       </p>
       <h2
-        style={{ fontSize: 15, fontWeight: 'var(--mdt-font-weight-semibold)', margin: '0 0 4px' }}
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
       >
         3 — the amber is under contrast on light
       </h2>

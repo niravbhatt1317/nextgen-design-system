@@ -265,7 +265,7 @@ export const LabelWithVariants: Story = {
 export const LoginFormExample: Story = {
   render: () => (
     <div className="mdt-mx-auto mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-      <h2 className="mdt-mb-6 mdt-text-center mdt-text-size-display mdt-font-bold">Sign In</h2>
+      <h2 className="mdt-mb-6 mdt-text-center mdt-text-size-display mdt-font-semibold">Sign In</h2>
 
       <button className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-size-body-large hover:mdt-bg-muted">
         Continue with Google
@@ -304,7 +304,7 @@ export const CustomLabelStyling: Story = {
     <div className="mdt-w-96 mdt-space-y-8">
       <div>
         <p className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium">Bold uppercase</p>
-        <Separator label="OR" labelClassName="mdt-font-bold mdt-uppercase" />
+        <Separator label="OR" labelClassName="mdt-font-semibold mdt-uppercase" />
       </div>
 
       <div>
@@ -440,7 +440,7 @@ export const SectionDivider: Story = {
   render: () => (
     <div className="mdt-w-96">
       <section>
-        <h2 className="mdt-mb-2 mdt-text-lg mdt-font-bold">Section 1</h2>
+        <h2 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Section 1</h2>
         <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           This is the first section with some content explaining the first topic.
         </p>
@@ -449,7 +449,7 @@ export const SectionDivider: Story = {
       <Separator spacing="lg" thickness="medium" />
 
       <section>
-        <h2 className="mdt-mb-2 mdt-text-lg mdt-font-bold">Section 2</h2>
+        <h2 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Section 2</h2>
         <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           This is the second section with different content.
         </p>
@@ -458,7 +458,7 @@ export const SectionDivider: Story = {
       <Separator spacing="lg" thickness="medium" />
 
       <section>
-        <h2 className="mdt-mb-2 mdt-text-lg mdt-font-bold">Section 3</h2>
+        <h2 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Section 3</h2>
         <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           This is the third section continuing the content.
         </p>

@@ -270,7 +270,7 @@ export const CardGrid: Story = {
           key={i}
           className="mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6 mdt-shadow-sm"
         >
-          <h3 className="mdt-mb-2 mdt-text-lg mdt-font-semibold">Card {i + 1}</h3>
+          <h3 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Card {i + 1}</h3>
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             This is a card component in a grid layout.
           </p>
@@ -305,7 +305,7 @@ export const Dashboard: Story = {
   render: () => (
     <Grid columns={4} rows={3} gap="md" className="mdt-h-96">
       <div className="mdt-col-span-3 mdt-row-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-        <h3 className="mdt-mb-2 mdt-text-lg mdt-font-semibold">Main Chart</h3>
+        <h3 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Main Chart</h3>
         <p className="mdt-text-size-body-large mdt-text-muted-foreground">Large chart area</p>
       </div>
 
@@ -329,7 +329,7 @@ export const ProductGrid: Story = {
   render: () => (
     <Grid columns={6} gap="md">
       <div className="mdt-col-span-2 mdt-row-span-2 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-        <h3 className="mdt-mb-2 mdt-text-lg mdt-font-semibold">Featured Product</h3>
+        <h3 className="mdt-mb-2 mdt-text-size-heading-small mdt-font-semibold">Featured Product</h3>
         <p className="mdt-text-size-body-large mdt-text-muted-foreground">Large featured item</p>
       </div>
 

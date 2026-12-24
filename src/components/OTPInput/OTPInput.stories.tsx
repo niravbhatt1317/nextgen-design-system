@@ -298,7 +298,7 @@ export const FormExample: Story = {
     return (
       <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4" style={{ width: '400px' }}>
         <div className="mdt-text-center">
-          <h3 className="mdt-text-lg mdt-font-semibold">Verify Your Account</h3>
+          <h3 className="mdt-text-size-heading-small mdt-font-semibold">Verify Your Account</h3>
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             Enter the 6-digit code sent to your phone
           </p>
@@ -422,7 +422,7 @@ export const PasteDemo: Story = {
     return (
       <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
         <div className="mdt-text-center">
-          <h3 className="mdt-text-lg mdt-font-semibold">Paste OTP</h3>
+          <h3 className="mdt-text-size-heading-small mdt-font-semibold">Paste OTP</h3>
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             Try pasting this code: <strong>987654</strong>
           </p>

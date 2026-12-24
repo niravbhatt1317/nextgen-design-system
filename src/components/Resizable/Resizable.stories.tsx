@@ -322,7 +322,7 @@ export const DashboardLayout: Story = {
             <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-tl-lg mdt-border-b mdt-border-r mdt-border-border mdt-bg-background mdt-p-4">
               <h3 className="mdt-text-size-body-large mdt-font-semibold">Revenue</h3>
               <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-size-display-large mdt-font-bold mdt-text-primary">
+                <span className="mdt-text-size-display-large mdt-font-semibold mdt-text-primary">
                   $45,231
                 </span>
               </div>
@@ -333,7 +333,7 @@ export const DashboardLayout: Story = {
             <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-tr-lg mdt-border-b mdt-border-border mdt-bg-background mdt-p-4">
               <h3 className="mdt-text-size-body-large mdt-font-semibold">Subscriptions</h3>
               <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-size-display-large mdt-font-bold mdt-text-green-70">
+                <span className="mdt-text-size-display-large mdt-font-semibold mdt-text-green-70">
                   +2,350
                 </span>
               </div>
@@ -348,7 +348,7 @@ export const DashboardLayout: Story = {
             <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-bl-lg mdt-border-r mdt-border-border mdt-bg-background mdt-p-4">
               <h3 className="mdt-text-size-body-large mdt-font-semibold">Active Users</h3>
               <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-size-display mdt-font-bold">1,234</span>
+                <span className="mdt-text-size-display mdt-font-semibold">1,234</span>
               </div>
             </div>
           </ResizablePanel>
@@ -357,7 +357,7 @@ export const DashboardLayout: Story = {
             <div className="mdt-flex mdt-h-full mdt-flex-col mdt-border-r mdt-border-border mdt-bg-background mdt-p-4">
               <h3 className="mdt-text-size-body-large mdt-font-semibold">Sales</h3>
               <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-size-display mdt-font-bold">567</span>
+                <span className="mdt-text-size-display mdt-font-semibold">567</span>
               </div>
             </div>
           </ResizablePanel>
@@ -366,7 +366,7 @@ export const DashboardLayout: Story = {
             <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-br-lg mdt-bg-background mdt-p-4">
               <h3 className="mdt-text-size-body-large mdt-font-semibold">Conversion</h3>
               <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-size-display mdt-font-bold mdt-text-destructive">
+                <span className="mdt-text-size-display mdt-font-semibold mdt-text-destructive">
                   12.4%
                 </span>
               </div>
