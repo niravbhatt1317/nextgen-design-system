@@ -297,7 +297,7 @@ export const PickCardFolds: Story = {
     const chosen = SHIP.find((s) => s.value === way) ?? SHIP[0];
     return (
       <Box>
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
           <span id="ship-label" className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             How it ships
           </span>

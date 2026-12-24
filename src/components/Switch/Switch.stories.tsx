@@ -128,9 +128,9 @@ export const Default: Story = {
  */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-end mdt-gap-8">
+    <div className="mdt-flex mdt-items-end mdt-gap-space-800">
       {SIZES.map((s) => (
-        <div key={s.size} className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+        <div key={s.size} className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
           <MotadataSwitch size={s.size} aria-label={`${s.size} switch`} />
           <span className={CAPTION}>{s.caption}</span>
         </div>
@@ -148,7 +148,7 @@ export const Sizes: Story = {
  */
 export const States: Story = {
   render: () => (
-    <div className="mdt-grid mdt-grid-cols-[120px_auto_auto] mdt-items-center mdt-gap-x-6 mdt-gap-y-4">
+    <div className="mdt-grid mdt-grid-cols-[120px_auto_auto] mdt-items-center mdt-gap-x-space-600 mdt-gap-y-space-400">
       <span />
       <span className={CAPTION}>off</span>
       <span className={CAPTION}>on</span>
@@ -187,7 +187,7 @@ export const States: Story = {
  */
 export const InASettingRow: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-2.5">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-250">
       <MotadataSwitch id="setting-row-switch" defaultChecked />
       <FormLabel htmlFor="setting-row-switch">Enable notifications</FormLabel>
     </div>
@@ -204,8 +204,8 @@ export const InACard: Story = {
   render: () => (
     <Card surface="outline" className="mdt-w-[440px]">
       <CardBody>
-        <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-4">
-          <div className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1">
+        <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-400">
+          <div className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-100">
             <FormLabel htmlFor="expiry-switch" weight="medium">
               Set an expiry
             </FormLabel>
@@ -282,8 +282,8 @@ export const Controlled: Story = {
     const [checked, setChecked] = useState(false);
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4">
-        <div className="mdt-flex mdt-items-center mdt-gap-2.5">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-400">
+        <div className="mdt-flex mdt-items-center mdt-gap-space-250">
           <MotadataSwitch
             checked={checked}
             onCheckedChange={setChecked}
@@ -298,7 +298,7 @@ export const Controlled: Story = {
           onClick={() => {
             setChecked(!checked);
           }}
-          className="mdt-rounded mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90"
+          className="mdt-rounded mdt-bg-primary mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90"
         >
           Toggle from outside
         </button>
@@ -314,13 +314,13 @@ export const Controlled: Story = {
  */
 export const SettingsPanel: Story = {
   render: () => (
-    <div className="mdt-w-80 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-6">
-      <h3 className="mdt-mb-4 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
+    <div className="mdt-w-80 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-space-600">
+      <h3 className="mdt-mb-space-400 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
         Notification Settings
       </h3>
-      <div className="mdt-space-y-4">
+      <div className="mdt-space-y-space-400">
         <div className="mdt-flex mdt-items-center mdt-justify-between">
-          <div className="mdt-space-y-0.5">
+          <div className="mdt-space-y-space-050">
             <label
               htmlFor="email-notifications"
               className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
@@ -334,7 +334,7 @@ export const SettingsPanel: Story = {
           <MotadataSwitch id="email-notifications" defaultChecked />
         </div>
         <div className="mdt-flex mdt-items-center mdt-justify-between">
-          <div className="mdt-space-y-0.5">
+          <div className="mdt-space-y-space-050">
             <label
               htmlFor="push-notifications"
               className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
@@ -348,7 +348,7 @@ export const SettingsPanel: Story = {
           <MotadataSwitch id="push-notifications" />
         </div>
         <div className="mdt-flex mdt-items-center mdt-justify-between">
-          <div className="mdt-space-y-0.5">
+          <div className="mdt-space-y-space-050">
             <label
               htmlFor="sms-notifications"
               className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
@@ -362,7 +362,7 @@ export const SettingsPanel: Story = {
           <MotadataSwitch id="sms-notifications" />
         </div>
         <div className="mdt-flex mdt-items-center mdt-justify-between">
-          <div className="mdt-space-y-0.5">
+          <div className="mdt-space-y-space-050">
             <label
               htmlFor="marketing"
               className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground"
@@ -403,15 +403,15 @@ export const FormIntegration: Story = {
     return (
       <form
         onSubmit={handleSubmit}
-        className="mdt-w-96 mdt-space-y-4 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-6"
+        className="mdt-w-96 mdt-space-y-space-400 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-space-600"
       >
-        <h3 className="mdt-mb-4 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
+        <h3 className="mdt-mb-space-400 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
           Sign-in and mail
         </h3>
 
-        <div className="mdt-space-y-4">
-          <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-4">
-            <div className="mdt-flex mdt-flex-col mdt-gap-1">
+        <div className="mdt-space-y-space-400">
+          <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-400">
+            <div className="mdt-flex mdt-flex-col mdt-gap-space-100">
               <FormLabel htmlFor="two-factor-switch" weight="medium" required>
                 Two-factor sign-in
               </FormLabel>
@@ -428,8 +428,8 @@ export const FormIntegration: Story = {
             />
           </div>
 
-          <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-4">
-            <div className="mdt-flex mdt-flex-col mdt-gap-1">
+          <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-400">
+            <div className="mdt-flex mdt-flex-col mdt-gap-space-100">
               <FormLabel htmlFor="digest-switch" weight="medium">
                 Weekly digest
               </FormLabel>
@@ -445,8 +445,8 @@ export const FormIntegration: Story = {
             />
           </div>
 
-          <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-4">
-            <div className="mdt-flex mdt-flex-col mdt-gap-1">
+          <div className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-400">
+            <div className="mdt-flex mdt-flex-col mdt-gap-space-100">
               <FormLabel htmlFor="news-switch" weight="medium">
                 Product news
               </FormLabel>
@@ -466,7 +466,7 @@ export const FormIntegration: Story = {
         <button
           type="submit"
           disabled={!formData.twoFactor}
-          className="mdt-w-full mdt-rounded mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90 disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50"
+          className="mdt-w-full mdt-rounded mdt-bg-primary mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90 disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50"
         >
           Continue
         </button>
@@ -482,21 +482,21 @@ export const FormIntegration: Story = {
  */
 export const AllStates: Story = {
   render: () => (
-    <div className="mdt-space-y-8">
+    <div className="mdt-space-y-space-800">
       <div>
-        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+        <h4 className="mdt-mb-space-300 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
           Sizes
         </h4>
-        <div className="mdt-flex mdt-gap-4">
-          <div className="mdt-flex mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-gap-space-400">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
             <MotadataSwitch size="sm" aria-label="Small unchecked" />
             <MotadataSwitch size="sm" defaultChecked aria-label="Small checked" />
           </div>
-          <div className="mdt-flex mdt-flex-col mdt-gap-2">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
             <MotadataSwitch size="md" aria-label="Medium unchecked" />
             <MotadataSwitch size="md" defaultChecked aria-label="Medium checked" />
           </div>
-          <div className="mdt-flex mdt-flex-col mdt-gap-2">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
             <MotadataSwitch size="lg" aria-label="Large unchecked" />
             <MotadataSwitch size="lg" defaultChecked aria-label="Large checked" />
           </div>
@@ -504,10 +504,10 @@ export const AllStates: Story = {
       </div>
 
       <div>
-        <h4 className="mdt-mb-3 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+        <h4 className="mdt-mb-space-300 mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
           Disabled
         </h4>
-        <div className="mdt-flex mdt-gap-4">
+        <div className="mdt-flex mdt-gap-space-400">
           <MotadataSwitch disabled aria-label="Disabled unchecked" />
           <MotadataSwitch disabled defaultChecked aria-label="Disabled checked" />
         </div>

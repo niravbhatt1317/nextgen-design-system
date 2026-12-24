@@ -67,7 +67,7 @@ export const WithForm: Story = {
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="mdt-grid mdt-gap-4 mdt-py-4">
+          <div className="mdt-grid mdt-gap-space-400 mdt-py-space-400">
             <Input label="Name" defaultValue="John Doe" />
             <Input label="Username" defaultValue="@johndoe" />
             <Input label="Email" type="email" defaultValue="john@example.com" />
@@ -103,7 +103,7 @@ export const Confirmation: Story = {
             data from our servers.
           </DialogDescription>
         </DialogHeader>
-        <DialogFooter className="mdt-gap-2">
+        <DialogFooter className="mdt-gap-space-200">
           <DialogClose asChild>
             <Button variant="outline">Cancel</Button>
           </DialogClose>
@@ -131,7 +131,7 @@ export const NoCloseButton: Story = {
           <DialogDescription>Please read and accept our terms to continue.</DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="mdt-max-h-[200px] mdt-overflow-y-auto mdt-py-4">
+          <div className="mdt-max-h-[200px] mdt-overflow-y-auto mdt-py-space-400">
             <p className="mdt-text-size-body-large mdt-text-muted-foreground">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
               incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
@@ -162,7 +162,7 @@ export const Controlled: Story = {
     const [open, setOpen] = useState(false);
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <div className="mdt-text-size-body-large mdt-text-muted-foreground">
           Dialog is: {open ? 'Open' : 'Closed'}
         </div>
@@ -176,7 +176,7 @@ export const Controlled: Story = {
               <DialogDescription>This dialog state is controlled externally.</DialogDescription>
             </DialogHeader>
             <DialogBody>
-              <div className="mdt-py-4">
+              <div className="mdt-py-space-400">
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -211,9 +211,9 @@ export const ScrollableContent: Story = {
           <DialogDescription>Last updated: January 2024</DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="mdt-max-h-[400px] mdt-overflow-y-auto mdt-pr-4">
+          <div className="mdt-max-h-[400px] mdt-overflow-y-auto mdt-pr-space-400">
             {Array.from({ length: 10 }, (_, i) => (
-              <div key={i} className="mdt-mb-4">
+              <div key={i} className="mdt-mb-space-400">
                 <h4 className="mdt-font-semibold">Section {i + 1}</h4>
                 <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
@@ -251,7 +251,7 @@ export const NestedDialogs: Story = {
           <DialogDescription>This dialog contains another dialog.</DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="mdt-py-4">
+          <div className="mdt-py-space-400">
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="secondary">Open Nested Dialog</Button>
@@ -297,14 +297,14 @@ export const CustomWidth: Story = {
           <DialogDescription>This dialog has a custom maximum width of 800px.</DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="mdt-grid mdt-grid-cols-2 mdt-gap-4 mdt-py-4">
-            <div className="mdt-rounded mdt-border mdt-p-4">
+          <div className="mdt-grid mdt-grid-cols-2 mdt-gap-space-400 mdt-py-space-400">
+            <div className="mdt-rounded mdt-border mdt-p-space-400">
               <h4 className="mdt-font-semibold">Column 1</h4>
               <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                 Content for the first column.
               </p>
             </div>
-            <div className="mdt-rounded mdt-border mdt-p-4">
+            <div className="mdt-rounded mdt-border mdt-p-space-400">
               <h4 className="mdt-font-semibold">Column 2</h4>
               <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                 Content for the second column.

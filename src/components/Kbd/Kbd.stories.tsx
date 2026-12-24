@@ -39,11 +39,11 @@ type Story = StoryObj<typeof meta>;
 
 /** A labelled row, so the specimens below stay readable. */
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="mdt-flex mdt-items-center mdt-gap-4">
+  <div className="mdt-flex mdt-items-center mdt-gap-space-400">
     <span className="mdt-w-44 mdt-shrink-0 mdt-text-size-body-small mdt-text-muted-foreground">
       {label}
     </span>
-    <div className="mdt-flex mdt-items-center mdt-gap-4">{children}</div>
+    <div className="mdt-flex mdt-items-center mdt-gap-space-400">{children}</div>
   </div>
 );
 
@@ -58,7 +58,7 @@ export const Default: Story = {};
  */
 export const Every: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Row label="separate — the default">
         <Kbd keys={['mod', 'enter']} />
         <Kbd keys={['mod', 'shift', 'e']} />
@@ -111,7 +111,7 @@ export const Platform: Story = {
     const detected = usePlatform();
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Row label={`this machine — ${detected}`}>
           <Kbd keys={['mod', 'enter']} />
           <Kbd keys={['mod', 'alt', 'i']} />
@@ -147,12 +147,12 @@ export const Platform: Story = {
  */
 export const Usage: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[34rem] mdt-flex-col mdt-gap-8">
-      <div className="mdt-flex mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-w-[34rem] mdt-flex-col mdt-gap-space-800">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
         <p className="mdt-text-size-body-small mdt-text-muted-foreground">
           In a button — <code>shortcut</code>, not a nested <code>&lt;Kbd&gt;</code>
         </p>
-        <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3">
+        <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-300">
           <Button shortcut={['mod', 'enter']}>Send invite</Button>
           <Button variant="outline" shortcut={['esc']}>
             Cancel
@@ -164,7 +164,7 @@ export const Usage: Story = {
         </div>
       </div>
 
-      <div className="mdt-flex mdt-flex-col mdt-gap-3">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
         <p className="mdt-text-size-body-small mdt-text-muted-foreground">In a menu row</p>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -188,10 +188,10 @@ export const Usage: Story = {
         </DropdownMenu>
       </div>
 
-      <div className="mdt-flex mdt-flex-col mdt-gap-3">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
         <p className="mdt-text-size-body-small mdt-text-muted-foreground">In a search field</p>
         <div className="mdt-relative">
-          <Input placeholder="Search…" aria-label="Search" className="mdt-pr-16" />
+          <Input placeholder="Search…" aria-label="Search" className="mdt-pr-space-1600" />
           <Kbd
             keys={['mod', 'k']}
             size="sm"
@@ -201,11 +201,11 @@ export const Usage: Story = {
         </div>
       </div>
 
-      <div className="mdt-flex mdt-flex-col mdt-gap-3">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
         <p className="mdt-text-size-body-small mdt-text-muted-foreground">
           In a legend — here the keys are the information, so they are announced
         </p>
-        <dl className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3">
+        <dl className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-300">
           {[
             { keys: ['mod', 'k'], what: 'Open the command palette' },
             { keys: ['mod', 'enter'], what: 'Submit the form you are in' },

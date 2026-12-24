@@ -81,7 +81,7 @@ const Heading = forwardRef<HTMLElement, HeadingProps>(
       <Tag
         ref={ref}
         className={cn(
-          keepMargin !== true && 'mdt-m-0',
+          keepMargin !== true && 'mdt-m-space-0',
           'mdt-font-semibold',
           // defaults the caller did not ask for: their class may replace them
           size === undefined && SIZE_CLASS[step],

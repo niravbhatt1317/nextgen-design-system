@@ -285,7 +285,7 @@ export const Default: Story = {
  */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Textarea size="sm" placeholder="Small textarea" aria-label="Small textarea" />
       <Textarea size="md" placeholder="Medium textarea (default)" aria-label="Medium textarea" />
       <Textarea size="lg" placeholder="Large textarea" aria-label="Large textarea" />
@@ -335,7 +335,7 @@ export const WithCharacterCount: Story = {
     const remaining = maxLength - value.length;
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <Textarea
           label="Bio"
           placeholder="Tell us about yourself..."
@@ -356,7 +356,7 @@ export const WithCharacterCount: Story = {
  */
 export const FormExample: Story = {
   render: () => (
-    <form className="mdt-flex mdt-flex-col mdt-gap-4">
+    <form className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Textarea label="Subject" placeholder="Enter subject" rows={2} required />
       <Textarea
         label="Message"
@@ -386,7 +386,7 @@ export const AutoResize: Story = {
     };
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Textarea
           label="Auto-resize Textarea"
           placeholder="Start typing and watch the textarea grow..."
@@ -439,7 +439,7 @@ export const WithError: Story = {
  */
 export const ResizeVariants: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Textarea
         label="No Resize"
         placeholder="This textarea cannot be resized"
@@ -467,7 +467,7 @@ export const ResizeVariants: Story = {
  */
 export const Variants: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Textarea
         label="Default Variant"
         placeholder="Default background"
@@ -513,7 +513,7 @@ export const Required: Story = {
  */
 export const WithRows: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <Textarea label="2 Rows" rows={2} placeholder="Two visible rows" aria-label="2 rows" />
       <Textarea label="5 Rows" rows={5} placeholder="Five visible rows" aria-label="5 rows" />
       <Textarea label="10 Rows" rows={10} placeholder="Ten visible rows" aria-label="10 rows" />

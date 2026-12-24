@@ -55,7 +55,7 @@
 .kpi-btn:hover .kpi-top:has(.kpi-gear),
 .kpi-btn:focus-visible .kpi-top:has(.kpi-gear) {
   justify-content: flex-start;
-  gap: 6px;
+  gap: var(--mdt-space-150);
 }
 @media (prefers-reduced-motion: reduce) {
   .kpi-btn,

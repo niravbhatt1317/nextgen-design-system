@@ -190,7 +190,7 @@ export const DrawerStage = ({
               tabIndex={-1}
               aria-label="Close the drawer"
               data-slot="stage-scrim"
-              className="mdt-absolute mdt-inset-0 mdt-cursor-default mdt-border-0 mdt-bg-black/25 mdt-p-0"
+              className="mdt-absolute mdt-inset-0 mdt-cursor-default mdt-border-0 mdt-bg-black/25 mdt-p-space-0"
               onClick={() => {
                 onOpenChange(false);
               }}
@@ -227,7 +227,7 @@ export const DrawerStage = ({
             <div
               key={t.id}
               role="status"
-              className="mdt-absolute mdt-left-4 mdt-rounded-md mdt-bg-neutral-150 mdt-px-3 mdt-py-2 mdt-text-size-body mdt-text-background mdt-shadow-md"
+              className="mdt-absolute mdt-left-4 mdt-rounded-md mdt-bg-neutral-150 mdt-px-space-300 mdt-py-space-200 mdt-text-size-body mdt-text-background mdt-shadow-md"
               style={{ bottom: 16 + i * 44, zIndex: 60 }}
             >
               {t.text}
@@ -235,7 +235,10 @@ export const DrawerStage = ({
           ))}
         </div>
       </div>
-      <p className="mdt-mt-2 mdt-text-size-body-small mdt-text-neutral-90" aria-live="polite">
+      <p
+        className="mdt-mt-space-200 mdt-text-size-body-small mdt-text-neutral-90"
+        aria-live="polite"
+      >
         <b className="mdt-font-medium mdt-text-foreground">{drawerW}</b> wide · inset {inset}
         {note !== undefined && <> · {note}</>}
         {fit.scale < 0.995 && (
@@ -269,7 +272,7 @@ export const DrawerStage = ({
 const MockPage = () => (
   <div aria-hidden className="mdt-absolute mdt-inset-0 mdt-flex">
     <div className="mdt-w-14 mdt-shrink-0 mdt-border-r mdt-border-border mdt-bg-background" />
-    <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-3 mdt-p-7">
+    <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-300 mdt-p-space-700">
       <i className="mdt-block mdt-h-5 mdt-w-56 mdt-rounded mdt-bg-neutral-30" />
       <i className="mdt-block mdt-h-3 mdt-w-[55%] mdt-rounded mdt-bg-neutral-20" />
       {Array.from({ length: 14 }, (_, i) => (

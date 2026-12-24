@@ -113,7 +113,7 @@ export const Default: Story = {
  */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-4">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-400">
       <Toggle size="sm" aria-label="Toggle small">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -171,7 +171,7 @@ export const Sizes: Story = {
  */
 export const Variants: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-4">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-400">
       <Toggle variant="default" aria-label="Toggle default">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -280,7 +280,7 @@ export const Controlled: Story = {
       const [pressed, setPressed] = useState(false);
 
       return (
-        <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4">
+        <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-400">
           <Toggle pressed={pressed} onPressedChange={setPressed} aria-label="Toggle controlled">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -340,7 +340,7 @@ export const Disabled: Story = {
  */
 export const FormattingToolbar: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-1 mdt-rounded-md mdt-border mdt-border-input mdt-p-1">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-border mdt-border-input mdt-p-space-100">
       <Toggle aria-label="Toggle bold">
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -419,7 +419,7 @@ export const FormattingToolbar: Story = {
  */
 export const OutlineToolbar: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-2">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-200">
       <Toggle variant="outline" aria-label="Toggle bold">
         <svg
           xmlns="http://www.w3.org/2000/svg"

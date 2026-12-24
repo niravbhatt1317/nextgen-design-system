@@ -56,7 +56,11 @@ const useCloseGuard = (stage: StageApi, dirty: boolean): void => {
 const TwoCols = ({ children }: { children: ReactNode }) => {
   const { size } = useContext(SheetFrameContext);
   return (
-    <div className={size === 'sm' ? 'mdt-grid mdt-gap-4' : 'mdt-grid mdt-grid-cols-2 mdt-gap-4'}>
+    <div
+      className={
+        size === 'sm' ? 'mdt-grid mdt-gap-space-400' : 'mdt-grid mdt-grid-cols-2 mdt-gap-space-400'
+      }
+    >
       {children}
     </div>
   );
@@ -71,8 +75,8 @@ const FormBlock = ({
   badge?: string;
   children: ReactNode;
 }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-4">
-    <h4 className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-foreground">
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
+    <h4 className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-foreground">
       {title}
       {badge !== undefined && (
         <Badge size="sm" tone="warning">
@@ -121,7 +125,7 @@ export const FormBody = ({ stage, lead }: BodyProps) => {
     <>
       <SheetBody lead={lead}>
         <Form id="edit-record" onSubmit={form.handleSubmit}>
-          <div className="mdt-flex mdt-flex-col mdt-gap-6">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
             <FormBlock title="Section 1">
               <Input label="Field 1" {...form.field('f1')} />
               <Input label="Locked field" locked readOnly value={DUMMY} helperText={DUMMY} />
@@ -139,7 +143,7 @@ export const FormBody = ({ stage, lead }: BodyProps) => {
               </TwoCols>
             </FormBlock>
             <FormBlock title="Tags">
-              <div className="mdt-flex mdt-flex-wrap mdt-gap-1.5">
+              <div className="mdt-flex mdt-flex-wrap mdt-gap-space-150">
                 <Badge size="sm" shape="square">
                   Tag 1
                 </Badge>
@@ -198,8 +202,8 @@ const SwitchRow = ({
   onChange: (on: boolean) => void;
   children?: ReactNode;
 }) => (
-  <div className="mdt-px-4 mdt-py-3">
-    <div className="mdt-flex mdt-items-center mdt-gap-3">
+  <div className="mdt-px-space-400 mdt-py-space-300">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-300">
       <div className="mdt-min-w-0 mdt-flex-1">
         <div className="mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground">
           {title}
@@ -208,7 +212,7 @@ const SwitchRow = ({
       </div>
       <MotadataSwitch size="sm" aria-label={title} checked={on} onCheckedChange={onChange} />
     </div>
-    {on && children !== undefined && <div className="mdt-mt-3">{children}</div>}
+    {on && children !== undefined && <div className="mdt-mt-space-300">{children}</div>}
   </div>
 );
 
@@ -224,7 +228,7 @@ const SunkRow = ({
   on: boolean;
   onChange: (on: boolean) => void;
 }) => (
-  <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-lg mdt-bg-secondary mdt-px-4 mdt-py-3">
+  <div className="mdt-flex mdt-items-center mdt-gap-space-300 mdt-rounded-lg mdt-bg-secondary mdt-px-space-400 mdt-py-space-300">
     <div className="mdt-min-w-0 mdt-flex-1">
       <div className="mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground">
         {title}
@@ -254,14 +258,14 @@ const CheckRow = ({
   why?: string;
   children?: ReactNode;
 }) => (
-  <div className="mdt-px-4 mdt-py-3" title={why}>
-    <div className="mdt-flex mdt-items-start mdt-gap-3">
+  <div className="mdt-px-space-400 mdt-py-space-300" title={why}>
+    <div className="mdt-flex mdt-items-start mdt-gap-space-300">
       <Checkbox
         id={id}
         checked={on}
         disabled={locked}
         onCheckedChange={(next) => onChange?.(next === true)}
-        className="mdt-mt-0.5"
+        className="mdt-mt-space-050"
       />
       <label htmlFor={id} className="mdt-min-w-0 mdt-flex-1">
         <div className="mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground">
@@ -276,15 +280,15 @@ const CheckRow = ({
 
 /* the Visibility and Applies to block runs edge to edge: it undoes the frame's inset and puts it back */
 const BLEED: Record<SheetInset, string> = {
-  16: '-mdt-mx-4 mdt-px-4',
-  20: '-mdt-mx-5 mdt-px-5',
-  24: '-mdt-mx-6 mdt-px-6',
+  16: '-mdt-mx-space-400 mdt-px-space-400',
+  20: '-mdt-mx-space-500 mdt-px-space-500',
+  24: '-mdt-mx-space-600 mdt-px-space-600',
 };
 const Bleed = ({ children }: { children: ReactNode }) => {
   const { inset } = useContext(SheetFrameContext);
   return (
     <div
-      className={`mdt-mt-6 mdt-flex mdt-flex-col mdt-gap-3 mdt-bg-secondary mdt-py-5 ${BLEED[inset]}`}
+      className={`mdt-mt-space-600 mdt-flex mdt-flex-col mdt-gap-space-300 mdt-bg-secondary mdt-py-space-500 ${BLEED[inset]}`}
     >
       {children}
     </div>
@@ -311,8 +315,8 @@ const OptionsField = ({
     setDraft('');
   };
   return (
-    <div className="mdt-flex mdt-flex-col mdt-gap-2">
-      <div className="mdt-flex mdt-items-end mdt-gap-2">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+      <div className="mdt-flex mdt-items-end mdt-gap-space-200">
         <Input
           label="Options *"
           wrapperClassName="mdt-flex-1"
@@ -336,7 +340,7 @@ const OptionsField = ({
         {options.map((option) => (
           <div
             key={option}
-            className="mdt-flex mdt-items-center mdt-gap-2 mdt-px-4 mdt-py-2 mdt-text-size-body-large"
+            className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large"
           >
             <span className="mdt-flex-1">{option}</span>
             <Button
@@ -434,7 +438,7 @@ export const AttributeBody = ({ type, stage, lead }: BodyProps & { type: string 
   return (
     <>
       <SheetBody lead={lead}>
-        <div className="mdt-flex mdt-flex-col mdt-gap-5">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-500">
           <Input
             label="Field name *"
             placeholder="e.g. Renewal date, Account manager, Region"
@@ -481,7 +485,7 @@ export const AttributeBody = ({ type, stage, lead }: BodyProps & { type: string 
             onChange={setRequired}
           />
           {(num || txt) && (
-            <div className="mdt-flex mdt-flex-col mdt-gap-3">
+            <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
               <Label13>Value</Label13>
               <SwitchCard>
                 {num ? (
@@ -491,7 +495,7 @@ export const AttributeBody = ({ type, stage, lead }: BodyProps & { type: string 
                     on={limit}
                     onChange={setLimit}
                   >
-                    <div className="mdt-grid mdt-grid-cols-2 mdt-gap-3">
+                    <div className="mdt-grid mdt-grid-cols-2 mdt-gap-space-300">
                       <Input type="number" aria-label="Minimum" placeholder="Minimum" />
                       <Input type="number" aria-label="Maximum" placeholder="Maximum" />
                     </div>
@@ -532,7 +536,7 @@ export const AttributeBody = ({ type, stage, lead }: BodyProps & { type: string 
               }}
             >
               {clientSees && (
-                <div className="mdt-ml-7 mdt-mt-3 mdt-flex mdt-items-center mdt-justify-between mdt-rounded-md mdt-bg-secondary mdt-px-3 mdt-py-2 mdt-text-size-body-large">
+                <div className="mdt-ml-space-700 mdt-mt-space-300 mdt-flex mdt-items-center mdt-justify-between mdt-rounded-md mdt-bg-secondary mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large">
                   <span>Can edit</span>
                   <MotadataSwitch
                     size="sm"
@@ -544,7 +548,7 @@ export const AttributeBody = ({ type, stage, lead }: BodyProps & { type: string 
               )}
             </CheckRow>
           </div>
-          <hr className="mdt-my-1 mdt-border-border" />
+          <hr className="mdt-my-space-100 mdt-border-border" />
           <Label13>Applies to</Label13>
           <SelectableCardGroup
             type="radio"
@@ -612,7 +616,7 @@ export const ChoiceBody = ({ stage, lead }: BodyProps) => {
   return (
     <>
       <SheetBody lead={lead}>
-        <h3 className="mdt-mb-3 mdt-text-size-heading-small mdt-font-semibold mdt-leading-600 mdt-text-foreground">
+        <h3 className="mdt-mb-space-300 mdt-text-size-heading-small mdt-font-semibold mdt-leading-600 mdt-text-foreground">
           Where should this department live?
         </h3>
         <SelectableCardGroup
@@ -632,9 +636,9 @@ export const ChoiceBody = ({ stage, lead }: BodyProps) => {
             description="Adds the department inside an existing department."
           />
         </SelectableCardGroup>
-        <div className="mdt-mt-5 mdt-flex mdt-flex-col mdt-gap-5">
+        <div className="mdt-mt-space-500 mdt-flex mdt-flex-col mdt-gap-space-500">
           {place === 'top' ? (
-            <p className="mdt-flex mdt-gap-3 mdt-text-size-body mdt-leading-500">
+            <p className="mdt-flex mdt-gap-space-300 mdt-text-size-body mdt-leading-500">
               <span className="mdt-text-neutral-90">Location</span>
               <span>Organization level · no parent department</span>
             </p>
@@ -695,7 +699,7 @@ const OptionStep = ({ option, onPick }: { option: string; onPick: (o: string) =>
   const hits = OPTIONS.filter((o) => o.toLowerCase().includes(q.toLowerCase()));
   return (
     <>
-      <div className="mdt-mb-3 mdt-flex mdt-items-center mdt-justify-between mdt-gap-2">
+      <div className="mdt-mb-space-300 mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-200">
         <h3 className="mdt-text-size-body-large mdt-font-semibold mdt-leading-500">
           Choose an option
         </h3>
@@ -718,7 +722,7 @@ const OptionStep = ({ option, onPick }: { option: string; onPick: (o: string) =>
       />
       <SelectableCardGroup
         type="radio"
-        className="mdt-mt-3"
+        className="mdt-mt-space-300"
         value={option}
         onValueChange={onPick}
         aria-label="Options"
@@ -753,7 +757,7 @@ export const StepperBody = ({ stage, lead }: BodyProps) => {
   return (
     <>
       <SheetBand>
-        <div className="mdt-py-3">
+        <div className="mdt-py-space-300">
           <Stepper
             layout="underline"
             current={step}
@@ -861,7 +865,9 @@ export const ListBody = ({
   onOpenRow: (row: string) => void;
 }) => (
   <SheetBody lead={lead}>
-    <p className="mdt-mb-3.5 mdt-text-size-body mdt-leading-500 mdt-text-faint">4 rows · {DUMMY}</p>
+    <p className="mdt-mb-space-350 mdt-text-size-body mdt-leading-500 mdt-text-faint">
+      4 rows · {DUMMY}
+    </p>
     <List>
       {ROWS.map((row, i) => (
         <Row
@@ -875,7 +881,7 @@ export const ListBody = ({
         />
       ))}
     </List>
-    <SheetSection className="mdt-mt-5" title="Section 2">
+    <SheetSection className="mdt-mt-space-500" title="Section 2">
       <List>
         {[5, 6, 7, 8].map((n) => (
           <Row key={n} icon="check" tone="green" title={`Row ${String(n)}`} />
@@ -905,15 +911,15 @@ export const DecisionBody = ({
           name={name}
           lines={[[DUMMY, DUMMY, DUMMY]]}
         />
-        <SheetSection className="mdt-mt-5" title="What happens">
-          <ul className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-2 mdt-p-0 mdt-text-size-body-large mdt-leading-500">
+        <SheetSection className="mdt-mt-space-500" title="What happens">
+          <ul className="mdt-m-space-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-space-200 mdt-p-space-0 mdt-text-size-body-large mdt-leading-500">
             {[1, 2, 3].map((n) => (
-              <li key={n} className="mdt-flex mdt-gap-2.5">
+              <li key={n} className="mdt-flex mdt-gap-space-250">
                 <Icon
                   name="x-circle"
                   size="sm"
                   aria-hidden
-                  className="mdt-mt-0.5 mdt-shrink-0 mdt-text-[hsl(var(--mdt-feedback-danger-icon))]"
+                  className="mdt-mt-space-050 mdt-shrink-0 mdt-text-[hsl(var(--mdt-feedback-danger-icon))]"
                 />
                 <span>
                   Consequence {n}: {DUMMY}.

@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-space-x-2">
+    <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
       <Checkbox id="terms" />
       <FormLabel htmlFor="terms">Accept terms and conditions</FormLabel>
     </div>
@@ -39,7 +39,7 @@ export const Default: Story = {
  */
 export const CardVariant: Story = {
   render: () => (
-    <div className="mdt-w-[400px] mdt-space-y-2">
+    <div className="mdt-w-[400px] mdt-space-y-space-200">
       <Checkbox id="feature1" variant="card">
         <div>
           <div className="mdt-font-medium">Email Notifications</div>
@@ -75,16 +75,16 @@ export const CardVariant: Story = {
  */
 export const MultipleSelection: Story = {
   render: () => (
-    <div className="mdt-space-y-2">
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+    <div className="mdt-space-y-space-200">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <Checkbox id="apple" defaultChecked />
         <FormLabel htmlFor="apple">Apple</FormLabel>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <Checkbox id="banana" />
         <FormLabel htmlFor="banana">Banana</FormLabel>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <Checkbox id="orange" defaultChecked />
         <FormLabel htmlFor="orange">Orange</FormLabel>
       </div>
@@ -97,7 +97,7 @@ export const MultipleSelection: Story = {
  */
 export const CardWithCheckbox: Story = {
   render: () => (
-    <div className="mdt-w-[450px] mdt-space-y-2">
+    <div className="mdt-w-[450px] mdt-space-y-space-200">
       <Checkbox id="notifications" defaultChecked variant="card-with-checkbox">
         <div className="mdt-flex mdt-flex-1 mdt-items-start mdt-justify-between">
           <div className="mdt-flex-1">
@@ -117,7 +117,7 @@ export const CardWithCheckbox: Story = {
               Get text messages for critical alerts and security updates.
             </div>
           </div>
-          <div className="mdt-ml-4 mdt-shrink-0 mdt-text-muted-foreground">
+          <div className="mdt-ml-space-400 mdt-shrink-0 mdt-text-muted-foreground">
             <span className="mdt-text-size-body-small">Premium</span>
           </div>
         </div>
@@ -153,16 +153,16 @@ export const CardWithCheckbox: Story = {
  */
 export const Disabled: Story = {
   render: () => (
-    <div className="mdt-space-y-2">
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+    <div className="mdt-space-y-space-200">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <Checkbox id="enabled" />
         <FormLabel htmlFor="enabled">Enabled Checkbox</FormLabel>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <Checkbox id="disabled" disabled />
         <FormLabel htmlFor="disabled">Disabled Checkbox</FormLabel>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <Checkbox id="disabled-checked" disabled defaultChecked />
         <FormLabel htmlFor="disabled-checked">Disabled & Checked</FormLabel>
       </div>
@@ -183,7 +183,7 @@ export const Disabled: Story = {
  */
 export const Chips: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-space-200">
       <FormLabel>Which of these affected the service?</FormLabel>
       <CheckboxGroup label="Which of these affected the service?">
         <Checkbox defaultChecked>Network</Checkbox>
@@ -226,8 +226,8 @@ export const ChipsWrap: Story = {
 /** Medium is the default. Small is for a filter panel where a dozen share the space. */
 export const ChipSizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Medium · 32px
         </p>
@@ -237,7 +237,7 @@ export const ChipSizes: Story = {
           <Checkbox>Database</Checkbox>
         </CheckboxGroup>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Small · 28px
         </p>
@@ -280,7 +280,7 @@ export const ChipsInteractive: Story = {
       const OPTIONS = ['Network', 'Storage', 'Database', 'Authentication', 'Email', 'Printing'];
       const [chosen, setChosen] = useState<string[]>(['Network']);
       return (
-        <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-space-200">
           <FormLabel>Which of these affected the service?</FormLabel>
           <CheckboxGroup label="Which of these affected the service?">
             {OPTIONS.map((name) => (
@@ -320,17 +320,17 @@ export const ChipsInteractive: Story = {
  */
 export const ChipsVersusTags: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           TagPill — 24px, a pill, carries a cross
         </p>
-        <div className="mdt-flex mdt-gap-2">
+        <div className="mdt-flex mdt-gap-space-200">
           <TagPill onRemove={() => undefined}>Network</TagPill>
           <TagPill onRemove={() => undefined}>Database</TagPill>
         </div>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
         <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Chip — 32px, rounded, carries a tick
         </p>
@@ -357,7 +357,7 @@ export const ChipsVersusTags: Story = {
  */
 export const ChipsWithIcons: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[420px] mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-[420px] mdt-flex-col mdt-gap-space-200">
       <FormLabel>Which of these affected the service?</FormLabel>
       <CheckboxGroup label="Which of these affected the service?">
         <Checkbox defaultChecked>

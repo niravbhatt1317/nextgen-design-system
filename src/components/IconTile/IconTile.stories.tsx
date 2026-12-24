@@ -35,15 +35,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3">{children}</div>
+  <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-300">{children}</div>
 );
 
 const Group = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-600">{children}</div>
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+  <p className="mdt-mb-space-200 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
     {children}
   </p>
 );
@@ -73,7 +73,7 @@ export const Tones: Story = {
 export const CopyOnClick: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6 mdt-pt-16">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600 mdt-pt-space-1600">
       <Row>
         <span className="mdt-inline-flex">
           <IconTile
@@ -193,7 +193,7 @@ export const AlongsideContent: Story = {
   name: 'Alongside content',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-w-96 mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-w-96 mdt-flex-col mdt-gap-space-300">
       {[
         { icon: 'server', tone: 'blue', title: 'prod-db-01', meta: '10.4.22.9' },
         { icon: 'check-circle', tone: 'green', title: 'Backup complete', meta: '2 minutes ago' },
@@ -201,7 +201,7 @@ export const AlongsideContent: Story = {
       ].map((r) => (
         <div
           key={r.title}
-          className="mdt-flex mdt-items-center mdt-gap-3 mdt-rounded-md mdt-border mdt-border-border mdt-p-3"
+          className="mdt-flex mdt-items-center mdt-gap-space-300 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-300"
         >
           <IconTile
             icon={<Icon name={r.icon as 'server'} size="sm" />}

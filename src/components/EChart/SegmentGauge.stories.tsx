@@ -4,11 +4,11 @@ import { SegmentGauge } from './SegmentGauge';
 import type { SegmentGaugePart } from './SegmentGauge.types';
 
 const Row = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="mdt-mb-6">
-    <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+  <section className="mdt-mb-space-600">
+    <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
       {title}
     </h3>
-    <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-8">{children}</div>
+    <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-space-800">{children}</div>
   </section>
 );
 

@@ -63,7 +63,7 @@ const TREND = Array.from({ length: 12 }, (_, t) => ({ t, v: 96 + ((t * 7) % 4) }
 const SPARK = Array.from({ length: 48 }, (_, i) => Math.round(30 + 9 * Math.sin(i / 4)));
 
 const Panel = ({ name, children }: { name: string; children: ReactNode }) => (
-  <section className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-4">
+  <section className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-400">
     <h3 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">{name}</h3>
     {children}
   </section>
@@ -72,7 +72,7 @@ const Panel = ({ name, children }: { name: string; children: ReactNode }) => (
 /** All twelve charts, each drawn by the renderer the control names. */
 export const EveryChart: Story = {
   render: ({ renderer }) => (
-    <div className="mdt-grid mdt-grid-cols-2 mdt-gap-4">
+    <div className="mdt-grid mdt-grid-cols-2 mdt-gap-space-400">
       <Panel name="LineChart">
         <LineChart
           series={SERIES}
@@ -134,7 +134,7 @@ export const EveryChart: Story = {
         />
       </Panel>
       <Panel name="KpiGauge and KpiBars">
-        <div className="mdt-flex mdt-items-center mdt-gap-6">
+        <div className="mdt-flex mdt-items-center mdt-gap-space-600">
           <KpiGauge percent={72} caption="capacity" target={80} renderer={renderer} />
           <KpiGauge percent={96} shape="ring" renderer={renderer} />
           <KpiGauge
@@ -152,7 +152,7 @@ export const EveryChart: Story = {
         </div>
       </Panel>
       <Panel name="Sparkline">
-        <div className="mdt-flex mdt-items-end mdt-gap-6">
+        <div className="mdt-flex mdt-items-end mdt-gap-space-600">
           <div className="mdt-w-32">
             <Sparkline label="CPU" unit="%" points={SPARK} tone="warn" renderer={renderer} />
           </div>
@@ -167,7 +167,7 @@ export const EveryChart: Story = {
         </div>
       </Panel>
       <Panel name="SegmentGauge">
-        <div className="mdt-flex mdt-items-end mdt-gap-6">
+        <div className="mdt-flex mdt-items-end mdt-gap-space-600">
           <SegmentGauge
             label="Space"
             limit={85}

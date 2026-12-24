@@ -215,7 +215,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   render: () => (
-    <div className="mdt-p-8">
+    <div className="mdt-p-space-800">
       <p className="mdt-text-size-body-large">
         Hover over{' '}
         <HoverCard>
@@ -225,16 +225,16 @@ export const Default: Story = {
             </span>
           </HoverCardTrigger>
           <HoverCardContent>
-            <div className="mdt-flex mdt-gap-4">
+            <div className="mdt-flex mdt-gap-space-400">
               <div className="mdt-flex mdt-h-12 mdt-w-12 mdt-items-center mdt-justify-center mdt-rounded-full mdt-bg-primary mdt-text-primary-foreground">
                 <span className="mdt-text-size-heading-small mdt-font-semibold">N</span>
               </div>
-              <div className="mdt-space-y-1">
+              <div className="mdt-space-y-space-100">
                 <h4 className="mdt-text-size-body-large mdt-font-semibold">@nextjs</h4>
                 <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                   The React Framework - created and maintained by @vercel.
                 </p>
-                <div className="mdt-flex mdt-items-center mdt-pt-2">
+                <div className="mdt-flex mdt-items-center mdt-pt-space-200">
                   <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                     Joined December 2021
                   </span>
@@ -255,7 +255,7 @@ export const Default: Story = {
  */
 export const WithAvatar: Story = {
   render: () => (
-    <div className="mdt-p-8">
+    <div className="mdt-p-space-800">
       <p className="mdt-text-size-body-large">
         Check out{' '}
         <HoverCard>
@@ -265,18 +265,18 @@ export const WithAvatar: Story = {
             </span>
           </HoverCardTrigger>
           <HoverCardContent className="mdt-w-80">
-            <div className="mdt-flex mdt-gap-4">
+            <div className="mdt-flex mdt-gap-space-400">
               <div className="mdt-h-14 mdt-w-14 mdt-overflow-hidden mdt-rounded-full mdt-bg-muted">
                 <div className="mdt-flex mdt-h-full mdt-w-full mdt-items-center mdt-justify-center mdt-bg-gradient-to-br mdt-from-purple-400 mdt-to-pink-600 mdt-text-white">
                   <span className="mdt-text-size-heading mdt-font-semibold">S</span>
                 </div>
               </div>
-              <div className="mdt-flex-1 mdt-space-y-1">
+              <div className="mdt-flex-1 mdt-space-y-space-100">
                 <h4 className="mdt-text-size-body-large mdt-font-semibold">shadcn</h4>
                 <p className="mdt-text-size-body-large mdt-text-muted-foreground">
                   Building UI components with Radix UI and Tailwind CSS.
                 </p>
-                <div className="mdt-flex mdt-gap-4 mdt-pt-2 mdt-text-size-body-small mdt-text-muted-foreground">
+                <div className="mdt-flex mdt-gap-space-400 mdt-pt-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
                   <div>
                     <span className="mdt-font-semibold mdt-text-foreground">2.5k</span> followers
                   </div>
@@ -300,17 +300,17 @@ export const WithAvatar: Story = {
  */
 export const WithArrow: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-justify-center mdt-p-16">
+    <div className="mdt-flex mdt-items-center mdt-justify-center mdt-p-space-1600">
       <HoverCard>
         <HoverCardTrigger asChild>
-          <span className="mdt-inline-flex mdt-cursor-help mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-border-border mdt-bg-secondary mdt-px-3 mdt-py-2 mdt-text-size-body-large mdt-font-medium hover:mdt-bg-secondary/80">
+          <span className="mdt-inline-flex mdt-cursor-help mdt-items-center mdt-gap-space-100 mdt-rounded mdt-border mdt-border-border mdt-bg-secondary mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large mdt-font-medium hover:mdt-bg-secondary/80">
             Hover for details
             <span className="mdt-text-size-body-small">ⓘ</span>
           </span>
         </HoverCardTrigger>
         <HoverCardContent>
           <HoverCardArrow />
-          <div className="mdt-space-y-2">
+          <div className="mdt-space-y-space-200">
             <h4 className="mdt-font-semibold">Feature Preview</h4>
             <p className="mdt-text-size-body-large mdt-text-muted-foreground">
               This hover card includes an arrow pointing to the trigger element for better visual
@@ -328,7 +328,7 @@ export const WithArrow: Story = {
  */
 export const Sides: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-16">
+    <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-1600">
       <HoverCard>
         <HoverCardTrigger asChild>
           <Button variant="outline">Top</Button>
@@ -338,7 +338,7 @@ export const Sides: Story = {
         </HoverCardContent>
       </HoverCard>
 
-      <div className="mdt-flex mdt-gap-16">
+      <div className="mdt-flex mdt-gap-space-1600">
         <HoverCard>
           <HoverCardTrigger asChild>
             <Button variant="outline">Left</Button>
@@ -375,7 +375,7 @@ export const Sides: Story = {
  */
 export const Alignments: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <HoverCard>
         <HoverCardTrigger asChild>
           <Button variant="outline">Align Start</Button>
@@ -411,7 +411,7 @@ export const Alignments: Story = {
  */
 export const CustomDelays: Story = {
   render: () => (
-    <div className="mdt-flex mdt-gap-4">
+    <div className="mdt-flex mdt-gap-space-400">
       <HoverCard openDelay={100} closeDelay={100}>
         <HoverCardTrigger asChild>
           <Button variant="outline">Fast (100ms)</Button>
@@ -461,8 +461,8 @@ export const RepositoryInfo: Story = {
         <Button variant="link">react</Button>
       </HoverCardTrigger>
       <HoverCardContent className="mdt-w-80">
-        <div className="mdt-space-y-3">
-          <div className="mdt-flex mdt-items-start mdt-gap-2">
+        <div className="mdt-space-y-space-300">
+          <div className="mdt-flex mdt-items-start mdt-gap-space-200">
             <div className="mdt-flex mdt-h-10 mdt-w-10 mdt-items-center mdt-justify-center mdt-rounded-md mdt-bg-blue-500 mdt-text-white">
               <span className="mdt-text-size-heading-small mdt-font-semibold">R</span>
             </div>
@@ -476,8 +476,8 @@ export const RepositoryInfo: Story = {
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             A declarative, efficient, and flexible JavaScript library for building user interfaces.
           </p>
-          <div className="mdt-flex mdt-gap-4 mdt-text-size-body-small mdt-text-muted-foreground">
-            <div className="mdt-flex mdt-items-center mdt-gap-1">
+          <div className="mdt-flex mdt-gap-space-400 mdt-text-size-body-small mdt-text-muted-foreground">
+            <div className="mdt-flex mdt-items-center mdt-gap-space-100">
               <span className="mdt-h-2 mdt-w-2 mdt-rounded-full mdt-bg-blue-500" />
               TypeScript
             </div>
@@ -505,7 +505,7 @@ export const InlineText: Story = {
             </span>
           </HoverCardTrigger>
           <HoverCardContent>
-            <div className="mdt-flex mdt-gap-3">
+            <div className="mdt-flex mdt-gap-space-300">
               <div className="mdt-flex mdt-h-10 mdt-w-10 mdt-items-center mdt-justify-center mdt-rounded-full mdt-bg-green-500 mdt-text-white">
                 J
               </div>
@@ -526,7 +526,7 @@ export const InlineText: Story = {
             </span>
           </HoverCardTrigger>
           <HoverCardContent>
-            <div className="mdt-flex mdt-gap-3">
+            <div className="mdt-flex mdt-gap-space-300">
               <div className="mdt-flex mdt-h-10 mdt-w-10 mdt-items-center mdt-justify-center mdt-rounded-full mdt-bg-purple-500 mdt-text-white">
                 S
               </div>
@@ -553,8 +553,8 @@ export const CustomStyling: Story = {
         <Button variant="outline">Premium Feature</Button>
       </HoverCardTrigger>
       <HoverCardContent className="mdt-w-96 mdt-border-2 mdt-border-primary mdt-bg-gradient-to-br mdt-from-primary/5 mdt-to-transparent">
-        <div className="mdt-space-y-3">
-          <div className="mdt-inline-flex mdt-rounded-full mdt-bg-primary mdt-px-3 mdt-py-1 mdt-text-size-body-small mdt-font-semibold mdt-text-primary-foreground">
+        <div className="mdt-space-y-space-300">
+          <div className="mdt-inline-flex mdt-rounded-full mdt-bg-primary mdt-px-space-300 mdt-py-space-100 mdt-text-size-body-small mdt-font-semibold mdt-text-primary-foreground">
             PRO
           </div>
           <h4 className="mdt-text-size-heading-small mdt-font-semibold">Unlock Premium Features</h4>

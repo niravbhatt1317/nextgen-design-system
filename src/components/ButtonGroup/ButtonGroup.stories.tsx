@@ -175,7 +175,7 @@ export const FullWidth: Story = {
  */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <ButtonGroup>
         <Button variant="outline" size="sm">
           Extra Small
@@ -240,7 +240,7 @@ export const MixedVariants: Story = {
  */
 export const Toolbar: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-4 mdt-rounded-md mdt-border mdt-bg-background mdt-p-2">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-400 mdt-rounded-md mdt-border mdt-bg-background mdt-p-space-200">
       <ButtonGroup>
         <Button variant="outline" size="sm" aria-label="Copy">
           <Icon name="copy" size="sm" aria-hidden />
@@ -291,15 +291,15 @@ export const VerticalWithIcons: Story = {
     children: (
       <>
         <Button variant="outline" className="mdt-justify-start">
-          <Icon name="settings" size="sm" className="mdt-mr-2" aria-hidden />
+          <Icon name="settings" size="sm" className="mdt-mr-space-200" aria-hidden />
           Settings
         </Button>
         <Button variant="outline" className="mdt-justify-start">
-          <Icon name="download" size="sm" className="mdt-mr-2" aria-hidden />
+          <Icon name="download" size="sm" className="mdt-mr-space-200" aria-hidden />
           Download
         </Button>
         <Button variant="outline" className="mdt-justify-start">
-          <Icon name="share-2" size="sm" className="mdt-mr-2" aria-hidden />
+          <Icon name="share-2" size="sm" className="mdt-mr-space-200" aria-hidden />
           Share
         </Button>
       </>
@@ -330,7 +330,10 @@ export const WithDisabled: Story = {
  */
 export const InputGroup: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-full mdt-flex-col mdt-gap-4" style={{ maxWidth: '400px' }}>
+    <div
+      className="mdt-flex mdt-w-full mdt-flex-col mdt-gap-space-400"
+      style={{ maxWidth: '400px' }}
+    >
       {/* Search with button - Simple and clean! */}
       <ButtonGroup>
         <Input placeholder="Search..." aria-label="Search input" />
@@ -374,7 +377,7 @@ export const InputGroup: Story = {
  */
 export const ButtonWithDropdown: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       {/* Split button with dropdown */}
       <ButtonGroup variant="split">
         <Button>Save Changes</Button>
@@ -405,7 +408,7 @@ export const ButtonWithDropdown: Story = {
         <Button variant="outline">Edit</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="mdt-px-2" aria-label="More edit options">
+            <Button variant="outline" className="mdt-px-space-200" aria-label="More edit options">
               <Icon name="chevron-down" size="sm" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
@@ -429,7 +432,7 @@ export const ButtonWithDropdown: Story = {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" aria-label="File menu">
               File
-              <Icon name="chevron-down" size="sm" className="mdt-ml-2" aria-hidden />
+              <Icon name="chevron-down" size="sm" className="mdt-ml-space-200" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
@@ -448,7 +451,7 @@ export const ButtonWithDropdown: Story = {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" aria-label="Edit menu">
               Edit
-              <Icon name="chevron-down" size="sm" className="mdt-ml-2" aria-hidden />
+              <Icon name="chevron-down" size="sm" className="mdt-ml-space-200" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
@@ -467,7 +470,7 @@ export const ButtonWithDropdown: Story = {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" aria-label="View menu">
               View
-              <Icon name="chevron-down" size="sm" className="mdt-ml-2" aria-hidden />
+              <Icon name="chevron-down" size="sm" className="mdt-ml-space-200" aria-hidden />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
@@ -492,7 +495,7 @@ export const ButtonWithDropdown: Story = {
  */
 export const AdvancedToolbar: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2 mdt-rounded-md mdt-border mdt-bg-background mdt-p-2">
+    <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200 mdt-rounded-md mdt-border mdt-bg-background mdt-p-space-200">
       {/* Text formatting */}
       <ButtonGroup>
         <Button variant="outline" size="sm" aria-label="Bold">
@@ -524,7 +527,7 @@ export const AdvancedToolbar: Story = {
             <Button
               variant="outline"
               size="sm"
-              className="mdt-px-2"
+              className="mdt-px-space-200"
               aria-label="More alignment options"
             >
               <Icon name="chevron-down" size="sm" aria-hidden />

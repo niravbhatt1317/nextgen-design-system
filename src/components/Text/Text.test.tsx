@@ -23,9 +23,9 @@ describe('Text', () => {
 
     it('resets margin on a paragraph, and on nothing else', () => {
       const { rerender } = render(<Text as="p">{COPY}</Text>);
-      expect(screen.getByText(COPY)).toHaveClass('mdt-m-0');
+      expect(screen.getByText(COPY)).toHaveClass('mdt-m-space-0');
       rerender(<Text as="div">{COPY}</Text>);
-      expect(screen.getByText(COPY)).not.toHaveClass('mdt-m-0');
+      expect(screen.getByText(COPY)).not.toHaveClass('mdt-m-space-0');
     });
 
     it('passes className and other attributes through', () => {
@@ -149,7 +149,7 @@ describe('Text', () => {
           {COPY}
         </Text>
       );
-      expect(screen.getByText(COPY)).not.toHaveClass('mdt-m-0');
+      expect(screen.getByText(COPY)).not.toHaveClass('mdt-m-space-0');
     });
   });
 

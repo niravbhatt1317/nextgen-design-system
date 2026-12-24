@@ -37,20 +37,20 @@
  * carries 14 of its own air and 6 + 14 gives an even 20 on both sides of it.
  */
 .mdt-page-surface {
-  padding-top: 6px;
-  padding-bottom: 20px;
+  padding-top: var(--mdt-space-150);
+  padding-bottom: var(--mdt-space-500);
 }
 
 .mdt-page-band[data-band='tabs'] ~ .mdt-page-surface,
 .mdt-page-surface[data-under='tabs'] {
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: var(--mdt-space-400);
+  padding-bottom: var(--mdt-space-400);
 }
 
 .mdt-page-band[data-band='toolbar'] ~ .mdt-page-surface,
 .mdt-page-surface[data-under='toolbar'] {
-  padding-top: 6px;
-  padding-bottom: 20px;
+  padding-top: var(--mdt-space-150);
+  padding-bottom: var(--mdt-space-500);
 }
 
 /* The docked copy of the hero's actions. It stays rendered throughout so the

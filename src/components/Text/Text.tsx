@@ -84,7 +84,7 @@ const Text = forwardRef<HTMLElement, TextProps>(
       <Tag
         ref={ref}
         className={cn(
-          as === 'p' && keepMargin !== true && 'mdt-m-0',
+          as === 'p' && keepMargin !== true && 'mdt-m-space-0',
           // a default the caller did not ask for: their class may replace it
           size === undefined && DEFAULT_SIZE,
           className,

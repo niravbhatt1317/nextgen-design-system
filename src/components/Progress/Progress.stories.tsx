@@ -28,11 +28,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Stack = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-w-96 mdt-flex-col mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-w-96 mdt-flex-col mdt-gap-space-600">{children}</div>
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+  <p className="mdt-mb-space-200 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
     {children}
   </p>
 );
@@ -141,7 +141,7 @@ export const EdgeCases: Story = {
  */
 export const WithLabels: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[420px] mdt-flex-col mdt-gap-7">
+    <div className="mdt-flex mdt-w-[420px] mdt-flex-col mdt-gap-space-700">
       <Progress
         value={62}
         above={{ left: 'Storage used', right: '62%' }}
@@ -175,7 +175,7 @@ export const WithLabels: Story = {
  */
 export const Stacked: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[420px] mdt-flex-col mdt-gap-5">
+    <div className="mdt-flex mdt-w-[420px] mdt-flex-col mdt-gap-space-500">
       <Progress
         value={62}
         above={{ left: 'Storage', right: '62%' }}
