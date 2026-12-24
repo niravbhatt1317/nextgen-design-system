@@ -40,10 +40,10 @@ const INTERACTIVE =
   "button, a[href], input, textarea, select, label, [role='button'], [role='link'], [role='combobox'], [contenteditable]";
 
 const LAYOUT: Record<SelectableCardLayout, string> = {
-  stack: 'mdt-flex mdt-flex-col mdt-gap-2',
-  chips: 'mdt-flex mdt-flex-row mdt-flex-wrap mdt-items-center mdt-gap-2',
-  grid: 'mdt-grid mdt-gap-3 mdt-grid-cols-[repeat(auto-fit,minmax(220px,1fr))]',
-  tiles: 'mdt-grid mdt-gap-3 mdt-grid-cols-5',
+  stack: 'mdt-flex mdt-flex-col mdt-gap-space-200',
+  chips: 'mdt-flex mdt-flex-row mdt-flex-wrap mdt-items-center mdt-gap-space-200',
+  grid: 'mdt-grid mdt-gap-space-300 mdt-grid-cols-[repeat(auto-fit,minmax(220px,1fr))]',
+  tiles: 'mdt-grid mdt-gap-space-300 mdt-grid-cols-5',
 };
 const COLUMNS = {
   2: 'mdt-grid-cols-2',
@@ -59,13 +59,14 @@ const COLUMNS = {
  * 10, the dot 15 (its chosen ring 4.5). Each part reads its class from here, so a card that is not a tile reads the
  * empty set and nothing else changes. */
 const TILE = {
-  card: 'mdt-rounded-[10px] mdt-px-2.5 mdt-py-3',
-  row: 'mdt-flex-col mdt-items-center mdt-gap-2',
+  card: 'mdt-rounded-[10px] mdt-px-space-250 mdt-py-space-300',
+  row: 'mdt-flex-col mdt-items-center mdt-gap-space-200',
   icon: 'mdt-h-auto [&_svg]:mdt-size-auto',
-  text: 'mdt-w-full mdt-items-center mdt-pr-0 mdt-text-center',
-  title: 'mdt-max-w-full mdt-justify-center mdt-text-[13px] mdt-leading-[1.4]',
-  desc: 'mdt-max-w-full mdt-truncate mdt-leading-[1.45]',
-  control: 'mdt-absolute mdt-right-2.5 mdt-top-2.5 mdt-m-0 mdt-size-[15px]',
+  text: 'mdt-w-full mdt-items-center mdt-pr-space-0 mdt-text-center',
+  title: 'mdt-max-w-full mdt-justify-center mdt-text-size-body mdt-leading-450',
+  // no leading of its own: it had a 1.45 ratio (17.4px on 12), which is the 18 step the base already gives
+  desc: 'mdt-max-w-full mdt-truncate',
+  control: 'mdt-absolute mdt-right-2.5 mdt-top-2.5 mdt-m-space-0 mdt-size-[15px]',
   controlOn: 'mdt-border-[4.5px]',
 };
 const NOT_TILE: Record<keyof typeof TILE, undefined> = {
@@ -101,7 +102,7 @@ const Control = ({
   <span
     aria-hidden
     className={cn(
-      'mdt-ml-2 mdt-mt-0.5 mdt-inline-flex mdt-size-4 mdt-shrink-0 mdt-items-center mdt-justify-center',
+      'mdt-ml-space-200 mdt-mt-space-050 mdt-inline-flex mdt-size-4 mdt-shrink-0 mdt-items-center mdt-justify-center',
       'mdt-border-[1.5px] mdt-border-input mdt-bg-background mdt-text-background',
       'mdt-transition-[border-color,border-width,background-color] mdt-duration-100',
       'group-hover:mdt-border-faint',
@@ -255,8 +256,8 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
       tabIndex={tabIndex}
       data-state={on ? 'checked' : 'unchecked'}
       className={cn(
-        'mdt-group mdt-relative mdt-flex mdt-min-w-0 mdt-cursor-pointer mdt-select-none mdt-flex-col mdt-gap-1.5',
-        'mdt-rounded-xl mdt-border mdt-bg-background mdt-p-3 mdt-text-left mdt-text-foreground',
+        'mdt-group mdt-relative mdt-flex mdt-min-w-0 mdt-cursor-pointer mdt-select-none mdt-flex-col mdt-gap-space-150',
+        'mdt-rounded-xl mdt-border mdt-bg-background mdt-p-space-300 mdt-text-left mdt-text-foreground',
         'mdt-transition-[border-color,box-shadow] mdt-duration-100',
         'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
         on ? EDGE.chosen : [EDGE.rest, EDGE.hover],
@@ -282,7 +283,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
     >
       <span
         className={cn(
-          'mdt-flex mdt-min-w-0 mdt-gap-2',
+          'mdt-flex mdt-min-w-0 mdt-gap-space-200',
           chip ? 'mdt-items-center' : 'mdt-items-start',
           face.row
         )}
@@ -301,22 +302,22 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
         )}
         <span
           className={cn(
-            'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-0.5',
-            !chip && 'mdt-pr-1',
+            'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-050',
+            !chip && 'mdt-pr-space-100',
             face.text
           )}
         >
           <span
             id={titleId}
             className={cn(
-              'mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-1.5 mdt-text-sm mdt-font-medium mdt-leading-5',
+              'mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-150 mdt-text-size-body-large mdt-font-medium mdt-leading-500',
               chip ? 'mdt-whitespace-nowrap' : 'mdt-flex-wrap',
               face.title
             )}
           >
             {title}
             {tag !== undefined && (
-              <span className="mdt-inline-flex mdt-h-[18px] mdt-shrink-0 mdt-items-center mdt-rounded-full mdt-border mdt-border-divider mdt-px-1.5 mdt-text-[11px] mdt-font-medium mdt-leading-none mdt-text-faint">
+              <span className="mdt-inline-flex mdt-h-[18px] mdt-shrink-0 mdt-items-center mdt-rounded-full mdt-border mdt-border-divider mdt-px-space-150 mdt-text-size-caption mdt-font-medium mdt-leading-flat mdt-text-faint">
                 {tag}
               </span>
             )}
@@ -324,7 +325,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
           {hasDesc && (
             <span
               id={descId}
-              className={cn('mdt-text-xs mdt-leading-normal mdt-text-faint', face.desc)}
+              className={cn('mdt-text-size-body-small mdt-leading-450 mdt-text-faint', face.desc)}
             >
               {description}
             </span>
@@ -337,7 +338,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
         />
       </span>
       {children !== undefined && children !== null && children !== false && (
-        <span className="mdt-mt-auto mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1.5 mdt-pt-0.5">
+        <span className="mdt-mt-auto mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-150 mdt-pt-space-050">
           {children}
         </span>
       )}

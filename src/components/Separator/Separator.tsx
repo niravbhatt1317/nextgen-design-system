@@ -79,43 +79,43 @@ export const separatorVariants = cva(['mdt-shrink-0 mdt-bg-border'], {
     {
       orientation: 'horizontal',
       spacing: 'sm',
-      class: 'mdt-my-2',
+      class: 'mdt-my-space-200',
     },
     {
       orientation: 'horizontal',
       spacing: 'md',
-      class: 'mdt-my-4',
+      class: 'mdt-my-space-400',
     },
     {
       orientation: 'horizontal',
       spacing: 'lg',
-      class: 'mdt-my-6',
+      class: 'mdt-my-space-600',
     },
     {
       orientation: 'horizontal',
       spacing: 'xl',
-      class: 'mdt-my-8',
+      class: 'mdt-my-space-800',
     },
     // Vertical spacing variants
     {
       orientation: 'vertical',
       spacing: 'sm',
-      class: 'mdt-mx-2',
+      class: 'mdt-mx-space-200',
     },
     {
       orientation: 'vertical',
       spacing: 'md',
-      class: 'mdt-mx-4',
+      class: 'mdt-mx-space-400',
     },
     {
       orientation: 'vertical',
       spacing: 'lg',
-      class: 'mdt-mx-6',
+      class: 'mdt-mx-space-600',
     },
     {
       orientation: 'vertical',
       spacing: 'xl',
-      class: 'mdt-mx-8',
+      class: 'mdt-mx-space-800',
     },
     // Dashed border styles
     {
@@ -220,7 +220,7 @@ const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
           )}
           <span
             className={cn(
-              'mdt-shrink-0 mdt-px-2 mdt-text-sm mdt-text-muted-foreground',
+              'mdt-shrink-0 mdt-px-space-200 mdt-text-size-body-large mdt-text-muted-foreground',
               labelClassName
             )}
           >
@@ -260,7 +260,7 @@ const Separator = forwardRef<HTMLDivElement, SeparatorProps>(
             )}
             <span
               className={cn(
-                'mdt-shrink-0 mdt-whitespace-nowrap mdt-px-3 mdt-py-2 mdt-text-sm mdt-text-muted-foreground',
+                'mdt-shrink-0 mdt-whitespace-nowrap mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large mdt-text-muted-foreground',
                 labelClassName
               )}
             >

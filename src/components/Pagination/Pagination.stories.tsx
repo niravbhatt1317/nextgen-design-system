@@ -303,7 +303,7 @@ export const Controlled: Story = {
     };
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-400">
         <Pagination>
           <PaginationContent>
             <PaginationItem>
@@ -333,7 +333,7 @@ export const Controlled: Story = {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Page {currentPage} of {totalPages}
         </p>
       </div>
@@ -397,9 +397,9 @@ export const LinksOrButtons: Story = {
     const [page, setPage] = useState(2);
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-6">
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <p className="mdt-text-sm mdt-font-medium">With an href - anchors</p>
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+          <p className="mdt-text-size-body-large mdt-font-medium">With an href - anchors</p>
           <Pagination>
             <PaginationContent>
               <PaginationItem>
@@ -420,8 +420,10 @@ export const LinksOrButtons: Story = {
           </Pagination>
         </div>
 
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <p className="mdt-text-sm mdt-font-medium">Without one - buttons, page {page}</p>
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+          <p className="mdt-text-size-body-large mdt-font-medium">
+            Without one - buttons, page {page}
+          </p>
           <Pagination>
             <PaginationContent>
               <PaginationItem>

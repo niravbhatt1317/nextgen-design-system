@@ -33,9 +33,9 @@ export const toggleVariants = cva(
        * Size variant of the toggle
        */
       size: {
-        sm: 'mdt-h-8 mdt-gap-1 mdt-px-2 mdt-text-xs',
-        md: 'mdt-h-9 mdt-gap-2 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-gap-2 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-200 mdt-text-size-body-small',
+        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-size-body-large',
+        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-size-heading-small',
       },
     },
     defaultVariants: {

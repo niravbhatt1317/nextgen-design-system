@@ -1,5 +1,11 @@
 import type { Config } from 'tailwindcss';
 
+import { SPACE_UTILITIES } from './src/styles/spacing';
+import { LEADING_UTILITIES } from './src/styles/leading';
+import { TRACKING_UTILITIES } from './src/styles/tracking';
+import { WEIGHT_UTILITIES } from './src/styles/weight';
+import { TYPE_FONT_SIZE } from './src/styles/type';
+
 const config: Config = {
   // THE ONE SWITCH is <html data-theme="dark"> (2026-09-26; the console's since
   // 2026-09-24). The theme itself is tokens: globals.css carries a generated
@@ -272,6 +278,36 @@ const config: Config = {
           100: 'hsl(var(--mdt-purple-100) / <alpha-value>)',
         },
       },
+      // Spacing. EXTENDS Tailwind's steps rather than replacing them, which is
+      // the opposite of what boxShadow and zIndex below do, and deliberately:
+      // 3,387 uses of `mdt-p-2` and friends across the components are not a
+      // migration to do in one change, and every value this scale names is a
+      // value Tailwind's steps already name, so the two cannot disagree about
+      // pixels. Both vocabularies are therefore correct while the components
+      // move across.
+      //
+      // The keys carry their own `space-` namespace, so a utility reads
+      // `mdt-p-space-100` rather than `mdt-p-100`. Tailwind's numbers are a
+      // ratio to 4px and ours to 8px, so a bare number would mean 400px to one
+      // reader and 8px to another. See src/styles/spacing.ts, which is the one
+      // list this, globals.css and src/utils/cn.ts all agree about - and
+      // src/styles/spacing.test.ts, which fails when they stop agreeing.
+      spacing: SPACE_UTILITIES,
+      // Nine ruled steps, each pointing at its custom property so a consumer
+      // overriding --mdt-font-size-body moves every utility built on it.
+      // `extend`, not an override: Tailwind's own text-sm and friends keep
+      // working, because ~1,900 uses of that form are not one change.
+      // See src/styles/type.ts, the one list, and src/styles/type.test.ts,
+      // which fails when globals.css and that list stop agreeing.
+      fontSize: TYPE_FONT_SIZE,
+      // The leading ladder. `extend`, so Tailwind's own leading keys - which
+      // the components use about 160 times - keep working beside it.
+      lineHeight: LEADING_UTILITIES,
+      // The four weights. Tailwind's own keys, re-pointed at custom properties,
+      // so the ~650 existing uses resolve to tokens without a rename.
+      fontWeight: WEIGHT_UTILITIES,
+      // Letter spacing: two jobs. `tight` replaces Tailwind's own -0.025em.
+      letterSpacing: TRACKING_UTILITIES,
       width: {
         toast: 'var(--mdt-toast-width)',
       },

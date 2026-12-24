@@ -99,11 +99,11 @@ export const ButtonOldVariants = cva(
        * Size variant of the button
        */
       size: {
-        xs: 'mdt-h-7 mdt-px-2 mdt-text-xs',
-        sm: 'mdt-h-8 mdt-px-3 mdt-text-xs',
-        md: 'mdt-h-9 mdt-px-4 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-px-6 mdt-text-base',
-        xl: 'mdt-h-12 mdt-px-8 mdt-text-lg',
+        xs: 'mdt-h-7 mdt-px-space-200 mdt-text-xs',
+        sm: 'mdt-h-8 mdt-px-space-300 mdt-text-xs',
+        md: 'mdt-h-9 mdt-px-space-400 mdt-text-sm',
+        lg: 'mdt-h-10 mdt-px-space-600 mdt-text-base',
+        xl: 'mdt-h-12 mdt-px-space-800 mdt-text-lg',
         icon: 'mdt-h-9 mdt-w-9',
       },
       /**
@@ -191,11 +191,11 @@ const SHORTCUT_SIZE: Record<SizeKey, KbdSize> = {
  * fixed 6px out of an `xs` button's 8px padding would leave almost nothing.
  */
 const SHORTCUT_SEAT: Record<SizeKey, string> = {
-  xs: 'mdt-ml-1 -mdt-mr-0.5',
-  sm: 'mdt-ml-1 -mdt-mr-1',
-  md: 'mdt-ml-1.5 -mdt-mr-1.5',
-  lg: 'mdt-ml-1.5 -mdt-mr-2',
-  xl: 'mdt-ml-1.5 -mdt-mr-2',
+  xs: 'mdt-ml-space-100 -mdt-mr-space-050',
+  sm: 'mdt-ml-space-100 -mdt-mr-space-100',
+  md: 'mdt-ml-space-150 -mdt-mr-space-150',
+  lg: 'mdt-ml-space-150 -mdt-mr-space-200',
+  xl: 'mdt-ml-space-150 -mdt-mr-space-200',
   icon: '',
 };
 
@@ -213,9 +213,9 @@ const iconSizeClasses: Record<IconSize, string> = {
  * Icon spacing (gap) class mapping
  */
 const iconSpacingClasses: Record<IconSpacing, string> = {
-  compact: 'mdt-gap-1',
-  normal: 'mdt-gap-2',
-  relaxed: 'mdt-gap-3',
+  compact: 'mdt-gap-space-100',
+  normal: 'mdt-gap-space-200',
+  relaxed: 'mdt-gap-space-300',
 };
 
 /**
@@ -269,7 +269,7 @@ function ButtonBadge({
     <span
       className={cn(
         'mdt-absolute mdt-flex mdt-h-5 mdt-min-w-[1.25rem] mdt-items-center mdt-justify-center',
-        'mdt-rounded-full mdt-bg-destructive mdt-px-1 mdt-text-xs mdt-font-semibold mdt-text-destructive-foreground',
+        'mdt-rounded-full mdt-bg-destructive mdt-px-space-100 mdt-text-xs mdt-font-semibold mdt-text-destructive-foreground',
         'mdt-ring-2 mdt-ring-background',
         positionClass
       )}
@@ -371,12 +371,12 @@ function computeButtonClasses(props: {
    * `size="icon"` still means 36px, so nothing that already uses it moves.
    */
   const iconOnlySizeClasses: Record<NonNullable<ButtonOldProps['size']>, string> = {
-    xs: 'mdt-h-7 mdt-w-7 mdt-p-0',
-    sm: 'mdt-h-8 mdt-w-8 mdt-p-0',
-    md: 'mdt-h-9 mdt-w-9 mdt-p-0',
-    lg: 'mdt-h-10 mdt-w-10 mdt-p-0',
-    xl: 'mdt-h-12 mdt-w-12 mdt-p-0',
-    icon: 'mdt-h-9 mdt-w-9 mdt-p-0',
+    xs: 'mdt-h-7 mdt-w-7 mdt-p-space-0',
+    sm: 'mdt-h-8 mdt-w-8 mdt-p-space-0',
+    md: 'mdt-h-9 mdt-w-9 mdt-p-space-0',
+    lg: 'mdt-h-10 mdt-w-10 mdt-p-space-0',
+    xl: 'mdt-h-12 mdt-w-12 mdt-p-space-0',
+    icon: 'mdt-h-9 mdt-w-9 mdt-p-space-0',
   };
 
   const baseClasses = ButtonOldVariants({

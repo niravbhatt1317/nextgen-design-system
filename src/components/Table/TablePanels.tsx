@@ -57,13 +57,13 @@ function Grip({ hidden }: { hidden?: boolean }) {
 }
 
 /* 264 wide and 10 corners - the Users table's Columns panel (Pranjal, 2026-09-17: "same for column management") */
-const PANEL = 'mdt-w-[264px] mdt-rounded-[10px] mdt-px-3.5 mdt-pb-2.5 mdt-pt-3.5';
+const PANEL = 'mdt-w-[264px] mdt-rounded-[10px] mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-350';
 const ROW =
-  'mdt-flex mdt-min-h-[34px] mdt-w-full mdt-items-center mdt-gap-2.5 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-0 mdt-text-left mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10';
+  'mdt-flex mdt-min-h-[34px] mdt-w-full mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-0 mdt-text-left mdt-text-size-body mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10';
 const SECTION =
-  'mdt-mb-0.5 mdt-mt-2.5 mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-text-xs mdt-font-medium mdt-text-neutral-90';
+  'mdt-mb-space-050 mdt-mt-space-250 mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90';
 const LINK =
-  'mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-1.5 mdt-py-0.5 mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10 -mdt-mr-1.5';
+  'mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-150 mdt-py-space-050 mdt-text-size-body mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10 -mdt-mr-space-150';
 
 function Search({
   value,
@@ -75,12 +75,12 @@ function Search({
   label: string;
 }) {
   return (
-    <label className="mdt-mb-3 mdt-flex mdt-h-8 mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-px-2.5 mdt-text-muted-foreground focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]">
+    <label className="mdt-mb-space-300 mdt-flex mdt-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-px-space-250 mdt-text-muted-foreground focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]">
       <Icon name="search" size={14} />
       <input
         /* ONE RING (Pranjal, 2026-09-23: "theres an extra blue color outline"): the wrapper draws the Input's focus look;
          * the box inside draws nothing, on focus or focus-visible */
-        className="mdt-min-w-0 mdt-flex-1 mdt-border-0 mdt-bg-transparent mdt-text-[13px] mdt-text-neutral-130 mdt-shadow-none mdt-outline-none placeholder:mdt-text-muted-foreground focus:mdt-shadow-none focus:mdt-outline-none focus-visible:mdt-outline-none"
+        className="mdt-min-w-0 mdt-flex-1 mdt-border-0 mdt-bg-transparent mdt-text-size-body mdt-text-neutral-130 mdt-shadow-none mdt-outline-none placeholder:mdt-text-muted-foreground focus:mdt-shadow-none focus:mdt-outline-none focus-visible:mdt-outline-none"
         placeholder="Search"
         aria-label={label}
         value={value}
@@ -99,7 +99,7 @@ function Search({
           onClick={() => {
             onChange('');
           }}
-          className="-mdt-mr-1 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90"
+          className="-mdt-mr-space-100 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90"
         >
           <Icon name="x" size={14} aria-hidden />
         </button>
@@ -156,8 +156,10 @@ function TableColumnsPanel({
     <Popover {...(open !== undefined ? { open } : {})} {...(onOpenChange ? { onOpenChange } : {})}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
       <PopoverContent align="end" sideOffset={6} className={PANEL} aria-label="Columns">
-        <div className="mdt-mb-2.5 mdt-flex mdt-items-center mdt-justify-between">
-          <span className="mdt-text-base mdt-font-semibold mdt-text-neutral-130">Columns</span>
+        <div className="mdt-mb-space-250 mdt-flex mdt-items-center mdt-justify-between">
+          <span className="mdt-text-size-heading-small mdt-font-semibold mdt-text-neutral-130">
+            Columns
+          </span>
           <button type="button" className={LINK} onClick={onReset}>
             Reset
           </button>
@@ -208,7 +210,7 @@ function TableColumnsPanel({
         ))}
         {hidden.length > 0 && (
           <>
-            <div className={cn(SECTION, 'mdt-mt-3')}>
+            <div className={cn(SECTION, 'mdt-mt-space-300')}>
               <span>Hidden in table</span>
               <button type="button" className={LINK} onClick={onShowAll}>
                 Show all
@@ -275,7 +277,7 @@ function TableInsertPanel({
         className={PANEL}
         aria-label={`Insert a column after ${afterLabel}`}
       >
-        <div className="mdt-mb-2.5 mdt-text-base mdt-font-semibold mdt-text-neutral-130">
+        <div className="mdt-mb-space-250 mdt-text-size-heading-small mdt-font-semibold mdt-text-neutral-130">
           Insert a column
         </div>
         <Search value={q} onChange={setQ} label="Search hidden columns" />
@@ -296,7 +298,7 @@ function TableInsertPanel({
           </button>
         ))}
         {list.length === 0 && (
-          <div className="mdt-px-1 mdt-py-2 mdt-text-xs mdt-text-muted-foreground">
+          <div className="mdt-px-space-100 mdt-py-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
             Nothing hidden matches.
           </div>
         )}

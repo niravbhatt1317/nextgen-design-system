@@ -27,7 +27,7 @@ export const InputVariants = cva(
      * because a placeholder inherits it otherwise. */
     'mdt-bg-background mdt-font-medium mdt-text-neutral-130',
     'mdt-transition-[border-color,box-shadow]',
-    'file:mdt-border-0 file:mdt-bg-transparent file:mdt-text-sm file:mdt-font-medium',
+    'file:mdt-border-0 file:mdt-bg-transparent file:mdt-text-size-body-large file:mdt-font-medium',
     'placeholder:mdt-font-normal placeholder:mdt-text-faint',
     'hover:mdt-border-primary',
     'focus:mdt-border-primary focus-visible:mdt-outline-none ' +
@@ -42,9 +42,9 @@ export const InputVariants = cva(
       size: {
         /* the field's text is 13 (Pranjal, 2026-09-17) - text-xs is 12 */
         /* 14, not 13: the ladder's reading text, in the 32 box (2026-09-17). */
-        sm: 'mdt-h-8 mdt-px-3 mdt-text-sm',
-        md: 'mdt-h-9 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-px-space-300 mdt-text-size-body-large',
+        md: 'mdt-h-9 mdt-px-space-300 mdt-text-size-body-large',
+        lg: 'mdt-h-10 mdt-px-space-400 mdt-text-size-heading-small',
       },
       /**
        * Whether the input is in an error state
@@ -154,9 +154,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     }
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
-          <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <label htmlFor={id} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             {label}
             {/* the asterisk in the danger red (K-Field-05), 3 after the label as the console draws it (measured 2026-09-22);
              * the input's own `required` tells a screen reader, so the mark stays quiet */}
@@ -177,12 +177,12 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             className={cn(
               InputVariants({ size, hasError }),
               /* 12 to the glyph, 6 to the text, 12 at the right (Pranjal, 2026-09-17) */
-              startAdornment && 'mdt-pl-8',
+              startAdornment && 'mdt-pl-space-800',
               /* a search box keeps its placeholder at 13 (Pranjal, 2026-10-10: "keep the latest placeholder" for search); a
                * form field's placeholder is 14, as its value - a leading glyph alone (a mail or globe in a form) is not a
                * search. A search is the field whose placeholder says Search (WD-68, the guard's own reading). */
-              isSearch && 'placeholder:mdt-text-[13px]',
-              (Boolean(endAdornment) || clearable) && 'mdt-pr-8',
+              isSearch && 'placeholder:mdt-text-size-body',
+              (Boolean(endAdornment) || clearable) && 'mdt-pr-space-800',
               /* held: the text stops 34 short of the edge (12 + the 14 lock + 8) and ends in an ellipsis */
               held && 'mdt-text-ellipsis mdt-pr-[34px]',
               className
@@ -209,7 +209,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                 onClear?.();
                 own.current?.focus();
               }}
-              className="mdt-absolute mdt-right-1.5 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-primary"
+              className="mdt-absolute mdt-right-1.5 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-primary"
             >
               <Icon name="x" size={14} aria-hidden />
             </button>
@@ -224,16 +224,21 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10); on the first line when the message wraps - 2 down centres it on the 16 line (Ronak, 2026-10-26) */}
-            <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+            <Icon
+              name="alert-circle"
+              size={12}
+              className="mdt-mt-space-050 mdt-shrink-0"
+              aria-hidden
+            />
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

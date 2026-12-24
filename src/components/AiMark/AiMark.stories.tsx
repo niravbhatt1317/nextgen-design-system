@@ -31,9 +31,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 const Cell = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-w-28 mdt-flex-col mdt-items-center mdt-gap-2">
+  <div className="mdt-flex mdt-w-28 mdt-flex-col mdt-items-center mdt-gap-space-200">
     <div className="mdt-flex mdt-h-10 mdt-items-center">{children}</div>
-    <span className="mdt-text-xs mdt-text-muted-foreground">{label}</span>
+    <span className="mdt-text-size-body-small mdt-text-muted-foreground">{label}</span>
   </div>
 );
 
@@ -50,8 +50,8 @@ const Cell = ({ label, children }: { label: string; children: React.ReactNode })
  */
 export const Marks: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-8">
-      <div className="mdt-flex mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-800">
+      <div className="mdt-flex mdt-gap-space-400">
         <Cell label="spark · solid">
           <AiMark size="xl" />
         </Cell>
@@ -66,7 +66,7 @@ export const Marks: Story = {
         </Cell>
       </div>
 
-      <div className="mdt-flex mdt-items-end mdt-gap-4">
+      <div className="mdt-flex mdt-items-end mdt-gap-space-400">
         {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((size) => (
           <Cell key={size} label={size}>
             <AiMark size={size} />
@@ -86,26 +86,26 @@ export const Marks: Story = {
  */
 export const InUse: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[30rem] mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-w-[30rem] mdt-flex-col mdt-gap-space-600">
       <Callout tone="ai" title="Summarised by AI" icon={<AiMark size="sm" />}>
         Three of the twelve tickets in this view mention the same failing job.
       </Callout>
 
-      <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3">
+      <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-300">
         <Button variant="ai" leftIcon={<AiMark size="sm" />}>
           Ask AI
         </Button>
         <Badge tone="neutral" shape="pill">
-          <AiMark size="xs" className="mdt-mr-1" />
+          <AiMark size="xs" className="mdt-mr-space-100" />
           Generated
         </Badge>
       </div>
 
-      <div className="mdt-flex mdt-flex-col mdt-gap-2 mdt-rounded-md mdt-border mdt-border-border mdt-p-3">
-        <p className="mdt-text-xs mdt-text-muted-foreground">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-300">
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">
           In a row of Lucide icons — the line mark matches the weight
         </p>
-        <div className="mdt-flex mdt-items-center mdt-gap-4">
+        <div className="mdt-flex mdt-items-center mdt-gap-space-400">
           <Icon name="search" size="sm" />
           <Icon name="filter" size="sm" />
           <AiMark size="sm" appearance="line" />

@@ -69,7 +69,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Note = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mt-3 mdt-text-xs mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mt-space-300 mdt-text-size-body-small mdt-text-muted-foreground">{children}</p>
 );
 
 const PageDemo = () => {
@@ -170,7 +170,7 @@ export const DrawerThreeSteps: Story = {
 export const InAHeaderBand: Story = {
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
   render: () => (
-    <div className="mdt-flex mdt-h-[60px] mdt-w-[1440px] mdt-max-w-full mdt-items-center mdt-gap-2.5 mdt-border-b mdt-border-neutral-30 mdt-bg-card mdt-pl-4 mdt-pr-6">
+    <div className="mdt-flex mdt-h-[60px] mdt-w-[1440px] mdt-max-w-full mdt-items-center mdt-gap-space-250 mdt-border-b mdt-border-neutral-30 mdt-bg-card mdt-pl-space-400 mdt-pr-space-600">
       <Button
         variant="ghost"
         iconOnly
@@ -191,7 +191,7 @@ export const InAHeaderBand: Story = {
 export const InADrawerHead: Story = {
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
   render: () => (
-    <div className="mdt-flex mdt-min-h-[60px] mdt-w-[720px] mdt-max-w-full mdt-items-center mdt-justify-between mdt-gap-3 mdt-border-b mdt-border-divider mdt-bg-card mdt-px-5 mdt-py-1.5">
+    <div className="mdt-flex mdt-min-h-[60px] mdt-w-[720px] mdt-max-w-full mdt-items-center mdt-justify-between mdt-gap-space-300 mdt-border-b mdt-border-divider mdt-bg-card mdt-px-space-500 mdt-py-space-150">
       <Breadcrumb variant="drawer" items={DRAWER} onBack={() => undefined} />
       <Button
         variant="ghost"

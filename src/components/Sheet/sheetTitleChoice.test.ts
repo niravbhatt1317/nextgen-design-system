@@ -41,13 +41,13 @@ describe('TITLE_CHOICE', () => {
     const classes = TITLE_CHOICE.split(' ');
     expect(classes).toEqual(
       expect.arrayContaining([
-        'mdt-text-sm',
+        'mdt-text-size-body-large',
         'mdt-font-semibold',
-        'mdt-leading-5',
+        'mdt-leading-500',
         'mdt-text-inherit',
       ])
     );
-    expect(classes).not.toContain('mdt-text-base');
+    expect(classes).not.toContain('mdt-text-size-heading-small');
   });
 
   it('is a quiet box 32 tall, 8 either side, pulled 8 left so the words sit where a plain title’s would', () => {
@@ -55,9 +55,9 @@ describe('TITLE_CHOICE', () => {
     expect(classes).toEqual(
       expect.arrayContaining([
         'mdt-h-8',
-        'mdt-px-2',
-        '-mdt-ml-2',
-        'mdt-gap-1.5',
+        'mdt-px-space-200',
+        '-mdt-ml-space-200',
+        'mdt-gap-space-150',
         'mdt-border-0',
         'mdt-bg-transparent',
       ])

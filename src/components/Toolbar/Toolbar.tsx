@@ -19,8 +19,8 @@ import type { ToolbarProps } from './Toolbar.types';
  */
 export const toolbarVariants = cva(
   [
-    'mdt-flex mdt-w-full mdt-items-center mdt-gap-2.5',
-    'mdt-h-[60px] mdt-px-6',
+    'mdt-flex mdt-w-full mdt-items-center mdt-gap-space-250',
+    'mdt-h-[60px] mdt-px-space-600',
     'mdt-bg-background',
     /* A SEARCH BOX IN THE STRIP WEARS THE STRIP'S BORDER (Pranjal, 2026-09-12:
        "change the search input box border color with filter cta border color").
@@ -83,7 +83,11 @@ Toolbar.displayName = 'Toolbar';
 const ToolbarSection = forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(
   function ToolbarSection({ className, children, ...props }, ref) {
     return (
-      <div ref={ref} className={cn('mdt-flex mdt-items-center mdt-gap-2', className)} {...props}>
+      <div
+        ref={ref}
+        className={cn('mdt-flex mdt-items-center mdt-gap-space-200', className)}
+        {...props}
+      >
         {children}
       </div>
     );

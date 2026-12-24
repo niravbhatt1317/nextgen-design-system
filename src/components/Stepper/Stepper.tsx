@@ -29,17 +29,17 @@ type AcrossLayout = Exclude<StepperLayout, 'vertical'>;
  * only once you are past it. `inline` is one wrapping row: disc beside label,
  * chevrons doing the ordering, so no line has to be drawn at all.
  */
-export const stepperVariants = cva('mdt-flex mdt-w-full mdt-list-none mdt-p-0', {
+export const stepperVariants = cva('mdt-flex mdt-w-full mdt-list-none mdt-p-space-0', {
   variants: {
     layout: {
       stacked: 'mdt-items-start',
       // Wraps rather than clipping. Nothing is hidden; the strip gets taller.
       // 12 between a label and the next chevron, 8 between rows.
-      inline: 'mdt-flex-wrap mdt-items-center mdt-gap-x-3 mdt-gap-y-2',
+      inline: 'mdt-flex-wrap mdt-items-center mdt-gap-x-space-300 mdt-gap-y-space-200',
       // Equal columns, so the bars read as one track cut into parts rather than
       // as labels that happen to be underlined.
-      underline: 'mdt-items-stretch mdt-gap-3',
-      vertical: 'mdt-m-0 mdt-flex-col',
+      underline: 'mdt-items-stretch mdt-gap-space-300',
+      vertical: 'mdt-m-space-0 mdt-flex-col',
     },
   },
   defaultVariants: { layout: 'stacked' },
@@ -62,9 +62,9 @@ const LABEL_INK: Record<StepLook, string> = {
 };
 
 const DISC_SIZE: Record<AcrossLayout, string> = {
-  stacked: 'mdt-h-8 mdt-w-8 mdt-border-2 mdt-text-[13px]',
-  inline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-xs',
-  underline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-xs',
+  stacked: 'mdt-h-8 mdt-w-8 mdt-border-2 mdt-text-size-body',
+  inline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small',
+  underline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small',
 };
 
 const MARK_SIZE: Record<AcrossLayout, 'sm' | 'xs'> = {
@@ -97,15 +97,15 @@ const KEEPS_BOLD_ROOM = [
 
 /** How one step's label sits beside its disc, per layout. */
 const LABEL_FLOW: Record<AcrossLayout, ClassValue> = {
-  stacked: 'mdt-text-[13px]',
+  stacked: 'mdt-text-size-body',
   // Must not wrap - its steps sit on one row and a broken word breaks the row.
-  inline: ['mdt-whitespace-nowrap mdt-text-sm', ...KEEPS_BOLD_ROOM],
+  inline: ['mdt-whitespace-nowrap mdt-text-size-body-large', ...KEEPS_BOLD_ROOM],
   // Owns a column, so it truncates rather than pushing its neighbours around.
   // Truncating clips to the label's box, and the hover's dashed line sits 4px
   // under the words - below the 20px line. 6px of room under the words to paint
   // in, handed straight back as a negative margin, so the line shows and
   // nothing in the row moves.
-  underline: 'mdt-truncate mdt-text-sm mdt-pb-1.5 -mdt-mb-1.5',
+  underline: 'mdt-truncate mdt-text-size-body-large mdt-pb-space-150 -mdt-mb-space-150',
 };
 
 /**
@@ -115,11 +115,11 @@ const LABEL_FLOW: Record<AcrossLayout, ClassValue> = {
  * label has to start where the bar under it starts.
  */
 const HIT_FLOW: Record<AcrossLayout, string> = {
-  stacked: 'mdt-flex-col mdt-items-center mdt-gap-2 mdt-text-center',
-  inline: 'mdt-items-center mdt-gap-2 mdt-text-left',
+  stacked: 'mdt-flex-col mdt-items-center mdt-gap-space-200 mdt-text-center',
+  inline: 'mdt-items-center mdt-gap-space-200 mdt-text-left',
   // Only as wide as its disc and label, so the hover marks those and not the
   // empty end of the column.
-  underline: 'mdt-items-center mdt-gap-2 mdt-self-start mdt-text-left',
+  underline: 'mdt-items-center mdt-gap-space-200 mdt-self-start mdt-text-left',
 };
 
 /** How one step's own column or cell behaves in the row, per layout. */
@@ -127,11 +127,11 @@ const STEP_FLOW: Record<AcrossLayout, string> = {
   stacked:
     'mdt-relative mdt-min-w-[92px] mdt-flex-1 mdt-basis-0 mdt-flex-col mdt-items-center mdt-text-center',
   // 12 between the chevron and the disc after it.
-  inline: 'mdt-items-center mdt-gap-3',
+  inline: 'mdt-items-center mdt-gap-space-300',
   // Equal columns, so the bars read as one track cut into parts. `min-w-0`
   // lets a long label truncate instead of widening its column past its
   // neighbours.
-  underline: 'mdt-min-w-0 mdt-flex-1 mdt-basis-0 mdt-flex-col mdt-gap-2',
+  underline: 'mdt-min-w-0 mdt-flex-1 mdt-basis-0 mdt-flex-col mdt-gap-space-200',
 };
 
 /**
@@ -219,15 +219,19 @@ const stepBody = ({ step, index, model, shown }: AcrossStepProps): ReactNode => 
     <StepLabel
       label={step.label}
       model={model}
-      // `leading-snug` first: a later text size replaces it, as it always has here.
-      className={['mdt-leading-snug', LABEL_FLOW[shown]]}
+      // the size brings its own line height; the snug ratio that stood here was always replaced by it
+      className={[LABEL_FLOW[shown]]}
       ink={LABEL_INK}
       dataText={shown === 'inline' && typeof step.label === 'string' ? step.label : undefined}
     />
     {shown === 'stacked' && step.description !== undefined && step.description !== '' ? (
       <span
         data-slot="stepper-description"
-        className={cn('mdt-text-xs mdt-leading-snug', SETTLES, DESCRIPTION_LOOK[model.look])}
+        className={cn(
+          'mdt-text-size-body-small mdt-leading-400',
+          SETTLES,
+          DESCRIPTION_LOOK[model.look]
+        )}
       >
         {step.description}
       </span>

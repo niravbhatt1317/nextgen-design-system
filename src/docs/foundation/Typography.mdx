@@ -1,6 +1,6 @@
 import { Meta } from '@storybook/addon-docs/blocks';
 
-<Meta title="Foundation/Typography" />
+<Meta title="Deprecated/Typography Old" />
 
 # Typography
 
@@ -10,24 +10,21 @@ The Motadata typography system provides a consistent, scalable type system for a
 
 ## Font Families
 
-The library uses **system fonts by default** for optimal performance and native user experience.
+**Inter** for text and **JetBrains Mono** for code, each followed by the system stack
+(ruled 22 December 2026).
 
-### Why System Fonts?
-
-| Benefit | Description |
-| --- | --- |
-| **Zero Load Time** | No font files to download |
-| **Smaller Bundle** | No font assets shipped with the library |
-| **Native OS Feel** | Users see familiar fonts from their platform |
-| **No FOUT/FOIT** | No flash of unstyled or invisible text |
-| **Better Accessibility** | Respects user font size preferences |
+The library names the two faces but **does not load them** — no font file ships in the package.
+Load them in your app (the console and this Storybook use Google Fonts: Inter 400/500/600/700,
+JetBrains Mono 400/500). An app that loads neither falls through to its platform's own fonts,
+which is exactly what every consumer rendered before this ruling.
 
 ### Sans-Serif (Default)
 
 ```css
---mdt-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-  'Segoe UI', 'Noto Sans', 'Liberation Sans', Arial, sans-serif,
-  'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+--mdt-font-sans:
+  'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+  'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+  'Noto Color Emoji';
 ```
 
 Used for body text, headings, and UI components.
@@ -35,20 +32,20 @@ Used for body text, headings, and UI components.
 ### Monospace
 
 ```css
---mdt-font-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+--mdt-font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', Consolas, monospace;
 ```
 
 Used for code blocks, technical content, and data display.
 
 ### Platform-Specific Fonts
 
-| Font | Platform |
-| --- | --- |
-| San Francisco | macOS, iOS |
-| Segoe UI | Windows 7+ |
-| Noto Sans | Android, Linux |
-| Liberation Sans | Linux (fallback) |
-| Arial | Universal fallback |
+| Font            | Platform           |
+| --------------- | ------------------ |
+| San Francisco   | macOS, iOS         |
+| Segoe UI        | Windows 7+         |
+| Noto Sans       | Android, Linux     |
+| Liberation Sans | Linux (fallback)   |
+| Arial           | Universal fallback |
 
 ---
 
@@ -56,33 +53,33 @@ Used for code blocks, technical content, and data display.
 
 ### Headings
 
-| Level | Size | Line Height | Usage |
-| --- | --- | --- | --- |
-| H1 | 2.25rem (36px) | 2.5rem (40px) | Page titles |
-| H2 | 1.875rem (30px) | 2.25rem (36px) | Section headings |
-| H3 | 1.5rem (24px) | 2rem (32px) | Subsection headings |
-| H4 | 1.25rem (20px) | 1.75rem (28px) | Card titles |
-| H5 | 1.125rem (18px) | 1.75rem (28px) | Component titles |
-| H6 | 1rem (16px) | 1.5rem (24px) | Small headings |
+| Level | Size            | Line Height    | Usage               |
+| ----- | --------------- | -------------- | ------------------- |
+| H1    | 2.25rem (36px)  | 2.5rem (40px)  | Page titles         |
+| H2    | 1.875rem (30px) | 2.25rem (36px) | Section headings    |
+| H3    | 1.5rem (24px)   | 2rem (32px)    | Subsection headings |
+| H4    | 1.25rem (20px)  | 1.75rem (28px) | Card titles         |
+| H5    | 1.125rem (18px) | 1.75rem (28px) | Component titles    |
+| H6    | 1rem (16px)     | 1.5rem (24px)  | Small headings      |
 
 ### Body Text
 
-| Size | Line Height | Usage |
-| --- | --- | --- |
-| Base (1rem / 16px) | 1.5rem (24px) | Standard body text |
-| Small (0.875rem / 14px) | 1.25rem (20px) | Helper text, captions |
-| Extra Small (0.75rem / 12px) | 1rem (16px) | Labels, metadata |
+| Size                         | Line Height    | Usage                 |
+| ---------------------------- | -------------- | --------------------- |
+| Base (1rem / 16px)           | 1.5rem (24px)  | Standard body text    |
+| Small (0.875rem / 14px)      | 1.25rem (20px) | Helper text, captions |
+| Extra Small (0.75rem / 12px) | 1rem (16px)    | Labels, metadata      |
 
 ---
 
 ## Font Weights
 
-| Weight | Value | Usage |
-| --- | --- | --- |
-| Normal | 400 | Body text |
-| Medium | 500 | Emphasized text |
-| Semibold | 600 | Headings, buttons |
-| Bold | 700 | Strong emphasis |
+| Weight   | Value | Usage             |
+| -------- | ----- | ----------------- |
+| Normal   | 400   | Body text         |
+| Medium   | 500   | Emphasized text   |
+| Semibold | 600   | Headings, buttons |
+| Bold     | 700   | Strong emphasis   |
 
 ---
 
@@ -94,7 +91,7 @@ Used for code blocks, technical content, and data display.
 <h1>Page Title</h1>
 <h2>Section Heading</h2>
 <p>This is body text with normal weight.</p>
-<p className="mdt-text-sm">This is small text.</p>
+<p className="mdt-text-size-body-large">This is small text.</p>
 <code className="mdt-font-mono">const code = true;</code>
 ```
 
@@ -102,10 +99,10 @@ Used for code blocks, technical content, and data display.
 
 ```tsx
 <div>
-  <h1 className="mdt-text-4xl mdt-font-bold">Heading 1</h1>
-  <h2 className="mdt-text-3xl mdt-font-semibold">Heading 2</h2>
-  <p className="mdt-text-base">Body text</p>
-  <p className="mdt-text-sm mdt-text-muted-foreground">Helper text</p>
+  <h1 className="mdt-text-size-display-xlarge mdt-font-semibold">Heading 1</h1>
+  <h2 className="mdt-text-size-display-large mdt-font-semibold">Heading 2</h2>
+  <p className="mdt-text-size-heading-small">Body text</p>
+  <p className="mdt-text-size-body-large mdt-text-muted-foreground">Helper text</p>
 </div>
 ```
 
@@ -132,7 +129,7 @@ Used for code blocks, technical content, and data display.
 Font sizes automatically scale on different screen sizes using Tailwind's responsive prefixes:
 
 ```tsx
-<h1 className="mdt-text-2xl md:mdt-text-3xl lg:mdt-text-4xl">
+<h1 className="mdt-text-size-display md:mdt-text-size-display-large lg:mdt-text-size-display-xlarge">
   Responsive Heading
 </h1>
 ```
@@ -142,12 +139,14 @@ Font sizes automatically scale on different screen sizes using Tailwind's respon
 ## Best Practices
 
 ### Do
+
 - Use semantic HTML tags (h1, h2, p) for proper structure
 - Maintain consistent hierarchy (don't skip heading levels)
 - Use medium/semibold for emphasis instead of bold
 - Keep line length between 50-75 characters for readability
 
 ### Don't
+
 - Use all caps for long passages of text
 - Stack multiple font weights in the same block
 - Use italic for large amounts of text
@@ -213,5 +212,5 @@ export default {
 ## Related
 
 - [Colors](?path=/docs/foundation-colors-palette--docs) - Color system
-- [Spacing](?path=/docs/foundation-spacing--docs) - Spacing tokens
+- [Spacing](?path=/story/foundation-spacing-overview--overview) - Spacing tokens
 - [Accessibility](?path=/docs/foundation-accessibility--docs) - Accessibility guidelines

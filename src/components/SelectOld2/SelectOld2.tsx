@@ -32,7 +32,7 @@ import { HoverCard, HoverCardTrigger, HoverCardContent } from '../HoverCard';
 const OPTION_ITEM_BASE_CLASSES =
   'mdt-group mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between';
 const OPTION_ITEM_STYLE_CLASSES =
-  'mdt-rounded-sm mdt-py-1.5 mdt-pl-2 mdt-pr-2 mdt-text-sm mdt-outline-none';
+  'mdt-rounded-sm mdt-py-space-150 mdt-pl-space-200 mdt-pr-space-200 mdt-text-sm mdt-outline-none';
 const OPTION_ITEM_STATE_CLASSES =
   'mdt-text-foreground hover:mdt-bg-neutral-10 disabled:mdt-pointer-events-none disabled:mdt-opacity-50';
 const OPTION_ITEM_DATA_STATE_CLASSES =
@@ -111,7 +111,7 @@ function OptionContent({
  */
 function OptionSeparator({ show }: Readonly<{ show: boolean }>) {
   if (!show) return null;
-  return <div className="mdt-my-1 mdt-h-px mdt-bg-border" />;
+  return <div className="mdt-my-space-100 mdt-h-px mdt-bg-border" />;
 }
 
 /**
@@ -145,7 +145,7 @@ function MultiSelectOptionButton({
         isSelected && PICKED_ROW_CLASSES
       )}
     >
-      <div className="mdt-flex mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-200">
         <OptionPrefix option={option} />
         <OptionContent option={option} asColumn />
       </div>
@@ -187,7 +187,7 @@ function CustomRenderItemWrapper({
           onToggle(option.value.toString());
         }
       }}
-      className="mdt-w-full mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-left"
+      className="mdt-w-full mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-left"
     >
       {renderItem({
         option,
@@ -218,9 +218,9 @@ export const selectOld2TriggerVariants = cva(
         borderless: 'mdt-border mdt-border-transparent hover:mdt-border-input',
       },
       size: {
-        sm: 'mdt-h-8 mdt-gap-1 mdt-px-3 mdt-text-xs',
-        md: 'mdt-h-9 mdt-gap-2 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-gap-2 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-xs',
+        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-sm',
+        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-base',
       },
       hasError: {
         true: 'mdt-border-destructive',
@@ -325,11 +325,11 @@ function renderSingleSelectMode(props: {
   }
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {label && (
         <label htmlFor={selectId} className="mdt-text-sm mdt-font-medium mdt-text-foreground">
           {label}
-          {required && <span className="mdt-ml-1 mdt-text-destructive">*</span>}
+          {required && <span className="mdt-ml-space-100 mdt-text-destructive">*</span>}
         </label>
       )}
 
@@ -386,7 +386,7 @@ function renderSingleSelectMode(props: {
           >
             <SelectPrimitive.Viewport
               className={cn(
-                'mdt-p-1',
+                'mdt-p-space-100',
                 position === 'popper' &&
                   'mdt-h-[var(--radix-select-trigger-height)] mdt-w-full mdt-min-w-[var(--radix-select-trigger-width)]'
               )}
@@ -415,7 +415,7 @@ function renderSingleSelectMode(props: {
                         OPTION_ITEM_DATA_STATE_CLASSES
                       )}
                     >
-                      <div className="mdt-flex mdt-items-center mdt-gap-2">
+                      <div className="mdt-flex mdt-items-center mdt-gap-space-200">
                         <OptionPrefix option={option} />
                         <SelectPrimitive.ItemText>
                           <OptionContent option={option} />
@@ -429,7 +429,7 @@ function renderSingleSelectMode(props: {
               })}
 
               {filteredOptions.length === 0 && (
-                <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
                   {renderEmpty ? renderEmpty() : emptyMessage}
                 </div>
               )}
@@ -482,7 +482,7 @@ function renderSingleSelectIcons(props: {
                 handleValueChange(null);
               }
             }}
-            className="mdt-absolute mdt-inset-0 mdt-flex mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-muted-foreground mdt-opacity-0 mdt-transition-colors hover:mdt-text-foreground focus:mdt-opacity-100 group-hover/icon:mdt-opacity-100"
+            className="mdt-absolute mdt-inset-0 mdt-flex mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground mdt-opacity-0 mdt-transition-colors hover:mdt-text-foreground focus:mdt-opacity-100 group-hover/icon:mdt-opacity-100"
             aria-label="Clear selection"
           >
             <Icon name="x" size={14} aria-hidden />
@@ -536,7 +536,7 @@ function renderPill(
   const pillContent = (
     <span
       key={option.value}
-      className="mdt-inline-flex mdt-items-center mdt-gap-1 mdt-rounded-md mdt-bg-secondary mdt-px-2 mdt-py-0.5 mdt-text-xs mdt-font-medium"
+      className="mdt-inline-flex mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-secondary mdt-px-space-200 mdt-py-space-050 mdt-text-xs mdt-font-medium"
     >
       {option.avatar && (
         <img src={option.avatar} alt={option.label} className="mdt-h-4 mdt-w-4 mdt-rounded-full" />
@@ -552,7 +552,7 @@ function renderPill(
           e.stopPropagation();
           handlePillRemove(option.value.toString());
         }}
-        className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-ml-0.5 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0"
+        className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-ml-space-050 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0"
       >
         <Icon name="x" size={12} aria-hidden />
       </button>
@@ -646,7 +646,7 @@ function renderMultiSelectTriggerContent(props: {
   } = props;
 
   return (
-    <div className="mdt-flex mdt-flex-1 mdt-flex-wrap mdt-items-center mdt-gap-1">
+    <div className="mdt-flex mdt-flex-1 mdt-flex-wrap mdt-items-center mdt-gap-space-100">
       {prefixIcon && (
         <span className="mdt-flex mdt-shrink-0 mdt-items-center mdt-text-muted-foreground">
           {prefixIcon}
@@ -749,7 +749,7 @@ function renderDefaultMultiSelectTrigger(props: {
             e.stopPropagation();
             handleClearAll();
           }}
-          className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-flex mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-1"
+          className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-flex mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-100"
         >
           <Icon name="x" size={16} aria-hidden />
         </button>
@@ -779,7 +779,7 @@ function renderMultiSelectSearchInput(props: {
   const { _searchPlaceholder, searchQuery, handleSearchChange, _autoFocus } = props;
 
   return (
-    <div className="mdt-border-b mdt-p-2">
+    <div className="mdt-border-b mdt-p-space-200">
       <input
         type="text"
         placeholder={_searchPlaceholder}
@@ -792,7 +792,7 @@ function renderMultiSelectSearchInput(props: {
         className={cn(
           'mdt-flex mdt-h-8 mdt-w-full mdt-rounded-md',
           'mdt-border mdt-border-input mdt-bg-background',
-          'mdt-px-3 mdt-py-1 mdt-text-sm',
+          'mdt-px-space-300 mdt-py-space-100 mdt-text-sm',
           'placeholder:mdt-text-muted-foreground',
           'focus:mdt-outline-none focus:mdt-ring-2',
           'focus:mdt-ring-ring focus:mdt-ring-offset-2',
@@ -814,7 +814,7 @@ function renderSelectAllButton(props: {
   const enabledCount = filteredOptions.filter((o) => !o.disabled).length;
 
   return (
-    <div className="mdt-border-b mdt-p-2">
+    <div className="mdt-border-b mdt-p-space-200">
       <button
         type="button"
         onClick={handleSelectAll}
@@ -833,7 +833,7 @@ function renderLoadMoreButton(props: { _loadMore: () => Promise<void> }): ReactN
   const { _loadMore } = props;
 
   return (
-    <div className="mdt-border-t mdt-p-2">
+    <div className="mdt-border-t mdt-p-space-200">
       <button
         type="button"
         onClick={() => {
@@ -894,7 +894,7 @@ function renderSelectLabel(props: {
   return (
     <label htmlFor={selectId} className="mdt-text-sm mdt-font-medium mdt-text-foreground">
       {label}
-      {required && <span className="mdt-ml-1 mdt-text-destructive">*</span>}
+      {required && <span className="mdt-ml-space-100 mdt-text-destructive">*</span>}
     </label>
   );
 }
@@ -979,7 +979,7 @@ function renderPopoverDropdownContent(props: {
 
       <div
         ref={parentRef}
-        className="mdt-overflow-y-auto mdt-p-1"
+        className="mdt-overflow-y-auto mdt-p-space-100"
         style={{ maxHeight: `${String(maxHeight)}px` }}
       >
         {renderMultiSelectOptionsContent({
@@ -1049,7 +1049,7 @@ function renderMultiSelectOptionsContent(props: {
 
   if (_loading) {
     return (
-      <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
         Loading...
       </div>
     );
@@ -1057,7 +1057,7 @@ function renderMultiSelectOptionsContent(props: {
 
   if (displayOptions.length === 0) {
     return (
-      <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
         {renderEmpty ? renderEmpty() : emptyMessage}
       </div>
     );
@@ -1067,8 +1067,8 @@ function renderMultiSelectOptionsContent(props: {
     return (
       <>
         {groupedOptions.map((group) => (
-          <div key={group.label} className="mdt-py-1">
-            <div className="mdt-px-2 mdt-py-1.5 mdt-text-xs mdt-font-semibold mdt-text-muted-foreground">
+          <div key={group.label} className="mdt-py-space-100">
+            <div className="mdt-px-space-200 mdt-py-space-150 mdt-text-xs mdt-font-semibold mdt-text-muted-foreground">
               {group.label}
             </div>
             {group.options.map((option) => {
@@ -1826,7 +1826,7 @@ function renderMultiSelectMode(props: MultiSelectModeProps): ReactNode {
   } = props;
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {renderSelectLabel({ ...(label && { label }), selectId, ...(required && { required }) })}
 
       <PopoverPrimitive.Root open={open} onOpenChange={handleOpenChange}>

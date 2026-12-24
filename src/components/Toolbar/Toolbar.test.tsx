@@ -17,8 +17,8 @@ describe('Toolbar', () => {
     render(<Toolbar>controls</Toolbar>);
     expect(screen.getByRole('toolbar')).toHaveClass(
       'mdt-h-[60px]',
-      'mdt-px-6',
-      'mdt-gap-2.5',
+      'mdt-px-space-600',
+      'mdt-gap-space-250',
       'mdt-bg-background'
     );
   });
@@ -59,7 +59,7 @@ describe('ToolbarSection', () => {
     expect(screen.getByTestId('section')).toHaveClass(
       'mdt-flex',
       'mdt-items-center',
-      'mdt-gap-2',
+      'mdt-gap-space-200',
       'mine'
     );
     expect(ref.current).toBeInstanceOf(HTMLDivElement);

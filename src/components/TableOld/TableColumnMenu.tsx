@@ -32,7 +32,7 @@ interface PresentItem {
 }
 
 const TRIGGER = [
-  'mdt-inline-flex mdt-max-w-full mdt-items-center mdt-gap-1 mdt-rounded-sm',
+  'mdt-inline-flex mdt-max-w-full mdt-items-center mdt-gap-space-100 mdt-rounded-sm',
   'mdt-text-left mdt-font-medium',
   // The header already reads as a label; the affordance is the hover, not a
   // permanent frame. A column of framed buttons turns a header into a toolbar.

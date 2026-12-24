@@ -65,26 +65,26 @@ const TableBulkBar = forwardRef<HTMLDivElement, TableBulkBarProps>(function Tabl
         aria-label="Selection"
         className={cn(
           'mdt-absolute mdt-bottom-[62px] mdt-left-1/2 mdt-z-[6] -mdt-translate-x-1/2',
-          'mdt-inline-flex mdt-h-12 mdt-items-center mdt-gap-1.5 mdt-whitespace-nowrap mdt-rounded-xl mdt-py-0 mdt-pl-4 mdt-pr-2',
-          'mdt-bg-neutral-150 mdt-text-[13px] mdt-font-semibold mdt-leading-none mdt-text-primary-foreground mdt-shadow-[0_12px_32px_rgba(29,43,62,0.25)]',
+          'mdt-inline-flex mdt-h-12 mdt-items-center mdt-gap-space-150 mdt-whitespace-nowrap mdt-rounded-xl mdt-py-space-0 mdt-pl-space-400 mdt-pr-space-200',
+          'mdt-bg-neutral-150 mdt-text-size-body mdt-font-semibold mdt-leading-flat mdt-text-primary-foreground mdt-shadow-[0_12px_32px_rgba(29,43,62,0.25)]',
           className
         )}
         {...props}
       >
         <span
-          className="mdt-inline-flex mdt-h-8 mdt-items-center mdt-pr-2.5 mdt-font-semibold mdt-text-[#7C88A2]"
+          className="mdt-inline-flex mdt-h-8 mdt-items-center mdt-pr-space-250 mdt-font-semibold mdt-text-[#7C88A2]"
           aria-live="polite"
         >
           {fmt(count)} selected
         </span>
         <span
-          className="mdt-mx-1.5 mdt-h-5 mdt-w-px mdt-bg-primary-foreground/20"
+          className="mdt-mx-space-150 mdt-h-5 mdt-w-px mdt-bg-primary-foreground/20"
           aria-hidden="true"
         />
         {children}
         <button
           type="button"
-          className="mdt-inline-flex mdt-h-8 mdt-w-8 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-[#B5BFD1] hover:mdt-bg-primary-foreground/10 hover:mdt-text-primary-foreground"
+          className="mdt-inline-flex mdt-h-8 mdt-w-8 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-[#B5BFD1] hover:mdt-bg-primary-foreground/10 hover:mdt-text-primary-foreground"
           aria-label="Clear selection"
           onClick={onClear}
         >
@@ -104,7 +104,7 @@ const TableBulkAction = forwardRef<HTMLButtonElement, TableBulkActionProps>(
         ref={ref}
         type="button"
         className={cn(
-          'mdt-inline-flex mdt-h-8 mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-px-2.5 mdt-font-semibold',
+          'mdt-inline-flex mdt-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-px-space-250 mdt-font-semibold',
           'hover:mdt-bg-primary-foreground/10 disabled:mdt-cursor-default disabled:mdt-opacity-40',
           '[&_svg]:mdt-size-4',
           danger && 'mdt-text-[#FF8A80]',
@@ -123,7 +123,10 @@ TableBulkAction.displayName = 'TableBulkAction';
 /** The thin divider between groups of actions. */
 function TableBulkSeparator() {
   return (
-    <span className="mdt-mx-1.5 mdt-h-5 mdt-w-px mdt-bg-primary-foreground/20" aria-hidden="true" />
+    <span
+      className="mdt-mx-space-150 mdt-h-5 mdt-w-px mdt-bg-primary-foreground/20"
+      aria-hidden="true"
+    />
   );
 }
 

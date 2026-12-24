@@ -26,20 +26,22 @@ import {
  */
 function DevApp() {
   return (
-    <div className="mdt-min-h-screen mdt-bg-background mdt-p-8">
-      <div className="mdt-mx-auto mdt-max-w-4xl mdt-space-y-8">
+    <div className="mdt-min-h-screen mdt-bg-background mdt-p-space-800">
+      <div className="mdt-mx-auto mdt-max-w-4xl mdt-space-y-space-800">
         <h1 className="mdt-text-3xl mdt-font-bold mdt-text-foreground">
           Motadata React Library - Dev Playground
         </h1>
         <p className="mdt-text-muted-foreground">
           This is a development playground. For full documentation, run{' '}
-          <code className="mdt-rounded mdt-bg-muted mdt-px-2 mdt-py-1">npm run storybook</code>
+          <code className="mdt-rounded mdt-bg-muted mdt-px-space-200 mdt-py-space-100">
+            npm run storybook
+          </code>
         </p>
 
         {/* Buttons Section */}
-        <section className="mdt-space-y-4">
+        <section className="mdt-space-y-space-400">
           <h2 className="mdt-text-xl mdt-font-semibold mdt-text-foreground">Button</h2>
-          <div className="mdt-flex mdt-flex-wrap mdt-gap-4">
+          <div className="mdt-flex mdt-flex-wrap mdt-gap-space-400">
             <Button variant="primary">Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="outline">Outline</Button>
@@ -47,7 +49,7 @@ function DevApp() {
             <Button variant="destructive">Destructive</Button>
             <Button variant="link">Link</Button>
           </div>
-          <div className="mdt-flex mdt-flex-wrap mdt-gap-4">
+          <div className="mdt-flex mdt-flex-wrap mdt-gap-space-400">
             <Button size="sm">Small</Button>
             <Button size="md">Medium</Button>
             <Button size="lg">Large</Button>
@@ -55,9 +57,9 @@ function DevApp() {
         </section>
 
         {/* Input Section */}
-        <section className="mdt-space-y-4">
+        <section className="mdt-space-y-space-400">
           <h2 className="mdt-text-xl mdt-font-semibold mdt-text-foreground">Input</h2>
-          <div className="mdt-max-w-md mdt-space-y-4">
+          <div className="mdt-max-w-md mdt-space-y-space-400">
             <Input label="Email" placeholder="Enter your email" type="email" />
             <Input
               label="Password"
@@ -70,7 +72,7 @@ function DevApp() {
         </section>
 
         {/* Dialog Section */}
-        <section className="mdt-space-y-4">
+        <section className="mdt-space-y-space-400">
           <h2 className="mdt-text-xl mdt-font-semibold mdt-text-foreground">Dialog</h2>
           <Dialog>
             <DialogTrigger asChild>
@@ -83,7 +85,7 @@ function DevApp() {
                   This is a dialog description. It provides context about the dialog.
                 </DialogDescription>
               </DialogHeader>
-              <div className="mdt-py-4">
+              <div className="mdt-py-space-400">
                 <p>Dialog content goes here.</p>
               </div>
               <DialogFooter>
@@ -97,7 +99,7 @@ function DevApp() {
         </section>
 
         {/* Dropdown Section */}
-        <section className="mdt-space-y-4">
+        <section className="mdt-space-y-space-400">
           <h2 className="mdt-text-xl mdt-font-semibold mdt-text-foreground">DropdownMenu</h2>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

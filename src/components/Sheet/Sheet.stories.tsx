@@ -201,7 +201,7 @@ export const Default: Story = {
             Make changes to your profile here. Click save when you&apos;re done.
           </SheetDescription>
         </SheetHeader>
-        <div className="mdt-grid mdt-gap-4 mdt-py-4">
+        <div className="mdt-grid mdt-gap-space-400 mdt-py-space-400">
           <Input id="name" label="Name" defaultValue="John Doe" />
           <Input id="username" label="Username" defaultValue="@johndoe" />
         </div>
@@ -238,7 +238,7 @@ export const WithForm: Story = {
             <SheetTitle>Account Settings</SheetTitle>
             <SheetDescription>Update your account preferences and settings.</SheetDescription>
           </SheetHeader>
-          <form className="mdt-mt-6 mdt-space-y-6">
+          <form className="mdt-mt-space-600 mdt-space-y-space-600">
             <Input id="email" label="Email" type="email" defaultValue="john@example.com" />
             <Select
               label="Language"
@@ -246,14 +246,17 @@ export const WithForm: Story = {
               defaultValue="en"
               placeholder="Select language"
             />
-            <div className="mdt-flex mdt-items-center mdt-gap-2">
+            <div className="mdt-flex mdt-items-center mdt-gap-space-200">
               <Checkbox id="notifications" />
-              <label htmlFor="notifications" className="mdt-text-sm mdt-text-foreground">
+              <label
+                htmlFor="notifications"
+                className="mdt-text-size-body-large mdt-text-foreground"
+              >
                 Enable email notifications
               </label>
             </div>
           </form>
-          <SheetFooter className="mdt-mt-6">
+          <SheetFooter className="mdt-mt-space-600">
             <SheetClose asChild>
               <Button variant="outline">Cancel</Button>
             </SheetClose>
@@ -281,7 +284,7 @@ export const WithoutCloseButton: Story = {
             This sheet has the default close button hidden. Use the button below to close.
           </SheetDescription>
         </SheetHeader>
-        <div className="mdt-mt-6 mdt-flex mdt-justify-center">
+        <div className="mdt-mt-space-600 mdt-flex mdt-justify-center">
           <SheetClose asChild>
             <Button>Close Sheet</Button>
           </SheetClose>
@@ -317,16 +320,18 @@ export const FilterPanel: Story = {
             <SheetTitle>Filters</SheetTitle>
             <SheetDescription>Refine your search results.</SheetDescription>
           </SheetHeader>
-          <div className="mdt-mt-6 mdt-space-y-6">
-            <div className="mdt-space-y-3">
-              <h4 className="mdt-text-sm mdt-font-medium mdt-text-foreground">Status</h4>
-              <div className="mdt-space-y-2">
+          <div className="mdt-mt-space-600 mdt-space-y-space-600">
+            <div className="mdt-space-y-space-300">
+              <h4 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+                Status
+              </h4>
+              <div className="mdt-space-y-space-200">
                 {statusFilters.map((status) => (
-                  <div key={status} className="mdt-flex mdt-items-center mdt-gap-2">
+                  <div key={status} className="mdt-flex mdt-items-center mdt-gap-space-200">
                     <Checkbox id={`status-${status}`} />
                     <label
                       htmlFor={`status-${status}`}
-                      className="mdt-cursor-pointer mdt-text-sm mdt-text-foreground"
+                      className="mdt-cursor-pointer mdt-text-size-body-large mdt-text-foreground"
                     >
                       {status}
                     </label>
@@ -340,15 +345,17 @@ export const FilterPanel: Story = {
               defaultValue="all"
               placeholder="Select category"
             />
-            <div className="mdt-space-y-2">
-              <h4 className="mdt-text-sm mdt-font-medium mdt-text-foreground">Price Range</h4>
-              <div className="mdt-flex mdt-gap-2">
+            <div className="mdt-space-y-space-200">
+              <h4 className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+                Price Range
+              </h4>
+              <div className="mdt-flex mdt-gap-space-200">
                 <Input type="number" placeholder="Min" />
                 <Input type="number" placeholder="Max" />
               </div>
             </div>
           </div>
-          <SheetFooter className="mdt-mt-6">
+          <SheetFooter className="mdt-mt-space-600">
             <SheetClose asChild>
               <Button variant="outline">Reset</Button>
             </SheetClose>
@@ -366,7 +373,7 @@ export const FilterPanel: Story = {
  */
 export const CustomWidth: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-gap-4">
+    <div className="mdt-flex mdt-flex-wrap mdt-gap-space-400">
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="outline">Narrow (300px)</Button>
@@ -388,7 +395,7 @@ export const CustomWidth: Story = {
             <SheetTitle>Medium Sheet</SheetTitle>
             <SheetDescription>This sheet has a fixed width of 480px.</SheetDescription>
           </SheetHeader>
-          <div className="mdt-mt-4 mdt-space-y-4">
+          <div className="mdt-mt-space-400 mdt-space-y-space-400">
             <Input label="Name" placeholder="Enter your name" />
             <Input label="Email" type="email" placeholder="Enter your email" />
           </div>
@@ -406,7 +413,7 @@ export const CustomWidth: Story = {
               This sheet has a fixed width of 640px. Great for detailed forms or content.
             </SheetDescription>
           </SheetHeader>
-          <div className="mdt-mt-4 mdt-grid mdt-grid-cols-2 mdt-gap-4">
+          <div className="mdt-mt-space-400 mdt-grid mdt-grid-cols-2 mdt-gap-space-400">
             <Input label="First Name" placeholder="John" />
             <Input label="Last Name" placeholder="Doe" />
             <Input label="Email" type="email" placeholder="john@example.com" />
@@ -447,7 +454,7 @@ export const CustomWidth: Story = {
 /* ── THE DRAWER FRAME (ported from the console, Pranjal 2026-10-13) ──────────────────────────── */
 
 const DrawerForm = () => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-4">
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
     <Input label="Name" defaultValue="Platform admins" />
     <Input label="Description" placeholder="What this team is for" />
   </div>
@@ -467,7 +474,7 @@ const CancelInFooter = () => (
 export const DrawerSizes: Story = {
   name: 'Drawer: sizes',
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-gap-4">
+    <div className="mdt-flex mdt-flex-wrap mdt-gap-space-400">
       {(Object.keys(SHEET_SIZES) as SheetSize[]).map((size) => (
         <Sheet key={size}>
           <SheetTrigger asChild>
@@ -531,7 +538,7 @@ const TabsBandDrawer = () => {
         <SheetBand>
           {/* the console's DrawerTabs: the underline strip with its own hairline, pulled 1 down onto
               the band's bottom edge - the band sees the hairline and draws no second line */}
-          <Tabs value={tab} onValueChange={setTab} className="-mdt-mb-px">
+          <Tabs value={tab} onValueChange={setTab} className="-mdt-mb-space-025">
             <TabsList type="underline" hairline>
               {TABS.map((t) => (
                 <TabsTrigger
@@ -546,7 +553,9 @@ const TabsBandDrawer = () => {
           </Tabs>
         </SheetBand>
         <SheetBody>
-          <p className="mdt-text-sm mdt-text-neutral-90">The {active.label} tab&apos;s content.</p>
+          <p className="mdt-text-size-body-large mdt-text-neutral-90">
+            The {active.label} tab&apos;s content.
+          </p>
         </SheetBody>
         <SheetFooter start={<CancelInFooter />}>
           <ActionButton>Save changes</ActionButton>
@@ -590,12 +599,12 @@ const StepperBandDrawer = () => {
         </SheetHeader>
         <SheetBand>
           {/* the console's StepsBand: the underline stepper with 12 above and below */}
-          <div className="mdt-py-3">
+          <div className="mdt-py-space-300">
             <Stepper layout="underline" current={current} steps={STEPS} aria-label="Steps" />
           </div>
         </SheetBand>
         <SheetBody>
-          <p className="mdt-text-sm mdt-text-neutral-90">
+          <p className="mdt-text-size-body-large mdt-text-neutral-90">
             Step {current + 1}: {STEPS[current]?.label}
           </p>
         </SheetBody>
@@ -640,7 +649,7 @@ export const DrawerWithStepperBand: Story = {
 export const DrawerFooterSlots: Story = {
   name: 'Drawer: footer slots',
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-gap-4">
+    <div className="mdt-flex mdt-flex-wrap mdt-gap-space-400">
       <Sheet>
         <SheetTrigger asChild>
           <Button variant="outline">Start + end</Button>
@@ -673,7 +682,7 @@ export const DrawerFooterSlots: Story = {
             <SheetTitle>Saved views</SheetTitle>
           </SheetHeader>
           <SheetBody>
-            <p className="mdt-text-sm mdt-text-neutral-90">
+            <p className="mdt-text-size-body-large mdt-text-neutral-90">
               Nothing to save here - only a way out.
             </p>
           </SheetBody>

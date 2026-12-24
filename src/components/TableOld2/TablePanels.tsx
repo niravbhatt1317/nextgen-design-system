@@ -26,13 +26,13 @@ export interface TableColumnsPanelOld2Props {
   onOpenChange?: (open: boolean) => void;
 }
 
-const PANEL = 'mdt-w-[264px] mdt-rounded-xl mdt-px-3.5 mdt-pb-2.5 mdt-pt-4';
+const PANEL = 'mdt-w-[264px] mdt-rounded-xl mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-400';
 const ROW =
-  'mdt-flex mdt-min-h-[34px] mdt-w-full mdt-items-center mdt-gap-2.5 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-1 mdt-text-left mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 dark:mdt-text-neutral-10 hover:mdt-bg-neutral-10 dark:hover:mdt-bg-neutral-130';
+  'mdt-flex mdt-min-h-[34px] mdt-w-full mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-100 mdt-text-left mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 dark:mdt-text-neutral-10 hover:mdt-bg-neutral-10 dark:hover:mdt-bg-neutral-130';
 const SECTION =
-  'mdt-mb-0.5 mdt-mt-2.5 mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-text-xs mdt-font-medium mdt-text-neutral-90 dark:mdt-text-neutral-40';
+  'mdt-mb-space-050 mdt-mt-space-250 mdt-flex mdt-min-h-6 mdt-items-center mdt-justify-between mdt-text-xs mdt-font-medium mdt-text-neutral-90 dark:mdt-text-neutral-40';
 const LINK =
-  'mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-1.5 mdt-py-0.5 mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 dark:mdt-text-neutral-10 hover:mdt-bg-neutral-10 dark:hover:mdt-bg-neutral-130 -mdt-mr-1.5';
+  'mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-150 mdt-py-space-050 mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 dark:mdt-text-neutral-10 hover:mdt-bg-neutral-10 dark:hover:mdt-bg-neutral-130 -mdt-mr-space-150';
 
 function Search({
   value,
@@ -44,7 +44,7 @@ function Search({
   label: string;
 }) {
   return (
-    <label className="mdt-mb-3 mdt-flex mdt-h-8 mdt-items-center mdt-gap-2 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-px-2.5 mdt-text-muted-foreground focus-within:mdt-border-neutral-90 dark:mdt-border-neutral-110">
+    <label className="mdt-mb-space-300 mdt-flex mdt-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-px-space-250 mdt-text-muted-foreground focus-within:mdt-border-neutral-90 dark:mdt-border-neutral-110">
       <Icon name="search" size={14} />
       <input
         className="mdt-min-w-0 mdt-flex-1 mdt-border-0 mdt-bg-transparent mdt-text-[13px] mdt-text-neutral-130 mdt-outline-none placeholder:mdt-text-muted-foreground dark:mdt-text-neutral-10"
@@ -82,7 +82,7 @@ function TableColumnsPanelOld2({
     <Popover {...(open !== undefined ? { open } : {})} {...(onOpenChange ? { onOpenChange } : {})}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
       <PopoverContent align="end" sideOffset={6} className={PANEL} aria-label="Columns">
-        <div className="mdt-mb-2.5 mdt-flex mdt-items-center mdt-justify-between">
+        <div className="mdt-mb-space-250 mdt-flex mdt-items-center mdt-justify-between">
           <span className="mdt-text-base mdt-font-semibold mdt-text-neutral-130 dark:mdt-text-neutral-10">
             Columns
           </span>
@@ -133,7 +133,7 @@ function TableColumnsPanelOld2({
         ))}
         {hidden.length > 0 && (
           <>
-            <div className={cn(SECTION, 'mdt-mt-3')}>
+            <div className={cn(SECTION, 'mdt-mt-space-300')}>
               <span>Hidden in table</span>
               <button type="button" className={LINK} onClick={onShowAll}>
                 Show all
@@ -198,7 +198,7 @@ function TableInsertPanelOld2({
         className={PANEL}
         aria-label={`Insert a column after ${afterLabel}`}
       >
-        <div className="mdt-mb-2.5 mdt-text-base mdt-font-semibold mdt-text-neutral-130 dark:mdt-text-neutral-10">
+        <div className="mdt-mb-space-250 mdt-text-base mdt-font-semibold mdt-text-neutral-130 dark:mdt-text-neutral-10">
           Insert a column
         </div>
         <Search value={q} onChange={setQ} label="Search hidden columns" />
@@ -219,7 +219,7 @@ function TableInsertPanelOld2({
           </button>
         ))}
         {list.length === 0 && (
-          <div className="mdt-px-1 mdt-py-2 mdt-text-xs mdt-text-muted-foreground">
+          <div className="mdt-px-space-100 mdt-py-space-200 mdt-text-xs mdt-text-muted-foreground">
             Nothing hidden matches.
           </div>
         )}

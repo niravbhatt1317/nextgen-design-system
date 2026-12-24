@@ -31,7 +31,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-space-600">{children}</div>
 );
 
 /** A plain card at its 174 floor: label, value, supporting line. A number is rounded to one decimal with k or M. */
@@ -143,7 +143,7 @@ const ZONES_VERSION: KpiGaugeZone[] = [
 ];
 /* three cards a row, each as wide as its share: the console's KpiRow columns={3} */
 const Three = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-grid mdt-max-w-[884px] mdt-grid-cols-3 mdt-gap-3">{children}</div>
+  <div className="mdt-grid mdt-max-w-[884px] mdt-grid-cols-3 mdt-gap-space-300">{children}</div>
 );
 
 /**
@@ -230,7 +230,7 @@ export const Clickable: Story = {
   render: function ClickableStory() {
     const [note, setNote] = useState('Click a card.');
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Row>
           <KpiCard
             label="Pending invites"
@@ -259,7 +259,10 @@ export const Clickable: Story = {
             }}
           />
         </Row>
-        <p className="mdt-m-0 mdt-text-xs mdt-text-muted-foreground" aria-live="polite">
+        <p
+          className="mdt-m-space-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          aria-live="polite"
+        >
           {note}
         </p>
       </div>
@@ -356,7 +359,7 @@ export const GroupWithCharts: Story = {
  */
 export const Small: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       <Row>
         <KpiCard label="Total users" value={8200} hint="across all organisations" />
         <KpiCard size="sm" label="Total users" value={8200} hint="across all organisations" />
@@ -401,7 +404,7 @@ export const GroupClickable: Story = {
   render: function GroupClickableStory() {
     const [note, setNote] = useState('Click a segment.');
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <KpiCard
           label="Invitations"
           items={[
@@ -424,7 +427,10 @@ export const GroupClickable: Story = {
             { label: 'Expired links', value: 2, hint: 'this month' },
           ]}
         />
-        <p className="mdt-m-0 mdt-text-xs mdt-text-muted-foreground" aria-live="polite">
+        <p
+          className="mdt-m-space-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          aria-live="polite"
+        >
           {note}
         </p>
       </div>
@@ -457,7 +463,7 @@ export const Filled: Story = {
 const line = (text: string, ink?: 'success' | 'warning' | 'danger' | 'faint') => (
   <span
     className={cn(
-      'mdt-block mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-[1.5]',
+      'mdt-block mdt-truncate mdt-text-size-body mdt-font-medium mdt-leading-500',
       ink === 'faint' && 'mdt-text-faint'
     )}
     style={ink && ink !== 'faint' ? { color: `var(--mdt-badge-${ink}-ink)` } : undefined}
@@ -468,7 +474,7 @@ const line = (text: string, ink?: 'success' | 'warning' | 'danger' | 'faint') =>
 
 /** A pill on the same line box as the text lines, centred, so it sits level with its neighbours. */
 const pill = (children: React.ReactNode) => (
-  <span className="mdt-flex mdt-h-[1.5em] mdt-items-center mdt-text-[13px]">{children}</span>
+  <span className="mdt-flex mdt-h-[1.5em] mdt-items-center mdt-text-size-body">{children}</span>
 );
 
 /**
@@ -486,7 +492,7 @@ export const FilledGroup: Story = {
       setNote(`${what}: the drawer shows the targets behind it.`);
     };
     return (
-      <div className="mdt-flex mdt-w-[670px] mdt-max-w-full mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-w-[670px] mdt-max-w-full mdt-flex-col mdt-gap-space-200">
         <KpiCard
           variant="filled"
           label="Yield"
@@ -509,7 +515,10 @@ export const FilledGroup: Story = {
             { label: 'Coverage', value: line('34%', 'danger') },
           ]}
         />
-        <p className="mdt-m-0 mdt-text-xs mdt-text-muted-foreground" aria-live="polite">
+        <p
+          className="mdt-m-space-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          aria-live="polite"
+        >
           {note}
         </p>
         <KpiCard

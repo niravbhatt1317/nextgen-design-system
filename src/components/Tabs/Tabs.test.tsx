@@ -73,9 +73,9 @@ describe('the label (K-Tabs-02 to 05, 07)', () => {
   it('is 13/500 on an 18 line, the faint ink at rest', () => {
     render(three());
     expect(tab('Grants')).toHaveClass(
-      'mdt-text-[13px]',
+      'mdt-text-size-body',
       'mdt-font-medium',
-      'mdt-leading-[18px]',
+      'mdt-leading-450',
       'mdt-text-faint'
     );
   });
@@ -197,7 +197,7 @@ describe('the label holds its 600 width (K-Tabs-07)', () => {
 describe('underline geometry (K-Tabs-06, 08)', () => {
   it('pads the label 12 at both sides, 9 above and 11 below', () => {
     render(three());
-    expect(tab('Grants')).toHaveClass('mdt-px-3', 'mdt-pt-[9px]', 'mdt-pb-[11px]');
+    expect(tab('Grants')).toHaveClass('mdt-px-space-300', 'mdt-pt-[9px]', 'mdt-pb-[11px]');
   });
 
   it('keeps a clear 2px bottom border, so the tab is as tall as it was, and never paints it', () => {
@@ -208,7 +208,7 @@ describe('underline geometry (K-Tabs-06, 08)', () => {
 
   it('pulls the line 1 down so it sits on the strip’s hairline, not above it', () => {
     render(three());
-    expect(tab('About')).toHaveClass('-mdt-mb-px');
+    expect(tab('About')).toHaveClass('-mdt-mb-space-025');
     expect(list()).toHaveClass('mdt-border-b', 'mdt-border-neutral-30');
   });
 
@@ -224,7 +224,7 @@ describe('underline geometry (K-Tabs-06, 08)', () => {
     expect(list()).not.toHaveClass('mdt-border-b');
     expect(list()).toHaveClass('mdt-items-stretch');
     expect(list()).toHaveAttribute('data-hairline', 'false');
-    expect(tab('About')).not.toHaveClass('-mdt-mb-px');
+    expect(tab('About')).not.toHaveClass('-mdt-mb-space-025');
   });
 
   it('bottom-aligns the tabs so a taller band still lands the line on the divider', () => {
@@ -234,7 +234,7 @@ describe('underline geometry (K-Tabs-06, 08)', () => {
 
   it('sits the tabs flush — no gap — so labels read 24 apart', () => {
     render(three());
-    expect(list()).toHaveClass('mdt-gap-0');
+    expect(list()).toHaveClass('mdt-gap-space-0');
   });
 
   it('runs the strip the full width of the content, starting on its edge', () => {
@@ -244,14 +244,14 @@ describe('underline geometry (K-Tabs-06, 08)', () => {
 });
 
 describe('option B: labels on the content edge, the line under the label (Pranjal 2026-10-14)', () => {
-  const FIRST_TAB = '[&>[role=tab]:first-child]:-mdt-ms-3';
-  const FIRST_WRAPPED_TAB = '[&>:first-child:has(>[role=tab])]:-mdt-ms-3';
+  const FIRST_TAB = '[&>[role=tab]:first-child]:-mdt-ms-space-300';
+  const FIRST_WRAPPED_TAB = '[&>:first-child:has(>[role=tab])]:-mdt-ms-space-300';
 
   it('steps the first tab 12 into the margin - its own padding - so its label starts on the edge', () => {
     render(three());
     expect(list()).toHaveClass(FIRST_TAB);
     // the same 12 as the tab's own padding, so the label lands exactly on the edge
-    expect(tab('About')).toHaveClass('mdt-px-3');
+    expect(tab('About')).toHaveClass('mdt-px-space-300');
     // the selector reaches the first tab and only the first tab
     expect(list().querySelectorAll(':scope > [role=tab]:first-child')).toHaveLength(1);
     expect(list().querySelector(':scope > [role=tab]:first-child')).toBe(tab('About'));
@@ -260,8 +260,8 @@ describe('option B: labels on the content edge, the line under the label (Pranja
   it('leaves the strip and its hairline where they are - only the first tab steps out', () => {
     render(three());
     expect(list()).toHaveClass('mdt-w-full', 'mdt-border-b');
-    expect(list()).not.toHaveClass('-mdt-ms-3');
-    expect(list()).not.toHaveClass('-mdt-ml-3');
+    expect(list()).not.toHaveClass('-mdt-ms-space-300');
+    expect(list()).not.toHaveClass('-mdt-ml-space-300');
   });
 
   it('steps a closable first tab out together with its close control', () => {
@@ -310,7 +310,7 @@ describe('option B: labels on the content edge, the line under the label (Pranja
       // the inset matches the padding (px-3), so the line spans exactly the label
       'after:mdt-left-3',
       'after:mdt-right-3',
-      'mdt-px-3'
+      'mdt-px-space-300'
     );
   });
 
@@ -352,7 +352,7 @@ describe('option B: labels on the content edge, the line under the label (Pranja
         </TabsList>
       </Tabs>
     );
-    expect(tab('One')).toHaveClass('mdt-pr-9', 'after:mdt-right-9', 'after:mdt-left-3');
+    expect(tab('One')).toHaveClass('mdt-pr-space-900', 'after:mdt-right-9', 'after:mdt-left-3');
     expect(tab('One')).not.toHaveClass('after:mdt-right-3');
   });
 
@@ -383,9 +383,9 @@ describe('filled geometry (K-Tabs-09 to 11)', () => {
       'mdt-h-10',
       'mdt-rounded-[8px]',
       'mdt-bg-neutral-20',
-      'mdt-px-1',
-      'mdt-py-0',
-      'mdt-gap-0.5'
+      'mdt-px-space-100',
+      'mdt-py-space-0',
+      'mdt-gap-space-050'
     );
     expect(list()).not.toHaveClass('mdt-h-8');
     expect(list()).not.toHaveClass('mdt-px-[3.5px]');
@@ -393,7 +393,7 @@ describe('filled geometry (K-Tabs-09 to 11)', () => {
 
   it('draws a 32 chip, the regular button height, with corners 5 and 10 at the sides', () => {
     render(three('filled'));
-    expect(tab('Grants')).toHaveClass('mdt-h-8', 'mdt-rounded-[5px]', 'mdt-px-2.5');
+    expect(tab('Grants')).toHaveClass('mdt-h-8', 'mdt-rounded-[5px]', 'mdt-px-space-250');
     expect(tab('Grants')).not.toHaveClass('mdt-h-[25px]');
   });
 
@@ -437,7 +437,7 @@ describe('the icon and the count (K-Tabs-13, 14, 20)', () => {
 
   it('keeps 6 between the icon, the label and the count', () => {
     render(three());
-    expect(tab('Grants')).toHaveClass('mdt-gap-1.5');
+    expect(tab('Grants')).toHaveClass('mdt-gap-space-150');
   });
 
   it('draws the count after the label as an 18-high pill at 11/600', () => {
@@ -448,9 +448,9 @@ describe('the icon and the count (K-Tabs-13, 14, 20)', () => {
       'mdt-h-[18px]',
       'mdt-min-w-[18px]',
       'mdt-rounded-[9px]',
-      'mdt-text-[11px]',
+      'mdt-text-size-caption',
       'mdt-font-semibold',
-      'mdt-leading-none'
+      'mdt-leading-flat'
     );
     expect(tab('Grants').lastElementChild).toBe(count);
   });
@@ -682,7 +682,7 @@ describe('TabsTrigger — closing (K-Tabs-21)', () => {
 
   it('holds 36 of right padding whether or not the cross is showing', () => {
     one();
-    expect(tab('One')).toHaveClass('mdt-pr-9');
+    expect(tab('One')).toHaveClass('mdt-pr-space-900');
   });
 });
 
@@ -719,7 +719,7 @@ describe('TabsAdd (K-Tabs-22)', () => {
 describe('TabsContent (K-Tabs-23)', () => {
   it('has no spacing of its own - the surface it sits in decides (2026-10-10)', () => {
     render(three());
-    expect(screen.getByText('About panel')).not.toHaveClass('mdt-mt-2');
+    expect(screen.getByText('About panel')).not.toHaveClass('mdt-mt-space-200');
   });
 });
 

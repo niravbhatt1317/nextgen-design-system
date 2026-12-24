@@ -28,23 +28,23 @@ export const ToastPromo = ({
 }: ToastPromoProps) => (
   <output
     className={cn(
-      'mdt-flex mdt-w-full mdt-flex-col mdt-gap-3',
-      'mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-3',
+      'mdt-flex mdt-w-full mdt-flex-col mdt-gap-space-300',
+      'mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-300',
       'mdt-shadow-lg',
       className
     )}
     data-testid="toast-promo"
   >
-    <div className="mdt-flex mdt-items-start mdt-gap-2">
+    <div className="mdt-flex mdt-items-start mdt-gap-space-200">
       <Icon
         name="megaphone"
         size="sm"
         aria-hidden
-        className="mdt-mt-0.5 mdt-shrink-0 mdt-text-foreground"
+        className="mdt-mt-space-050 mdt-shrink-0 mdt-text-foreground"
       />
 
       <span
-        className="mdt-min-w-0 mdt-flex-1 mdt-text-sm mdt-font-semibold mdt-text-foreground"
+        className="mdt-min-w-0 mdt-flex-1 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground"
         data-testid="toast-promo-title"
       >
         {title}
@@ -56,7 +56,7 @@ export const ToastPromo = ({
           onClick={onClose}
           aria-label="Dismiss"
           className={cn(
-            'mdt-mt-0.5 mdt-shrink-0 mdt-rounded-sm mdt-p-0.5',
+            'mdt-mt-space-050 mdt-shrink-0 mdt-rounded-sm mdt-p-space-050',
             'mdt-text-muted-foreground hover:mdt-bg-muted hover:mdt-text-foreground',
             'mdt-transition-colors',
             'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
@@ -83,7 +83,7 @@ export const ToastPromo = ({
 
     {description !== undefined && description !== '' ? (
       <span
-        className="mdt-text-xs mdt-leading-relaxed mdt-text-muted-foreground"
+        className="mdt-text-size-body-small mdt-leading-500 mdt-text-muted-foreground"
         data-testid="toast-promo-description"
       >
         {description}
@@ -96,9 +96,9 @@ export const ToastPromo = ({
           type="button"
           onClick={action.onClick}
           className={cn(
-            'mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-md mdt-px-3',
+            'mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-md mdt-px-space-300',
             'mdt-border mdt-border-input mdt-bg-background',
-            'mdt-text-xs mdt-font-medium mdt-text-foreground',
+            'mdt-text-size-body-small mdt-font-medium mdt-text-foreground',
             'hover:mdt-bg-muted',
             'mdt-transition-colors',
             'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'

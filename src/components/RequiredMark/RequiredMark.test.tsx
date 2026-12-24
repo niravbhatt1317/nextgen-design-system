@@ -15,7 +15,7 @@ describe('RequiredMark', () => {
     it('draws the asterisk in the danger red, 3 off the word', () => {
       render(<RequiredMark />);
       const star = screen.getByText('*');
-      expect(star).toHaveClass('mdt-ml-[3px]', 'mdt-text-destructive');
+      expect(star).toHaveClass('mdt-ml-space-075', 'mdt-text-destructive');
       expect(star).toHaveAttribute('data-slot', 'required-mark');
     });
 

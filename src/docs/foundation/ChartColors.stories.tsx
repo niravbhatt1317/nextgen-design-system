@@ -217,9 +217,9 @@ const th: CSSProperties = {
   textAlign: 'left',
   padding: '8px 10px',
   borderBottom: '1px solid hsl(var(--mdt-border))',
-  fontSize: 11.5,
-  fontWeight: 600,
-  letterSpacing: '0.02em',
+  fontSize: 'var(--mdt-font-size-caption)',
+  fontWeight: 'var(--mdt-font-weight-semibold)',
+  letterSpacing: 'var(--mdt-tracking-caps)',
   textTransform: 'uppercase',
   color: 'hsl(var(--mdt-muted-foreground))',
   /* Deliberately NOT nowrap. A heading like "Text on it, light" sets a hard floor on its column,
@@ -232,7 +232,7 @@ const th: CSSProperties = {
 const td: CSSProperties = {
   padding: '9px 10px',
   borderBottom: '1px solid hsl(var(--mdt-border))',
-  fontSize: 13,
+  fontSize: 'var(--mdt-font-size-body)',
   verticalAlign: 'middle',
 };
 
@@ -271,7 +271,7 @@ const Ratio = ({ value, floor }: { value: number; floor: number }): ReactNode =>
     <span
       style={{
         ...mono,
-        fontSize: 12,
+        fontSize: 'var(--mdt-font-size-body-small)',
         fontWeight: weak ? 700 : 400,
         color: weak ? 'hsl(var(--mdt-red-70))' : 'hsl(var(--mdt-muted-foreground))',
       }}
@@ -304,7 +304,9 @@ const Pair = ({
           <div style={{ width: 54 }}>
             <CopySwatch hex={lightHex} token={`${name} (light)`} height={26} />
           </div>
-          <span style={{ ...mono, fontSize: 12 }}>{lightHex === '' ? 'missing' : lightHex}</span>
+          <span style={{ ...mono, fontSize: 'var(--mdt-font-size-body-small)' }}>
+            {lightHex === '' ? 'missing' : lightHex}
+          </span>
         </div>
       </td>
       <td style={td}>
@@ -312,7 +314,9 @@ const Pair = ({
           <div style={{ width: 54 }}>
             <CopySwatch hex={darkHex} token={`${name} (dark)`} height={26} />
           </div>
-          <span style={{ ...mono, fontSize: 12 }}>{darkHex === '' ? 'missing' : darkHex}</span>
+          <span style={{ ...mono, fontSize: 'var(--mdt-font-size-body-small)' }}>
+            {darkHex === '' ? 'missing' : darkHex}
+          </span>
         </div>
       </td>
       <td style={td}>
@@ -342,13 +346,21 @@ const Group = ({
   const dark = darkRules();
   return (
     <section style={{ marginBottom: 34 }}>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>{heading}</h2>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
+      >
+        {heading}
+      </h2>
       <p
         style={{
           margin: '0 0 12px',
-          fontSize: 13,
+          fontSize: 'var(--mdt-font-size-body)',
           maxWidth: '72ch',
-          lineHeight: 1.6,
+          lineHeight: 'var(--mdt-leading-500)',
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >
@@ -412,16 +424,20 @@ type Story = StoryObj<typeof meta>;
 /** The body text under a gap heading. */
 const gapText: CSSProperties = {
   margin: '0 0 22px',
-  fontSize: 13,
+  fontSize: 'var(--mdt-font-size-body)',
   maxWidth: '72ch',
-  lineHeight: 1.65,
+  lineHeight: 'var(--mdt-leading-500)',
   color: 'hsl(var(--mdt-muted-foreground))',
 };
 
 const SwitchProof = (): ReactNode => {
   const row = (label: string, theme?: 'calm') => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
-      <span style={{ ...mono, fontSize: 12, width: 190, flexShrink: 0 }}>{label}</span>
+      <span
+        style={{ ...mono, fontSize: 'var(--mdt-font-size-body-small)', width: 190, flexShrink: 0 }}
+      >
+        {label}
+      </span>
       <div
         {...(theme === undefined ? {} : { 'data-chart-theme': theme })}
         style={{ display: 'flex', gap: 4, flex: 1 }}
@@ -442,13 +458,21 @@ const SwitchProof = (): ReactNode => {
   );
   return (
     <section style={{ marginBottom: 34 }}>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>See it work</h2>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
+      >
+        See it work
+      </h2>
       <p
         style={{
           margin: '0 0 12px',
-          fontSize: 13,
+          fontSize: 'var(--mdt-font-size-body)',
           maxWidth: '72ch',
-          lineHeight: 1.6,
+          lineHeight: 'var(--mdt-leading-500)',
           color: 'hsl(var(--mdt-muted-foreground))',
         }}
       >
@@ -505,9 +529,9 @@ const WhichColour = (): ReactNode => (
       <tbody>
         {JOBS.map((j) => (
           <tr key={j.question}>
-            <td style={{ ...td, fontWeight: 600 }}>{j.question}</td>
+            <td style={{ ...td, fontWeight: 'var(--mdt-font-weight-semibold)' }}>{j.question}</td>
             <td style={td}>{j.use}</td>
-            <td style={{ ...td, ...mono, fontSize: 11.5 }}>{j.token}</td>
+            <td style={{ ...td, ...mono, fontSize: 'var(--mdt-font-size-code)' }}>{j.token}</td>
             <td style={{ ...td, color: 'hsl(var(--mdt-muted-foreground))' }}>{j.example}</td>
           </tr>
         ))}
@@ -527,7 +551,15 @@ export const Overview: Story = {
         Chart colours
       </Title>
       <WhichColour />
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 10px' }}>The three rules</h2>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 10px',
+        }}
+      >
+        The three rules
+      </h2>
       <Note>
         <b>1 · Use series colours in order.</b> The first thing in your chart gets{' '}
         <code style={mono}>categorical-1</code>, the second gets{' '}
@@ -551,7 +583,13 @@ export const Overview: Story = {
         alone, and nobody can read a chart printed in black and white. The colours are chosen to be
         as distinguishable as they can be — they are not a substitute for saying what a mark is.
       </Note>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '26px 0 10px' }}>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '26px 0 10px',
+        }}
+      >
         Reading the tables below
       </h2>
       <Note>
@@ -719,7 +757,15 @@ export const Themes: Story = {
         update.
       </Note>
       <SwitchProof />
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 10px' }}>Which theme to use</h2>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 10px',
+        }}
+      >
+        Which theme to use
+      </h2>
       <Note>
         <b>Default</b> — the normal choice. The colours are as far apart as they can be, so a busy
         chart with six or seven series stays readable.
@@ -795,7 +841,9 @@ export const Furniture: Story = {
                     </div>
                   </td>
                   <td style={td}>{row.job}</td>
-                  <td style={{ ...td, ...mono, fontSize: 11.5 }}>{row.where}</td>
+                  <td style={{ ...td, ...mono, fontSize: 'var(--mdt-font-size-code)' }}>
+                    {row.where}
+                  </td>
                 </tr>
               );
             })}
@@ -840,7 +888,13 @@ export const Gaps: Story = {
       <Title lead="What is not here yet. None of it is a colour to invent — if you need one of these, say so rather than reaching for something close.">
         Gaps
       </Title>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
+      >
         1 — nothing shows &ldquo;above or below&rdquo;
       </h2>
       <p style={gapText}>
@@ -849,7 +903,13 @@ export const Gaps: Story = {
         direction from one colour. That needs two colours meeting at a neutral middle, and it is
         ruled but not built.
       </p>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
+      >
         2 — the third theme is missing
       </h2>
       <p style={gapText}>
@@ -861,7 +921,13 @@ export const Gaps: Story = {
         colours themselves are finished and written down, so picking it up later is building rather
         than deciding.
       </p>
-      <h2 style={{ fontSize: 15, fontWeight: 600, margin: '0 0 4px' }}>
+      <h2
+        style={{
+          fontSize: 'var(--mdt-font-size-heading-small)',
+          fontWeight: 'var(--mdt-font-weight-semibold)',
+          margin: '0 0 4px',
+        }}
+      >
         3 — the amber is under contrast on light
       </h2>
       <p style={gapText}>

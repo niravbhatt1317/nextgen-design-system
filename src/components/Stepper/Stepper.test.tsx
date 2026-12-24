@@ -524,7 +524,9 @@ describe('Stepper', () => {
       expect((steps()[0] as HTMLElement).className).toBe(plainItem);
       expect(list().className).toBe(plainList);
       // No padding, no wash, no ring of its own: only the disc and the name react.
-      expect(button.className).not.toMatch(/\bmdt-p[xytblr]?-(?!0\b)/);
+      // Zero reads two ways since the scale was tokenised - `mdt-p-space-0` and
+      // `mdt-p-space-0` - and both mean no padding, so both are allowed through.
+      expect(button.className).not.toMatch(/\bmdt-p[xytblr]?-(?!space-0\b)(?!0\b)/);
       expect(button.className).not.toMatch(/hover:mdt-bg-/);
       expect(button.className).not.toMatch(/focus-visible:mdt-ring/);
     });
@@ -564,8 +566,8 @@ describe('Stepper', () => {
         '[data-slot="stepper-label"]'
       ) as HTMLElement;
       expect(label.className).toContain('mdt-truncate');
-      expect(label.className).toContain('mdt-pb-1.5');
-      expect(label.className).toContain('-mdt-mb-1.5');
+      expect(label.className).toContain('mdt-pb-space-150');
+      expect(label.className).toContain('-mdt-mb-space-150');
     });
 
     it('inline: every label keeps the room its bold version needs', () => {
@@ -596,8 +598,8 @@ describe('Stepper', () => {
 
     it('inline: 12 either side of a chevron', () => {
       render(<Stepper steps={STEPS} current={1} layout="inline" aria-label={LABEL} />);
-      expect(list().className).toContain('mdt-gap-x-3');
-      expect((steps()[1] as HTMLElement).className).toContain('mdt-gap-3');
+      expect(list().className).toContain('mdt-gap-x-space-300');
+      expect((steps()[1] as HTMLElement).className).toContain('mdt-gap-space-300');
     });
   });
 

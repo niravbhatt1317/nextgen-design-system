@@ -27,9 +27,9 @@ export const inputOld2Variants = cva(
        * Size variant of the input
        */
       size: {
-        sm: 'mdt-h-8 mdt-px-3 mdt-text-xs',
-        md: 'mdt-h-9 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-px-space-300 mdt-text-xs',
+        md: 'mdt-h-9 mdt-px-space-300 mdt-text-sm',
+        lg: 'mdt-h-10 mdt-px-space-400 mdt-text-base',
       },
       /**
        * Whether the input is in an error state
@@ -106,7 +106,7 @@ const InputOld2 = forwardRef<HTMLInputElement, InputOld2Props>(
     }
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
           <label htmlFor={id} className="mdt-text-sm mdt-font-medium mdt-text-foreground">
             {label}
@@ -123,8 +123,8 @@ const InputOld2 = forwardRef<HTMLInputElement, InputOld2Props>(
             ref={ref}
             className={cn(
               inputOld2Variants({ size, hasError }),
-              startAdornment && 'mdt-pl-10',
-              endAdornment && 'mdt-pr-10',
+              startAdornment && 'mdt-pl-space-1000',
+              endAdornment && 'mdt-pr-space-1000',
               className
             )}
             aria-invalid={hasError}

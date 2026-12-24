@@ -81,7 +81,7 @@ describe('TargetBuilder', () => {
       expect(box).toHaveClass(
         'mdt-border-input',
         'mdt-bg-secondary',
-        'mdt-p-2.5',
+        'mdt-p-space-250',
         'mdt-rounded-lg'
       );
     });

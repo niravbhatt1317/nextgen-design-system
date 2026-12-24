@@ -16,17 +16,17 @@ describe('Label', () => {
 
   it('uses one letter-spacing, settling the three the source systems disagreed on', () => {
     render(<Label>{TEXT}</Label>);
-    expect(screen.getByText(TEXT)).toHaveClass('mdt-tracking-wider');
+    expect(screen.getByText(TEXT)).toHaveClass('mdt-tracking-caps');
   });
 
   it('is small by default', () => {
     render(<Label>{TEXT}</Label>);
-    expect(screen.getByText(TEXT)).toHaveClass('mdt-text-xs');
+    expect(screen.getByText(TEXT)).toHaveClass('mdt-text-size-body-small');
   });
 
   it('has a medium size', () => {
     render(<Label size="md">{TEXT}</Label>);
-    expect(screen.getByText(TEXT)).toHaveClass('mdt-text-sm');
+    expect(screen.getByText(TEXT)).toHaveClass('mdt-text-size-body-large');
   });
 
   it('renders a span by default', () => {
@@ -45,8 +45,8 @@ describe('Label', () => {
   });
 
   it('merges a custom className', () => {
-    render(<Label className="mdt-mb-2">{TEXT}</Label>);
-    expect(screen.getByText(TEXT)).toHaveClass('mdt-mb-2');
+    render(<Label className="mdt-mb-space-200">{TEXT}</Label>);
+    expect(screen.getByText(TEXT)).toHaveClass('mdt-mb-space-200');
   });
 
   it('passes through native attributes', () => {

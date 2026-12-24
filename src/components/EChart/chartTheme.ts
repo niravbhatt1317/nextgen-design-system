@@ -17,6 +17,7 @@
    same whoever draws it */
 import type { EChartsOption } from 'echarts';
 import { formatReading } from '../Chart/chartFormat';
+import { CHART_SIZE } from './chartType';
 
 /** How many series colours the palette publishes. A ninth is never generated — see the Charts page. */
 export const SERIES_COUNT = 8;
@@ -422,7 +423,12 @@ export const buildTheme = (p: ChartPalette): EChartsTheme => {
       borderWidth: 0,
       borderRadius: TIP_RADIUS,
       padding: TIP_PAD,
-      textStyle: { color: p.tipText, fontSize: 12, lineHeight: 16, fontFamily: p.font },
+      textStyle: {
+        color: p.tipText,
+        fontSize: CHART_SIZE.bodySmall,
+        lineHeight: 16,
+        fontFamily: p.font,
+      },
       /* the hairline down to the hovered point, as the hand-rolled trend line draws */
       axisPointer: {
         lineStyle: { color: p.mutedText, width: 1 },

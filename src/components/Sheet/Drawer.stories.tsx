@@ -128,7 +128,7 @@ const More = ({ name }: { name: string }) => (
 const BandTabs = ({ tabs }: { tabs: string[] }) => {
   const [tab, setTab] = useState(tabs[0] ?? '');
   return (
-    <Tabs value={tab} onValueChange={setTab} className="-mdt-mb-px">
+    <Tabs value={tab} onValueChange={setTab} className="-mdt-mb-space-025">
       <TabsList type="underline" hairline>
         {tabs.map((t) => (
           <TabsTrigger key={t} value={t}>
@@ -286,8 +286,8 @@ const AccessProfileEdit = () => {
   });
   return (
     <EditPage id="edit-access-profile" form={form}>
-      <div className="mdt-flex mdt-flex-col mdt-gap-5">
-        <p className="mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-500">
+        <p className="mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
           Change the name, the roles or the reach. Everyone who holds it sees the change; each
           holder keeps their own end.
         </p>
@@ -299,11 +299,11 @@ const AccessProfileEdit = () => {
           options={ROLES.map((r) => ({ value: r.title, label: r.title }))}
           {...form.field('roles')}
         />
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <span className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+          <span className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             Organization access *
           </span>
-          <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-text-sm">
+          <div className="mdt-flex mdt-items-center mdt-gap-space-300 mdt-text-size-body-large">
             <MotadataSwitch
               id="all-orgs"
               checked={form.values.all}
@@ -340,7 +340,7 @@ export const ObjectDrawer: Story = {
         <SheetPage id="view">
           <SheetBand>
             <SheetIdentity
-              className="mdt-pb-3 mdt-pt-5"
+              className="mdt-pb-space-300 mdt-pt-space-500"
               mark={<IconTile icon={<Icon name="key-round" />} tone="blue" size="xl" />}
               name="Helpdesk Access"
               status={
@@ -430,7 +430,7 @@ const UserEdit = () => {
   return (
     <EditPage id="edit-user" form={form}>
       <SheetIdentity
-        className="mdt-mb-5"
+        className="mdt-mb-space-500"
         {...SARAH}
         mark={<Avatar name="Sarah Johnson" size="xl" onEdit={() => undefined} />}
       />
@@ -494,7 +494,7 @@ export const ProfileDrawer: Story = {
         <SheetPage id="view">
           <SheetBand>
             <SheetIdentity
-              className="mdt-pb-3 mdt-pt-5"
+              className="mdt-pb-space-300 mdt-pt-space-500"
               {...SARAH}
               actions={
                 <>
@@ -503,12 +503,12 @@ export const ProfileDrawer: Story = {
                 </>
               }
             >
-              <div className="mdt-grid mdt-grid-cols-2 mdt-divide-x mdt-divide-border mdt-rounded-xl mdt-bg-secondary mdt-py-3 mdt-text-[13px]">
-                <div className="mdt-flex mdt-flex-col mdt-gap-1 mdt-px-4">
+              <div className="mdt-grid mdt-grid-cols-2 mdt-divide-x mdt-divide-border mdt-rounded-xl mdt-bg-secondary mdt-py-space-300 mdt-text-size-body">
+                <div className="mdt-flex mdt-flex-col mdt-gap-space-100 mdt-px-space-400">
                   <span className="mdt-text-neutral-90">Email</span>
                   <span className="mdt-font-medium">sarah.johnson@company.com</span>
                 </div>
-                <div className="mdt-flex mdt-flex-col mdt-gap-1 mdt-px-4">
+                <div className="mdt-flex mdt-flex-col mdt-gap-space-100 mdt-px-space-400">
                   <span className="mdt-text-neutral-90">Phone number</span>
                   <span className="mdt-font-medium">+1 (555) 0110</span>
                 </div>
@@ -538,7 +538,7 @@ export const ProfileDrawer: Story = {
               </SheetFields>
             </SheetSection>
             <SheetSection title="Organization access">
-              <div className="mdt-flex mdt-flex-wrap mdt-gap-2">
+              <div className="mdt-flex mdt-flex-wrap mdt-gap-space-200">
                 {[
                   'MSP owner organization',
                   'Acme Technologies',
@@ -657,7 +657,7 @@ const ProblemList = ({ onPick }: { onPick: (problem: Problem) => void }) => {
   const { push } = useSheetNavigation();
   return (
     <SheetBody>
-      <div className="mdt-flex mdt-flex-col mdt-gap-3">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
         {PROBLEMS.map((p) => (
           <ActionCard
             key={p.id}

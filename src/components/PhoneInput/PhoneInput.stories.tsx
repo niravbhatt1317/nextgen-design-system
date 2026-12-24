@@ -46,7 +46,7 @@ const ControlledDemo = (args: PhoneInputProps) => {
   const [value, setValue] = useState<PhoneInputValue>({ country: 'GB', number: '20 7946 0958' });
   const [phone, setPhone] = useState('+44 20 7946 0958');
   return (
-    <div className="mdt-flex mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
       <PhoneInput
         {...args}
         value={value}
@@ -55,7 +55,9 @@ const ControlledDemo = (args: PhoneInputProps) => {
           setPhone(joined);
         }}
       />
-      <span className="mdt-text-xs mdt-text-muted-foreground">Stored: {phone || '(empty)'}</span>
+      <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+        Stored: {phone || '(empty)'}
+      </span>
     </div>
   );
 };
@@ -94,7 +96,7 @@ export const NoCountry: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       <PhoneInput {...args} size="sm" label="Small" />
       <PhoneInput {...args} size="md" label="Medium" />
       <PhoneInput {...args} size="lg" label="Large" />

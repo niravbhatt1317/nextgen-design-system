@@ -52,24 +52,24 @@ describe('Toggle', () => {
       render(<Toggle size="sm">Small</Toggle>);
       const toggle = screen.getByRole('button');
       expect(toggle).toHaveClass('mdt-h-8');
-      expect(toggle).toHaveClass('mdt-px-2');
-      expect(toggle).toHaveClass('mdt-text-xs');
+      expect(toggle).toHaveClass('mdt-px-space-200');
+      expect(toggle).toHaveClass('mdt-text-size-body-small');
     });
 
     it('renders medium size (default)', () => {
       render(<Toggle size="md">Medium</Toggle>);
       const toggle = screen.getByRole('button');
       expect(toggle).toHaveClass('mdt-h-9');
-      expect(toggle).toHaveClass('mdt-px-3');
-      expect(toggle).toHaveClass('mdt-text-sm');
+      expect(toggle).toHaveClass('mdt-px-space-300');
+      expect(toggle).toHaveClass('mdt-text-size-body-large');
     });
 
     it('renders large size', () => {
       render(<Toggle size="lg">Large</Toggle>);
       const toggle = screen.getByRole('button');
       expect(toggle).toHaveClass('mdt-h-10');
-      expect(toggle).toHaveClass('mdt-px-4');
-      expect(toggle).toHaveClass('mdt-text-base');
+      expect(toggle).toHaveClass('mdt-px-space-400');
+      expect(toggle).toHaveClass('mdt-text-size-heading-small');
     });
   });
 

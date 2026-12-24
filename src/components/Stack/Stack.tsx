@@ -19,14 +19,14 @@ export const stackVariants = cva(['mdt-flex'], {
      * Gap/spacing between items
      */
     gap: {
-      none: 'mdt-gap-0',
-      xs: 'mdt-gap-1',
-      sm: 'mdt-gap-2',
-      md: 'mdt-gap-4',
-      lg: 'mdt-gap-6',
-      xl: 'mdt-gap-8',
-      '2xl': 'mdt-gap-12',
-      '3xl': 'mdt-gap-16',
+      none: 'mdt-gap-space-0',
+      xs: 'mdt-gap-space-100',
+      sm: 'mdt-gap-space-200',
+      md: 'mdt-gap-space-400',
+      lg: 'mdt-gap-space-600',
+      xl: 'mdt-gap-space-800',
+      '2xl': 'mdt-gap-space-1200',
+      '3xl': 'mdt-gap-space-1600',
     },
     /**
      * Alignment of items along the main axis

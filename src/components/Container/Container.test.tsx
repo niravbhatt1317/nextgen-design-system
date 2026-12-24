@@ -28,25 +28,25 @@ describe('Container', () => {
   it('applies default padding variant', () => {
     const { container } = render(<Container>Content</Container>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-px-6');
+    expect(element).toHaveClass('mdt-px-space-600');
   });
 
   it('applies custom padding variant', () => {
     const { container } = render(<Container padding="lg">Content</Container>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-px-8');
+    expect(element).toHaveClass('mdt-px-space-800');
   });
 
   it('applies no padding', () => {
     const { container } = render(<Container padding="none">Content</Container>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-px-0');
+    expect(element).toHaveClass('mdt-px-space-0');
   });
 
   it('applies vertical padding', () => {
     const { container } = render(<Container paddingY="lg">Content</Container>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-py-8');
+    expect(element).toHaveClass('mdt-py-space-800');
   });
 
   it('applies centered by default', () => {
@@ -101,8 +101,8 @@ describe('Container', () => {
     );
     const element = container.firstChild as HTMLElement;
     expect(element).toHaveClass('mdt-max-w-screen-xl');
-    expect(element).toHaveClass('mdt-px-12');
-    expect(element).toHaveClass('mdt-py-8');
+    expect(element).toHaveClass('mdt-px-space-1200');
+    expect(element).toHaveClass('mdt-py-space-800');
     expect(element).toHaveClass('mdt-mx-auto');
   });
 
@@ -137,7 +137,13 @@ describe('Container', () => {
 
   it('applies all padding sizes correctly', () => {
     const sizes = ['none', 'sm', 'md', 'lg', 'xl'] as const;
-    const expectedClasses = ['mdt-px-0', 'mdt-px-4', 'mdt-px-6', 'mdt-px-8', 'mdt-px-12'];
+    const expectedClasses = [
+      'mdt-px-space-0',
+      'mdt-px-space-400',
+      'mdt-px-space-600',
+      'mdt-px-space-800',
+      'mdt-px-space-1200',
+    ];
 
     sizes.forEach((size, index) => {
       const { container } = render(<Container padding={size}>Content</Container>);
@@ -148,7 +154,13 @@ describe('Container', () => {
 
   it('applies all vertical padding sizes correctly', () => {
     const sizes = ['none', 'sm', 'md', 'lg', 'xl'] as const;
-    const expectedClasses = ['mdt-py-0', 'mdt-py-4', 'mdt-py-6', 'mdt-py-8', 'mdt-py-12'];
+    const expectedClasses = [
+      'mdt-py-space-0',
+      'mdt-py-space-400',
+      'mdt-py-space-600',
+      'mdt-py-space-800',
+      'mdt-py-space-1200',
+    ];
 
     sizes.forEach((size, index) => {
       const { container } = render(<Container paddingY={size}>Content</Container>);

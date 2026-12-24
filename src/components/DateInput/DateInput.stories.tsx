@@ -76,7 +76,7 @@ export const Filled: Story = {
 
 function Caption({ children }: { children: string }) {
   return (
-    <div className="mdt-mb-2 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-wide mdt-text-neutral-90">
+    <div className="mdt-mb-space-200 mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
       {children}
     </div>
   );
@@ -87,7 +87,7 @@ function Caption({ children }: { children: string }) {
  */
 export const States: Story = {
   render: () => (
-    <div className="mdt-grid mdt-grid-cols-3 mdt-gap-6">
+    <div className="mdt-grid mdt-grid-cols-3 mdt-gap-space-600">
       <div className="mdt-w-[220px]">
         <Caption>Rest · hover</Caption>
         <Demo label="Expires on" />
@@ -183,7 +183,7 @@ export const InAForm: Story = {
     const [name, setName] = useState('Night shift access');
     const [day, setDay] = useState('2026-10-22');
     return (
-      <div className="mdt-flex mdt-w-[320px] mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-w-[320px] mdt-flex-col mdt-gap-space-400">
         <Input
           label="Grant name"
           value={name}

@@ -1,6 +1,12 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
-import { Popover, PopoverActionMenu, PopoverContent, PopoverQuickFilter, PopoverTrigger } from './Popover';
+import {
+  Popover,
+  PopoverActionMenu,
+  PopoverContent,
+  PopoverQuickFilter,
+  PopoverTrigger,
+} from './Popover';
 import type { PopoverAction } from './Popover.types';
 
 describe('Popover', () => {
@@ -170,8 +176,8 @@ const openMenu = async (groups: PopoverAction[][], danger?: PopoverAction) => {
   await user.click(screen.getByRole('button', { name: 'More' }));
   const menu = screen.getByRole('menu');
   /* the menu's children in order: items and separators */
-  const order = Array.from(menu.querySelectorAll('[role="menuitem"], [role="separator"]')).map((el) =>
-    el.getAttribute('role') === 'separator' ? '—' : (el.textContent ?? '')
+  const order = Array.from(menu.querySelectorAll('[role="menuitem"], [role="separator"]')).map(
+    (el) => (el.getAttribute('role') === 'separator' ? '—' : (el.textContent ?? ''))
   );
   return { user, menu, order };
 };
@@ -202,9 +208,15 @@ describe('Popover variant="action-menu"', () => {
   });
 
   it('puts the red action last, under a divider', async () => {
-    const { order } = await openMenu([[act('Edit details'), act('Disable user')]], act('Delete user'));
+    const { order } = await openMenu(
+      [[act('Edit details'), act('Disable user')]],
+      act('Delete user')
+    );
     expect(order).toEqual(['Edit details', 'Disable user', '—', 'Delete user']);
-    expect(screen.getByRole('menuitem', { name: 'Delete user' })).toHaveAttribute('data-variant', 'destructive');
+    expect(screen.getByRole('menuitem', { name: 'Delete user' })).toHaveAttribute(
+      'data-variant',
+      'destructive'
+    );
   });
 
   it('draws a divider between groups - as many as there are groups - and still one before the red action', async () => {

@@ -1,0 +1,3941 @@
+{
+ "note": "Every console line whose ratio line height was converted to a fixed step on 2026-12-23. `was` is the unitless ratio that stood there before; `now` is the pixel line height written in its place. File paths are relative to Functional/next-gen-ui/src, line numbers as of the conversion.",
+ "lines": [
+  {
+   "file": "compat/afm/kit.jsx",
+   "line": 169,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "compat/afm/kit.jsx",
+   "line": 368,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "compat/iam/PageScaffold.jsx",
+   "line": 250,
+   "size": 24.0,
+   "was": 1.25,
+   "wasPx": 30.0,
+   "now": 28
+  },
+  {
+   "file": "compat/iam/PageScaffold.jsx",
+   "line": 293,
+   "size": 20.0,
+   "was": 1.25,
+   "wasPx": 25.0,
+   "now": 24
+  },
+  {
+   "file": "compat/iam/PageScaffold.jsx",
+   "line": 297,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 272,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 388,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 651,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 662,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 706,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 744,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 754,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 796,
+   "size": 14.0,
+   "was": 1.35,
+   "wasPx": 18.9,
+   "now": 18
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 807,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "compat/om/atoms.jsx",
+   "line": 1109,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 150,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 239,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 264,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 265,
+   "size": 11.0,
+   "was": 1.3,
+   "wasPx": 14.3,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 301,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 302,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/CredentialForm.jsx",
+   "line": 312,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/CredentialList.jsx",
+   "line": 142,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/CredentialList.jsx",
+   "line": 143,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/CredentialProfileDrawer.jsx",
+   "line": 191,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/CredentialProfileDrawer.jsx",
+   "line": 194,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/CredentialProfilesPage.jsx",
+   "line": 279,
+   "size": 14.0,
+   "was": 1.35,
+   "wasPx": 18.9,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/CredentialProfilesPage.jsx",
+   "line": 280,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/SecretStoreDrawer.jsx",
+   "line": 198,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/SecretStoreDrawer.jsx",
+   "line": 273,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/SecretStoreDrawer.jsx",
+   "line": 390,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/SecretStoresPage.jsx",
+   "line": 95,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/SecretStoresPage.jsx",
+   "line": 96,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/atoms.jsx",
+   "line": 159,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/atoms.jsx",
+   "line": 161,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/atoms.jsx",
+   "line": 166,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/atoms.jsx",
+   "line": 742,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/atoms.jsx",
+   "line": 745,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/credentialProfiles.css",
+   "line": 77,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/credentialProfiles.css",
+   "line": 201,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/credentialProfiles.css",
+   "line": 250,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 139,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 312,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 317,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 469,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 545,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 551,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 562,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 824,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 875,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 950,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 997,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 1000,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 1004,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/credential-profiles/dialogs.jsx",
+   "line": 1026,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/credential-profiles/storeDialogs.jsx",
+   "line": 928,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/storeDialogs.jsx",
+   "line": 1017,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/credential-profiles/storeDialogs.jsx",
+   "line": 1092,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-catalogue/catalogue.css",
+   "line": 156,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/ProfileDrawer.jsx",
+   "line": 343,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/ProfileWizardPage.jsx",
+   "line": 312,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/discovery-profiles/ProfileWizardPage.jsx",
+   "line": 318,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/ProfilesTable.jsx",
+   "line": 89,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/ProfilesTable.jsx",
+   "line": 90,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 93,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 94,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 196,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 218,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 255,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 350,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 436,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 453,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/RunDrawer.jsx",
+   "line": 478,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/RunsDrawer.jsx",
+   "line": 65,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/RunsDrawer.jsx",
+   "line": 66,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/dialogs.jsx",
+   "line": 274,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/dialogs.jsx",
+   "line": 275,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/wizard/CredPicker.jsx",
+   "line": 56,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/CredPicker.jsx",
+   "line": 58,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/PortRules.jsx",
+   "line": 89,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.css",
+   "line": 134,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.css",
+   "line": 135,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 55,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 63,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 67,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 222,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 260,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 264,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 309,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 332,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 358,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 359,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 367,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 416,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 426,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 430,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 439,
+   "size": 13.0,
+   "was": 1.3,
+   "wasPx": 16.9,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 605,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 628,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 649,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/parts.jsx",
+   "line": 650,
+   "size": 11.0,
+   "was": 1.2,
+   "wasPx": 13.2,
+   "now": 14
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-cloud.jsx",
+   "line": 562,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-cloud.jsx",
+   "line": 691,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-cloud.jsx",
+   "line": 696,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-cloud.jsx",
+   "line": 697,
+   "size": 11.0,
+   "was": 1.3,
+   "wasPx": 14.3,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-cloud.jsx",
+   "line": 698,
+   "size": 11.0,
+   "was": 1.3,
+   "wasPx": 14.3,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-common.jsx",
+   "line": 153,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-common.jsx",
+   "line": 283,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-common.jsx",
+   "line": 284,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-decl.jsx",
+   "line": 293,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-decl.jsx",
+   "line": 300,
+   "size": 13.0,
+   "was": 1.35,
+   "wasPx": 17.55,
+   "now": 18
+  },
+  {
+   "file": "features/discovery-profiles/wizard/steps-network.jsx",
+   "line": 90,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/eam/config/EamRouting.jsx",
+   "line": 204,
+   "size": 12.0,
+   "was": 1.35,
+   "wasPx": 16.2,
+   "now": 16
+  },
+  {
+   "file": "features/eam/config/settingsParts.jsx",
+   "line": 76,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/eam/ops/AlertTabs.jsx",
+   "line": 170,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/eam/ops/EventsPage.jsx",
+   "line": 428,
+   "size": 16.0,
+   "was": 1.3,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/eam/ops/MaintenancePage.jsx",
+   "line": 323,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/eam/ui.jsx",
+   "line": 436,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 220,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 251,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 331,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 333,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 373,
+   "size": 12.0,
+   "was": 1.55,
+   "wasPx": 18.6,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 611,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 616,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AiConsolePage.jsx",
+   "line": 628,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ApprovalsPage.jsx",
+   "line": 239,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/esm/ArticlePage.jsx",
+   "line": 378,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ArticlePage.jsx",
+   "line": 448,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/AskMo.jsx",
+   "line": 222,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/CatalogDrawers.jsx",
+   "line": 146,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/CatalogPage.jsx",
+   "line": 786,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/esm/EmployeeField.jsx",
+   "line": 95,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/FormCanvas.jsx",
+   "line": 458,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/FormCanvas.jsx",
+   "line": 679,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/FormCanvas.jsx",
+   "line": 721,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/FormCanvas.jsx",
+   "line": 1068,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayImportDrawer.jsx",
+   "line": 128,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayImportDrawer.jsx",
+   "line": 203,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 179,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 292,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 297,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 400,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 494,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 568,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/esm/HolidayLists.jsx",
+   "line": 601,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ItemDetailPage.jsx",
+   "line": 794,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 2335,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 2336,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 2678,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 2693,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 3316,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 3566,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 3634,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/ItemEditorPage.jsx",
+   "line": 3781,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/ItemSurveys.jsx",
+   "line": 192,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/esm/KnowledgeArticlesPage.jsx",
+   "line": 438,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/KnowledgeArticlesPage.jsx",
+   "line": 553,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/KnowledgeSourcesPage.jsx",
+   "line": 234,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/MoGuide.jsx",
+   "line": 187,
+   "size": 13.0,
+   "was": 1.3,
+   "wasPx": 16.9,
+   "now": 16
+  },
+  {
+   "file": "features/esm/MoGuide.jsx",
+   "line": 188,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/esm/PortalFrame.jsx",
+   "line": 144,
+   "size": 13.0,
+   "was": 1.25,
+   "wasPx": 16.25,
+   "now": 16
+  },
+  {
+   "file": "features/esm/PortalFrame.jsx",
+   "line": 152,
+   "size": 11.0,
+   "was": 1.35,
+   "wasPx": 14.85,
+   "now": 16
+  },
+  {
+   "file": "features/esm/PortalFrame.jsx",
+   "line": 159,
+   "size": 11.0,
+   "was": 1.35,
+   "wasPx": 14.85,
+   "now": 16
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 234,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 279,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 631,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 697,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 715,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 732,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 851,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 956,
+   "size": 20.0,
+   "was": 1.3,
+   "wasPx": 26.0,
+   "now": 24
+  },
+  {
+   "file": "features/esm/PortalPages.jsx",
+   "line": 960,
+   "size": 14.0,
+   "was": 1.55,
+   "wasPx": 21.7,
+   "now": 20
+  },
+  {
+   "file": "features/esm/PortalStudioPage.jsx",
+   "line": 300,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/esm/PortalStudioPage.jsx",
+   "line": 488,
+   "size": 12.0,
+   "was": 1.2,
+   "wasPx": 14.4,
+   "now": 16
+  },
+  {
+   "file": "features/esm/RequestComposerDrawer.jsx",
+   "line": 176,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/SurveyRunner.jsx",
+   "line": 515,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/SurveysPage.jsx",
+   "line": 190,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 106,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 119,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 137,
+   "size": 12.0,
+   "was": 1.55,
+   "wasPx": 18.6,
+   "now": 18
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 183,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 414,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 559,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/bits.jsx",
+   "line": 583,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 225,
+   "size": 11.0,
+   "was": 1.6,
+   "wasPx": 17.6,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 303,
+   "size": 13.0,
+   "was": 1.6,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 304,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 305,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 341,
+   "size": 20.0,
+   "was": 1.3,
+   "wasPx": 26.0,
+   "now": 24
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 342,
+   "size": 14.0,
+   "was": 1.55,
+   "wasPx": 21.7,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 404,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 405,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 414,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 424,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 641,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 647,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 649,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 655,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 656,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1276,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1296,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1363,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1397,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1402,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1403,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1588,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1640,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1681,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1691,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1705,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 1869,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/esm.css",
+   "line": 3496,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/esm/journeys/journeys.css",
+   "line": 28,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/esm/journeys/journeys.css",
+   "line": 29,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/journeys/serval/redesigned.css",
+   "line": 11,
+   "size": 32.0,
+   "was": 1.1,
+   "wasPx": 35.2,
+   "now": 36
+  },
+  {
+   "file": "features/esm/journeys/serval/redesigned.css",
+   "line": 40,
+   "size": 20.0,
+   "was": 1.25,
+   "wasPx": 25.0,
+   "now": 24
+  },
+  {
+   "file": "features/esm/journeys/serval/redesigned.css",
+   "line": 41,
+   "size": 14.0,
+   "was": 1.45,
+   "wasPx": 20.3,
+   "now": 20
+  },
+  {
+   "file": "features/esm/journeys/serval/serval.css",
+   "line": 37,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/esm/requestDetail/EndRequestDialog.jsx",
+   "line": 51,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/esm/requestDetail/EndRequestDialog.jsx",
+   "line": 71,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/esm/requestDetail/EndRequestDialog.jsx",
+   "line": 80,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/survey-builder.css",
+   "line": 105,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/esm/surveys-list.css",
+   "line": 28,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/esm/surveys-list.css",
+   "line": 29,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fields/FieldDrawer.jsx",
+   "line": 55,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fields/FieldDrawer.jsx",
+   "line": 94,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fields/FieldModals.jsx",
+   "line": 33,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/fields/FieldModals.jsx",
+   "line": 45,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/fields/TypeMenu.jsx",
+   "line": 103,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fields/TypeMenu.jsx",
+   "line": 296,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/fields/TypeMenu.jsx",
+   "line": 339,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/fields/TypeMenu.jsx",
+   "line": 380,
+   "size": 14.0,
+   "was": 1.45,
+   "wasPx": 20.3,
+   "now": 20
+  },
+  {
+   "file": "features/fields/TypeMenu.jsx",
+   "line": 505,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/fields/TypeMenu.jsx",
+   "line": 513,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet-new/afm/screens/DownloadConfig.tsx",
+   "line": 23,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/Upgrades.tsx",
+   "line": 1333,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/drawer/Modules.tsx",
+   "line": 464,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/drawer/kpis.css",
+   "line": 6,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/drawer/parts.tsx",
+   "line": 57,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 25,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 59,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 133,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 134,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 145,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 150,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/afm/screens/enroll-flow.css",
+   "line": 283,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/afm/screens/tileCards.css",
+   "line": 17,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/cfm/screens/drawer/About.tsx",
+   "line": 66,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet-new/cfm/screens/zones/CreateZone.tsx",
+   "line": 53,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/fleet-new/cfm/screens/zones/createZone.css",
+   "line": 10,
+   "size": 16.0,
+   "was": 1.3,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 211,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 528,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 620,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 641,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 788,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 859,
+   "size": 12.0,
+   "was": 1.6,
+   "wasPx": 19.2,
+   "now": 20
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 870,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 880,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1079,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1112,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1162,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1237,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1246,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1254,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1270,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1340,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1355,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/fleet/FleetAiAgents.jsx",
+   "line": 1379,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/grants/AddGrants.jsx",
+   "line": 316,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/grants/DeleteProfileDialog.jsx",
+   "line": 46,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/grants/DeleteProfileDialog.jsx",
+   "line": 50,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/grants/DeleteProfileDialog.jsx",
+   "line": 56,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/grants/GrantDrawer.jsx",
+   "line": 373,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/grants/GrantDrawer.jsx",
+   "line": 385,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/grants/GrantDrawer.jsx",
+   "line": 407,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/grants/GrantForm.jsx",
+   "line": 86,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/grants/GrantForm.jsx",
+   "line": 87,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/grants/GrantForm.jsx",
+   "line": 131,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/iei/EmailSection.jsx",
+   "line": 481,
+   "size": 12.0,
+   "was": 1.6,
+   "wasPx": 19.2,
+   "now": 20
+  },
+  {
+   "file": "features/iei/EmailSection.jsx",
+   "line": 807,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/iei/EmailSection.jsx",
+   "line": 837,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/iei/EmailSection.jsx",
+   "line": 872,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/iei/EmailSection.jsx",
+   "line": 890,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ProviderCatalog.jsx",
+   "line": 88,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ProviderCatalog.jsx",
+   "line": 113,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ProviderCatalog.jsx",
+   "line": 124,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ProviderCatalog.jsx",
+   "line": 125,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ProviderCatalog.jsx",
+   "line": 158,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ScimSection.jsx",
+   "line": 595,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/iei/SsoSection.jsx",
+   "line": 763,
+   "size": 12.0,
+   "was": 1.6,
+   "wasPx": 19.2,
+   "now": 20
+  },
+  {
+   "file": "features/iei/emailDrawer.css",
+   "line": 12,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/iei/emailDrawer.css",
+   "line": 13,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/iei/emailDrawer.css",
+   "line": 25,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/iei/parts.jsx",
+   "line": 133,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/iei/parts.jsx",
+   "line": 144,
+   "size": 12.0,
+   "was": 1.6,
+   "wasPx": 19.2,
+   "now": 20
+  },
+  {
+   "file": "features/iei/parts.jsx",
+   "line": 251,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/iei/signinPreview.css",
+   "line": 60,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 14,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 30,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 55,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 72,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 77,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 86,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 89,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 106,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 127,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 155,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 172,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/iei/ssoDrawer.css",
+   "line": 186,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/onboarding/OnboardingFrame.jsx",
+   "line": 100,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/onboarding/OnboardingFrame.jsx",
+   "line": 102,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/onboarding/WelcomePage.jsx",
+   "line": 127,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/onboarding/WelcomePage.jsx",
+   "line": 131,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/BrandingTab.jsx",
+   "line": 134,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/BrandingTab.jsx",
+   "line": 135,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/BrandingTab.jsx",
+   "line": 663,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 101,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 102,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 321,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 322,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 383,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 391,
+   "size": 16.0,
+   "was": 1.3,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 394,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 433,
+   "size": 16.0,
+   "was": 1.3,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 593,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 605,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 615,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 621,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/CreateOrgFlow.jsx",
+   "line": 715,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CustomFieldsAdmin.jsx",
+   "line": 342,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/CustomFieldsTab.jsx",
+   "line": 301,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CustomFieldsTab.jsx",
+   "line": 494,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/CustomFieldsTab.jsx",
+   "line": 514,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/DetailsTab.jsx",
+   "line": 310,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/OrgActions.jsx",
+   "line": 116,
+   "size": 16.0,
+   "was": 1.3,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/OrgActions.jsx",
+   "line": 127,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/OrgActions.jsx",
+   "line": 131,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/OrgActions.jsx",
+   "line": 379,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/OrgFieldDrawer.jsx",
+   "line": 46,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/OverviewTab.jsx",
+   "line": 111,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/SitesAndDepartmentsTab.jsx",
+   "line": 680,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/V15Tabs.jsx",
+   "line": 143,
+   "size": 13.0,
+   "was": 1.3,
+   "wasPx": 16.9,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/V15Tabs.jsx",
+   "line": 144,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/V15Tabs.jsx",
+   "line": 154,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 54,
+   "size": 30.0,
+   "was": 1.2,
+   "wasPx": 36.0,
+   "now": 36
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 58,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 60,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 94,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 122,
+   "size": 11.0,
+   "was": 1.3,
+   "wasPx": 14.3,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 176,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 212,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 249,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 250,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 268,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 300,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 314,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 344,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 470,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 490,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 491,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 527,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 596,
+   "size": 12.0,
+   "was": 1.2,
+   "wasPx": 14.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 668,
+   "size": 13.0,
+   "was": 1.55,
+   "wasPx": 20.15,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 671,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/branding.css",
+   "line": 697,
+   "size": 12.0,
+   "was": 1.3,
+   "wasPx": 15.6,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/details.css",
+   "line": 20,
+   "size": 16.0,
+   "was": 1.35,
+   "wasPx": 21.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/details.css",
+   "line": 54,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/details.css",
+   "line": 64,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/details.css",
+   "line": 85,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/lifecycle.css",
+   "line": 89,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/omTips.css",
+   "line": 17,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/orgHeader.css",
+   "line": 83,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/orgHeader.css",
+   "line": 86,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 33,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 209,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 216,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 230,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 231,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 247,
+   "size": 16.0,
+   "was": 1.4,
+   "wasPx": 22.4,
+   "now": 24
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 248,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/overviewTab.css",
+   "line": 295,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 49,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 110,
+   "size": 16.0,
+   "was": 1.35,
+   "wasPx": 21.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 126,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 144,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 145,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 152,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 153,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 175,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 180,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 195,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 196,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 229,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 230,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 232,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 247,
+   "size": 14.0,
+   "was": 1.35,
+   "wasPx": 18.9,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 248,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 295,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 332,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 346,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 399,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 464,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 465,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 466,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 472,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 477,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 486,
+   "size": 13.0,
+   "was": 1.45,
+   "wasPx": 18.85,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 556,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 711,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 729,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 839,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 844,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 852,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 874,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 876,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 885,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 890,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 1024,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 1033,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settings.css",
+   "line": 1052,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settingsKit.jsx",
+   "line": 263,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settingsKit.jsx",
+   "line": 278,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/settingsKit.jsx",
+   "line": 284,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/settingsKit.jsx",
+   "line": 340,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 36,
+   "size": 16.0,
+   "was": 1.3,
+   "wasPx": 20.8,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 44,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 104,
+   "size": 14.0,
+   "was": 1.35,
+   "wasPx": 18.9,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 105,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 106,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 139,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 143,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 164,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 175,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 194,
+   "size": 14.0,
+   "was": 1.4,
+   "wasPx": 19.6,
+   "now": 20
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 196,
+   "size": 11.0,
+   "was": 1.4,
+   "wasPx": 15.4,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 197,
+   "size": 13.0,
+   "was": 1.4,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "features/organizations/sitesDepartments.css",
+   "line": 198,
+   "size": 12.0,
+   "was": 1.4,
+   "wasPx": 16.8,
+   "now": 16
+  },
+  {
+   "file": "features/organizations/tagEditor.css",
+   "line": 20,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleBuilder.jsx",
+   "line": 488,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleDrawer.jsx",
+   "line": 179,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleDrawer.jsx",
+   "line": 180,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleDrawer.jsx",
+   "line": 433,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleDrawer.jsx",
+   "line": 455,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleDrawer.jsx",
+   "line": 462,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RoleModals.jsx",
+   "line": 124,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/roles/RoleModals.jsx",
+   "line": 128,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/roles/RoleModals.jsx",
+   "line": 134,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/roles/RolesTable.jsx",
+   "line": 151,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/roles/RolesTable.jsx",
+   "line": 158,
+   "size": 11.0,
+   "was": 1.45,
+   "wasPx": 15.95,
+   "now": 16
+  },
+  {
+   "file": "features/service-accounts/ServiceAccountDrawer.jsx",
+   "line": 332,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/service-accounts/ServiceAccountDrawer.jsx",
+   "line": 338,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/service-accounts/ServiceAccountDrawer.jsx",
+   "line": 451,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/service-accounts/ServiceModals.jsx",
+   "line": 165,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/service-accounts/ServiceModals.jsx",
+   "line": 210,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/service-accounts/ServiceModals.jsx",
+   "line": 223,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/service-accounts/ServiceModals.jsx",
+   "line": 245,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/teams/TeamDrawer.jsx",
+   "line": 292,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/teams/TeamDrawer.jsx",
+   "line": 293,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/teams/TeamDrawer.jsx",
+   "line": 459,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/teams/TeamDrawer.jsx",
+   "line": 475,
+   "size": 12.0,
+   "was": 1.45,
+   "wasPx": 17.4,
+   "now": 18
+  },
+  {
+   "file": "features/teams/TeamDrawer.jsx",
+   "line": 495,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/teams/TeamModals.jsx",
+   "line": 182,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/teams/TeamModals.jsx",
+   "line": 219,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/users/BulkImport.jsx",
+   "line": 127,
+   "size": 12.0,
+   "was": 1.6,
+   "wasPx": 19.2,
+   "now": 20
+  },
+  {
+   "file": "features/users/BulkImport.jsx",
+   "line": 165,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/CsvImport.jsx",
+   "line": 98,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/CsvImport.jsx",
+   "line": 152,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/InvitationsDrawer.jsx",
+   "line": 128,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "features/users/InviteFlows.jsx",
+   "line": 104,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/LifecycleModals.jsx",
+   "line": 20,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "features/users/ProfileDrawer.jsx",
+   "line": 652,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/ProfileDrawer.jsx",
+   "line": 653,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/ProfileDrawer.jsx",
+   "line": 702,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "features/users/ProfileDrawer.jsx",
+   "line": 861,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "pages/CompatGallery.jsx",
+   "line": 212,
+   "size": 14.0,
+   "was": 1.5,
+   "wasPx": 21.0,
+   "now": 20
+  },
+  {
+   "file": "pages/CompatGallery.jsx",
+   "line": 392,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "pages/LoginPage.jsx",
+   "line": 163,
+   "size": 24.0,
+   "was": 1.25,
+   "wasPx": 30.0,
+   "now": 28
+  },
+  {
+   "file": "pages/LoginPage.jsx",
+   "line": 164,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "pages/LoginPage.jsx",
+   "line": 265,
+   "size": 11.0,
+   "was": 1.6,
+   "wasPx": 17.6,
+   "now": 18
+  },
+  {
+   "file": "styles/global.css",
+   "line": 414,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "styles/global.css",
+   "line": 978,
+   "size": 11.0,
+   "was": 1.5,
+   "wasPx": 16.5,
+   "now": 16
+  },
+  {
+   "file": "ui/EmptyStateBlock.jsx",
+   "line": 46,
+   "size": 13.0,
+   "was": 1.35,
+   "wasPx": 17.55,
+   "now": 18
+  },
+  {
+   "file": "ui/EmptyStateBlock.jsx",
+   "line": 56,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "ui/OrgCard.jsx",
+   "line": 33,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "ui/TableCore.jsx",
+   "line": 938,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "ui/ToolbarControls.jsx",
+   "line": 237,
+   "size": 12.0,
+   "was": 1.5,
+   "wasPx": 18.0,
+   "now": 18
+  },
+  {
+   "file": "ui/previewDrawer.css",
+   "line": 25,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "ui/previewDrawer.css",
+   "line": 36,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "ui/previewDrawer.css",
+   "line": 37,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  },
+  {
+   "file": "ui/stepper.css",
+   "line": 74,
+   "size": 14.0,
+   "was": 1.3,
+   "wasPx": 18.2,
+   "now": 18
+  },
+  {
+   "file": "ui/typeInPicker.css",
+   "line": 6,
+   "size": 13.0,
+   "was": 1.5,
+   "wasPx": 19.5,
+   "now": 20
+  }
+ ]
+}

@@ -19,8 +19,8 @@ import type { BreadcrumbItem, BreadcrumbProps, BreadcrumbVariant } from './Bread
 export const breadcrumbVariants = cva('mdt-flex mdt-items-center', {
   variants: {
     variant: {
-      page: 'mdt-gap-1.5 mdt-text-xs mdt-font-medium mdt-leading-none mdt-text-faint',
-      drawer: 'mdt-gap-2.5 mdt-text-sm mdt-leading-5 mdt-text-faint',
+      page: 'mdt-gap-space-150 mdt-text-size-body-small mdt-font-medium mdt-leading-flat mdt-text-faint',
+      drawer: 'mdt-gap-space-250 mdt-text-size-body-large mdt-leading-500 mdt-text-faint',
     },
   },
   defaultVariants: { variant: 'page' },
@@ -28,10 +28,10 @@ export const breadcrumbVariants = cva('mdt-flex mdt-items-center', {
 
 /**
  * The gap inside the trail: the page's six, and seven in the drawer - a
- * chevron 14 with seven either side, as the console's drawer crumb is set.
+ * chevron 14 with 7 either side, as the console's drawer crumb is set.
  */
 const TRAIL: Record<BreadcrumbVariant, string> = {
-  page: 'mdt-gap-1.5',
+  page: 'mdt-gap-space-150',
   drawer: 'mdt-gap-[7px]',
 };
 
@@ -80,7 +80,7 @@ const LINK = [
  * would; the keyboard gets the link's ring.
  */
 const DRAWER_LINK = [
-  'mdt-m-0 mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-inherit',
+  'mdt-m-space-0 mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-inherit',
   'hover:mdt-text-foreground hover:mdt-underline hover:mdt-decoration-neutral-60',
   'hover:mdt-decoration-dashed hover:mdt-underline-offset-[3px]',
 ].join(' ');
@@ -202,7 +202,10 @@ export const Breadcrumb = ({
       ) : null}
       <ol
         data-slot="breadcrumb-trail"
-        className={cn('mdt-m-0 mdt-flex mdt-list-none mdt-items-center mdt-p-0', TRAIL[variant])}
+        className={cn(
+          'mdt-m-space-0 mdt-flex mdt-list-none mdt-items-center mdt-p-space-0',
+          TRAIL[variant]
+        )}
       >
         {items.map((item, index) => {
           const isLast = index === last;

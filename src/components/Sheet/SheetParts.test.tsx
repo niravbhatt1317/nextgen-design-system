@@ -116,7 +116,7 @@ describe('SheetIdentity', () => {
     expect(screen.getByText('Created by Natasha')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
     expect(screen.getByText('Facts')).toBeInTheDocument();
-    expect(container.querySelectorAll('.mdt-mx-2')).toHaveLength(1);
+    expect(container.querySelectorAll('.mdt-mx-space-200')).toHaveLength(1);
   });
 
   it('needs only a name', () => {

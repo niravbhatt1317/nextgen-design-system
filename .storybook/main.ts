@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-vite';
 import { resolve, dirname } from 'path';
+import remarkGfm from 'remark-gfm';
 import istanbul from 'vite-plugin-istanbul';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -12,7 +13,12 @@ const config: StorybookConfig = {
   addons: [
     '@storybook/addon-a11y',
     '@storybook/addon-links',
-    '@storybook/addon-docs',
+    {
+      /* Markdown tables are not part of MDX itself; without this plugin every table on a docs
+         page prints as raw pipes and dashes. */
+      name: '@storybook/addon-docs',
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
     '@storybook/addon-coverage',
     '@chromatic-com/storybook',
   ],

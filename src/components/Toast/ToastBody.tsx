@@ -47,8 +47,8 @@ export const toastVariants = cva(
        * inline in a form.
        */
       size: {
-        sm: 'mdt-gap-2.5 mdt-px-3 mdt-py-2.5 mdt-text-xs mdt-leading-normal',
-        md: 'mdt-gap-3 mdt-px-3.5 mdt-py-3 mdt-text-sm mdt-leading-normal',
+        sm: 'mdt-gap-space-250 mdt-px-space-300 mdt-py-space-250 mdt-text-size-body-small mdt-leading-450',
+        md: 'mdt-gap-space-300 mdt-px-space-350 mdt-py-space-300 mdt-text-size-body-large mdt-leading-500',
       },
     },
     defaultVariants: { tone: 'neutral', size: 'sm' },
@@ -61,8 +61,8 @@ const ICON_SIZE: Record<ToastSize, string> = {
 };
 
 const TITLE_SIZE: Record<ToastSize, string> = {
-  sm: 'mdt-text-xs',
-  md: 'mdt-text-sm',
+  sm: 'mdt-text-size-body-small',
+  md: 'mdt-text-size-body-large',
 };
 
 /**
@@ -83,7 +83,11 @@ export const ToastBody = ({
   onClose,
   className,
 }: ToastBodyProps) => {
-  const glyphClass = cn(ICON_SIZE[size], 'mdt-mt-0.5 mdt-shrink-0', FEEDBACK_ICON_COLOUR[tone]);
+  const glyphClass = cn(
+    ICON_SIZE[size],
+    'mdt-mt-space-050 mdt-shrink-0',
+    FEEDBACK_ICON_COLOUR[tone]
+  );
 
   const renderIcon = (): ReactNode => {
     // A custom icon is fitted to the tone glyph's own box (Pranjal, 2026-09-29: the Icons examples sat bigger than the
@@ -93,8 +97,8 @@ export const ToastBody = ({
         <span
           className={cn(
             glyphClass,
-            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-none [&>svg]:mdt-h-full [&>svg]:mdt-w-full',
-            size === 'sm' ? 'mdt-text-[14px]' : 'mdt-text-[16px]'
+            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-flat [&>svg]:mdt-h-full [&>svg]:mdt-w-full',
+            size === 'sm' ? 'mdt-text-size-body-large' : 'mdt-text-size-heading-small'
           )}
           aria-hidden="true"
         >
@@ -102,7 +106,8 @@ export const ToastBody = ({
         </span>
       );
     if (icon === null) return null;
-    if (loading) return <Icon name="tabler-loader-2" className={cn(glyphClass, 'mdt-animate-spin')} />;
+    if (loading)
+      return <Icon name="tabler-loader-2" className={cn(glyphClass, 'mdt-animate-spin')} />;
     // The `ai` tone is a brand rather than a status, and the gradient is what
     // says so - see FEEDBACK_MARK_TONES. Line, because every other tone glyph
     // in this row is an outline (Tabler's, since 2026-09-29).
@@ -123,7 +128,7 @@ export const ToastBody = ({
         {title !== undefined && title !== '' ? (
           <span
             className={cn(
-              'mdt-mb-0.5 mdt-block mdt-font-semibold mdt-text-feedback-title',
+              'mdt-mb-space-050 mdt-block mdt-font-semibold mdt-text-feedback-title',
               TITLE_SIZE[size]
             )}
             data-testid="toast-title"
@@ -143,7 +148,7 @@ export const ToastBody = ({
             type="button"
             onClick={action.onClick}
             className={cn(
-              'mdt-mt-2 mdt-rounded-sm mdt-font-semibold mdt-underline-offset-2',
+              'mdt-mt-space-200 mdt-rounded-sm mdt-font-semibold mdt-underline-offset-2',
               'hover:mdt-underline',
               'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
               FEEDBACK_ICON_COLOUR[tone]
@@ -169,7 +174,7 @@ export const ToastBody = ({
             // The glyph is centred IN the box, not set on a text line: as an inline svg it sat on the button's baseline
             // and landed 4px under the box's centre (Pranjal, 2026-09-29: "even now all elements are not aligning").
             'mdt-inline-flex mdt-items-center mdt-justify-center',
-            'mdt-shrink-0 mdt-rounded-sm mdt-p-0.5',
+            'mdt-shrink-0 mdt-rounded-sm mdt-p-space-050',
             // 70%, not 60. Held back so it does not compete with the tone
             // glyph, but a dismiss has to be findable - 60% measured at 3.8
             // against the palest tint, 70% lands at 5.1.
@@ -179,7 +184,7 @@ export const ToastBody = ({
             'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
             ICON_SIZE[size],
             // 20px from the text to the close: the row gap plus this (sm 10 + 10, md 12 + 8)
-            size === 'sm' ? 'mdt-ml-2.5' : 'mdt-ml-2',
+            size === 'sm' ? 'mdt-ml-space-250' : 'mdt-ml-space-200',
             'mdt-box-content'
           )}
           data-testid="toast-close"

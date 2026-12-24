@@ -59,7 +59,7 @@ describe('Input', () => {
       render(<Input />);
       const input = screen.getByRole('textbox');
       expect(input).toHaveClass('mdt-h-8');
-      expect(input).toHaveClass('mdt-text-sm');
+      expect(input).toHaveClass('mdt-text-size-body-large');
       expect(input).not.toHaveClass('mdt-h-9');
     });
 
@@ -67,14 +67,14 @@ describe('Input', () => {
       render(<Input size="sm" />);
       const input = screen.getByRole('textbox');
       expect(input).toHaveClass('mdt-h-8');
-      expect(input).toHaveClass('mdt-text-sm');
+      expect(input).toHaveClass('mdt-text-size-body-large');
     });
 
     it('applies md size when asked', () => {
       render(<Input size="md" />);
       const input = screen.getByRole('textbox');
       expect(input).toHaveClass('mdt-h-9');
-      expect(input).toHaveClass('mdt-text-sm');
+      expect(input).toHaveClass('mdt-text-size-body-large');
     });
 
     it('applies lg size', () => {
@@ -229,7 +229,7 @@ describe('Input', () => {
       render(<Input error="A team with this name already exists" />);
       const alert = screen.getByRole('alert');
       expect(alert.querySelector('svg')).not.toBeNull();
-      expect(alert).toHaveClass('mdt-text-xs', 'mdt-text-destructive');
+      expect(alert).toHaveClass('mdt-text-size-body-small', 'mdt-text-destructive');
     });
 
     it('holds a locked field: disabled, the lock inside, the value stopping 34 short', () => {
@@ -245,12 +245,14 @@ describe('Input', () => {
 describe('the placeholder size (2026-10-10)', () => {
   it('keeps a search box placeholder at 13', () => {
     render(<Input placeholder="Search people" />);
-    expect(screen.getByPlaceholderText('Search people')).toHaveClass('placeholder:mdt-text-[13px]');
+    expect(screen.getByPlaceholderText('Search people')).toHaveClass(
+      'placeholder:mdt-text-size-body'
+    );
   });
   it('leaves a form field with a leading glyph at the field size', () => {
     render(<Input placeholder="contact@company.com" startAdornment={<span>@</span>} />);
     expect(screen.getByPlaceholderText('contact@company.com')).not.toHaveClass(
-      'placeholder:mdt-text-[13px]'
+      'placeholder:mdt-text-size-body'
     );
   });
 });

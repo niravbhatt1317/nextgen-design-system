@@ -95,7 +95,7 @@ export const WithoutArrow: Story = {
 /** Top by default. Any side on request; near a screen edge it flips to the opposite side by itself. */
 export const Sides: Story = {
   render: () => (
-    <div className="mdt-grid mdt-grid-cols-3 mdt-gap-4">
+    <div className="mdt-grid mdt-grid-cols-3 mdt-gap-space-400">
       <div />
       <Tooltip>
         <TooltipTrigger asChild>
@@ -132,7 +132,7 @@ export const Sides: Story = {
 /** Alignment slides the bubble to the start or end of a wide trigger. */
 export const Alignment: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       {(['start', 'center', 'end'] as const).map((align) => (
         <Tooltip key={align}>
           <TooltipTrigger asChild>
@@ -150,7 +150,7 @@ export const Alignment: Story = {
 /** A quieter second line under the value: what happens if you click. The Table's contact chips carry it, open at once, and say "Copied!" after a click until the pointer leaves. */
 export const WithHint: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-12">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-1200">
       <ContactChips email="michael.smith@company.com" phone="+1 415 555 0100" />
       <Tooltip instant>
         <TooltipTrigger asChild>
@@ -165,7 +165,7 @@ export const WithHint: Story = {
 /** Plain text wraps at 280px and reads centred. Short copy stays on one line. */
 export const LongCopy: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-12">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-1200">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline">Scheduled suspension</Button>
@@ -188,7 +188,7 @@ export const LongCopy: Story = {
 /** The "+N" in a Teams or Roles cell lists the rest. Bullet lines 3px apart; past seven the list scrolls inside the bubble, and the pointer may travel into it. */
 export const List: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-12">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-1200">
       <TagList items={TEAMS.slice(0, 5)} />
       <TagList items={TEAMS} max={1} />
     </div>
@@ -198,7 +198,7 @@ export const List: Story = {
 /** Side by side: the default 100ms wait, and `instant`. */
 export const Instant: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-6">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-600">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline">100ms</Button>

@@ -20,7 +20,7 @@ describe('Grid', () => {
   it('applies default gap', () => {
     const { container } = render(<Grid>Content</Grid>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-4');
+    expect(element).toHaveClass('mdt-gap-space-400');
   });
 
   it('applies columns variant', () => {
@@ -68,37 +68,38 @@ describe('Grid', () => {
   it('applies gap variants', () => {
     const { container } = render(<Grid gap="lg">Content</Grid>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-6');
+    expect(element).toHaveClass('mdt-gap-space-600');
   });
 
   it('applies all gap sizes', () => {
+    // the token step, which is a hundred times the Tailwind step it replaced
     const gaps = {
       none: '0',
-      xs: '1',
-      sm: '2',
-      md: '4',
-      lg: '6',
-      xl: '8',
-      '2xl': '12',
-      '3xl': '16',
+      xs: '100',
+      sm: '200',
+      md: '400',
+      lg: '600',
+      xl: '800',
+      '2xl': '1200',
+      '3xl': '1600',
     };
     Object.entries(gaps).forEach(([size, value]) => {
       const { container } = render(<Grid gap={size as any}>Content</Grid>);
       const element = container.firstChild as HTMLElement;
-      expect(element).toHaveClass(`mdt-gap-${value}`);
+      expect(element).toHaveClass(`mdt-gap-space-${value}`);
     });
   });
 
   it('applies gapX variant', () => {
     const { container } = render(<Grid gapX="lg">Content</Grid>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-x-6');
+    expect(element).toHaveClass('mdt-gap-x-space-600');
   });
 
   it('applies gapY variant', () => {
     const { container } = render(<Grid gapY="sm">Content</Grid>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-y-2');
+    expect(element).toHaveClass('mdt-gap-y-space-200');
   });
 
   it('applies different gapX and gapY together', () => {
@@ -108,8 +109,8 @@ describe('Grid', () => {
       </Grid>
     );
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-x-6');
-    expect(element).toHaveClass('mdt-gap-y-2');
+    expect(element).toHaveClass('mdt-gap-x-space-600');
+    expect(element).toHaveClass('mdt-gap-y-space-200');
   });
 
   it('applies justify items start', () => {
@@ -290,7 +291,7 @@ describe('Grid', () => {
     expect(element).toHaveClass('mdt-grid');
     expect(element).toHaveClass('mdt-grid-cols-3');
     expect(element).toHaveClass('mdt-grid-rows-2');
-    expect(element).toHaveClass('mdt-gap-6');
+    expect(element).toHaveClass('mdt-gap-space-600');
     expect(element).toHaveClass('mdt-justify-items-center');
     expect(element).toHaveClass('mdt-items-start');
     expect(element).toHaveClass('mdt-justify-between');

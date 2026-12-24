@@ -34,8 +34,8 @@ export interface SecretDotsProps extends Omit<
 }
 
 const SIZE: Record<SecretDotsSize, string> = {
-  sm: 'mdt-text-xs',
-  md: 'mdt-text-sm',
+  sm: 'mdt-text-size-body-small',
+  md: 'mdt-text-size-body-large',
 };
 
 /**

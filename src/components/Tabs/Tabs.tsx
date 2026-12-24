@@ -67,8 +67,8 @@ const TabsListContext = createContext<TabsListContextValue>({ type: 'underline',
  * when it comes first the wrapper is what steps out. Inline-start, so a
  * right-to-left strip steps out on its own first side. */
 const FIRST_TAB_ON_EDGE = cn(
-  '[&>[role=tab]:first-child]:-mdt-ms-3',
-  '[&>:first-child:has(>[role=tab])]:-mdt-ms-3'
+  '[&>[role=tab]:first-child]:-mdt-ms-space-300',
+  '[&>:first-child:has(>[role=tab])]:-mdt-ms-space-300'
 );
 
 /* THE STRIP. Underline with a hairline: the drawer band's own line (neutral-30),
@@ -80,24 +80,25 @@ const FIRST_TAB_ON_EDGE = cn(
  * 2026-10-23), 2 between chips. */
 const listClass = (type: TabsType, hairline: boolean): string => {
   if (type === 'filled') {
-    return 'mdt-inline-flex mdt-h-10 mdt-items-center mdt-gap-0.5 mdt-rounded-[8px] mdt-bg-neutral-20 mdt-px-1 mdt-py-0';
+    return 'mdt-inline-flex mdt-h-10 mdt-items-center mdt-gap-space-050 mdt-rounded-[8px] mdt-bg-neutral-20 mdt-px-space-100 mdt-py-space-0';
   }
   return cn(
     hairline
-      ? 'mdt-flex mdt-w-full mdt-items-end mdt-gap-0 mdt-border-b mdt-border-neutral-30'
-      : 'mdt-flex mdt-w-full mdt-items-stretch mdt-gap-0',
+      ? 'mdt-flex mdt-w-full mdt-items-end mdt-gap-space-0 mdt-border-b mdt-border-neutral-30'
+      : 'mdt-flex mdt-w-full mdt-items-stretch mdt-gap-space-0',
     FIRST_TAB_ON_EDGE
   );
 };
 
 /* THE LABEL, both types (K-Tabs-02 to K-Tabs-05): 13/500 on an 18 line in
- * the faint ink (#8FA0BD, K-Tabs-03); hover neutral-90; the active one in the primary colour, and it
+ * the faint ink (#8FA0BD, K-Tabs-03) - the body step with its default 20 line
+ * overridden to the 18 step, size first and leading second (2026-12-22); hover neutral-90; the active one in the primary colour, and it
  * stays primary under the pointer; disabled neutral-40 with a not-allowed cursor
  * (not pointer-events-none, or the cursor never shows). 6 between the icon, the
  * label and the count (K-Tabs-13). Colour moves in 120ms (K-Tabs-23). */
 const TRIGGER_BASE = cn(
-  'mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-1.5 mdt-whitespace-nowrap',
-  'mdt-text-[13px] mdt-font-medium mdt-leading-[18px] mdt-text-faint',
+  'mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-whitespace-nowrap',
+  'mdt-text-size-body mdt-font-medium mdt-leading-450 mdt-text-faint',
   'mdt-transition-colors mdt-duration-[120ms] mdt-ease-[ease]',
   'hover:mdt-text-neutral-90',
   'data-[state=active]:mdt-text-primary data-[state=active]:hover:mdt-text-primary',
@@ -130,7 +131,7 @@ const triggerClass = (type: TabsType, hairline: boolean): string => {
      * (K-Tabs-11). Hover: primary at 4% (K-Tabs-04); the active chip stays
      * the paper. */
     return cn(
-      'mdt-h-8 mdt-rounded-[5px] mdt-bg-transparent mdt-px-2.5',
+      'mdt-h-8 mdt-rounded-[5px] mdt-bg-transparent mdt-px-space-250',
       'hover:mdt-bg-primary/[0.04]',
       'data-[state=active]:mdt-bg-background data-[state=active]:mdt-font-medium data-[state=active]:hover:mdt-bg-background',
       'data-[state=active]:mdt-shadow-[0_1px_2px_rgba(29,43,62,0.10),0_0_0_1px_rgba(29,43,62,0.04)]',
@@ -144,8 +145,8 @@ const triggerClass = (type: TabsType, hairline: boolean): string => {
    * nothing to pull onto. The active label is 600 (K-Tabs-07, the console's
    * value). */
   return cn(
-    hairline ? '-mdt-mb-px' : 'mdt-mb-0',
-    'mdt-relative mdt-px-3 mdt-pb-[11px] mdt-pt-[9px]',
+    hairline ? '-mdt-mb-space-025' : 'mdt-mb-space-0',
+    'mdt-relative mdt-px-space-300 mdt-pb-[11px] mdt-pt-[9px]',
     'mdt-border-b-2 mdt-border-transparent mdt-bg-transparent',
     'data-[state=active]:mdt-font-semibold',
     ACTIVE_LINE
@@ -178,12 +179,12 @@ const LABEL_RESERVE = cn(
 );
 
 /* THE COUNT (K-Tabs-14): the console's CountBadge as it is - 18 high, 11/600 on
- * a line of 1, a muted pill that inverts on the active tab (neutral-90 under
+ * a line of 1, 5 at each side, a muted pill that inverts on the active tab (neutral-90 under
  * white) and fades with a disabled label. On the filled track it sits a step
  * darker (neutral-30) so it still reads against the neutral-20 ground. */
 const COUNT_BASE = cn(
   'mdt-inline-flex mdt-h-[18px] mdt-min-w-[18px] mdt-shrink-0 mdt-items-center mdt-justify-center',
-  'mdt-rounded-[9px] mdt-px-[5px] mdt-text-[11px] mdt-font-semibold mdt-leading-none',
+  'mdt-rounded-[9px] mdt-px-space-125 mdt-text-size-caption mdt-font-semibold mdt-leading-flat',
   'mdt-text-faint',
   '[[data-state=active]_&]:mdt-bg-neutral-90 [[data-state=active]_&]:mdt-text-primary-foreground',
   '[:disabled_&]:mdt-text-neutral-40'
@@ -312,7 +313,7 @@ const TabsTrigger = forwardRef<ElementRef<typeof TabsPrimitive.Trigger>, TabsTri
           // label and the cross, held whether or not the cross is showing so
           // the tab never changes width (K-Tabs-21). On underline the active
           // line ends there too, under the label and never under the cross.
-          closable && 'mdt-pr-9',
+          closable && 'mdt-pr-space-900',
           closable && type === 'underline' && 'after:mdt-right-9',
           className
         )}

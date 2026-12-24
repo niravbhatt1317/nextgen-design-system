@@ -46,7 +46,7 @@ function Demo({ initial, ...props }: DemoProps) {
   return (
     <div>
       <DatePicker {...props} value={value} onChange={setValue} />
-      <p className="mdt-m-0 mdt-border-0 mdt-border-t mdt-border-solid mdt-border-neutral-30 mdt-px-4 mdt-py-2 mdt-text-xs mdt-text-faint">
+      <p className="mdt-m-space-0 mdt-border-0 mdt-border-t mdt-border-solid mdt-border-neutral-30 mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-small mdt-text-faint">
         Saved: {value ? `${value} - "${formatDateTime(value)}"` : 'nothing yet'}
       </p>
     </div>

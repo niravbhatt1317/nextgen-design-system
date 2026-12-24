@@ -112,13 +112,13 @@ const KpiBlank = (): ReactNode => {
         <div
           key={String(label)}
           className={cn(
-            'mdt-border-divider mdt-px-4 mdt-py-3.5',
+            'mdt-border-divider mdt-px-space-400 mdt-py-space-350',
             folded ? i % 2 === 1 && 'mdt-border-l' : i > 0 && 'mdt-border-l',
             folded && i > 1 && 'mdt-border-t'
           )}
         >
           <Blank w={label ?? 48} h={7} />
-          <span className="mdt-mt-2.5 mdt-block">
+          <span className="mdt-mt-space-250 mdt-block">
             <Blank w={value ?? 32} h={12} />
           </span>
         </div>
@@ -129,7 +129,7 @@ const KpiBlank = (): ReactNode => {
 
 /** One form field: a label and a 32 control. */
 const InputBlank = ({ w }: { w: number }): ReactNode => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-1.5">
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
     <Line w={w} />
     <span className="mdt-block mdt-h-8 mdt-rounded-lg mdt-border mdt-border-neutral-30" />
   </div>
@@ -138,7 +138,7 @@ const InputBlank = ({ w }: { w: number }): ReactNode => (
 /** A section of a form. */
 const FormBlank = ({ title, fields = 3 }: { title: string; fields?: number }): ReactNode => (
   <SheetSection title={title}>
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
       {Array.from({ length: fields }, (_, i) => (
         <InputBlank key={`i${String(i)}`} w={LABEL_W[i % 4] ?? 72} />
       ))}
@@ -148,7 +148,7 @@ const FormBlank = ({ title, fields = 3 }: { title: string; fields?: number }): R
 
 /** The empty state fills the body and nothing more. */
 const EmptyBlank = (): ReactNode => (
-  <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-3 mdt-px-5 mdt-py-14">
+  <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-300 mdt-px-space-500 mdt-py-14">
     <span className="mdt-size-11 mdt-rounded-[10px] mdt-border-2 mdt-border-dashed mdt-border-neutral-30" />
     <Blank w={168} h={10} />
     <Blank w={232} />
@@ -169,7 +169,7 @@ const IdentityBlank = ({
 }): ReactNode => (
   <SheetBand hairline={false}>
     <SheetIdentity
-      className={flush ? 'mdt-pb-0 mdt-pt-4' : 'mdt-pb-5 mdt-pt-4'}
+      className={flush ? 'mdt-pb-space-0 mdt-pt-space-400' : 'mdt-pb-space-500 mdt-pt-space-400'}
       mark={<Blank w={56} h={56} r={12} />}
       name="Record name"
       status={<Blank w={52} h={18} r={999} />}
@@ -225,7 +225,7 @@ const TabBody = ({ tab }: { tab: string }): ReactNode => {
     default:
       return (
         <>
-          <div className="mdt-mb-5">
+          <div className="mdt-mb-space-500">
             <KpiBlank />
           </div>
           <FieldsBlank title="Section 1" />
@@ -423,7 +423,7 @@ const Wizard = (): ReactNode => {
         <SheetTitle>Multi-step task</SheetTitle>
       </SheetHeader>
       <SheetBand>
-        <div className="mdt-py-3">
+        <div className="mdt-py-space-300">
           <Stepper
             layout="underline"
             current={step}
@@ -637,7 +637,7 @@ const Draft = (): ReactNode => {
       </SheetHeader>
       <SheetBody>
         <SheetSection title="Section 1">
-          <div className="mdt-flex mdt-flex-col mdt-gap-4">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
             <Input
               label="Field 1"
               value={value}
@@ -942,7 +942,7 @@ export const AnEmptyBody: Story = {
  */
 export const TheThreeWidths: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-8">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-800">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <RecordDrawer key={size} size={size} height={440}>
           <WithTabs />

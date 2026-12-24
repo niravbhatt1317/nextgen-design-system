@@ -2,6 +2,7 @@ import type { EChartsOption } from 'echarts';
 import { BARE, mixedInk, toneColour } from './kpiOptions';
 import type { ChartPalette } from './chartTheme';
 import type { SegmentGaugeProps, SegmentGaugeSize, SegmentGaugeTone } from './SegmentGauge.types';
+import { CHART_SIZE, CHART_WEIGHT } from './chartType';
 
 /*
  * The two half rings the console draws with stacked parts, measured:
@@ -288,9 +289,14 @@ export const segmentOption =
         formatter: () => figure ?? '',
         color: figureInk,
         fontSize: panel ? 20 : 11.3,
-        fontWeight: 600,
+        fontWeight: CHART_WEIGHT.semibold,
       },
-      title: { offsetCenter: [0, -7], color: captionInk, fontSize: 11, show: panel },
+      title: {
+        offsetCenter: [0, -7],
+        color: captionInk,
+        fontSize: CHART_SIZE.caption,
+        show: panel,
+      },
       data: [{ value: 0, name: panel ? (caption ?? '') : '' }],
     };
     const series: Record<string, unknown>[] = [
@@ -308,7 +314,8 @@ export const segmentOption =
     const graphic: Record<string, unknown>[] = [];
     if (limit !== undefined) graphic.push(tickAt(limit, max, size, p));
     if (ends !== undefined && !panel) {
-      /* placed as the zones gauge places its own two end words, under the ring's ends */
+      /* placed as the zones gauge places its own two end words, under the ring's ends.
+         E-10, 7.4 - the same scaled drawing. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
       ends.forEach((text, i) =>
         graphic.push({
           type: 'text',

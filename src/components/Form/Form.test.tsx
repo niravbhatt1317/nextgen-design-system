@@ -37,7 +37,7 @@ describe('Form', () => {
     );
     const form = container.querySelector('form');
     expect(form).toHaveClass('custom-class');
-    expect(form).toHaveClass('mdt-space-y-4');
+    expect(form).toHaveClass('mdt-space-y-space-400');
   });
 
   it('forwards ref correctly', () => {
@@ -68,7 +68,7 @@ describe('FormField', () => {
       </FormField>
     );
     const field = container.querySelector('div');
-    expect(field).toHaveClass('mdt-space-y-2');
+    expect(field).toHaveClass('mdt-space-y-space-200');
   });
 
   it('applies custom className', () => {
@@ -79,7 +79,7 @@ describe('FormField', () => {
     );
     const field = container.querySelector('div');
     expect(field).toHaveClass('custom-field');
-    expect(field).toHaveClass('mdt-space-y-2');
+    expect(field).toHaveClass('mdt-space-y-space-200');
   });
 
   it('forwards ref correctly', () => {
@@ -127,7 +127,7 @@ describe('FormLabel', () => {
     render(<FormLabel className="custom-label">Label</FormLabel>);
     const label = screen.getByText('Label');
     expect(label).toHaveClass('custom-label');
-    expect(label).toHaveClass('mdt-text-sm');
+    expect(label).toHaveClass('mdt-text-size-body-large');
   });
 
   it('forwards ref correctly', () => {
@@ -246,8 +246,8 @@ describe('FormDescription', () => {
     render(<FormDescription>Description</FormDescription>);
     const description = screen.getByText('Description');
     // the line under a field: 12 in the muted ink, as the console and the library's helper line draw it
-    expect(description).toHaveClass('mdt-text-xs');
-    expect(description).not.toHaveClass('mdt-text-sm');
+    expect(description).toHaveClass('mdt-text-size-body-small');
+    expect(description).not.toHaveClass('mdt-text-size-body-large');
     expect(description).toHaveClass('mdt-text-muted-foreground');
   });
 
@@ -255,7 +255,7 @@ describe('FormDescription', () => {
     render(<FormDescription className="custom-desc">Description</FormDescription>);
     const description = screen.getByText('Description');
     expect(description).toHaveClass('custom-desc');
-    expect(description).toHaveClass('mdt-text-xs');
+    expect(description).toHaveClass('mdt-text-size-body-small');
   });
 
   it('forwards ref correctly', () => {

@@ -57,10 +57,13 @@ const ALIGN: Record<TableAlign, string> = {
 /**
  * Table cell styles: 54px rows, a 16px inset, 12px type. Frozen cells stay put
  * while the table scrolls sideways.
+ *
+ * The 5 top and bottom is the console's ruled row-density contract (S-70): default
+ * is a 54 floor with cell padding-block 5; compact is 36 with 4.
  */
 export const tableCellVariants = cva(
   [
-    'tbl-cell mdt-h-[54px] mdt-px-4 mdt-py-[5px] mdt-align-middle',
+    'tbl-cell mdt-h-[54px] mdt-px-space-400 mdt-py-space-125 mdt-align-middle',
     'mdt-overflow-hidden mdt-text-ellipsis mdt-whitespace-nowrap',
     /* the card's ground, not the page's (2026-09-24): a table sits on the raised step - white in light, elevation.surface.raised in the colour map - and its frozen cells must match the card they cover */
     'mdt-bg-card mdt-text-neutral-130',
@@ -80,8 +83,8 @@ export const tableCellVariants = cva(
  */
 export const tableHeadVariants = cva(
   [
-    'tbl-head mdt-relative mdt-h-10 mdt-px-4 mdt-py-px mdt-align-middle',
-    'mdt-text-[11px] mdt-font-normal mdt-leading-[1.5] mdt-text-neutral-90',
+    'tbl-head mdt-relative mdt-h-10 mdt-px-space-400 mdt-py-space-025 mdt-align-middle',
+    'mdt-text-size-caption mdt-font-normal mdt-text-neutral-90',
     'mdt-select-none mdt-whitespace-nowrap mdt-bg-card',
     'mdt-sticky mdt-top-0 mdt-z-[3]',
   ],
@@ -376,7 +379,7 @@ const TableViewport = forwardRef<HTMLDivElement, TableViewportProps>(function Ta
       {...props}
     >
       <table
-        className="tbl-table mdt-table-fixed mdt-border-separate mdt-border-spacing-0 mdt-text-xs mdt-leading-[1.45]"
+        className="tbl-table mdt-table-fixed mdt-border-separate mdt-border-spacing-0 mdt-text-size-body-small mdt-leading-450"
         style={{ width: tableWidth }}
         aria-label={label}
         aria-rowcount={rowCount}
@@ -547,7 +550,7 @@ const TableGroupRow = forwardRef<HTMLTableRowElement, TableGroupRowProps>(functi
         colSpan={colSpan}
         className={cn(
           tableCellVariants({}),
-          'mdt-h-9 mdt-bg-secondary mdt-py-0 mdt-text-xs mdt-leading-[1.4]'
+          'mdt-h-9 mdt-bg-secondary mdt-py-space-0 mdt-text-size-body-small mdt-leading-450'
         )}
       >
         <span className="mdt-font-semibold mdt-text-neutral-90">{title}</span>
@@ -716,7 +719,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function Tabl
       {movable && (
         <button
           type="button"
-          className="tbl-grip mdt-absolute mdt-left-4 mdt-top-3 mdt-h-4 mdt-w-3.5 mdt-cursor-grab mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-neutral-40 active:mdt-cursor-grabbing"
+          className="tbl-grip mdt-absolute mdt-left-4 mdt-top-3 mdt-h-4 mdt-w-3.5 mdt-cursor-grab mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-neutral-40 active:mdt-cursor-grabbing"
           aria-label={`Move column ${label}. Arrow keys move it one place`}
           onPointerDown={onGripPointerDown}
           onKeyDown={gripKey}
@@ -740,7 +743,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function Tabl
           : {})}
       >
         {glyph && (
-          <span className="tbl-glyph mdt-mr-2 mdt-inline-flex mdt-w-3.5 mdt-justify-center mdt-text-neutral-90 [&_svg]:mdt-size-3.5">
+          <span className="tbl-glyph mdt-mr-space-200 mdt-inline-flex mdt-w-3.5 mdt-justify-center mdt-text-neutral-90 [&_svg]:mdt-size-3.5">
             {glyph}
           </span>
         )}
@@ -750,7 +753,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function Tabl
         </span>
         {sortable && (
           <span
-            className="tbl-sortmark mdt-ml-2 mdt-text-azure-60 [&_svg]:mdt-size-3"
+            className="tbl-sortmark mdt-ml-space-200 mdt-text-azure-60 [&_svg]:mdt-size-3"
             aria-hidden="true"
           >
             <Icon name="arrow-up" size={12} />
@@ -762,7 +765,7 @@ const TableHead = forwardRef<HTMLTableCellElement, TableHeadProps>(function Tabl
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="tbl-more mdt-absolute mdt-right-2 mdt-top-2.5 mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-neutral-90"
+              className="tbl-more mdt-absolute mdt-right-2 mdt-top-2.5 mdt-h-5 mdt-w-5 mdt-items-center mdt-justify-center mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-neutral-90"
               aria-label={`Options for ${label}`}
             >
               <Icon name="more-horizontal" size={14} />
@@ -820,7 +823,7 @@ function TableSelectionCell({
     <td
       className={cn(
         tableCellVariants({ frozen: true, align: 'center' }),
-        'tbl-sel mdt-w-[60px] !mdt-px-0'
+        'tbl-sel mdt-w-[60px] !mdt-px-space-0'
       )}
       style={{ left: frozen }}
     >
@@ -854,7 +857,7 @@ function TableNumberCell({ index, frozen = 0 }: TableNumberCellProps) {
     <td
       className={cn(
         tableCellVariants({ frozen: true, align: 'center' }),
-        'tbl-sel mdt-w-[60px] !mdt-px-0'
+        'tbl-sel mdt-w-[60px] !mdt-px-space-0'
       )}
       style={{ left: frozen }}
     >
@@ -894,7 +897,10 @@ function TableNumberHead({ frozen = 0 }: TableNumberHeadProps) {
     <th
       scope="col"
       aria-label="Row number"
-      className={cn(tableHeadVariants({ frozen: true, align: 'center' }), 'mdt-w-[60px] !mdt-px-0')}
+      className={cn(
+        tableHeadVariants({ frozen: true, align: 'center' }),
+        'mdt-w-[60px] !mdt-px-space-0'
+      )}
       style={{ left: frozen, width: TABLE_GUTTER }}
     >
       <span aria-hidden="true">#</span>
@@ -913,7 +919,10 @@ function TableSelectAll({ state, onToggle, frozen = 0 }: TableSelectAllProps) {
   return (
     <th
       scope="col"
-      className={cn(tableHeadVariants({ frozen: true, align: 'center' }), 'mdt-w-[60px] !mdt-px-0')}
+      className={cn(
+        tableHeadVariants({ frozen: true, align: 'center' }),
+        'mdt-w-[60px] !mdt-px-space-0'
+      )}
       style={{ left: frozen, width: TABLE_GUTTER }}
     >
       <span className="tbl-selall mdt-inline-flex mdt-items-center mdt-justify-center">
@@ -998,12 +1007,12 @@ function TableTailCell({ head = false }: { head?: boolean }) {
   return head ? (
     <th
       scope="col"
-      className={cn(tableHeadVariants({}), '!mdt-px-0')}
+      className={cn(tableHeadVariants({}), '!mdt-px-space-0')}
       style={{ width: TABLE_GUTTER }}
       aria-hidden="true"
     />
   ) : (
-    <td className={cn(tableCellVariants({}), '!mdt-px-0')} aria-hidden="true" />
+    <td className={cn(tableCellVariants({}), '!mdt-px-space-0')} aria-hidden="true" />
   );
 }
 

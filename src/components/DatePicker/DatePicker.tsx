@@ -109,11 +109,11 @@ const HOVER = 'hover:mdt-bg-[color:hsl(var(--mdt-overlay-hover))]';
 const NAV = cn(HOVER, 'hover:mdt-text-neutral-90');
 const TITLE = cn(
   HOVER,
-  'mdt-gap-1 mdt-px-2 mdt-text-sm mdt-font-semibold mdt-leading-none mdt-text-foreground hover:mdt-text-foreground'
+  'mdt-gap-space-100 mdt-px-space-200 mdt-text-size-body-large mdt-font-semibold mdt-leading-flat mdt-text-foreground hover:mdt-text-foreground'
 );
 /* a cell: a day, a month, a year - 36 high, corners 8, 13 / 500 in the secondary ink, figures of one width */
 const CELL =
-  'mdt-flex mdt-h-9 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-bg-transparent mdt-p-0 mdt-text-[13px] mdt-font-medium mdt-leading-none mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
+  'mdt-flex mdt-h-9 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-bg-transparent mdt-p-space-0 mdt-text-size-body mdt-font-medium mdt-leading-flat mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
 const CELL_OK = cn('mdt-cursor-pointer mdt-text-neutral-90', HOVER);
 const CELL_OUT = 'mdt-text-faint';
 const CELL_OFF = 'mdt-cursor-default mdt-text-faint mdt-opacity-50';
@@ -341,10 +341,13 @@ export function DatePicker({
       <div className="mdt-flex">
         <div
           ref={calRef}
-          className={cn('mdt-w-[300px] mdt-px-5 mdt-pb-3 mdt-pt-4', withTime && WITH_TIME_HEIGHT)}
+          className={cn(
+            'mdt-w-[300px] mdt-px-space-500 mdt-pb-space-300 mdt-pt-space-400',
+            withTime && WITH_TIME_HEIGHT
+          )}
           style={heldHeight ? { height: heldHeight } : undefined}
         >
-          <div className="mdt-mb-3 mdt-flex mdt-items-center mdt-justify-between">
+          <div className="mdt-mb-space-300 mdt-flex mdt-items-center mdt-justify-between">
             <Button
               iconOnly
               variant="ghost"
@@ -376,7 +379,7 @@ export function DatePicker({
                 {title.text}
               </Button>
             ) : (
-              <span className="mdt-inline-flex mdt-h-7 mdt-items-center mdt-px-2 mdt-text-sm mdt-font-semibold mdt-leading-none mdt-text-foreground">
+              <span className="mdt-inline-flex mdt-h-7 mdt-items-center mdt-px-space-200 mdt-text-size-body-large mdt-font-semibold mdt-leading-flat mdt-text-foreground">
                 {title.text}
               </span>
             )}
@@ -396,13 +399,13 @@ export function DatePicker({
             <div
               role="group"
               aria-label={title.text}
-              className="mdt-grid mdt-grid-cols-[repeat(7,36px)] mdt-justify-between mdt-gap-x-px mdt-gap-y-2"
+              className="mdt-grid mdt-grid-cols-[repeat(7,36px)] mdt-justify-between mdt-gap-x-space-025 mdt-gap-y-space-200"
             >
               {WEEKDAYS.map((w) => (
                 <div
                   key={w}
                   aria-hidden
-                  className="mdt-flex mdt-h-6 mdt-items-center mdt-justify-center mdt-text-[11px] mdt-font-medium mdt-leading-none mdt-text-faint"
+                  className="mdt-flex mdt-h-6 mdt-items-center mdt-justify-center mdt-text-size-caption mdt-font-medium mdt-leading-flat mdt-text-faint"
                 >
                   {w}
                 </div>
@@ -448,7 +451,7 @@ export function DatePicker({
             <div
               role="group"
               aria-label={`Months of ${String(view.y)}`}
-              className="mdt-grid mdt-grid-cols-3 mdt-gap-x-3 mdt-gap-y-2 mdt-pt-1"
+              className="mdt-grid mdt-grid-cols-3 mdt-gap-x-space-300 mdt-gap-y-space-200 mdt-pt-space-100"
             >
               {MONTHS_SHORT.map((name, mo) => {
                 const ok = monthOk({ y: view.y, mo });
@@ -484,7 +487,7 @@ export function DatePicker({
             <div
               role="group"
               aria-label="Years"
-              className="mdt-grid mdt-grid-cols-4 mdt-gap-2 mdt-pt-1"
+              className="mdt-grid mdt-grid-cols-4 mdt-gap-space-200 mdt-pt-space-100"
             >
               {Array.from({ length: 20 }, (_, i) => block + i).map((y) => {
                 const ok = yearOk(y);
@@ -523,13 +526,13 @@ export function DatePicker({
               WITH_TIME_HEIGHT
             )}
           >
-            <div className="mdt-border-0 mdt-border-b mdt-border-solid mdt-border-neutral-30 mdt-px-4 mdt-pb-3 mdt-pt-4">
-              <div className="mdt-text-sm mdt-font-semibold mdt-leading-[1.4] mdt-text-foreground">
+            <div className="mdt-border-0 mdt-border-b mdt-border-solid mdt-border-neutral-30 mdt-px-space-400 mdt-pb-space-300 mdt-pt-space-400">
+              <div className="mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-foreground">
                 {draftDay
                   ? `${WEEKDAYS_SHORT[weekday(draftDay)] ?? ''}, ${String(draftDay.d)} ${MONTHS_SHORT[draftDay.mo] ?? ''}`
                   : 'No day yet'}
               </div>
-              <div className="mdt-mt-px mdt-text-xs mdt-leading-normal mdt-text-faint">
+              <div className="mdt-mt-space-025 mdt-text-size-body-small mdt-leading-450 mdt-text-faint">
                 Local time · 24-hour
               </div>
             </div>
@@ -537,7 +540,7 @@ export function DatePicker({
               ref={listRef}
               role="listbox"
               aria-label="Times"
-              className="mdt-relative mdt-flex mdt-min-h-0 mdt-flex-1 mdt-flex-col mdt-gap-0.5 mdt-overflow-y-auto mdt-p-3"
+              className="mdt-relative mdt-flex mdt-min-h-0 mdt-flex-1 mdt-flex-col mdt-gap-space-050 mdt-overflow-y-auto mdt-p-space-300"
             >
               {slots.map((t) => {
                 const picked = draftTime === t;
@@ -566,7 +569,7 @@ export function DatePicker({
         )}
       </div>
 
-      <div className="mdt-flex mdt-items-center mdt-justify-end mdt-gap-2 mdt-border-0 mdt-border-t mdt-border-solid mdt-border-neutral-30 mdt-px-4 mdt-py-3">
+      <div className="mdt-flex mdt-items-center mdt-justify-end mdt-gap-space-200 mdt-border-0 mdt-border-t mdt-border-solid mdt-border-neutral-30 mdt-px-space-400 mdt-py-space-300">
         <Button variant="ghost" size="md" className={HOVER} onClick={reset}>
           Reset
         </Button>

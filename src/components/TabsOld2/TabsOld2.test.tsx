@@ -148,7 +148,7 @@ describe('TabsTriggerOld2 — icon and badge', () => {
 
   it('adds spacing only when there is something to space', () => {
     const { rerender } = render(shell(<TabsTriggerOld2 value="a">Plain</TabsTriggerOld2>));
-    expect(screen.getByRole('tab')).not.toHaveClass('mdt-gap-2');
+    expect(screen.getByRole('tab')).not.toHaveClass('mdt-gap-space-200');
 
     rerender(
       shell(
@@ -157,7 +157,7 @@ describe('TabsTriggerOld2 — icon and badge', () => {
         </TabsTriggerOld2>
       )
     );
-    expect(screen.getByRole('tab')).toHaveClass('mdt-gap-2');
+    expect(screen.getByRole('tab')).toHaveClass('mdt-gap-space-200');
   });
 
   it('hides the icon from screen readers, since the label already says it', () => {
@@ -483,6 +483,6 @@ describe('TabsTriggerOld2 — the close only shows when it should', () => {
   it('reserves the room whether or not the cross is showing', () => {
     // Otherwise the tab changes width the moment you point at it.
     one();
-    expect(screen.getByRole('tab')).toHaveClass('mdt-pr-9');
+    expect(screen.getByRole('tab')).toHaveClass('mdt-pr-space-900');
   });
 });

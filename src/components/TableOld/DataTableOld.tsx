@@ -272,7 +272,7 @@ export function DataTableOld<Row>({
   const narrowed = query.trim() !== '' || filters.isActive;
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-3', className)} {...props}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-300', className)} {...props}>
       <TableToolbarOld>
         {searchable && (
           <Input
@@ -400,7 +400,7 @@ export function DataTableOld<Row>({
                   : {})}
                 className="mdt-group/col mdt-whitespace-nowrap"
               >
-                <span className="mdt-flex mdt-w-full mdt-items-center mdt-gap-2">
+                <span className="mdt-flex mdt-w-full mdt-items-center mdt-gap-space-200">
                   {columnControls ? (
                     <TableColumnMenuOld
                       label={column.label}
@@ -576,9 +576,9 @@ export function DataTableOld<Row>({
             <TableRowOld interactive={false}>
               <TableCellOld
                 colSpan={cols.visible.length + (selectable ? 1 : 0)}
-                className="mdt-p-0"
+                className="mdt-p-space-0"
               >
-                <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2 mdt-py-10">
+                <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200 mdt-py-space-1000">
                   <p className="mdt-text-sm mdt-text-muted-foreground">
                     {narrowed ? filteredEmptyMessage : emptyMessage}
                   </p>
@@ -590,7 +590,7 @@ export function DataTableOld<Row>({
             <TableRowOld interactive={false}>
               <TableCellOld
                 colSpan={cols.visible.length + (selectable ? 1 : 0)}
-                className="mdt-p-0"
+                className="mdt-p-space-0"
               >
                 {/*
                   A button, not an empty div. Scrolling is not the only way
@@ -603,7 +603,7 @@ export function DataTableOld<Row>({
                   disabled={loadingMore}
                   onClick={onLoadMore}
                   className={cn(
-                    'mdt-flex mdt-w-full mdt-items-center mdt-justify-center mdt-gap-2 mdt-py-4',
+                    'mdt-flex mdt-w-full mdt-items-center mdt-justify-center mdt-gap-space-200 mdt-py-space-400',
                     'mdt-text-sm mdt-text-muted-foreground hover:mdt-text-foreground',
                     FOCUS_RING
                   )}

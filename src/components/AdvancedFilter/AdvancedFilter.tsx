@@ -313,12 +313,12 @@ export function applyAdvanced<Row>(
  * (206 + 8 + 84), so the panel is the 748 it grew to then - and stays there, whatever is picked. (The ValueField
  * counts its own room, so it also holds at 206: fewer chips, a larger "+N".) */
 const OUTER =
-  'mdt-grid mdt-grid-cols-[64px_160px_140px_298px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+  'mdt-grid mdt-grid-cols-[64px_160px_140px_298px_28px] mdt-items-center mdt-gap-space-200 [&>*]:mdt-min-w-0';
 /* a row inside a group, 12 in from a panel that starts at the key column: the widest key and value still read whole */
 const INNER =
-  'mdt-grid mdt-grid-cols-[64px_146px_106px_248px_28px] mdt-items-center mdt-gap-2 [&>*]:mdt-min-w-0';
+  'mdt-grid mdt-grid-cols-[64px_146px_106px_248px_28px] mdt-items-center mdt-gap-space-200 [&>*]:mdt-min-w-0';
 /* a group in the outer list: the join outside, the panel from the key column on */
-const GWRAP = 'mdt-grid mdt-grid-cols-[64px_1fr] mdt-items-start mdt-gap-2';
+const GWRAP = 'mdt-grid mdt-grid-cols-[64px_1fr] mdt-items-start mdt-gap-space-200';
 /* THE PANEL NEVER RUNS OFF THE PAGE (Pranjal, 2026-09-27: "provide a scroll with max length, right now it was going
  * out of page"): its height is capped to the room under it - the viewport's bottom less PANEL_GAP - and never below
  * PANEL_MIN; the header and the footer stay where they are and the rows scroll inside ([data-scroll]). */
@@ -329,7 +329,7 @@ const PANEL_MIN = 240;
  * neutral-70, before). */
 const LABEL_INK = 'mdt-text-neutral-90';
 const PRE = cn(
-  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-px-0.5 mdt-text-[13px] mdt-font-medium',
+  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-px-space-050 mdt-text-size-body mdt-font-medium',
   LABEL_INK
 );
 /* the And / Or switch: a 32 chip, 8 in, with the exchange glyph. Its look lives in `switchLook`, which the Any / All
@@ -337,7 +337,7 @@ const PRE = cn(
 const SWITCH = SWITCH_BOXED;
 /* the 28 box: the ✕ and the three-dot action share the close button's treatment */
 const BOX = cn(
-  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-p-0',
+  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-p-space-0',
   'mdt-text-neutral-90 mdt-transition-colors hover:mdt-bg-neutral-20 hover:mdt-text-primary',
   'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
   'data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-primary'
@@ -833,7 +833,7 @@ export function AdvancedFilter<Row = unknown>({
       role="dialog"
       aria-label={title}
       className={cn(
-        'mdt-absolute mdt-left-0 mdt-top-10 mdt-box-border mdt-flex mdt-flex-col mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-p-3 mdt-text-left mdt-text-popover-foreground',
+        'mdt-absolute mdt-left-0 mdt-top-10 mdt-box-border mdt-flex mdt-flex-col mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-p-space-300 mdt-text-left mdt-text-popover-foreground',
         'mdt-shadow-[0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]',
         /* the nudge (Pranjal, 2026-09-27): for one second after a press outside, a 4px halo of --mdt-nudge at 12% - the
          * edge stays as it is. The panel's own shadow is repeated after the halo, or it would drop while lit: keep the
@@ -856,8 +856,10 @@ export function AdvancedFilter<Row = unknown>({
         }
       }}
     >
-      <div className="mdt-mb-4 mdt-flex mdt-h-7 mdt-items-center mdt-justify-between">
-        <h3 className="mdt-m-0 mdt-text-sm mdt-font-medium mdt-text-neutral-90">{title}</h3>
+      <div className="mdt-mb-space-400 mdt-flex mdt-h-7 mdt-items-center mdt-justify-between">
+        <h3 className="mdt-m-space-0 mdt-text-size-body-large mdt-font-medium mdt-text-neutral-90">
+          {title}
+        </h3>
         {/* the ✕ (Pranjal, 2026-09-26: "a cross ghost icon cta"): the same 28 box as the row's ✕ and the three-dot */}
         <button
           type="button"
@@ -872,15 +874,15 @@ export function AdvancedFilter<Row = unknown>({
       </div>
       {/* the scrolling body: 4px of give on every side so a field's focus halo is not clipped at the edge */}
       <div
-        className="-mdt-m-1 mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto mdt-overscroll-contain mdt-p-1"
+        className="-mdt-m-space-100 mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto mdt-overscroll-contain mdt-p-space-100"
         data-scroll=""
       >
-        <div className="mdt-flex mdt-flex-col mdt-gap-3">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
           {draft.rows.map((it, i) =>
             isGroup(it) ? (
               <div key={'g' + String(i)} className={GWRAP} data-group="">
                 {/* the join that binds the group to the rows around it - outside the panel, level with its header */}
-                <div className="mdt-mt-3">
+                <div className="mdt-mt-space-300">
                   <Prefix index={i} join={draft.join} onToggle={toggleJoin} />
                 </div>
                 <div
@@ -888,16 +890,16 @@ export function AdvancedFilter<Row = unknown>({
                    the #07101F card. The `dark:mdt-bg-neutral-150` twin this used to carry was
                    written when ramp steps did not flip, and under the generated map it painted
                    the near-white panel it was added to prevent. */
-                  className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-3 mdt-rounded-[8px] mdt-bg-neutral-10 mdt-p-3"
+                  className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-300 mdt-rounded-[8px] mdt-bg-neutral-10 mdt-p-space-300"
                   data-panel=""
                 >
                   <div
-                    className="mdt-grid mdt-h-8 mdt-grid-cols-[1fr_28px] mdt-items-center mdt-gap-2"
+                    className="mdt-grid mdt-h-8 mdt-grid-cols-[1fr_28px] mdt-items-center mdt-gap-space-200"
                     data-group-head=""
                   >
                     <span
                       className={cn(
-                        'mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-[0.02em]',
+                        'mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps',
                         LABEL_INK
                       )}
                       data-group-label=""
@@ -1002,7 +1004,7 @@ export function AdvancedFilter<Row = unknown>({
             )
           )}
         </div>
-        <div className="mdt-mt-3">
+        <div className="mdt-mt-space-300">
           <Button
             variant="ghost"
             className={VALUE_INK}
@@ -1014,7 +1016,7 @@ export function AdvancedFilter<Row = unknown>({
           </Button>
         </div>
       </div>
-      <div className="mdt-mt-4 mdt-flex mdt-items-center mdt-justify-between mdt-border-t mdt-border-divider mdt-pt-3">
+      <div className="mdt-mt-space-400 mdt-flex mdt-items-center mdt-justify-between mdt-border-t mdt-border-divider mdt-pt-space-300">
         <Button variant="outline" onClick={clearAll}>
           Clear all
         </Button>
@@ -1022,7 +1024,7 @@ export function AdvancedFilter<Row = unknown>({
           Apply
           <span
             aria-hidden
-            className="mdt-ml-1 mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-items-center mdt-justify-center mdt-rounded-[4px] mdt-border mdt-border-primary-foreground/[0.28]"
+            className="mdt-ml-space-100 mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-items-center mdt-justify-center mdt-rounded-[4px] mdt-border mdt-border-primary-foreground/[0.28]"
           >
             <Icon name="corner-down-left" size={10} />
           </span>

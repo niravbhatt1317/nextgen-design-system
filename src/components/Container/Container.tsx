@@ -23,21 +23,21 @@ export const containerVariants = cva(['mdt-w-full'], {
      * Padding around the container
      */
     padding: {
-      none: 'mdt-px-0',
-      sm: 'mdt-px-4',
-      md: 'mdt-px-6',
-      lg: 'mdt-px-8',
-      xl: 'mdt-px-12',
+      none: 'mdt-px-space-0',
+      sm: 'mdt-px-space-400',
+      md: 'mdt-px-space-600',
+      lg: 'mdt-px-space-800',
+      xl: 'mdt-px-space-1200',
     },
     /**
      * Vertical padding
      */
     paddingY: {
-      none: 'mdt-py-0',
-      sm: 'mdt-py-4',
-      md: 'mdt-py-6',
-      lg: 'mdt-py-8',
-      xl: 'mdt-py-12',
+      none: 'mdt-py-space-0',
+      sm: 'mdt-py-space-400',
+      md: 'mdt-py-space-600',
+      lg: 'mdt-py-space-800',
+      xl: 'mdt-py-space-1200',
     },
     /**
      * Whether the container should be centered

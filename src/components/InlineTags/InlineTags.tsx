@@ -30,23 +30,23 @@ const FOCUS_RING =
 
 /** The info badge's ink: azure-60 in light, #7FB2E0 in dark - the mock's blue in both themes. */
 const ADD_CLASSES = [
-  'mdt-inline-flex mdt-h-7 mdt-shrink-0 mdt-items-center mdt-gap-1.5 mdt-rounded-lg mdt-pl-2.5 mdt-pr-3',
+  'mdt-inline-flex mdt-h-7 mdt-shrink-0 mdt-items-center mdt-gap-space-150 mdt-rounded-lg mdt-pl-space-250 mdt-pr-space-300',
   'mdt-border mdt-border-dashed mdt-border-[color:var(--mdt-badge-info-ink)] mdt-bg-transparent',
-  'mdt-cursor-pointer mdt-text-xs mdt-font-medium mdt-text-[color:var(--mdt-badge-info-ink)] mdt-transition-colors',
+  'mdt-cursor-pointer mdt-text-size-body-small mdt-font-medium mdt-text-[color:var(--mdt-badge-info-ink)] mdt-transition-colors',
   'hover:mdt-border-solid hover:mdt-bg-[var(--mdt-badge-info-fill)]',
   FOCUS_RING,
 ];
 
 /** The popover's surface; the halo is the AdvancedFilter's "finish or close me" light. */
 const POP_CLASSES = [
-  'mdt-w-auto mdt-p-0 mdt-transition-shadow',
+  'mdt-w-auto mdt-p-space-0 mdt-transition-shadow',
   'data-[nudge]:mdt-shadow-[0_0_0_4px_hsl(var(--mdt-nudge)/0.12),0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]',
 ];
 
 /** The popover variant's door: the tags in a row, or the quiet "Add tags". */
 const DOOR_CLASSES = [
-  'mdt-flex mdt-min-h-8 mdt-w-full mdt-cursor-pointer mdt-items-center mdt-gap-1 mdt-rounded-lg mdt-border-0',
-  'mdt-bg-transparent mdt-px-2 mdt-text-left hover:mdt-bg-neutral-10 data-[state=open]:mdt-bg-neutral-10',
+  'mdt-flex mdt-min-h-8 mdt-w-full mdt-cursor-pointer mdt-items-center mdt-gap-space-100 mdt-rounded-lg mdt-border-0',
+  'mdt-bg-transparent mdt-px-space-200 mdt-text-left hover:mdt-bg-neutral-10 data-[state=open]:mdt-bg-neutral-10',
   'disabled:mdt-cursor-default disabled:hover:mdt-bg-transparent',
   FOCUS_RING,
 ];
@@ -210,16 +210,18 @@ const InlineTags = forwardRef<HTMLDivElement, InlineTagsProps>(
                         </TagPill>
                       ))}
                       {more > 0 ? (
-                        <span className="mdt-pl-0.5 mdt-text-xs mdt-text-muted-foreground">{`+${String(more)}`}</span>
+                        <span className="mdt-pl-space-050 mdt-text-size-body-small mdt-text-muted-foreground">{`+${String(more)}`}</span>
                       ) : null}
                     </>
                   ) : (
-                    <span className="mdt-text-[13px] mdt-text-muted-foreground">{emptyLabel}</span>
+                    <span className="mdt-text-size-body mdt-text-muted-foreground">
+                      {emptyLabel}
+                    </span>
                   ))}
               </button>
             </PopoverTrigger>
             {content(
-              <div className="mdt-shrink-0 mdt-border-b mdt-border-neutral-30 mdt-p-2">
+              <div className="mdt-shrink-0 mdt-border-b mdt-border-neutral-30 mdt-p-space-200">
                 {search}
               </div>
             )}
@@ -236,7 +238,7 @@ const InlineTags = forwardRef<HTMLDivElement, InlineTagsProps>(
         {...rest}
       >
         <Popover open={open} onOpenChange={onOpenChange}>
-          <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2">
+          <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200">
             {value.map((t) => (
               <TagPill
                 key={t}

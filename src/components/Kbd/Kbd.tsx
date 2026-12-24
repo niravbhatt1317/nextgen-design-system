@@ -17,9 +17,9 @@ const capVariants = cva(
   {
     variants: {
       size: {
-        sm: 'mdt-h-4 mdt-min-w-4 mdt-rounded-sm mdt-px-1 mdt-text-xs',
-        md: 'mdt-h-5 mdt-min-w-5 mdt-rounded mdt-px-1 mdt-text-xs',
-        lg: 'mdt-h-6 mdt-min-w-6 mdt-rounded-md mdt-px-1.5 mdt-text-sm',
+        sm: 'mdt-h-4 mdt-min-w-4 mdt-rounded-sm mdt-px-space-100 mdt-text-size-body-small',
+        md: 'mdt-h-5 mdt-min-w-5 mdt-rounded mdt-px-space-100 mdt-text-size-body-small',
+        lg: 'mdt-h-6 mdt-min-w-6 mdt-rounded-md mdt-px-space-150 mdt-text-size-body-large',
       },
       variant: { outline: 'mdt-border', filled: '' },
       tone: { default: '', inverted: '' },
@@ -53,18 +53,27 @@ const capVariants = cva(
   }
 );
 
+/** The gap utilities this table draws on, named once so the table below reads as a scale. */
+const G = {
+  '025': 'mdt-gap-space-025',
+  '050': 'mdt-gap-space-050',
+  '100': 'mdt-gap-space-100',
+  '150': 'mdt-gap-space-150',
+  '200': 'mdt-gap-space-200',
+} as const;
+
 /** How far apart separate caps sit, and how far apart glyphs sit inside one. */
 const GAP: Record<KbdSize, { loose: string; tight: string; inner: string }> = {
-  sm: { loose: 'mdt-gap-0.5', tight: 'mdt-gap-px', inner: 'mdt-gap-1' },
-  md: { loose: 'mdt-gap-1', tight: 'mdt-gap-0.5', inner: 'mdt-gap-1.5' },
-  lg: { loose: 'mdt-gap-1.5', tight: 'mdt-gap-1', inner: 'mdt-gap-2' },
+  sm: { loose: G['050'], tight: G['025'], inner: G['100'] },
+  md: { loose: G['100'], tight: G['050'], inner: G['150'] },
+  lg: { loose: G['150'], tight: G['100'], inner: G['200'] },
 };
 
 /** Extra room inside a joined cap, since it holds more than one glyph. */
 const JOINED_PAD: Record<KbdSize, string> = {
-  sm: 'mdt-px-1',
-  md: 'mdt-px-1.5',
-  lg: 'mdt-px-2',
+  sm: 'mdt-px-space-100',
+  md: 'mdt-px-space-150',
+  lg: 'mdt-px-space-200',
 };
 
 /**
@@ -151,7 +160,7 @@ const Kbd = forwardRef<HTMLElement, KbdProps>(
           key={`${String(key)}-${String(index)}`}
           aria-hidden
           className={cn(
-            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-none',
+            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-flat',
             // A joined cap carries the surface; the glyphs inside it are bare.
             !joined && capVariants({ size, variant, tone }),
             // After the surface, never before: the cap's own ink is a text

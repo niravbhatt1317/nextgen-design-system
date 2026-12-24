@@ -108,19 +108,19 @@ const NAMES: Record<FilterMatch, string> = {
 };
 
 /* the label ink of the panel (neutral-90), at the panel's 13 */
-const QUIET = 'mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90';
+const QUIET = 'mdt-text-size-body mdt-leading-500 mdt-text-neutral-90';
 /* a keyboard stop wears the panel's own focus mark (the 28 box's) */
 const FOCUS =
   'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none';
 /* the Select's pill and its "+N", class for class (Select.tsx renderPill / renderSelectedValueDisplay) */
 const PILL =
-  'mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-1 mdt-rounded-md mdt-bg-neutral-20 mdt-py-0 mdt-pl-2 mdt-pr-1 mdt-text-xs mdt-font-medium mdt-text-neutral-90';
+  'mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90';
 const OVERFLOW =
-  'mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-1.5 mdt-text-xs mdt-font-medium mdt-text-neutral-90';
+  'mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-space-150 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90';
 /* the Select's option row (Select.tsx OPTION_ITEM_*): 8 above and below, the words left on one line */
 const OPTION = cn(
-  'mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-2 mdt-text-left',
-  'mdt-rounded-sm mdt-py-2 mdt-pl-2 mdt-pr-2 mdt-text-sm mdt-text-foreground mdt-outline-none',
+  'mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-text-left',
+  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
   'hover:mdt-bg-neutral-10 focus-visible:mdt-bg-neutral-10',
   /* a picked row keeps its pale ground under the keyboard too, so the keyboard's place is an inner line */
   'focus-visible:mdt-shadow-[inset_0_0_0_1px_hsl(var(--mdt-primary))]'
@@ -307,7 +307,7 @@ export function ValueField({
           'mdt-group mdt-relative',
           selectTriggerVariants({ size: 'sm' }),
           /* the 12 at the left is the chips' own now (4 + 8), so the switch can stand flush against the border */
-          'mdt-pl-0',
+          'mdt-pl-space-0',
           /* the field lights for its door alone: the switch and a chip's ✕ show their own focus */
           '[&:has([role=combobox]:focus-visible)]:mdt-border-primary [&:has([role=combobox]:focus-visible)]:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
           className
@@ -375,7 +375,7 @@ export function ValueField({
             aria-controls={open ? listId : undefined}
             aria-label={label + ' values'}
             aria-describedby={summaryId}
-            className="mdt-absolute mdt-inset-0 mdt-cursor-pointer mdt-rounded-[inherit] mdt-border-0 mdt-bg-transparent mdt-p-0 focus-visible:mdt-outline-none"
+            className="mdt-absolute mdt-inset-0 mdt-cursor-pointer mdt-rounded-[inherit] mdt-border-0 mdt-bg-transparent mdt-p-space-0 focus-visible:mdt-outline-none"
             onKeyDown={(e) => {
               /* Enter opens the list (a button's own press does it); it must not reach the panel, which applies
                * on Enter from anywhere inside it */
@@ -390,7 +390,7 @@ export function ValueField({
         <span id={summaryId} className="mdt-sr-only">
           {spoken}
         </span>
-        <div className="mdt-select-picks mdt-pointer-events-none mdt-relative mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-nowrap mdt-items-center mdt-gap-1 mdt-overflow-hidden mdt-pl-2">
+        <div className="mdt-select-picks mdt-pointer-events-none mdt-relative mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-nowrap mdt-items-center mdt-gap-space-100 mdt-overflow-hidden mdt-pl-space-200">
           {picked === 0 ? (
             <span className="mdt-truncate mdt-font-normal mdt-text-faint">Select value</span>
           ) : (
@@ -401,7 +401,7 @@ export function ValueField({
                   <button
                     type="button"
                     aria-label={'Remove ' + v}
-                    className="mdt-pointer-events-auto mdt-ml-0.5 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-inherit hover:mdt-text-neutral-130 focus-visible:mdt-outline focus-visible:mdt-outline-1 focus-visible:mdt-outline-primary"
+                    className="mdt-pointer-events-auto mdt-ml-space-050 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-inherit hover:mdt-text-neutral-130 focus-visible:mdt-outline focus-visible:mdt-outline-1 focus-visible:mdt-outline-primary"
                     /* a press while the list is open leaves the focus in the list */
                     onMouseDown={(e) => {
                       if (open) e.preventDefault();
@@ -477,18 +477,18 @@ export function ValueField({
           onKeyDown={walk}
         >
           <div
-            className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-x-3 mdt-border-b mdt-border-divider mdt-py-1.5 mdt-pl-3 mdt-pr-1.5"
+            className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-x-space-300 mdt-border-b mdt-border-divider mdt-py-space-150 mdt-pl-space-300 mdt-pr-space-150"
             data-value-header=""
           >
             <span className={cn(QUIET, 'mdt-min-w-0 mdt-truncate')} data-value-count="">
               {countLine(picked, total)}
             </span>
             {/* both always here: all of them rests once everything is picked, none of them once nothing is */}
-            <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-1">
+            <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-100">
               <Button
                 variant="ghost"
                 size="sm"
-                className={cn('mdt-px-2', FOCUS)}
+                className={cn('mdt-px-space-200', FOCUS)}
                 tabIndex={-1}
                 data-stop=""
                 data-value-action="all"
@@ -503,7 +503,7 @@ export function ValueField({
               <Button
                 variant="ghost"
                 size="sm"
-                className={cn('mdt-px-2', FOCUS)}
+                className={cn('mdt-px-space-200', FOCUS)}
                 tabIndex={-1}
                 data-stop=""
                 data-value-action="clear"
@@ -529,7 +529,7 @@ export function ValueField({
                 role="listbox"
                 aria-multiselectable="true"
                 aria-label={label + ' values'}
-                className={cn('mdt-p-1', scrolls && 'mdt-pr-3')}
+                className={cn('mdt-p-space-100', scrolls && 'mdt-pr-space-300')}
               >
                 {options.map((option) => {
                   const on = value.includes(option);
@@ -561,7 +561,7 @@ export function ValueField({
                   );
                 })}
                 {total === 0 && (
-                  <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-neutral-90">
+                  <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-neutral-90">
                     No options
                   </div>
                 )}
@@ -571,7 +571,7 @@ export function ValueField({
              * rest. The part draws it, so Chrome, Safari and Firefox show the same one */}
             <ScrollBar
               orientation="vertical"
-              className="mdt-w-3 mdt-border-l-0 mdt-p-1 [&>div]:mdt-bg-neutral-40/80 hover:[&>div]:mdt-bg-neutral-40"
+              className="mdt-w-3 mdt-border-l-0 mdt-p-space-100 [&>div]:mdt-bg-neutral-40/80 hover:[&>div]:mdt-bg-neutral-40"
             />
           </ScrollAreaPrimitive.Root>
           {/* the count, said when it changes */}

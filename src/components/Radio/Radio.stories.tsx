@@ -37,15 +37,15 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <RadioGroup defaultValue="option1" aria-label="Select an option">
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <RadioGroupItem value="option1" id="r1" />
         <FormLabel htmlFor="r1">Option 1</FormLabel>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <RadioGroupItem value="option2" id="r2" />
         <FormLabel htmlFor="r2">Option 2</FormLabel>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-space-x-2">
+      <div className="mdt-flex mdt-items-center mdt-space-x-space-200">
         <RadioGroupItem value="option3" id="r3" />
         <FormLabel htmlFor="r3">Option 3</FormLabel>
       </div>
@@ -72,7 +72,7 @@ export const Default: Story = {
  */
 export const Segmented: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-1.5">
+    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-space-150">
       <FormLabel>Priority</FormLabel>
       <RadioGroup variant="segmented" defaultValue="medium" aria-label="Priority">
         <RadioGroupItem value="low">Low</RadioGroupItem>
@@ -90,8 +90,8 @@ export const Segmented: Story = {
  */
 export const SegmentedInAForm: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-5">
-      <div className="mdt-flex mdt-flex-col mdt-gap-1.5">
+    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-space-500">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
         <FormLabel>Priority</FormLabel>
         <RadioGroup variant="segmented" fullWidth defaultValue="medium" aria-label="Priority">
           <RadioGroupItem value="low">Low</RadioGroupItem>
@@ -99,7 +99,7 @@ export const SegmentedInAForm: Story = {
           <RadioGroupItem value="high">High</RadioGroupItem>
         </RadioGroup>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-1.5">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
         <FormLabel>Impact</FormLabel>
         <RadioGroup variant="segmented" fullWidth defaultValue="site" aria-label="Impact">
           <RadioGroupItem value="user">One user</RadioGroupItem>
@@ -107,13 +107,15 @@ export const SegmentedInAForm: Story = {
           <RadioGroupItem value="site">A whole site</RadioGroupItem>
         </RadioGroup>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-1.5">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-150">
         <FormLabel>Billing period</FormLabel>
         <RadioGroup variant="segmented" fullWidth defaultValue="yearly" aria-label="Billing period">
           <RadioGroupItem value="monthly">Monthly</RadioGroupItem>
           <RadioGroupItem value="yearly">Yearly</RadioGroupItem>
         </RadioGroup>
-        <p className="mdt-text-xs mdt-text-muted-foreground">Yearly saves two months.</p>
+        <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+          Yearly saves two months.
+        </p>
       </div>
     </div>
   ),
@@ -126,9 +128,9 @@ export const SegmentedInAForm: Story = {
  */
 export const SegmentedWidth: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-6">
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-w-[380px] mdt-flex-col mdt-gap-space-600">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Hugs its labels
         </p>
         <RadioGroup variant="segmented" defaultValue="week" aria-label="Range">
@@ -138,8 +140,8 @@ export const SegmentedWidth: Story = {
           <RadioGroupItem value="quarter">Quarter</RadioGroupItem>
         </RadioGroup>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Fills the column
         </p>
         <RadioGroup variant="segmented" fullWidth defaultValue="week" aria-label="Range">
@@ -156,9 +158,9 @@ export const SegmentedWidth: Story = {
 /** Medium matches a button and a text input, so a row of mixed controls sits on one line. */
 export const SegmentedSizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Medium · 36px
         </p>
         <RadioGroup variant="segmented" defaultValue="all" aria-label="Status">
@@ -167,8 +169,8 @@ export const SegmentedSizes: Story = {
           <RadioGroupItem value="closed">Closed</RadioGroupItem>
         </RadioGroup>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-gap-2">
-        <p className="mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+        <p className="mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground">
           Small · 32px, for a toolbar above a table
         </p>
         <RadioGroup variant="segmented" size="sm" defaultValue="all" aria-label="Status">

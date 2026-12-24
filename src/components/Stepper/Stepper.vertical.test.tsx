@@ -328,7 +328,8 @@ describe('Stepper - layout="vertical"', () => {
       const button = screen.getByRole('button', { name: /Profile/ });
       expect(button.className).not.toMatch(/hover:mdt-bg-/);
       expect(button.className).not.toMatch(/focus-visible:mdt-ring/);
-      expect(button.className).not.toMatch(/\bmdt-p[xytblr]?-(?!0\b)/);
+      // zero reads two ways since the scale was tokenised: mdt-p-space-0 and mdt-p-space-0
+      expect(button.className).not.toMatch(/\bmdt-p[xytblr]?-(?!space-0\b)(?!0\b)/);
     });
 
     it('halos the disc under the pointer and rings it on keyboard focus', () => {

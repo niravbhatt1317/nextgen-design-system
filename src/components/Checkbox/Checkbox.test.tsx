@@ -245,7 +245,7 @@ describe('CheckboxGroup · chips', () => {
     expect(group(container)).toHaveClass('mdt-flex-wrap');
     // no shared edges: a joined strip is Radio's segmented variant, not this
     expect(group(container)).not.toHaveClass('mdt-overflow-hidden');
-    expect(group(container)).toHaveClass('mdt-gap-2');
+    expect(group(container)).toHaveClass('mdt-gap-space-200');
   });
 
   it('stays an outline, chosen or not', () => {

@@ -48,7 +48,7 @@ function TableScopeMenuOld2({
       <PopoverContent
         align="start"
         sideOffset={6}
-        className="mdt-w-[252px] mdt-rounded-xl mdt-p-3"
+        className="mdt-w-[252px] mdt-rounded-xl mdt-p-space-300"
         aria-label="Choose what to select"
       >
         <div role="radiogroup" className="mdt-flex mdt-flex-col">
@@ -61,7 +61,7 @@ function TableScopeMenuOld2({
               onClick={() => {
                 setChoice(o.value);
               }}
-              className="mdt-flex mdt-min-h-8 mdt-items-center mdt-gap-2.5 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-1 mdt-text-left mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-10 dark:hover:mdt-bg-neutral-130"
+              className="mdt-flex mdt-min-h-8 mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-100 mdt-text-left mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-10 dark:hover:mdt-bg-neutral-130"
             >
               <span
                 className={cn(
@@ -74,13 +74,13 @@ function TableScopeMenuOld2({
               />
               <span>{o.label}</span>
               {o.count !== null ? (
-                <span className="mdt-ml-auto mdt-rounded-full mdt-bg-neutral-10 mdt-px-2 mdt-py-0.5 mdt-text-xs mdt-tabular-nums mdt-text-neutral-90 dark:mdt-bg-neutral-130 dark:mdt-text-neutral-40">
+                <span className="mdt-ml-auto mdt-rounded-full mdt-bg-neutral-10 mdt-px-space-200 mdt-py-space-050 mdt-text-xs mdt-tabular-nums mdt-text-neutral-90 dark:mdt-bg-neutral-130 dark:mdt-text-neutral-40">
                   {fmt(o.count)}
                 </span>
               ) : (
                 choice === 'custom' && (
                   <input
-                    className="mdt-ml-auto mdt-h-7 mdt-w-16 mdt-rounded-md mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-px-2 mdt-text-[13px] mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90 dark:mdt-border-neutral-110 dark:mdt-text-neutral-10"
+                    className="mdt-ml-auto mdt-h-7 mdt-w-16 mdt-rounded-md mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-px-space-200 mdt-text-[13px] mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90 dark:mdt-border-neutral-110 dark:mdt-text-neutral-10"
                     value={custom}
                     inputMode="numeric"
                     aria-label="How many"
@@ -99,10 +99,10 @@ function TableScopeMenuOld2({
             </button>
           ))}
         </div>
-        <div className="mdt-mt-2.5 mdt-flex mdt-justify-end mdt-gap-2 mdt-border-t mdt-border-solid mdt-border-divider mdt-pt-2.5 dark:mdt-border-neutral-120">
+        <div className="mdt-mt-space-250 mdt-flex mdt-justify-end mdt-gap-space-200 mdt-border-t mdt-border-solid mdt-border-divider mdt-pt-space-250 dark:mdt-border-neutral-120">
           <button
             type="button"
-            className="mdt-h-8 mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-px-3 mdt-text-[13px] mdt-font-semibold mdt-text-neutral-90 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-40 dark:hover:mdt-bg-neutral-130"
+            className="mdt-h-8 mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-px-space-300 mdt-text-[13px] mdt-font-semibold mdt-text-neutral-90 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-40 dark:hover:mdt-bg-neutral-130"
             onClick={() => {
               onOpenChange(false);
             }}
@@ -111,7 +111,7 @@ function TableScopeMenuOld2({
           </button>
           <button
             type="button"
-            className="mdt-h-8 mdt-rounded-lg mdt-border-0 mdt-bg-neutral-150 mdt-px-3 mdt-text-[13px] mdt-font-semibold mdt-text-white dark:mdt-bg-neutral-10 dark:mdt-text-neutral-150"
+            className="mdt-h-8 mdt-rounded-lg mdt-border-0 mdt-bg-neutral-150 mdt-px-space-300 mdt-text-[13px] mdt-font-semibold mdt-text-white dark:mdt-bg-neutral-10 dark:mdt-text-neutral-150"
             onClick={apply}
           >
             Apply

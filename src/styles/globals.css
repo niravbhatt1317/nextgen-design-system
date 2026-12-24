@@ -718,12 +718,180 @@
        the toaster, so both need to read the width from the same place or they
        drift apart. */
     --mdt-toast-width: 356px;
-    /* System font stack - no custom fonts required, consumers can override via CSS variables */
+    /* ============================================
+       THE SPACING SCALE (2026-12-16, Nirav's ruling of 15 December: "we should
+       have tokenised: spacing, type, motion, radius, border width, opacity,
+       elevation"). The FIRST non-colour scale minted under that ruling, and it
+       is first for one reason: it moves nothing. Every value below is a step
+       the components already use, so naming them re-renders nothing and can
+       regress nothing - which makes it the axis to prove the machinery on
+       before type, where closing the gap to T-06 does move real pixels.
+
+       MEASURED, NOT DESIGNED. Counted across every .tsx under src/components
+       (a glob is not written here: `**` followed by `/` would close this comment
+       and spill the rest of it into the stylesheet, which is how the first
+       attempt at this block failed to build) on padding, margin and gap only -
+       sizing utilities excluded, since w-64 is not a spacing decision:
+
+         space-0      0px   243 uses        space-400   16px   623 uses
+         space-050    2px   107             space-500   20px    77
+         space-100    4px   256             space-600   24px   231
+         space-150    6px   176             space-800   32px    95
+         space-200    8px   868  <- base    space-1000   40px    11
+         space-250   10px   137             space-1200   48px    13
+         space-300   12px   470             space-1600   64px    12
+         space-350   14px    36             space-2000  80px     3
+
+       Sixteen steps cover 3,358 of 3,387 uses. The 29 that remain are 28px,
+       36px, 56px and 128px - the tail this scale exists to delete, not to
+       accommodate. There was never a spacing decision to make here; there was
+       a vocabulary nobody had written down, which is why it grew a tail of
+       p-[18px] and p-[22px] with no name to reach for instead.
+
+       THE NUMBER IS A RATIO TO THE 8px BASE, not a position in a list.
+       space-100 is half of space-200; space-400 is twice it. A position-number
+       (Carbon's `-01`) means a different thing in every family it appears in
+       and cannot take a new step without renaming its neighbours; a ratio means
+       the same thing everywhere and can. space-250 is the proof, minted on day
+       one: 10px had 137 uses and no name, and slots in disturbing nothing.
+
+       TWO STEPS DIVERGE FROM ATLASSIAN, whose scale this otherwise follows -
+       125 (10px) and 175 (14px), which it skips. Both are ours because both are
+       in the code: 137 uses and 36. 175 is the thinner claim of the two and the
+       first candidate to retire if the scale is ever tightened.
+
+       QUOTED IN REM, LISTED IN PX. The values above are byte-for-byte what
+       Tailwind's own steps compile to - `gap-1` emits .25rem, and space-100 is
+       0.25rem - which is what makes converting a component a true no-op rather
+       than nearly one. The first draft of this block used px, which looked
+       tidier and was an accessibility regression: rem grows when a reader
+       raises their browser font size and px does not, so it would have pinned
+       every gap and padding in the library while the text around them grew.
+       Atlassian's space tokens are rem for the same reason. The px figure rides
+       along in a comment because that is the number a designer says out loud.
+
+       NOT THEMED, AND THAT IS THE DIFFERENCE FROM COLOUR. 8px is 8px in light,
+       in dark, and under any brand theme that arrives, so these sit in :root
+       and the generated dark block does not touch them. What they buy instead
+       is DISCOVERABILITY: a consumer reading the published styles.css could
+       find 344 colour tokens and nothing else, and would correctly conclude we
+       had no spacing system. For a design system whose intended consumer is a
+       machine, that was the whole defect.
+
+       Utilities read `mdt-p-space-200`, carrying the namespace on purpose:
+       Tailwind's own numbers are a ratio to 4px, so a bare `mdt-p-100` would
+       mean 400px to anyone who knows Tailwind and 8px to anyone who knows this.
+       src/styles/spacing.ts is the one list all of this is generated from.
+       ============================================ */
+    --mdt-space-0: 0rem; /* 0px */
+    --mdt-space-025: 1px; /* 1px - the hairline, the one px step */
+    --mdt-space-050: 0.125rem; /* 2px */
+    --mdt-space-075: 0.1875rem; /* 3px */
+    --mdt-space-100: 0.25rem; /* 4px */
+    --mdt-space-125: 0.3125rem; /* 5px */
+    --mdt-space-150: 0.375rem; /* 6px */
+    --mdt-space-200: 0.5rem; /* 8px - the base */
+    --mdt-space-250: 0.625rem; /* 10px */
+    --mdt-space-300: 0.75rem; /* 12px */
+    --mdt-space-350: 0.875rem; /* 14px */
+    --mdt-space-400: 1rem; /* 16px */
+    --mdt-space-450: 1.125rem; /* 18px */
+    --mdt-space-500: 1.25rem; /* 20px */
+    --mdt-space-550: 1.375rem; /* 22px */
+    --mdt-space-600: 1.5rem; /* 24px */
+    --mdt-space-700: 1.75rem; /* 28px */
+    --mdt-space-800: 2rem; /* 32px */
+    --mdt-space-900: 2.25rem; /* 36px */
+    --mdt-space-1000: 2.5rem; /* 40px */
+    --mdt-space-1200: 3rem; /* 48px */
+    --mdt-space-1600: 4rem; /* 64px */
+    --mdt-space-2000: 5rem; /* 80px */
+
+    /* ============================================
+       TYPE SCALE - the nine ruled steps
+       Named for the JOB, not the value: `body` is 13 because T-08 rules 13 the
+       default, `caption` is 11 because T-06 floors the scale there. Spacing
+       earned ratio-numbers because padding has no roles; type has roles the
+       console already measured (T-09), so it names them.
+       Utilities read `mdt-text-size-body`. The `size-` namespace is load-bearing:
+       Tailwind's `text-` prefix serves BOTH font size and text colour, and this
+       library ships --mdt-text-subtle and seven more colours under it. Without
+       it, `mdt-text-caption` (a size) and `mdt-text-subtle` (a colour) share one
+       namespace with nothing to tell them apart.
+       src/styles/type.ts is the one list all of this is generated from.
+       ============================================ */
+    --mdt-font-size-caption: 0.6875rem; /* 11px - the floor (T-06) */
+    --mdt-font-size-body-small: 0.75rem; /* 12px */
+    --mdt-font-size-body: 0.8125rem; /* 13px - THE DEFAULT (T-08) */
+    --mdt-font-size-body-large: 0.875rem; /* 14px */
+    --mdt-font-size-heading-small: 1rem; /* 16px */
+    --mdt-font-size-heading: 1.25rem; /* 20px - page title (T-07) */
+    --mdt-font-size-display: 1.5rem; /* 24px - KPI value (T-07) */
+    --mdt-font-size-display-large: 1.875rem; /* 30px - ruled 2026-12-21 */
+    --mdt-font-size-display-xlarge: 2rem; /* 32px - ruled 2026-12-21 */
+    --mdt-font-size-code: 0.75rem; /* 12px - code, with the mono face (2026-12-22) */
+
+    /* ============================================
+       LEADING - the line-height ladder (2026-12-22)
+       Seven steps and `flat`. Measured: 91% of every pixel leading in the
+       console and this library already sat on 16/20/24/28/32/36, and 18 is
+       the one ruled exception. Numbered as the spacing scale numbers the same
+       values (400 = 16px in both) because a leading step has no role of its
+       own - 16 serves 11 and 12, 20 serves 13 and 14.
+       Every type step above carries one of these as its default, so these are
+       written only to depart from it, and always after the size.
+       src/styles/leading.ts is the one list this is generated from.
+       ============================================ */
+    --mdt-leading-flat: 1; /* the glyph itself - marks, digits, KPI figures */
+    --mdt-leading-350: 0.875rem; /* 14px - an 11px second line, and nothing larger */
+    --mdt-leading-400: 1rem; /* 16px */
+    --mdt-leading-450: 1.125rem; /* 18px - Tabs, KPI labels, code */
+    --mdt-leading-500: 1.25rem; /* 20px */
+    --mdt-leading-600: 1.5rem; /* 24px */
+    --mdt-leading-700: 1.75rem; /* 28px */
+    --mdt-leading-800: 2rem; /* 32px */
+    --mdt-leading-900: 2.25rem; /* 36px */
+
+    /* ============================================
+       FONT WEIGHT - the four the product writes (2026-12-24)
+       Counted across the console and this library: 500, 600, 400 and 700,
+       and nothing between. Tailwind's own weight utilities point at these,
+       so no component was renamed.
+       bold has ONE job - a strong word inside a sentence. Never a heading.
+       src/styles/weight.ts is the one list this is generated from.
+       ============================================ */
+    --mdt-font-weight-regular: 400; /* reading text, plain rows */
+    --mdt-font-weight-medium: 500; /* labels, buttons, menu items, names */
+    --mdt-font-weight-semibold: 600; /* titles, section heads, the active tab */
+    --mdt-font-weight-bold: 700; /* a strong word inside a sentence */
+
+    /* ============================================
+       LETTER SPACING - two jobs (2026-12-24)
+       Ten values were in use across the console and this library; every
+       line was shown before and after folding them into these two.
+       em, not rem: it has to follow the size it sits on.
+       Masked secrets and code fields keep their own wide spacing - that is
+       a property of those parts, not a type style.
+       src/styles/tracking.ts is the one list this is generated from.
+       ============================================ */
+    --mdt-tracking-tight: -0.01em; /* large figures and titles */
+    --mdt-tracking-caps: 0.04em; /* uppercase labels, shortcut hints */
+
+    /* Inter first, then the system stack (Nirav, 2026-12-22: "Inter is default"). Until then
+     * the default named no face at all, and the console and this Storybook each overrode
+     * the token to put Inter in front - so any third consumer rendered system type and
+     * nothing said so. The library still LOADS no font: a consumer that has not loaded
+     * Inter falls through to exactly the stack it had before.
+     *
+     * JetBrains Mono leads the mono stack for the same reason, same ruling. With
+     * ui-monospace in front, a Mac rendered SF Mono even where JetBrains Mono was
+     * loaded, while ~770 console styles that named the face directly rendered
+     * JetBrains Mono - two mono faces on one screen. */
     --mdt-font-sans:
-      ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+      'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
       'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
       'Segoe UI Symbol', 'Noto Color Emoji';
-    --mdt-font-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --mdt-font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', Consolas, monospace;
   }
 
   /* ── THE DARK THEME · GENERATED BY scripts/theme-dark.cjs FROM scripts/dark-theme/tokens.cjs · DO NOT EDIT BY HAND ── */

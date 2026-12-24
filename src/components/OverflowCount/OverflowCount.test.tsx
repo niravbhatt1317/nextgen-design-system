@@ -53,14 +53,18 @@ describe('OverflowCount', () => {
     it('is quiet muted 12px text with no pill, the same as the TagList +N', () => {
       render(<OverflowCount items={['Network']} />);
       const el = screen.getByTestId(COUNTER);
-      expect(el).toHaveClass('mdt-text-xs', 'mdt-text-muted-foreground', 'mdt-bg-transparent');
-      expect(el).toHaveClass('mdt-border-0', 'mdt-p-0');
+      expect(el).toHaveClass(
+        'mdt-text-size-body-small',
+        'mdt-text-muted-foreground',
+        'mdt-bg-transparent'
+      );
+      expect(el).toHaveClass('mdt-border-0', 'mdt-p-space-0');
     });
 
     it('merges a custom className and forwards a ref', () => {
       const ref = createRef<HTMLButtonElement>();
-      render(<OverflowCount ref={ref} items={['Network']} className="mdt-ml-1" />);
-      expect(screen.getByTestId(COUNTER)).toHaveClass('mdt-ml-1');
+      render(<OverflowCount ref={ref} items={['Network']} className="mdt-ml-space-100" />);
+      expect(screen.getByTestId(COUNTER)).toHaveClass('mdt-ml-space-100');
       expect(ref.current).toBeInstanceOf(HTMLButtonElement);
     });
   });

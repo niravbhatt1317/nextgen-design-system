@@ -86,7 +86,9 @@ describe('TreeView', () => {
     });
 
     it('leaves a controlled tree to its caller when the nodes change', () => {
-      const { rerender } = render(<TreeView nodes={[]} value="secret/data/db/mysql-billing" expanded={[]} />);
+      const { rerender } = render(
+        <TreeView nodes={[]} value="secret/data/db/mysql-billing" expanded={[]} />
+      );
       rerender(<TreeView nodes={TREE} value="secret/data/db/mysql-billing" expanded={[]} />);
       expect(row('secret/')).toHaveAttribute('aria-expanded', 'false');
     });

@@ -22,12 +22,12 @@ const BAR = [
   // Hugs its contents. Stretched to the page it would read as a footer, and a
   // toolbar with a metre of empty space in it does not look like it is about
   // the three rows you ticked.
-  'mdt-flex mdt-w-max mdt-max-w-full mdt-flex-wrap mdt-items-center mdt-gap-2',
-  'mdt-rounded-lg mdt-bg-primary mdt-py-2 mdt-pl-3 mdt-pr-2 mdt-text-primary-foreground mdt-shadow-lg',
+  'mdt-flex mdt-w-max mdt-max-w-full mdt-flex-wrap mdt-items-center mdt-gap-space-200',
+  'mdt-rounded-lg mdt-bg-primary mdt-py-space-200 mdt-pl-space-300 mdt-pr-space-200 mdt-text-primary-foreground mdt-shadow-lg',
 ].join(' ');
 
 const ACTION = [
-  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-px-2.5',
+  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-md mdt-px-space-250',
   'mdt-text-sm mdt-font-medium',
   // A hint of a surface rather than none: on a dark bar a bare label reads as
   // text, and these are buttons. They carry full-strength text because they are
@@ -75,7 +75,7 @@ const TableBulkBarOld = forwardRef<HTMLDivElement, TableBulkBarOldProps>(
         className={cn(BAR, className)}
         {...props}
       >
-        <span className="mdt-flex mdt-items-center mdt-gap-2 mdt-pl-1 mdt-pr-6">
+        <span className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-pl-space-100 mdt-pr-space-600">
           {/*
             The same partial-selection mark the header checkbox shows, so the
             bar reads as belonging to those ticks rather than floating in on its

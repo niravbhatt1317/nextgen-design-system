@@ -73,7 +73,7 @@ describe('Card', () => {
         </Card>
       );
       for (const id of [HEADER, BODY, FOOTER]) {
-        expect(screen.getByTestId(id)).toHaveClass('mdt-px-3.5');
+        expect(screen.getByTestId(id)).toHaveClass('mdt-px-space-350');
       }
     });
 
@@ -83,7 +83,7 @@ describe('Card', () => {
           <CardBody>A table</CardBody>
         </Card>
       );
-      expect(screen.getByTestId(BODY)).toHaveClass('mdt-px-0');
+      expect(screen.getByTestId(BODY)).toHaveClass('mdt-px-space-0');
     });
   });
 
@@ -210,7 +210,9 @@ describe('Card', () => {
       expect(getCard()).toHaveClass(
         '[&>[data-slot=card-media]+[data-slot=card-header]]:mdt-border-b-0'
       );
-      expect(getCard()).toHaveClass('[&>[data-slot=card-media]+[data-slot=card-header]]:mdt-pb-0');
+      expect(getCard()).toHaveClass(
+        '[&>[data-slot=card-media]+[data-slot=card-header]]:mdt-pb-space-0'
+      );
     });
 
     it('keeps the footer line when a header sits straight on top of it', () => {
@@ -331,11 +333,11 @@ describe('CollapsibleCard', () => {
       </CollapsibleCard>
     );
     const shut = screen.getByTestId(HEADER);
-    expect(shut).toHaveClass('mdt-py-4', 'mdt-px-5');
+    expect(shut).toHaveClass('mdt-py-space-400', 'mdt-px-space-500');
     expect(shut.className).not.toMatch(/mdt-p[tb]-/);
     await userEvent.click(screen.getByTestId('card-toggle'));
     const open = screen.getByTestId(HEADER);
-    expect(open).toHaveClass('mdt-py-4', 'mdt-px-5', 'mdt-border-b');
+    expect(open).toHaveClass('mdt-py-space-400', 'mdt-px-space-500', 'mdt-border-b');
     expect(open.className).not.toMatch(/mdt-p[tb]-/);
   });
 
@@ -345,7 +347,7 @@ describe('CollapsibleCard', () => {
         <p>CHG-0912</p>
       </CollapsibleCard>
     );
-    expect(screen.getByTestId(HEADER)).toHaveClass('mdt-py-3.5', 'mdt-px-3.5');
+    expect(screen.getByTestId(HEADER)).toHaveClass('mdt-py-space-350', 'mdt-px-space-350');
     expect(screen.getByTestId(HEADER).className).not.toMatch(/mdt-p[tb]-/);
     unmount();
     render(
@@ -353,7 +355,7 @@ describe('CollapsibleCard', () => {
         <p>CHG-0912</p>
       </CollapsibleCard>
     );
-    expect(screen.getByTestId(HEADER)).toHaveClass('mdt-py-0', 'mdt-px-0');
+    expect(screen.getByTestId(HEADER)).toHaveClass('mdt-py-space-0', 'mdt-px-space-0');
     expect(screen.getByTestId(HEADER).className).not.toMatch(/mdt-p[tb]-/);
   });
 
@@ -418,9 +420,9 @@ describe('the borderless surface and the 16 inset', () => {
       </Card>
     );
     for (const id of [HEADER, BODY, 'card-footer']) {
-      expect(screen.getByTestId(id)).toHaveClass('mdt-px-4', 'mdt-pb-4');
+      expect(screen.getByTestId(id)).toHaveClass('mdt-px-space-400', 'mdt-pb-space-400');
     }
-    expect(screen.getByTestId(BODY)).toHaveClass('mdt-pt-4');
+    expect(screen.getByTestId(BODY)).toHaveClass('mdt-pt-space-400');
   });
 
   it('evens a collapsible header at 16 on medium, open or shut', () => {
@@ -429,6 +431,6 @@ describe('the borderless surface and the 16 inset', () => {
         Panel
       </CollapsibleCard>
     );
-    expect(screen.getByTestId(HEADER)).toHaveClass('mdt-py-4');
+    expect(screen.getByTestId(HEADER)).toHaveClass('mdt-py-space-400');
   });
 });

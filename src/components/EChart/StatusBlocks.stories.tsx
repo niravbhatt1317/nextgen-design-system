@@ -78,7 +78,7 @@ export const Few: Story = {
 export const WithControl: Story = {
   args: {
     control: (
-      <select aria-label="Range" className="mdt-text-xs">
+      <select aria-label="Range" className="mdt-text-size-body-small">
         <option>Last 24 hours</option>
         <option>Last 7 days</option>
       </select>

@@ -28,8 +28,8 @@ export const calloutVariants = cva(
     variants: {
       tone: FEEDBACK_SURFACE,
       size: {
-        sm: 'mdt-gap-2.5 mdt-px-3 mdt-py-2.5 mdt-text-xs mdt-leading-normal',
-        md: 'mdt-gap-3 mdt-px-4 mdt-py-3 mdt-text-sm mdt-leading-normal',
+        sm: 'mdt-gap-space-250 mdt-px-space-300 mdt-py-space-250 mdt-text-size-body-small mdt-leading-450',
+        md: 'mdt-gap-space-300 mdt-px-space-400 mdt-py-space-300 mdt-text-size-body-large mdt-leading-500',
       },
       variant: {
         tinted: '',
@@ -71,8 +71,8 @@ const LINE_BOX: Record<CalloutSize, string> = {
 };
 
 const TITLE_SIZE: Record<CalloutSize, string> = {
-  sm: 'mdt-text-xs',
-  md: 'mdt-text-sm',
+  sm: 'mdt-text-size-body-small',
+  md: 'mdt-text-size-body-large',
 };
 
 /**
@@ -179,7 +179,7 @@ const Callout = forwardRef<HTMLDivElement, CalloutProps>(
           {title !== undefined && title !== '' ? (
             <span
               className={cn(
-                'mdt-mb-0.5 mdt-block mdt-font-semibold mdt-text-feedback-title',
+                'mdt-mb-space-050 mdt-block mdt-font-semibold mdt-text-feedback-title',
                 TITLE_SIZE[size]
               )}
             >
@@ -195,7 +195,7 @@ const Callout = forwardRef<HTMLDivElement, CalloutProps>(
             it first.
           */}
           {actions ? (
-            <div className="mdt-mt-3 mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2">
+            <div className="mdt-mt-space-300 mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200">
               {actions}
             </div>
           ) : null}

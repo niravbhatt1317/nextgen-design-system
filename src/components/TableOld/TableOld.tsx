@@ -45,7 +45,7 @@ import type {
  * Density and striping are set once on `TableOld` but applied by every cell, so
  * they travel by context rather than by descendant selector.
  *
- * The reason is specificity. A rule like `[&_td]:mdt-p-2` on the table compiles
+ * The reason is specificity. A rule like `[&_td]:mdt-p-space-200` on the table compiles
  * to `.class td`, which outranks a cell's own `.mdt-p-4` - so a per-cell
  * override would silently lose. Context keeps `cn()` merging working normally.
  */
@@ -120,14 +120,14 @@ const useFrozenPlacement = (frozen: boolean | number) => {
  * over saving three lines.
  */
 export const tableHeadOldVariants = cva(
-  'mdt-relative mdt-border-border mdt-align-middle mdt-font-medium mdt-text-muted-foreground [&:has([role=checkbox])]:mdt-pr-0',
+  'mdt-relative mdt-border-border mdt-align-middle mdt-font-medium mdt-text-muted-foreground [&:has([role=checkbox])]:mdt-pr-space-0',
   {
     variants: {
       density: {
-        short: 'mdt-h-8 mdt-px-2',
-        compact: 'mdt-h-10 mdt-px-3',
-        default: 'mdt-h-12 mdt-px-4',
-        relaxed: 'mdt-h-14 mdt-px-6',
+        short: 'mdt-h-8 mdt-px-space-200',
+        compact: 'mdt-h-10 mdt-px-space-300',
+        default: 'mdt-h-12 mdt-px-space-400',
+        relaxed: 'mdt-h-14 mdt-px-space-600',
       },
       align: {
         left: 'mdt-text-left',
@@ -140,14 +140,14 @@ export const tableHeadOldVariants = cva(
 );
 
 export const tableCellOldVariants = cva(
-  'mdt-border-border mdt-align-middle [&:has([role=checkbox])]:mdt-pr-0',
+  'mdt-border-border mdt-align-middle [&:has([role=checkbox])]:mdt-pr-space-0',
   {
     variants: {
       density: {
-        short: 'mdt-px-2 mdt-py-1',
-        compact: 'mdt-px-3 mdt-py-2',
-        default: 'mdt-p-4',
-        relaxed: 'mdt-px-6 mdt-py-5',
+        short: 'mdt-px-space-200 mdt-py-space-100',
+        compact: 'mdt-px-space-300 mdt-py-space-200',
+        default: 'mdt-p-space-400',
+        relaxed: 'mdt-px-space-600 mdt-py-space-500',
       },
       align: {
         left: 'mdt-text-left',
@@ -162,9 +162,9 @@ export const tableCellOldVariants = cva(
       // use, but a raw `pl-[5.5rem]` would be a violation.
       indent: {
         0: '',
-        1: 'mdt-pl-8',
+        1: 'mdt-pl-space-800',
         2: 'mdt-pl-14',
-        3: 'mdt-pl-20',
+        3: 'mdt-pl-space-2000',
       },
     },
     defaultVariants: { density: 'compact', align: 'left', indent: 0 },
@@ -539,7 +539,7 @@ const TableGroupRowOld = forwardRef<HTMLTableRowElement, TableGroupRowOldProps>(
               aria-expanded={expanded}
               aria-label={toggleLabel ?? (typeof children === 'string' ? children : 'Toggle group')}
               className={cn(
-                'mdt-inline-flex mdt-items-center mdt-gap-2 mdt-font-medium',
+                'mdt-inline-flex mdt-items-center mdt-gap-space-200 mdt-font-medium',
                 'hover:mdt-text-foreground focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
               )}
             >
@@ -548,7 +548,7 @@ const TableGroupRowOld = forwardRef<HTMLTableRowElement, TableGroupRowOldProps>(
               {label}
             </button>
           ) : (
-            <span className="mdt-inline-flex mdt-items-center mdt-gap-2">{label}</span>
+            <span className="mdt-inline-flex mdt-items-center mdt-gap-space-200">{label}</span>
           )}
         </td>
       </tr>
@@ -679,7 +679,7 @@ const TableHeadOld = forwardRef<HTMLTableCellElement, TableHeadOldProps>(
             type="button"
             onClick={onSort}
             className={cn(
-              'mdt-inline-flex mdt-items-center mdt-gap-1 mdt-font-medium',
+              'mdt-inline-flex mdt-items-center mdt-gap-space-100 mdt-font-medium',
               'hover:mdt-text-foreground focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
               // Keep the control flush with the cell's own alignment.
               align === 'right' && 'mdt-flex-row-reverse'
@@ -795,7 +795,7 @@ const TableCaptionOld = forwardRef<HTMLTableCaptionElement, TableCaptionOldProps
   ({ className, ...props }, ref) => (
     <caption
       ref={ref}
-      className={cn('mdt-mt-4 mdt-text-sm mdt-text-muted-foreground', className)}
+      className={cn('mdt-mt-space-400 mdt-text-sm mdt-text-muted-foreground', className)}
       {...props}
     />
   )

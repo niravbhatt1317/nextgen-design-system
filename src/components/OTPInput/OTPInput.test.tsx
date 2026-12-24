@@ -258,7 +258,7 @@ describe('OTPInput', () => {
       const inputs = screen.getAllByRole('textbox');
       expect(inputs[0]).toHaveClass('mdt-h-9');
       expect(inputs[0]).toHaveClass('mdt-w-9');
-      expect(inputs[0]).toHaveClass('mdt-text-sm');
+      expect(inputs[0]).toHaveClass('mdt-text-size-body-large');
     });
 
     it('applies md size classes (default)', () => {
@@ -266,7 +266,7 @@ describe('OTPInput', () => {
       const inputs = screen.getAllByRole('textbox');
       expect(inputs[0]).toHaveClass('mdt-h-12');
       expect(inputs[0]).toHaveClass('mdt-w-12');
-      expect(inputs[0]).toHaveClass('mdt-text-lg');
+      expect(inputs[0]).toHaveClass('mdt-text-size-heading-small');
     });
 
     it('applies lg size classes', () => {
@@ -274,7 +274,7 @@ describe('OTPInput', () => {
       const inputs = screen.getAllByRole('textbox');
       expect(inputs[0]).toHaveClass('mdt-h-14');
       expect(inputs[0]).toHaveClass('mdt-w-14');
-      expect(inputs[0]).toHaveClass('mdt-text-xl');
+      expect(inputs[0]).toHaveClass('mdt-text-size-heading');
     });
   });
 
