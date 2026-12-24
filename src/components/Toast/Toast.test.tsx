@@ -156,8 +156,8 @@ describe('ToastBody — the surface', () => {
   });
 
   it.each([
-    ['sm', 'mdt-text-xs'],
-    ['md', 'mdt-text-sm'],
+    ['sm', 'mdt-text-size-body-small'],
+    ['md', 'mdt-text-size-body-large'],
   ] as const)('applies the %s size', (size, expected) => {
     render(<ToastBody size={size} description="Body" />);
     expect(screen.getByTestId('toast')).toHaveClass(expected);
@@ -230,9 +230,11 @@ describe('ToastBody — the 2026-09/10 rulings', () => {
     /* `sm` is the default size, so `md` is named explicitly rather than omitted. */
     const emoji = <span data-testid="own-emoji">🎉</span>;
     const { rerender } = render(<ToastBody description="Body" icon={emoji} size="sm" />);
-    expect(screen.getByTestId('own-emoji').parentElement).toHaveClass('mdt-text-[14px]');
+    expect(screen.getByTestId('own-emoji').parentElement).toHaveClass('mdt-text-size-body-large');
     rerender(<ToastBody description="Body" icon={emoji} size="md" />);
-    expect(screen.getByTestId('own-emoji').parentElement).toHaveClass('mdt-text-[16px]');
+    expect(screen.getByTestId('own-emoji').parentElement).toHaveClass(
+      'mdt-text-size-heading-small'
+    );
   });
 
   it('draws no glyph at all when the icon is null - null means none, not "default"', () => {

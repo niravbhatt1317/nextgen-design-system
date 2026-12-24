@@ -63,8 +63,9 @@ const TILE = {
   row: 'mdt-flex-col mdt-items-center mdt-gap-space-200',
   icon: 'mdt-h-auto [&_svg]:mdt-size-auto',
   text: 'mdt-w-full mdt-items-center mdt-pr-space-0 mdt-text-center',
-  title: 'mdt-max-w-full mdt-justify-center mdt-text-[13px] mdt-leading-450',
-  desc: 'mdt-max-w-full mdt-truncate mdt-leading-[1.45]',
+  title: 'mdt-max-w-full mdt-justify-center mdt-text-size-body mdt-leading-450',
+  // no leading of its own: it had a 1.45 ratio (17.4px on 12), which is the 18 step the base already gives
+  desc: 'mdt-max-w-full mdt-truncate',
   control: 'mdt-absolute mdt-right-2.5 mdt-top-2.5 mdt-m-space-0 mdt-size-[15px]',
   controlOn: 'mdt-border-[4.5px]',
 };
@@ -309,14 +310,14 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
           <span
             id={titleId}
             className={cn(
-              'mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-150 mdt-text-sm mdt-font-medium mdt-leading-5',
+              'mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-150 mdt-text-size-body-large mdt-font-medium mdt-leading-500',
               chip ? 'mdt-whitespace-nowrap' : 'mdt-flex-wrap',
               face.title
             )}
           >
             {title}
             {tag !== undefined && (
-              <span className="mdt-inline-flex mdt-h-[18px] mdt-shrink-0 mdt-items-center mdt-rounded-full mdt-border mdt-border-divider mdt-px-space-150 mdt-text-[11px] mdt-font-medium mdt-leading-none mdt-text-faint">
+              <span className="mdt-inline-flex mdt-h-[18px] mdt-shrink-0 mdt-items-center mdt-rounded-full mdt-border mdt-border-divider mdt-px-space-150 mdt-text-size-caption mdt-font-medium mdt-leading-flat mdt-text-faint">
                 {tag}
               </span>
             )}
@@ -324,7 +325,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
           {hasDesc && (
             <span
               id={descId}
-              className={cn('mdt-text-xs mdt-leading-450 mdt-text-faint', face.desc)}
+              className={cn('mdt-text-size-body-small mdt-leading-450 mdt-text-faint', face.desc)}
             >
               {description}
             </span>

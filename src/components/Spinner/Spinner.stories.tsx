@@ -108,22 +108,22 @@ export const Destructive: Story = {
  */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-6">
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-600">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner size="sm" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Small</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Small</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner size="md" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Medium</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Medium</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner size="lg" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Large</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Large</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner size="xl" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Extra Large</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Extra Large</span>
       </div>
     </div>
   ),
@@ -134,26 +134,26 @@ export const Sizes: Story = {
  */
 export const ColorVariants: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-6">
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-600">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner variant="default" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Default</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Default</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner variant="primary" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Primary</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Primary</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner variant="secondary" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Secondary</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Secondary</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner variant="success" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Success</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Success</span>
       </div>
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
         <Spinner variant="destructive" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Destructive</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Destructive</span>
       </div>
     </div>
   ),
@@ -164,9 +164,9 @@ export const ColorVariants: Story = {
  */
 export const WithTextLabel: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-3">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-300">
       <Spinner variant="primary" />
-      <span className="mdt-text-sm mdt-text-foreground">Loading data...</span>
+      <span className="mdt-text-size-body-large mdt-text-foreground">Loading data...</span>
     </div>
   ),
 };
@@ -176,7 +176,7 @@ export const WithTextLabel: Story = {
  */
 export const InlineUsage: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-text-sm mdt-text-foreground">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-text-size-body-large mdt-text-foreground">
       <span>Processing your request</span>
       <Spinner size="sm" variant="primary" />
       <span>please wait...</span>
@@ -189,11 +189,11 @@ export const InlineUsage: Story = {
  */
 export const FullPageLoading: Story = {
   render: () => (
-    <div className="mdt-flex mdt-h-64 mdt-w-96 mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-4 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background">
+    <div className="mdt-flex mdt-h-64 mdt-w-96 mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-space-400 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background">
       <Spinner size="lg" variant="primary" />
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-1">
-        <p className="mdt-text-base mdt-font-medium mdt-text-foreground">Loading</p>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-100">
+        <p className="mdt-text-size-heading-small mdt-font-medium mdt-text-foreground">Loading</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Please wait while we fetch your data
         </p>
       </div>
@@ -206,9 +206,9 @@ export const FullPageLoading: Story = {
  */
 export const ButtonLoadingState: Story = {
   render: () => (
-    <div className="mdt-flex mdt-gap-4">
+    <div className="mdt-flex mdt-gap-space-400">
       <button
-        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-text-sm mdt-font-medium mdt-text-primary-foreground mdt-transition-colors hover:mdt-bg-primary/90 disabled:mdt-pointer-events-none disabled:mdt-opacity-50"
+        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-space-200 mdt-rounded-md mdt-bg-primary mdt-px-space-400 mdt-text-size-body-large mdt-font-medium mdt-text-primary-foreground mdt-transition-colors hover:mdt-bg-primary/90 disabled:mdt-pointer-events-none disabled:mdt-opacity-50"
         disabled
         aria-label="Save button in loading state"
       >
@@ -216,7 +216,7 @@ export const ButtonLoadingState: Story = {
         <span>Saving...</span>
       </button>
       <button
-        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-2 mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-text-sm mdt-font-medium mdt-text-foreground mdt-transition-colors hover:mdt-bg-muted disabled:mdt-pointer-events-none disabled:mdt-opacity-50"
+        className="mdt-inline-flex mdt-h-9 mdt-items-center mdt-gap-space-200 mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-space-400 mdt-text-size-body-large mdt-font-medium mdt-text-foreground mdt-transition-colors hover:mdt-bg-muted disabled:mdt-pointer-events-none disabled:mdt-opacity-50"
         disabled
         aria-label="Submit button in loading state"
       >
@@ -232,18 +232,18 @@ export const ButtonLoadingState: Story = {
  */
 export const CardLoadingState: Story = {
   render: () => (
-    <div className="mdt-w-80 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6 mdt-shadow-sm">
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4">
+    <div className="mdt-w-80 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-600 mdt-shadow-sm">
+      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-400">
         <Spinner size="lg" variant="primary" />
-        <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-1">
-          <h3 className="mdt-text-lg mdt-font-semibold mdt-text-card-foreground">
+        <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-100">
+          <h3 className="mdt-text-size-heading-small mdt-font-semibold mdt-text-card-foreground">
             Loading Content
           </h3>
-          <p className="mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+          <p className="mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
             Fetching your dashboard data...
           </p>
         </div>
-        <div className="mdt-w-full mdt-space-y-2">
+        <div className="mdt-w-full mdt-space-y-space-200">
           <div className="mdt-h-2 mdt-w-full mdt-animate-pulse mdt-rounded mdt-bg-muted" />
           <div className="mdt-h-2 mdt-w-4/5 mdt-animate-pulse mdt-rounded mdt-bg-muted" />
           <div className="mdt-h-2 mdt-w-3/5 mdt-animate-pulse mdt-rounded mdt-bg-muted" />

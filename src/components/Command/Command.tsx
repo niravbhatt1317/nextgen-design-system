@@ -108,7 +108,7 @@ const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
       <CommandPrimitive.Input
         ref={ref}
         className={cn(
-          'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300 mdt-text-sm mdt-outline-none placeholder:mdt-text-muted-foreground disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
+          'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300 mdt-text-size-body-large mdt-outline-none placeholder:mdt-text-muted-foreground disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
           className
         )}
         {...props}
@@ -150,7 +150,7 @@ CommandList.displayName = CommandPrimitive.List.displayName;
 const CommandEmpty = forwardRef<HTMLDivElement, CommandEmptyProps>((props, ref) => (
   <CommandPrimitive.Empty
     ref={ref}
-    className="mdt-py-space-600 mdt-text-center mdt-text-sm"
+    className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large"
     {...props}
   />
 ));
@@ -172,7 +172,7 @@ const CommandGroup = forwardRef<HTMLDivElement, CommandGroupProps>(
     <CommandPrimitive.Group
       ref={ref}
       className={cn(
-        'mdt-overflow-hidden mdt-p-space-100 mdt-text-foreground [&_[cmdk-group-heading]]:mdt-px-space-200 [&_[cmdk-group-heading]]:mdt-py-space-150 [&_[cmdk-group-heading]]:mdt-text-xs [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground',
+        'mdt-overflow-hidden mdt-p-space-100 mdt-text-foreground [&_[cmdk-group-heading]]:mdt-px-space-200 [&_[cmdk-group-heading]]:mdt-py-space-150 [&_[cmdk-group-heading]]:mdt-text-size-body-small [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground',
         className
       )}
       {...props}
@@ -215,7 +215,7 @@ const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(({ className, .
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-sm mdt-outline-none',
+      'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-outline-none',
       'mdt-text-foreground',
       'hover:mdt-bg-neutral-10',
       "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-50",
@@ -242,7 +242,7 @@ const CommandShortcut = ({ className, ...props }: CommandShortcutProps) => {
   return (
     <span
       className={cn(
-        'mdt-ml-auto mdt-text-xs mdt-tracking-caps mdt-text-muted-foreground',
+        'mdt-ml-auto mdt-text-size-body-small mdt-tracking-caps mdt-text-muted-foreground',
         className
       )}
       {...props}

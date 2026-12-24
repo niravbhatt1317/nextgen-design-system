@@ -141,7 +141,7 @@ describe('SidebarLabel', () => {
       'mdt-justify-between',
       'mdt-px-space-200',
       'mdt-py-space-100',
-      'mdt-text-xs',
+      'mdt-text-size-body-small',
       'mdt-font-medium',
       'mdt-text-muted-foreground'
     );

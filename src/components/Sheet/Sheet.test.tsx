@@ -353,7 +353,7 @@ describe('Sheet', () => {
 
       const title = screen.getByTestId('sheet-title');
       expect(title).toHaveTextContent('My Sheet Title');
-      expect(title).toHaveClass('mdt-text-base', 'mdt-font-semibold');
+      expect(title).toHaveClass('mdt-text-size-heading-small', 'mdt-font-semibold');
     });
 
     it('applies custom className', async () => {
@@ -387,7 +387,7 @@ describe('Sheet', () => {
 
       const description = screen.getByTestId('sheet-description');
       expect(description).toHaveTextContent('This is a description');
-      expect(description).toHaveClass('mdt-text-sm', 'mdt-text-muted-foreground');
+      expect(description).toHaveClass('mdt-text-size-body-large', 'mdt-text-muted-foreground');
     });
 
     it('applies custom className', async () => {
@@ -668,14 +668,14 @@ describe('Sheet', () => {
       renderDrawer();
       const title = screen.getByText('Edit team');
       expect(title).toHaveClass(
-        'mdt-text-sm',
-        'mdt-leading-5',
+        'mdt-text-size-body-large',
+        'mdt-leading-500',
         'mdt-font-semibold',
         'mdt-text-neutral-150',
         'mdt-flex-1',
         'mdt-min-w-0'
       );
-      expect(title).not.toHaveClass('mdt-text-base');
+      expect(title).not.toHaveClass('mdt-text-size-heading-small');
     });
 
     it('gives header, band, body and footer the 24 inset by default', () => {
@@ -764,7 +764,10 @@ describe('Sheet', () => {
       const header = screen.getByTestId('header');
       expect(header).toHaveClass('mdt-flex-col', 'mdt-space-y-space-200');
       expect(screen.queryByText('More')).not.toBeInTheDocument();
-      expect(screen.getByText('Plain')).toHaveClass('mdt-text-base', 'mdt-text-foreground');
+      expect(screen.getByText('Plain')).toHaveClass(
+        'mdt-text-size-heading-small',
+        'mdt-text-foreground'
+      );
       const close = screen.getByRole('button', { name: 'Close' });
       expect(close).toHaveClass('mdt-absolute', 'mdt-right-2.5', 'mdt-top-2.5');
       expect(screen.getByRole('dialog')).toHaveAttribute('data-layout', 'stack');

@@ -367,7 +367,7 @@ export const Active: Story = {
 export const AsLink: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ fontSize: 13, color: 'hsl(var(--mdt-neutral-90))' }}>
+    <div style={{ fontSize: 'var(--mdt-font-size-body)', color: 'hsl(var(--mdt-neutral-90))' }}>
       Drop a file here, or{' '}
       <Button variant="link" href="https://example.com" target="_blank">
         select one from your computer

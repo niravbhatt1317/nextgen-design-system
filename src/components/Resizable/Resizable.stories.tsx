@@ -50,13 +50,13 @@ export const Default: Story = {
       className="mdt-min-h-[200px] mdt-max-w-md mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={50}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">One</span>
         </div>
       </ResizablePanel>
       <ResizableHandle />
       <ResizablePanel defaultSize={50}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Two</span>
         </div>
       </ResizablePanel>
@@ -74,13 +74,13 @@ export const Vertical: Story = {
       className="mdt-min-h-[300px] mdt-max-w-md mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={25}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Header</span>
         </div>
       </ResizablePanel>
       <ResizableHandle />
       <ResizablePanel defaultSize={75}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Content</span>
         </div>
       </ResizablePanel>
@@ -98,13 +98,13 @@ export const WithHandle: Story = {
       className="mdt-min-h-[200px] mdt-max-w-md mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={50}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Sidebar</span>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={50}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Content</span>
         </div>
       </ResizablePanel>
@@ -122,19 +122,19 @@ export const ThreePanels: Story = {
       className="mdt-min-h-[200px] mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={20} minSize={15}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-space-600">
           <span className="mdt-font-semibold">Sidebar</span>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={60}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Main Content</span>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={20} minSize={15}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-space-600">
           <span className="mdt-font-semibold">Details</span>
         </div>
       </ResizablePanel>
@@ -152,7 +152,7 @@ export const NestedPanels: Story = {
       className="mdt-min-h-[400px] mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={25} minSize={15}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-space-600">
           <span className="mdt-font-semibold">Sidebar</span>
         </div>
       </ResizablePanel>
@@ -160,13 +160,13 @@ export const NestedPanels: Story = {
       <ResizablePanel defaultSize={75}>
         <ResizablePanelGroup orientation="vertical">
           <ResizablePanel defaultSize={70}>
-            <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+            <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
               <span className="mdt-font-semibold">Main Content</span>
             </div>
           </ResizablePanel>
           <ResizableHandle withHandle />
           <ResizablePanel defaultSize={30} minSize={20}>
-            <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-6">
+            <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-space-600">
               <span className="mdt-font-semibold">Terminal / Output</span>
             </div>
           </ResizablePanel>
@@ -186,14 +186,16 @@ export const CollapsibleSidebar: Story = {
       className="mdt-min-h-[300px] mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={20} minSize={10} collapsible collapsedSize={5}>
-        <div className="mdt-flex mdt-h-full mdt-flex-col mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-6">
-          <span className="mdt-text-sm mdt-font-semibold">Navigation</span>
-          <span className="mdt-mt-2 mdt-text-xs mdt-text-foreground/70">Drag to collapse</span>
+        <div className="mdt-flex mdt-h-full mdt-flex-col mdt-items-center mdt-justify-center mdt-bg-muted/30 mdt-p-space-600">
+          <span className="mdt-text-size-body-large mdt-font-semibold">Navigation</span>
+          <span className="mdt-mt-space-200 mdt-text-size-body-small mdt-text-foreground/70">
+            Drag to collapse
+          </span>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={80}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Main Content Area</span>
         </div>
       </ResizablePanel>
@@ -212,19 +214,21 @@ export const CodeEditorLayout: Story = {
     >
       <ResizablePanel defaultSize={15} minSize={10}>
         <div className="mdt-flex mdt-h-full mdt-flex-col mdt-bg-muted/50">
-          <div className="mdt-border-b mdt-border-border mdt-p-3 mdt-text-sm mdt-font-semibold">
+          <div className="mdt-border-b mdt-border-border mdt-p-space-300 mdt-text-size-body-large mdt-font-semibold">
             Explorer
           </div>
-          <div className="mdt-flex-1 mdt-p-2">
-            <div className="mdt-space-y-1 mdt-text-sm">
-              <div className="mdt-rounded mdt-px-2 mdt-py-1 hover:mdt-bg-muted">src/</div>
-              <div className="mdt-ml-3 mdt-rounded mdt-px-2 mdt-py-1 mdt-text-foreground/70 hover:mdt-bg-muted">
+          <div className="mdt-flex-1 mdt-p-space-200">
+            <div className="mdt-space-y-space-100 mdt-text-size-body-large">
+              <div className="mdt-rounded mdt-px-space-200 mdt-py-space-100 hover:mdt-bg-muted">
+                src/
+              </div>
+              <div className="mdt-ml-space-300 mdt-rounded mdt-px-space-200 mdt-py-space-100 mdt-text-foreground/70 hover:mdt-bg-muted">
                 components/
               </div>
-              <div className="mdt-ml-3 mdt-rounded mdt-px-2 mdt-py-1 mdt-text-foreground/70 hover:mdt-bg-muted">
+              <div className="mdt-ml-space-300 mdt-rounded mdt-px-space-200 mdt-py-space-100 mdt-text-foreground/70 hover:mdt-bg-muted">
                 utils/
               </div>
-              <div className="mdt-ml-3 mdt-rounded mdt-bg-primary/10 mdt-px-2 mdt-py-1 mdt-text-primary">
+              <div className="mdt-ml-space-300 mdt-rounded mdt-bg-primary/10 mdt-px-space-200 mdt-py-space-100 mdt-text-primary">
                 index.ts
               </div>
             </div>
@@ -236,17 +240,19 @@ export const CodeEditorLayout: Story = {
         <ResizablePanelGroup orientation="vertical">
           <ResizablePanel defaultSize={70}>
             <div className="mdt-flex mdt-h-full mdt-flex-col">
-              <div className="mdt-border-b mdt-border-border mdt-px-3 mdt-py-2 mdt-text-sm">
-                <span className="mdt-rounded mdt-bg-muted mdt-px-2 mdt-py-1">index.ts</span>
+              <div className="mdt-border-b mdt-border-border mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large">
+                <span className="mdt-rounded mdt-bg-muted mdt-px-space-200 mdt-py-space-100">
+                  index.ts
+                </span>
               </div>
-              <div className="mdt-flex-1 mdt-bg-background mdt-p-4 mdt-font-mono mdt-text-sm">
+              <div className="mdt-flex-1 mdt-bg-background mdt-p-space-400 mdt-font-mono mdt-text-size-body-large">
                 <div className="mdt-text-foreground/70">// Your code here</div>
-                <div className="mdt-mt-2">
+                <div className="mdt-mt-space-200">
                   <span className="mdt-text-purple-90">export</span>{' '}
                   <span className="mdt-text-blue-80">function</span>{' '}
                   <span className="mdt-text-orange-80">main</span>() {'{'}
                 </div>
-                <div className="mdt-ml-4">
+                <div className="mdt-ml-space-400">
                   <span className="mdt-text-purple-90">return</span>{' '}
                   <span className="mdt-text-green-80">&quot;Hello World&quot;</span>;
                 </div>
@@ -257,13 +263,13 @@ export const CodeEditorLayout: Story = {
           <ResizableHandle />
           <ResizablePanel defaultSize={30} minSize={15}>
             <div className="mdt-flex mdt-h-full mdt-flex-col mdt-bg-muted/30">
-              <div className="mdt-border-b mdt-border-border mdt-px-3 mdt-py-2 mdt-text-sm mdt-font-medium">
+              <div className="mdt-border-b mdt-border-border mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large mdt-font-medium">
                 Terminal
               </div>
-              <div className="mdt-flex-1 mdt-p-3 mdt-font-mono mdt-text-sm">
+              <div className="mdt-flex-1 mdt-p-space-300 mdt-font-mono mdt-text-size-body-large">
                 <div className="mdt-text-green-80">$</div>
                 <div className="mdt-text-foreground/70">npm run dev</div>
-                <div className="mdt-mt-2 mdt-text-foreground/70">
+                <div className="mdt-mt-space-200 mdt-text-foreground/70">
                   Server running at http://localhost:3000
                 </div>
               </div>
@@ -274,22 +280,28 @@ export const CodeEditorLayout: Story = {
       <ResizableHandle />
       <ResizablePanel defaultSize={25} minSize={15}>
         <div className="mdt-flex mdt-h-full mdt-flex-col mdt-bg-muted/30">
-          <div className="mdt-border-b mdt-border-border mdt-p-3 mdt-text-sm mdt-font-semibold">
+          <div className="mdt-border-b mdt-border-border mdt-p-space-300 mdt-text-size-body-large mdt-font-semibold">
             Properties
           </div>
-          <div className="mdt-flex-1 mdt-p-4">
-            <div className="mdt-space-y-3">
+          <div className="mdt-flex-1 mdt-p-space-400">
+            <div className="mdt-space-y-space-300">
               <div>
-                <div className="mdt-text-xs mdt-font-medium mdt-text-foreground/70">File</div>
-                <div className="mdt-text-sm">index.ts</div>
+                <div className="mdt-text-size-body-small mdt-font-medium mdt-text-foreground/70">
+                  File
+                </div>
+                <div className="mdt-text-size-body-large">index.ts</div>
               </div>
               <div>
-                <div className="mdt-text-xs mdt-font-medium mdt-text-foreground/70">Size</div>
-                <div className="mdt-text-sm">2.4 KB</div>
+                <div className="mdt-text-size-body-small mdt-font-medium mdt-text-foreground/70">
+                  Size
+                </div>
+                <div className="mdt-text-size-body-large">2.4 KB</div>
               </div>
               <div>
-                <div className="mdt-text-xs mdt-font-medium mdt-text-foreground/70">Modified</div>
-                <div className="mdt-text-sm">2 hours ago</div>
+                <div className="mdt-text-size-body-small mdt-font-medium mdt-text-foreground/70">
+                  Modified
+                </div>
+                <div className="mdt-text-size-body-large">2 hours ago</div>
               </div>
             </div>
           </div>
@@ -311,19 +323,23 @@ export const DashboardLayout: Story = {
       <ResizablePanel defaultSize={50}>
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel defaultSize={50}>
-            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-tl-lg mdt-border-b mdt-border-r mdt-border-border mdt-bg-background mdt-p-4">
-              <h3 className="mdt-text-sm mdt-font-semibold">Revenue</h3>
-              <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-3xl mdt-font-bold mdt-text-primary">$45,231</span>
+            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-tl-lg mdt-border-b mdt-border-r mdt-border-border mdt-bg-background mdt-p-space-400">
+              <h3 className="mdt-text-size-body-large mdt-font-semibold">Revenue</h3>
+              <div className="mdt-mt-space-200 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
+                <span className="mdt-text-size-display-large mdt-font-semibold mdt-text-primary">
+                  $45,231
+                </span>
               </div>
             </div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={50}>
-            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-tr-lg mdt-border-b mdt-border-border mdt-bg-background mdt-p-4">
-              <h3 className="mdt-text-sm mdt-font-semibold">Subscriptions</h3>
-              <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-3xl mdt-font-bold mdt-text-green-70">+2,350</span>
+            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-tr-lg mdt-border-b mdt-border-border mdt-bg-background mdt-p-space-400">
+              <h3 className="mdt-text-size-body-large mdt-font-semibold">Subscriptions</h3>
+              <div className="mdt-mt-space-200 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
+                <span className="mdt-text-size-display-large mdt-font-semibold mdt-text-green-70">
+                  +2,350
+                </span>
               </div>
             </div>
           </ResizablePanel>
@@ -333,28 +349,30 @@ export const DashboardLayout: Story = {
       <ResizablePanel defaultSize={50}>
         <ResizablePanelGroup orientation="horizontal">
           <ResizablePanel defaultSize={33}>
-            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-bl-lg mdt-border-r mdt-border-border mdt-bg-background mdt-p-4">
-              <h3 className="mdt-text-sm mdt-font-semibold">Active Users</h3>
-              <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-2xl mdt-font-bold">1,234</span>
+            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-bl-lg mdt-border-r mdt-border-border mdt-bg-background mdt-p-space-400">
+              <h3 className="mdt-text-size-body-large mdt-font-semibold">Active Users</h3>
+              <div className="mdt-mt-space-200 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
+                <span className="mdt-text-size-display mdt-font-semibold">1,234</span>
               </div>
             </div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={34}>
-            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-border-r mdt-border-border mdt-bg-background mdt-p-4">
-              <h3 className="mdt-text-sm mdt-font-semibold">Sales</h3>
-              <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-2xl mdt-font-bold">567</span>
+            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-border-r mdt-border-border mdt-bg-background mdt-p-space-400">
+              <h3 className="mdt-text-size-body-large mdt-font-semibold">Sales</h3>
+              <div className="mdt-mt-space-200 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
+                <span className="mdt-text-size-display mdt-font-semibold">567</span>
               </div>
             </div>
           </ResizablePanel>
           <ResizableHandle />
           <ResizablePanel defaultSize={33}>
-            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-br-lg mdt-bg-background mdt-p-4">
-              <h3 className="mdt-text-sm mdt-font-semibold">Conversion</h3>
-              <div className="mdt-mt-2 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
-                <span className="mdt-text-2xl mdt-font-bold mdt-text-destructive">12.4%</span>
+            <div className="mdt-flex mdt-h-full mdt-flex-col mdt-rounded-br-lg mdt-bg-background mdt-p-space-400">
+              <h3 className="mdt-text-size-body-large mdt-font-semibold">Conversion</h3>
+              <div className="mdt-mt-space-200 mdt-flex mdt-flex-1 mdt-items-center mdt-justify-center">
+                <span className="mdt-text-size-display mdt-font-semibold mdt-text-destructive">
+                  12.4%
+                </span>
               </div>
             </div>
           </ResizablePanel>
@@ -374,14 +392,16 @@ export const WithSizeConstraints: Story = {
       className="mdt-min-h-[200px] mdt-max-w-md mdt-rounded-lg mdt-border mdt-border-border"
     >
       <ResizablePanel defaultSize={50} minSize={20} maxSize={80}>
-        <div className="mdt-flex mdt-h-full mdt-flex-col mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-flex-col mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Constrained Panel</span>
-          <span className="mdt-mt-1 mdt-text-xs mdt-text-foreground/70">Min: 20%, Max: 80%</span>
+          <span className="mdt-mt-space-100 mdt-text-size-body-small mdt-text-foreground/70">
+            Min: 20%, Max: 80%
+          </span>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={50}>
-        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-6">
+        <div className="mdt-flex mdt-h-full mdt-items-center mdt-justify-center mdt-p-space-600">
           <span className="mdt-font-semibold">Flexible Panel</span>
         </div>
       </ResizablePanel>

@@ -19,8 +19,8 @@ import type { BreadcrumbItem, BreadcrumbProps, BreadcrumbVariant } from './Bread
 export const breadcrumbVariants = cva('mdt-flex mdt-items-center', {
   variants: {
     variant: {
-      page: 'mdt-gap-space-150 mdt-text-xs mdt-font-medium mdt-leading-none mdt-text-faint',
-      drawer: 'mdt-gap-space-250 mdt-text-sm mdt-leading-5 mdt-text-faint',
+      page: 'mdt-gap-space-150 mdt-text-size-body-small mdt-font-medium mdt-leading-flat mdt-text-faint',
+      drawer: 'mdt-gap-space-250 mdt-text-size-body-large mdt-leading-500 mdt-text-faint',
     },
   },
   defaultVariants: { variant: 'page' },

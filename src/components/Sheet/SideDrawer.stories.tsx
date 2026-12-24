@@ -213,7 +213,7 @@ export const Anatomy: Story = {
   name: '6 · Anatomy',
   parameters: { layout: 'fullscreen' },
   render: () => (
-    <div className="mdt-p-8">
+    <div className="mdt-p-space-800">
       <AnatomyBlock />
     </div>
   ),

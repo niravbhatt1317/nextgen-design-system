@@ -158,7 +158,9 @@ export const RecordIdentity = ({
   below = 'content',
 }: RecordIdentityProps) => (
   <SheetIdentity
-    className={below === 'tabs' ? 'mdt-pb-5 mdt-pt-4' : 'mdt-pb-0 mdt-pt-4'}
+    className={
+      below === 'tabs' ? 'mdt-pb-space-500 mdt-pt-space-400' : 'mdt-pb-space-0 mdt-pt-space-400'
+    }
     mark={<IconTile icon={<Icon name="layers" />} tone="blue" size="2xl" />}
     name={name}
     status={
@@ -303,7 +305,7 @@ export const DrawerTabs = ({
 const kpi = (n: number) => ({
   label: `KPI card ${String(n)}`,
   value: (
-    <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-[13px] mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
+    <span className="mdt-block mdt-min-w-0 mdt-truncate mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
       1,234
     </span>
   ),
@@ -324,7 +326,7 @@ export const KpiRow = ({ n }: { n: number }) => {
   const cards = Array.from({ length: n }, (_, i) => kpi(i + 1));
   const rows = size === 'sm' && n > 2 ? chunk(cards, 2) : [cards];
   return (
-    <div className="mdt-mb-5 mdt-flex mdt-flex-col mdt-gap-3" data-slot="kpi-row">
+    <div className="mdt-mb-space-500 mdt-flex mdt-flex-col mdt-gap-space-300" data-slot="kpi-row">
       {rows.map((row) => (
         <KpiCard
           key={row[0]?.label}
@@ -475,8 +477,8 @@ const ModuleRow = ({
   const health = HEALTH[state];
   const sid = `module-switch-${item.replace(/\s+/g, '-').toLowerCase()}`;
   const name = (
-    <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-2">
-      <span className="mdt-truncate mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-neutral-130">
+    <span className="mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200">
+      <span className="mdt-truncate mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-neutral-130">
         {item}
       </span>
       {core && (
@@ -489,19 +491,19 @@ const ModuleRow = ({
   const healthCell = (
     <span
       data-state={state}
-      className={`mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-text-[13px] mdt-leading-5 ${health.ink}`}
+      className={`mdt-inline-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200 mdt-whitespace-nowrap mdt-text-size-body mdt-leading-500 ${health.ink}`}
     >
       <span aria-hidden className={`mdt-size-2 mdt-shrink-0 mdt-rounded-full ${health.dot}`} />
       {health.word}
     </span>
   );
   const enable = core ? (
-    <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-rounded-md mdt-px-1 mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-50">
+    <span className="-mdt-ml-space-100 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-space-200 mdt-whitespace-nowrap mdt-rounded-md mdt-px-space-100 mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-50">
       <Icon name="lock" size={14} aria-hidden />
       Always on
     </span>
   ) : (
-    <span className="-mdt-ml-1 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-2 mdt-whitespace-nowrap mdt-rounded-md mdt-px-1 mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-90">
+    <span className="-mdt-ml-space-100 mdt-inline-flex mdt-min-h-7 mdt-items-center mdt-gap-space-200 mdt-whitespace-nowrap mdt-rounded-md mdt-px-space-100 mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-90">
       <MotadataSwitch
         id={sid}
         size="sm"
@@ -534,7 +536,7 @@ const ModuleRow = ({
     <li
       data-slot="module-row"
       className={cn(
-        'mdt-grid mdt-min-h-14 mdt-items-center mdt-gap-x-4 mdt-gap-y-1.5 mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-px-4 mdt-py-3',
+        'mdt-grid mdt-min-h-14 mdt-items-center mdt-gap-x-space-400 mdt-gap-y-space-150 mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-px-space-400 mdt-py-space-300',
         folded
           ? 'mdt-grid-cols-[minmax(0,1fr)_148px]'
           : 'mdt-grid-cols-[minmax(0,1fr)_120px_168px_128px]'
@@ -564,7 +566,7 @@ export const ModuleRows = ({ onOpen }: { onOpen: (item: Item) => void }) => {
   const { size } = useContext(SheetFrameContext);
   return (
     <ul
-      className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-2 mdt-p-0"
+      className="mdt-m-space-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-space-200 mdt-p-space-0"
       aria-label="Modules"
     >
       {MODULE_ROWS.map((row) => (
@@ -618,7 +620,7 @@ export const TabContent = ({
       return (
         <>
           <Banner tone="success" title="Status banner" description={DUMMY} />
-          <SheetSection className="mdt-mt-5" title="Section 1">
+          <SheetSection className="mdt-mt-space-500" title="Section 1">
             <List>
               {ITEMS.slice(0, 3).map((item, i) => (
                 <Row

@@ -37,7 +37,7 @@ const FIRST = 'Northwind Retail - Eastern region distribution centre';
 const ROWS = [FIRST, 'Acme Health Partners', 'Contoso Logistics and Warehousing (Rotterdam)'];
 
 const Page = ({ children }: { children: ReactNode }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-6 mdt-pt-16 mdt-text-foreground">
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-600 mdt-pt-space-1600 mdt-text-foreground">
     {children}
     <OverflowTip />
   </div>
@@ -45,11 +45,11 @@ const Page = ({ children }: { children: ReactNode }) => (
 
 const NameColumn = () => (
   <ul
-    className="mdt-m-0 mdt-flex mdt-w-56 mdt-list-none mdt-flex-col mdt-gap-2 mdt-p-0"
+    className="mdt-m-space-0 mdt-flex mdt-w-56 mdt-list-none mdt-flex-col mdt-gap-space-200 mdt-p-space-0"
     aria-label="Organizations"
   >
     {ROWS.map((name) => (
-      <li key={name} className="mdt-truncate mdt-text-sm" data-testid="row">
+      <li key={name} className="mdt-truncate mdt-text-size-body-large" data-testid="row">
         {name}
       </li>
     ))}
@@ -85,7 +85,10 @@ export const Hovered: Story = {
 export const LineClamp: Story = {
   render: () => (
     <Page>
-      <p className="mdt-m-0 mdt-line-clamp-2 mdt-w-72 mdt-text-sm" data-testid="clamp">
+      <p
+        className="mdt-m-space-0 mdt-line-clamp-2 mdt-w-72 mdt-text-size-body-large"
+        data-testid="clamp"
+      >
         Restarts the agent on every host in the ring, one host at a time, waiting for each to report
         healthy before the next one starts. Hosts that do not come back within ten minutes are held
         and listed for you.
@@ -99,7 +102,7 @@ export const StandsAside: Story = {
   render: () => (
     <Page>
       <div data-no-overflow-tip className="mdt-w-56">
-        <span className="mdt-block mdt-truncate mdt-text-sm" data-testid="aside">
+        <span className="mdt-block mdt-truncate mdt-text-size-body-large" data-testid="aside">
           {FIRST}
         </span>
       </div>

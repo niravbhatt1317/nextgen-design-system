@@ -86,9 +86,11 @@ export const CustomIcon: Story = {
 /** In a drawer section, the way the console's drawers place it - 8 under the section above. */
 export const InADrawerSection: Story = {
   render: () => (
-    <div className="mdt-max-w-lg mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-6">
-      <div className="mdt-text-sm mdt-font-semibold mdt-text-foreground">Invitations</div>
-      <div className="mdt-mt-2">
+    <div className="mdt-max-w-lg mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-space-600">
+      <div className="mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+        Invitations
+      </div>
+      <div className="mdt-mt-space-200">
         <EmptyState
           icon="mail"
           title="No pending invitations"

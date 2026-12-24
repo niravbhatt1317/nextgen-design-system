@@ -33,7 +33,7 @@ export const Default: Story = {};
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
       <SecretDots size="sm" />
       <SecretDots size="md" />
     </div>
@@ -45,14 +45,18 @@ export const FixedLength: Story = {
   name: 'Fixed length',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-3">
-      <div className="mdt-flex mdt-items-center mdt-gap-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-400">
         <SecretDots label="Hidden four-character secret" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">masking a 4-character value</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+          masking a 4-character value
+        </span>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-gap-4">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-400">
         <SecretDots label="Hidden sixty-character secret" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">masking a 60-character value</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+          masking a 60-character value
+        </span>
       </div>
     </div>
   ),
@@ -63,11 +67,11 @@ export const InContext: Story = {
   name: 'In context',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-w-80 mdt-rounded-md mdt-border mdt-border-border mdt-p-4">
+    <div className="mdt-w-80 mdt-rounded-md mdt-border mdt-border-border mdt-p-space-400">
       <Label>Secret</Label>
-      <div className="mdt-mt-2 mdt-flex mdt-items-center mdt-justify-between">
+      <div className="mdt-mt-space-200 mdt-flex mdt-items-center mdt-justify-between">
         <SecretDots label="Hidden credential secret" />
-        <span className="mdt-text-xs mdt-text-muted-foreground">Local store</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">Local store</span>
       </div>
     </div>
   ),

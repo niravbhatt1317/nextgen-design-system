@@ -52,32 +52,32 @@ export const Default: Story = {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Suggestions">
           <CommandItem>
-            <Icon name="calendar" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="calendar" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Calendar</span>
           </CommandItem>
           <CommandItem>
-            <Icon name="smile" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="smile" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Search Emoji</span>
           </CommandItem>
           <CommandItem>
-            <Icon name="calculator" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="calculator" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Calculator</span>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Settings">
           <CommandItem>
-            <Icon name="user" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="user" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Profile</span>
             <CommandShortcut>⌘P</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <Icon name="credit-card" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="credit-card" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Billing</span>
             <CommandShortcut>⌘B</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <Icon name="settings" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="settings" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Settings</span>
             <CommandShortcut>⌘S</CommandShortcut>
           </CommandItem>
@@ -96,17 +96,17 @@ export const Dialog: Story = {
 
     return (
       <>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           Press{' '}
-          <kbd className="mdt-pointer-events-none mdt-inline-flex mdt-h-5 mdt-select-none mdt-items-center mdt-gap-1 mdt-rounded mdt-border mdt-bg-muted mdt-px-1.5 mdt-font-mono mdt-text-size-caption mdt-font-medium mdt-text-foreground mdt-opacity-100">
-            <span className="mdt-text-xs">⌘</span>K
+          <kbd className="mdt-pointer-events-none mdt-inline-flex mdt-h-5 mdt-select-none mdt-items-center mdt-gap-space-100 mdt-rounded mdt-border mdt-bg-muted mdt-px-space-150 mdt-font-mono mdt-text-size-caption mdt-font-medium mdt-text-foreground mdt-opacity-100">
+            <span className="mdt-text-size-body-small">⌘</span>K
           </kbd>
         </p>
         <button
           onClick={() => {
             setOpen(true);
           }}
-          className="mdt-mt-4 mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90"
+          className="mdt-mt-space-400 mdt-rounded-md mdt-bg-primary mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90"
         >
           Open Command Menu
         </button>
@@ -117,15 +117,15 @@ export const Dialog: Story = {
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Suggestions">
                 <CommandItem>
-                  <Icon name="calendar" size="sm" className="mdt-mr-2" aria-hidden />
+                  <Icon name="calendar" size="sm" className="mdt-mr-space-200" aria-hidden />
                   <span>Calendar</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon name="smile" size="sm" className="mdt-mr-2" aria-hidden />
+                  <Icon name="smile" size="sm" className="mdt-mr-space-200" aria-hidden />
                   <span>Search Emoji</span>
                 </CommandItem>
                 <CommandItem>
-                  <Icon name="calculator" size="sm" className="mdt-mr-2" aria-hidden />
+                  <Icon name="calculator" size="sm" className="mdt-mr-space-200" aria-hidden />
                   <span>Calculator</span>
                 </CommandItem>
               </CommandGroup>
@@ -148,17 +148,17 @@ export const WithShortcuts: Story = {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Actions">
           <CommandItem>
-            <Icon name="file-text" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="file-text" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>New File</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <Icon name="search" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="search" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Search Files</span>
             <CommandShortcut>⌘F</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <Icon name="settings" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="settings" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Open Settings</span>
             <CommandShortcut>⌘,</CommandShortcut>
           </CommandItem>
@@ -179,12 +179,12 @@ export const MultipleGroups: Story = {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Files">
           <CommandItem>
-            <Icon name="file-text" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="file-text" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>New File</span>
             <CommandShortcut>⌘N</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <Icon name="file-text" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="file-text" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Open File</span>
             <CommandShortcut>⌘O</CommandShortcut>
           </CommandItem>
@@ -192,22 +192,22 @@ export const MultipleGroups: Story = {
         <CommandSeparator />
         <CommandGroup heading="Communication">
           <CommandItem>
-            <Icon name="mail" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="mail" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Email</span>
           </CommandItem>
           <CommandItem>
-            <Icon name="message-square" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="message-square" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Messages</span>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Settings">
           <CommandItem>
-            <Icon name="user" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="user" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Profile</span>
           </CommandItem>
           <CommandItem>
-            <Icon name="settings" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="settings" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Settings</span>
           </CommandItem>
         </CommandGroup>
@@ -224,7 +224,7 @@ export const WithSelection: Story = {
     const [selectedCommand, setSelectedCommand] = useState<string>('');
 
     return (
-      <div className="mdt-space-y-4">
+      <div className="mdt-space-y-space-400">
         <Command className="mdt-rounded-lg mdt-border mdt-shadow-md">
           <CommandInput placeholder="Select a command..." />
           <CommandList>
@@ -235,7 +235,7 @@ export const WithSelection: Story = {
                   setSelectedCommand('calendar');
                 }}
               >
-                <Icon name="calendar" size="sm" className="mdt-mr-2" aria-hidden />
+                <Icon name="calendar" size="sm" className="mdt-mr-space-200" aria-hidden />
                 <span>Open Calendar</span>
               </CommandItem>
               <CommandItem
@@ -243,7 +243,7 @@ export const WithSelection: Story = {
                   setSelectedCommand('profile');
                 }}
               >
-                <Icon name="user" size="sm" className="mdt-mr-2" aria-hidden />
+                <Icon name="user" size="sm" className="mdt-mr-space-200" aria-hidden />
                 <span>View Profile</span>
               </CommandItem>
               <CommandItem
@@ -251,14 +251,14 @@ export const WithSelection: Story = {
                   setSelectedCommand('settings');
                 }}
               >
-                <Icon name="settings" size="sm" className="mdt-mr-2" aria-hidden />
+                <Icon name="settings" size="sm" className="mdt-mr-space-200" aria-hidden />
                 <span>Open Settings</span>
               </CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>
         {selectedCommand && (
-          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-4 mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-space-400 mdt-text-size-body-large">
             <span className="mdt-font-medium">Selected: </span>
             <span className="mdt-font-mono mdt-text-primary">{selectedCommand}</span>
           </div>
@@ -279,19 +279,19 @@ export const WithDisabledItems: Story = {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Actions">
           <CommandItem>
-            <Icon name="file-text" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="file-text" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>New File</span>
           </CommandItem>
           <CommandItem disabled>
-            <Icon name="file-text" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="file-text" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Save (disabled)</span>
           </CommandItem>
           <CommandItem>
-            <Icon name="search" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="search" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Search</span>
           </CommandItem>
           <CommandItem disabled>
-            <Icon name="settings" size="sm" className="mdt-mr-2" aria-hidden />
+            <Icon name="settings" size="sm" className="mdt-mr-space-200" aria-hidden />
             <span>Settings (disabled)</span>
           </CommandItem>
         </CommandGroup>
@@ -334,9 +334,9 @@ export const CustomEmptyState: Story = {
       <CommandInput placeholder="Search for commands..." />
       <CommandList>
         <CommandEmpty>
-          <div className="mdt-py-6 mdt-text-center">
-            <p className="mdt-text-sm mdt-text-muted-foreground">No commands found.</p>
-            <p className="mdt-mt-1 mdt-text-xs mdt-text-muted-foreground">
+          <div className="mdt-py-space-600 mdt-text-center">
+            <p className="mdt-text-size-body-large mdt-text-muted-foreground">No commands found.</p>
+            <p className="mdt-mt-space-100 mdt-text-size-body-small mdt-text-muted-foreground">
               Try searching for something else.
             </p>
           </div>

@@ -124,7 +124,7 @@ export const Default: Story = {
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
-          <div className="mdt-py-4">
+          <div className="mdt-py-space-400">
             <p>Dialog content goes here. You can put any content inside.</p>
           </div>
         </DialogBody>
@@ -315,7 +315,7 @@ export const Sizes: Story = {
     const [size, setSize] = useState<'sm' | 'md' | 'lg' | 'xl' | 'full' | null>(null);
 
     return (
-      <div className="mdt-flex mdt-flex-wrap mdt-gap-2">
+      <div className="mdt-flex mdt-flex-wrap mdt-gap-space-200">
         {/* the console's MODAL_WIDTHS: sm 448 and md 512; lg, xl and full have no console twin */}
         {(['sm', 'md'] as const).map((option) => (
           <Button
@@ -389,7 +389,7 @@ export const Panel: Story = {
               <DialogTitle>Add a field</DialogTitle>
               <DialogDescription>Fields appear on every ticket in this project.</DialogDescription>
             </DialogHeader>
-            <DialogBody className="mdt-flex mdt-flex-col mdt-gap-4">
+            <DialogBody className="mdt-flex mdt-flex-col mdt-gap-space-400">
               <Callout tone="info" size="sm">
                 A field cannot be deleted once tickets have used it — it can only be hidden.
               </Callout>
@@ -474,10 +474,10 @@ export const Prompt: Story = {
               <DialogTitle>Delete {workspace}?</DialogTitle>
               <DialogDescription>This cannot be undone.</DialogDescription>
             </DialogHeader>
-            <DialogBody className="mdt-flex mdt-flex-col mdt-gap-4">
+            <DialogBody className="mdt-flex mdt-flex-col mdt-gap-space-400">
               <Callout tone="danger" size="sm">
                 Deleting it removes:
-                <ul className="mdt-mt-1.5 mdt-list-disc mdt-space-y-0.5 mdt-pl-4">
+                <ul className="mdt-mt-space-150 mdt-list-disc mdt-space-y-space-050 mdt-pl-space-400">
                   <li>3 members, immediately</li>
                   <li>12 files, permanently</li>
                   <li>Every API key issued to this workspace</li>

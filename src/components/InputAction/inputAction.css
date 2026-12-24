@@ -42,8 +42,8 @@
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--mdt-font-size-body);
+  font-weight: var(--mdt-font-weight-medium);
   line-height: 1;
   white-space: nowrap;
   /* the field value's own ink - the Input's mdt-text-neutral-130. The console wrote neutral-150 here, which its
@@ -81,7 +81,7 @@
 .mdt-inaction__words {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mdt-space-150);
   white-space: nowrap;
 }
 .mdt-inaction__words[data-swap] {

@@ -217,7 +217,7 @@ export const Exclusions: Story = {
 export const ChecksAndWarnings: Story = {
   name: 'Checks and warnings',
   render: (args) => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       <Live {...args} label="A refused value" defaultKind="host" />
       <Live {...args} label="Large CIDR" defaultKind="cidr" />
       <Live {...args} label="Entire network" defaultKind="entire" />

@@ -41,7 +41,7 @@ export const Default: Story = {};
  */
 export const Tones: Story = {
   render: () => (
-    <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-space-300">
       {FEEDBACK_TONES.map((tone) => (
         <Callout key={tone} tone={tone} title={tone}>
           The body text is the same colour here as in every other tone.
@@ -65,10 +65,10 @@ export const Tones: Story = {
  */
 export const WhatItIsFor: Story = {
   render: () => (
-    <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-space-600">
       <Callout tone="danger" title="This cannot be undone">
         Deleting <strong>Acme Production</strong> removes:
-        <ul className="mdt-mt-1.5 mdt-list-disc mdt-space-y-0.5 mdt-pl-4">
+        <ul className="mdt-mt-space-150 mdt-list-disc mdt-space-y-space-050 mdt-pl-space-400">
           <li>3 members, immediately</li>
           <li>12 files, permanently</li>
           <li>All API keys issued to this workspace</li>
@@ -91,14 +91,14 @@ export const WhatItIsFor: Story = {
           stacked label above every field turns four short settings into a
           form, which is not what a grouped block is for.
         */}
-        <div className="mdt-mt-2 mdt-flex mdt-flex-col mdt-gap-2">
+        <div className="mdt-mt-space-200 mdt-flex mdt-flex-col mdt-gap-space-200">
           {[
             { name: 'Maximum seats', value: '50' },
             { name: 'Session length', value: '8 hours' },
           ].map((setting) => (
             <div
               key={setting.name}
-              className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-4"
+              className="mdt-flex mdt-items-center mdt-justify-between mdt-gap-space-400"
             >
               <span>{setting.name}</span>
               <Input
@@ -128,7 +128,7 @@ export const WhatItIsFor: Story = {
  */
 export const WithActions: Story = {
   render: () => (
-    <div className="mdt-flex mdt-max-w-md mdt-flex-col mdt-gap-3">
+    <div className="mdt-flex mdt-max-w-md mdt-flex-col mdt-gap-space-300">
       <Callout
         tone="warning"
         title="Two members have not accepted their invite"
@@ -158,7 +158,7 @@ export const Dismissible: Story = {
     const [shown, setShown] = useState(true);
 
     return (
-      <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-3">
+      <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-space-300">
         {shown ? (
           <Callout
             tone="info"
@@ -195,7 +195,7 @@ export const OnATintedSurface: Story = {
   render: () => (
     <Callout tone="info" title="Before you continue" className="mdt-max-w-2xl">
       Two things need your attention.
-      <div className="mdt-mt-3 mdt-flex mdt-flex-col mdt-gap-2">
+      <div className="mdt-mt-space-300 mdt-flex mdt-flex-col mdt-gap-space-200">
         <Callout tone="warning" variant="outline" size="sm">
           Your billing address is incomplete.
         </Callout>
@@ -224,7 +224,7 @@ export const Announcing: Story = {
     const [failed, setFailed] = useState(false);
 
     return (
-      <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-3">
+      <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-space-300">
         <Button
           onClick={() => {
             setFailed((was) => !was);

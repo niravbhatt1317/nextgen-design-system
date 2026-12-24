@@ -38,8 +38,8 @@ describe('SecretDots', () => {
   });
 
   it.each([
-    ['sm', 'mdt-text-xs'],
-    ['md', 'mdt-text-sm'],
+    ['sm', 'mdt-text-size-body-small'],
+    ['md', 'mdt-text-size-body-large'],
   ] as const)('applies the %s size', (size, expected) => {
     const { container } = render(<SecretDots size={size} />);
     expect(container.firstChild).toHaveClass(expected);

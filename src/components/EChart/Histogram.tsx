@@ -10,6 +10,7 @@ import { BUDGET_BINS, binsOf, niceCeil } from '../Chart/histogramBins';
 import type { Bins } from '../Chart/histogramBins';
 import type { HistogramProps } from '../Chart/Chart.types';
 import '../Chart/chart.css';
+import { CHART_SIZE, CHART_WEIGHT } from './chartType';
 
 const HOSTS = { one: 'host', many: 'hosts' };
 
@@ -120,7 +121,11 @@ const build =
           interval: yMax / 2,
           axisLine: { show: false },
           axisTick: { show: false },
-          axisLabel: { color: p.mutedText, fontSize: 12, formatter: (v: number) => formatCount(v) },
+          axisLabel: {
+            color: p.mutedText,
+            fontSize: CHART_SIZE.bodySmall,
+            formatter: (v: number) => formatCount(v),
+          },
           splitLine: { lineStyle: { color: p.line } },
         },
         bandAxis(),
@@ -168,8 +173,8 @@ const build =
             label: {
               formatter: `Budget ${formatCount(budget)} ${unit}`,
               color: p.crit,
-              fontSize: 12,
-              fontWeight: 500,
+              fontSize: CHART_SIZE.bodySmall,
+              fontWeight: CHART_WEIGHT.medium,
               position: 'end' as const,
               align: flip ? ('right' as const) : ('left' as const),
               padding: flip ? [0, 4, 0, 0] : [0, 0, 0, 4],

@@ -18,7 +18,7 @@ export const buttonVariants = cva(
   [
     'mdt-btn mdt-inline-flex mdt-items-center mdt-justify-center mdt-gap-space-150',
     'mdt-whitespace-nowrap mdt-rounded-lg mdt-border mdt-border-transparent',
-    'mdt-text-[13px] mdt-font-medium mdt-leading-5',
+    'mdt-text-size-body mdt-font-medium mdt-leading-500',
     'mdt-transition-colors mdt-duration-150',
     'focus-visible:mdt-outline-none',
     'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',

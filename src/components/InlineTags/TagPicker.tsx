@@ -230,10 +230,10 @@ function Highlight({ text, query }: { text: string; query: string }) {
 
 const ROW = [
   'mdt-relative mdt-mx-space-150 mdt-flex mdt-h-[34px] mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-250',
-  'mdt-rounded-md mdt-px-space-200 mdt-text-sm mdt-text-neutral-130',
+  'mdt-rounded-md mdt-px-space-200 mdt-text-size-body-large mdt-text-neutral-130',
 ];
 const GROUP =
-  'mdt-flex mdt-justify-between mdt-px-space-350 mdt-pb-space-100 mdt-pt-space-200 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground';
+  'mdt-flex mdt-justify-between mdt-px-space-350 mdt-pb-space-100 mdt-pt-space-200 mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground';
 
 export interface TagPickerProps {
   draft: TagDraft;
@@ -300,7 +300,7 @@ export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(
           <span className="mdt-min-w-0 mdt-flex-1 mdt-truncate">
             <Highlight text={name} query={d.typed} />
           </span>
-          <span className="mdt-text-xs mdt-tabular-nums mdt-text-muted-foreground">
+          <span className="mdt-text-size-body-small mdt-tabular-nums mdt-text-muted-foreground">
             {d.counts[name] ?? (on ? 1 : 0)}
           </span>
         </div>
@@ -388,9 +388,9 @@ export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(
         {d.picks.length === 0 ? (
           <div
             data-slot="tag-picker-empty"
-            className="mdt-px-space-400 mdt-pb-space-600 mdt-pt-space-500 mdt-text-center mdt-text-[13px] mdt-leading-500 mdt-text-muted-foreground"
+            className="mdt-px-space-400 mdt-pb-space-600 mdt-pt-space-500 mdt-text-center mdt-text-size-body mdt-leading-500 mdt-text-muted-foreground"
           >
-            <b className="mdt-mb-space-050 mdt-block mdt-text-sm mdt-font-semibold mdt-text-neutral-130">
+            <b className="mdt-mb-space-050 mdt-block mdt-text-size-body-large mdt-font-semibold mdt-text-neutral-130">
               No tags yet
             </b>
             Type a word to create the first one.
@@ -398,7 +398,7 @@ export const TagPicker = forwardRef<HTMLDivElement, TagPickerProps>(
         ) : null}
         <div className="mdt-flex mdt-shrink-0 mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-border-t mdt-border-neutral-30 mdt-py-space-200 mdt-pl-space-350 mdt-pr-space-200">
           <span
-            className="mdt-text-xs mdt-tabular-nums mdt-text-muted-foreground"
+            className="mdt-text-size-body-small mdt-tabular-nums mdt-text-muted-foreground"
             data-slot="tag-picker-diff"
           >
             {diff}

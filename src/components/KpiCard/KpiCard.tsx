@@ -48,8 +48,8 @@ export function formatKpiValue(n: number): string {
  * still reads as the figure, not as body text.
  */
 const VALUE_TYPE: Record<KpiCardSize, string> = {
-  md: 'mdt-text-2xl mdt-font-medium mdt-leading-700',
-  sm: 'mdt-text-base mdt-font-semibold mdt-leading-6',
+  md: 'mdt-text-size-display mdt-font-medium mdt-leading-700',
+  sm: 'mdt-text-size-heading-small mdt-font-semibold mdt-leading-600',
 };
 
 const SETTINGS_GEAR = (

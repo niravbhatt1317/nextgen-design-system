@@ -127,7 +127,7 @@ describe('ActionCard', () => {
     expect(card).not.toHaveClass('mdt-rounded-xl');
     expect(container.querySelector('.mdt-size-9')).toBeNull();
     expect(screen.getByText('https://vault.acme.io/v1/secret/metadata').parentElement).toHaveClass(
-      'mdt-text-xs'
+      'mdt-text-size-body-small'
     );
     expect(screen.getByText('Synced moments ago')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sync now' })).toBeInTheDocument();

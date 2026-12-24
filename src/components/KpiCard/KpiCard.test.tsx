@@ -113,8 +113,11 @@ describe('KpiCard size', () => {
   it('draws the 24px figure by default', () => {
     const { container } = render(<KpiCard label="Total users" value={8200} />);
     expect(card(container)).toHaveAttribute('data-size', 'md');
-    expect(screen.getByText('8.2k')).toHaveClass('mdt-text-2xl', 'mdt-font-medium');
-    expect(screen.getByText('8.2k')).not.toHaveClass('mdt-text-base', 'mdt-font-semibold');
+    expect(screen.getByText('8.2k')).toHaveClass('mdt-text-size-display', 'mdt-font-medium');
+    expect(screen.getByText('8.2k')).not.toHaveClass(
+      'mdt-text-size-heading-small',
+      'mdt-font-semibold'
+    );
   });
 
   it('sm steps the number down to 16/24 at 600 and leaves the label and hint alone', () => {
@@ -123,8 +126,13 @@ describe('KpiCard size', () => {
     );
     expect(card(container)).toHaveAttribute('data-size', 'sm');
     const value = screen.getByText('12');
-    expect(value).toHaveClass('kpi-value', 'mdt-text-base', 'mdt-leading-6', 'mdt-font-semibold');
-    expect(value).not.toHaveClass('mdt-text-2xl', 'mdt-font-medium');
+    expect(value).toHaveClass(
+      'kpi-value',
+      'mdt-text-size-heading-small',
+      'mdt-leading-600',
+      'mdt-font-semibold'
+    );
+    expect(value).not.toHaveClass('mdt-text-size-display', 'mdt-font-medium');
     expect(screen.getByText('Sites')).toHaveClass('mdt-text-size-body-small');
     expect(screen.getByText('across three regions')).toHaveClass('mdt-text-size-body-small');
   });
@@ -141,8 +149,8 @@ describe('KpiCard size', () => {
       />
     );
     expect(screen.getByRole('group', { name: 'Structure' })).toHaveAttribute('data-size', 'sm');
-    expect(screen.getByText('12')).toHaveClass('mdt-text-base');
-    expect(screen.getByText('48')).toHaveClass('mdt-text-base');
+    expect(screen.getByText('12')).toHaveClass('mdt-text-size-heading-small');
+    expect(screen.getByText('48')).toHaveClass('mdt-text-size-heading-small');
   });
 
   it('a card holding a chart keeps the 24px figure, on every segment', () => {
@@ -157,8 +165,8 @@ describe('KpiCard size', () => {
       />
     );
     expect(card(container)).toHaveAttribute('data-size', 'md');
-    expect(screen.getByText('7.6k')).toHaveClass('mdt-text-2xl');
-    expect(screen.getByText('8.2k')).toHaveClass('mdt-text-2xl');
+    expect(screen.getByText('7.6k')).toHaveClass('mdt-text-size-display');
+    expect(screen.getByText('8.2k')).toHaveClass('mdt-text-size-display');
   });
 });
 
@@ -182,7 +190,7 @@ describe('KpiCard variant', () => {
     expect(c).toHaveClass('mdt-bg-neutral-10', 'mdt-border-0', 'mdt-rounded-xl');
     expect(c).not.toHaveClass('mdt-border-neutral-30', 'mdt-bg-card');
     expect(c.style.minWidth).toBe(`${String(KPI_FLOOR)}px`);
-    expect(screen.getByText('8.2k')).toHaveClass('mdt-text-2xl');
+    expect(screen.getByText('8.2k')).toHaveClass('mdt-text-size-display');
   });
 
   it('filled reaches a group, and a clickable segment keeps its switch', async () => {

@@ -329,7 +329,7 @@ const PANEL_MIN = 240;
  * neutral-70, before). */
 const LABEL_INK = 'mdt-text-neutral-90';
 const PRE = cn(
-  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-px-space-050 mdt-text-[13px] mdt-font-medium',
+  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-px-space-050 mdt-text-size-body mdt-font-medium',
   LABEL_INK
 );
 /* the And / Or switch: a 32 chip, 8 in, with the exchange glyph. Its look lives in `switchLook`, which the Any / All
@@ -857,7 +857,9 @@ export function AdvancedFilter<Row = unknown>({
       }}
     >
       <div className="mdt-mb-space-400 mdt-flex mdt-h-7 mdt-items-center mdt-justify-between">
-        <h3 className="mdt-m-space-0 mdt-text-sm mdt-font-medium mdt-text-neutral-90">{title}</h3>
+        <h3 className="mdt-m-space-0 mdt-text-size-body-large mdt-font-medium mdt-text-neutral-90">
+          {title}
+        </h3>
         {/* the ✕ (Pranjal, 2026-09-26: "a cross ghost icon cta"): the same 28 box as the row's ✕ and the three-dot */}
         <button
           type="button"
@@ -897,7 +899,7 @@ export function AdvancedFilter<Row = unknown>({
                   >
                     <span
                       className={cn(
-                        'mdt-text-xs mdt-font-semibold mdt-uppercase mdt-tracking-caps',
+                        'mdt-text-size-body-small mdt-font-semibold mdt-uppercase mdt-tracking-caps',
                         LABEL_INK
                       )}
                       data-group-label=""

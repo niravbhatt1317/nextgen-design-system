@@ -18,14 +18,16 @@ const RISING = Array.from({ length: 48 }, (_, i) =>
 const FLAT = Array.from({ length: 48 }, () => 12);
 
 const Row = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="mdt-mb-6">
-    <h3 className="mdt-mb-2 mdt-text-sm mdt-font-semibold mdt-text-foreground">{title}</h3>
-    <div className="mdt-flex mdt-flex-wrap mdt-items-end mdt-gap-6">{children}</div>
+  <section className="mdt-mb-space-600">
+    <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+      {title}
+    </h3>
+    <div className="mdt-flex mdt-flex-wrap mdt-items-end mdt-gap-space-600">{children}</div>
   </section>
 );
 const Cell = ({ name, children }: { name: string; children: ReactNode }) => (
-  <div className="mdt-flex mdt-w-40 mdt-flex-col mdt-gap-1">
-    <span className="mdt-text-xs mdt-text-muted-foreground">{name}</span>
+  <div className="mdt-flex mdt-w-40 mdt-flex-col mdt-gap-space-100">
+    <span className="mdt-text-size-body-small mdt-text-muted-foreground">{name}</span>
     {children}
   </div>
 );
@@ -72,7 +74,7 @@ export const Default: Story = {};
 /** The three sizes, one per place the console draws a line. */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       <Row title="cell — a table column's width, 28 tall">
         <div className="mdt-w-40">
           <Sparkline label="CPU" unit="%" points={CPU} />
@@ -220,7 +222,7 @@ export const Empty: Story = {
 /** In a KpiCard, as the Collector Health tab draws its four measures. */
 export const InAKpiCard: Story = {
   render: () => (
-    <div className="mdt-grid mdt-max-w-xl mdt-grid-cols-2 mdt-gap-3">
+    <div className="mdt-grid mdt-max-w-xl mdt-grid-cols-2 mdt-gap-space-300">
       <KpiCard
         label="Queue"
         value="642"

@@ -82,19 +82,21 @@ const NOTES: { name: string; measure: string; text: ReactNode }[] = [
 ];
 
 const Notes = () => (
-  <dl className="mdt-m-0 mdt-divide-y mdt-divide-border mdt-border-y mdt-border-border">
+  <dl className="mdt-m-space-0 mdt-divide-y mdt-divide-border mdt-border-y mdt-border-border">
     {NOTES.map((n) => (
       <div
         key={n.name}
-        className="mdt-grid mdt-gap-x-8 mdt-gap-y-2 mdt-py-5 sm:mdt-grid-cols-[180px_minmax(0,1fr)]"
+        className="mdt-grid mdt-gap-x-space-800 mdt-gap-y-space-200 mdt-py-space-500 sm:mdt-grid-cols-[180px_minmax(0,1fr)]"
       >
-        <dt className="mdt-flex mdt-flex-col mdt-gap-1">
-          <b className="mdt-text-base mdt-font-semibold mdt-leading-6 mdt-text-foreground">
+        <dt className="mdt-flex mdt-flex-col mdt-gap-space-100">
+          <b className="mdt-text-size-heading-small mdt-font-semibold mdt-leading-600 mdt-text-foreground">
             {n.name}
           </b>
-          <span className={`mdt-font-mono mdt-text-xs mdt-leading-5 ${PINK}`}>{n.measure}</span>
+          <span className={`mdt-font-mono mdt-text-size-body-small mdt-leading-500 ${PINK}`}>
+            {n.measure}
+          </span>
         </dt>
-        <dd className="mdt-m-0 mdt-text-sm mdt-leading-6 mdt-text-neutral-90 [&_b]:mdt-font-semibold [&_b]:mdt-text-foreground">
+        <dd className="mdt-m-space-0 mdt-text-size-body-large mdt-leading-600 mdt-text-neutral-90 [&_b]:mdt-font-semibold [&_b]:mdt-text-foreground">
           {n.text}
         </dd>
       </div>
@@ -170,7 +172,7 @@ const FigureDrawer = () => {
         </SheetTitle>
       </SheetHeader>
       <SheetBand>
-        <div className="mdt-py-3">
+        <div className="mdt-py-space-300">
           <Stepper
             layout="underline"
             current={1}
@@ -196,7 +198,7 @@ const FigureDrawer = () => {
             />
             <SheetBand hairline={false}>
               <SheetIdentity
-                className="mdt-pb-4 mdt-pt-5"
+                className="mdt-pb-space-400 mdt-pt-space-500"
                 mark={<IconTile icon={<Icon name="layers" />} tone="blue" size="xl" />}
                 name="Header section"
                 status={<Badge size="sm">a pill for state</Badge>}
@@ -241,7 +243,7 @@ const FigureDrawer = () => {
         tab={tab}
       >
         <KpiRow n={3} />
-        <div className="mdt-flex mdt-flex-col mdt-gap-3">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <Row key={n} title={`Body row ${String(n)}`} />
           ))}
@@ -351,7 +353,7 @@ export const AnatomyFigure = () => {
             style={{ top: t.line, width: WIDTH * scale + 16 }}
           />
           <span
-            className="mdt-absolute mdt-flex mdt-flex-col mdt-gap-0.5 mdt-font-mono mdt-text-xs mdt-leading-4"
+            className="mdt-absolute mdt-flex mdt-flex-col mdt-gap-space-050 mdt-font-mono mdt-text-size-body-small mdt-leading-400"
             style={{ top: t.top, left: WIDTH * scale + 20, width: TAGS_W - 20 }}
           >
             <b className={`mdt-font-semibold ${PINK}`}>— {t.name}</b>
@@ -365,18 +367,18 @@ export const AnatomyFigure = () => {
 
 /** The anatomy block: the heading, the four notes on the left, the redlined figure on the right. */
 export const Anatomy = () => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-8 mdt-font-sans">
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-800 mdt-font-sans">
     <div className="mdt-max-w-3xl">
-      <h2 className="mdt-m-0 mdt-text-3xl mdt-font-semibold mdt-leading-900 mdt-tracking-tight mdt-text-foreground">
+      <h2 className="mdt-m-space-0 mdt-text-size-display-large mdt-font-semibold mdt-leading-900 mdt-tracking-tight mdt-text-foreground">
         Four sections, top to bottom
       </h2>
-      <p className="mdt-mt-3 mdt-text-base mdt-leading-7 mdt-text-neutral-90">
+      <p className="mdt-mt-space-300 mdt-text-size-heading-small mdt-leading-700 mdt-text-neutral-90">
         The header and the footer are fixed. Everything between them is one scroller: banners, the
         header section, the tab strip and the body. The tab strip sticks to the top of the scroller
         once what is above it has scrolled off.
       </p>
     </div>
-    <div className="mdt-grid mdt-gap-10 xl:mdt-grid-cols-[minmax(0,1fr)_760px]">
+    <div className="mdt-grid mdt-gap-space-1000 xl:mdt-grid-cols-[minmax(0,1fr)_760px]">
       <Notes />
       <AnatomyFigure />
     </div>

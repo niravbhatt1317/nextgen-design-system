@@ -59,9 +59,9 @@ export const badgeVariants = cva(
        * one TagPill's icon wears; the 4px gap is small's own.
        */
       size: {
-        sm: 'mdt-h-5 mdt-min-w-5 mdt-gap-space-100 mdt-px-space-200 mdt-text-xs [&_svg]:mdt-size-3',
-        md: 'mdt-h-6 mdt-min-w-6 mdt-gap-space-150 mdt-px-space-250 mdt-text-xs [&_svg]:mdt-size-3.5',
-        lg: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-150 mdt-px-space-300 mdt-text-sm [&_svg]:mdt-size-4',
+        sm: 'mdt-h-5 mdt-min-w-5 mdt-gap-space-100 mdt-px-space-200 mdt-text-size-body-small [&_svg]:mdt-size-3',
+        md: 'mdt-h-6 mdt-min-w-6 mdt-gap-space-150 mdt-px-space-250 mdt-text-size-body-small [&_svg]:mdt-size-3.5',
+        lg: 'mdt-h-7 mdt-min-w-7 mdt-gap-space-150 mdt-px-space-300 mdt-text-size-body-large [&_svg]:mdt-size-4',
       },
       /* THE SPACING STEPS ARE TOKENS (2026-12-16) - gap and padding read
        * --mdt-space-*, the first components to do so. Every value is the one

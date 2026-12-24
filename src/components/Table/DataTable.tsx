@@ -76,7 +76,7 @@ import type { TableColumnDef, TableSortDirection } from './Table.types';
  * the two cannot drift apart.
  */
 const MENU_HEADING =
-  'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-50';
+  'mdt-px-space-250 mdt-pb-space-100 mdt-pt-space-150 mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-50';
 
 const ACTION_WIDTH = 100;
 const NAME_KEY = '__name';
@@ -838,10 +838,12 @@ function DataTable<Row>({
             aria-label="Filters"
           >
             <div className="mdt-mb-space-100 mdt-flex mdt-items-center mdt-justify-between">
-              <span className="mdt-text-base mdt-font-semibold mdt-text-neutral-130">Filters</span>
+              <span className="mdt-text-size-heading-small mdt-font-semibold mdt-text-neutral-130">
+                Filters
+              </span>
               <button
                 type="button"
-                className="-mdt-mr-space-150 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-150 mdt-py-space-050 mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-neutral-10"
+                className="-mdt-mr-space-150 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-150 mdt-py-space-050 mdt-text-size-body mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-neutral-10"
                 onClick={() => {
                   setTicked({});
                   resetPaging();
@@ -852,7 +854,7 @@ function DataTable<Row>({
             </div>
             {filters.map((g) => (
               <div key={g.key}>
-                <div className="mdt-mb-space-050 mdt-mt-space-250 mdt-text-xs mdt-font-medium mdt-text-neutral-90">
+                <div className="mdt-mb-space-050 mdt-mt-space-250 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90">
                   {g.label}
                 </div>
                 {g.options.map((o) => {
@@ -860,7 +862,7 @@ function DataTable<Row>({
                   return (
                     <label
                       key={o}
-                      className="mdt-flex mdt-min-h-[34px] mdt-cursor-pointer mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-px-space-100 mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10"
+                      className="mdt-flex mdt-min-h-[34px] mdt-cursor-pointer mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-px-space-100 mdt-text-size-body mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10"
                     >
                       <Checkbox
                         className="mdt-border-neutral-40"
@@ -1023,7 +1025,7 @@ function DataTable<Row>({
                           : qf.options;
                         if (shown.length === 0) {
                           return (
-                            <div className="mdt-px-space-250 mdt-py-space-200 mdt-text-[13px] mdt-text-neutral-60">
+                            <div className="mdt-px-space-250 mdt-py-space-200 mdt-text-size-body mdt-text-neutral-60">
                               No matches
                             </div>
                           );
@@ -1036,7 +1038,7 @@ function DataTable<Row>({
                          always has: a person sees at a glance which values are on and
                          that several can be. The menu's own tick, which only appears
                          once checked, is hidden in favour of the box. */
-                            className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
+                            className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body mdt-font-medium [&>span:first-child]:mdt-hidden"
                             checked={set.has(o)}
                             onSelect={(e) => {
                               e.preventDefault();
@@ -1432,7 +1434,7 @@ function DataTable<Row>({
       {drag.drag && (
         <>
           <div
-            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-[11px] mdt-leading-400 mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)]"
+            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-size-caption mdt-leading-400 mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)]"
             style={{ left: drag.drag.x - 20, top: drag.drag.y - 20 }}
             aria-hidden="true"
           >

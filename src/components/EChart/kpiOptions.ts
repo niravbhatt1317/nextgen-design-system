@@ -2,6 +2,7 @@ import type { EChartsOption } from 'echarts';
 import { bandAxis, hiddenTwin, hoverBand } from './likenessParts';
 import type { ChartPalette } from './chartTheme';
 import type { KpiGaugeZone } from '../KpiCard/KpiCard.types';
+import { CHART_SIZE, CHART_WEIGHT } from './chartType';
 
 /**
  * The options behind the KpiCard's four charts, apart from the components that render them.
@@ -199,12 +200,26 @@ export const halfOption =
             /* E-04 (the per-cent sign) and E-05 (the caption below), both 10.
                Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
             rich: {
-              n: { fontSize: 14, fontWeight: 600, color: p.numberInk },
-              pc: { fontSize: 10, fontWeight: 500, color: p.numberInk, padding: [3, 0, 0, 0] },
+              n: {
+                fontSize: CHART_SIZE.bodyLarge,
+                fontWeight: CHART_WEIGHT.semibold,
+                color: p.numberInk,
+              },
+              pc: {
+                fontSize: 10,
+                fontWeight: CHART_WEIGHT.medium,
+                color: p.numberInk,
+                padding: [3, 0, 0, 0],
+              },
             },
           },
           /* the same baseline-against-centre correction, measured at 5 for the caption */
-          title: { offsetCenter: [0, -2], color: p.captionInk, fontSize: 10, fontWeight: 500 },
+          title: {
+            offsetCenter: [0, -2],
+            color: p.captionInk,
+            fontSize: 10,
+            fontWeight: CHART_WEIGHT.medium,
+          },
           data: [{ value: shown, name: caption }],
         },
       ],
@@ -294,12 +309,22 @@ export const zonesOption =
                8.5 in the 120 viewBox, shown at 104. They are this drawing's scale, not sizes.
                Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
             rich: {
-              n: { fontSize: 13, fontWeight: 600, color: p.text },
-              pc: { fontSize: 8.7, fontWeight: 500, color: p.text, padding: [3.5, 0, 0, 0] },
+              n: { fontSize: CHART_SIZE.body, fontWeight: CHART_WEIGHT.semibold, color: p.text },
+              pc: {
+                fontSize: 8.7,
+                fontWeight: CHART_WEIGHT.medium,
+                color: p.text,
+                padding: [3.5, 0, 0, 0],
+              },
             },
           },
           /* and the zone's word at y=64, four below it */
-          title: { offsetCenter: [0, 3.9], color: wordInk, fontSize: 8.2, fontWeight: 600 },
+          title: {
+            offsetCenter: [0, 3.9],
+            color: wordInk,
+            fontSize: 8.2,
+            fontWeight: CHART_WEIGHT.semibold,
+          },
           data: [{ value: shown, name: zone?.word ?? '' }],
         },
       ],
@@ -358,11 +383,20 @@ export const ringOption =
             offsetCenter: [0, 0],
             formatter: (v: number) => `{n|${String(Math.round(v))}}{pc|%}`,
             rich: {
-              n: { fontSize: 30, fontWeight: 600, color: p.text },
+              n: {
+                fontSize: CHART_SIZE.displayLarge,
+                fontWeight: CHART_WEIGHT.semibold,
+                color: p.text,
+              },
               /* The CSS puts the per-cent sign on the NUMBER's baseline as a `tspan`; a rich block
                  is centred on its own line instead, which left it 5.5 high — measured. The padding
                  drops it onto the same baseline, and the 1 on the left is the original's `dx`. */
-              pc: { fontSize: 15, fontWeight: 500, color: p.text, padding: [11, 0, 0, 1] },
+              pc: {
+                fontSize: CHART_SIZE.bodyLarge,
+                fontWeight: CHART_WEIGHT.medium,
+                color: p.text,
+                padding: [11, 0, 0, 1],
+              },
             },
           },
           title: { show: false },

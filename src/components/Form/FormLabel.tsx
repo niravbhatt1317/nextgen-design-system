@@ -9,7 +9,7 @@ import type { FormLabelProps } from './Form.types';
  */
 export const formLabelVariants = cva(
   [
-    'mdt-text-sm mdt-leading-none',
+    'mdt-text-size-body-large mdt-leading-flat',
     'peer-disabled:mdt-cursor-not-allowed peer-disabled:mdt-opacity-70',
   ],
   {

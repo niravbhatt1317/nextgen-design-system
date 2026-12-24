@@ -216,7 +216,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
         {label && (
           <label
             htmlFor={comboboxId}
-            className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90"
+            className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
           >
             {label}
             {/* the field carries aria-required itself, so the mark stays quiet */}
@@ -393,7 +393,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
               className="mdt-max-h-[300px] mdt-overflow-y-auto mdt-overflow-x-hidden mdt-p-space-100"
             >
               {shown.length === 0 ? (
-                <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
                   {empty}
                 </div>
               ) : (
@@ -407,7 +407,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                       {heading && (
                         <div
                           role="presentation"
-                          className="mdt-px-space-200 mdt-py-space-150 mdt-text-xs mdt-font-semibold mdt-text-muted-foreground"
+                          className="mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-small mdt-font-semibold mdt-text-muted-foreground"
                         >
                           {option.group}
                         </div>
@@ -432,7 +432,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                         }}
                         className={cn(
                           'mdt-relative mdt-flex mdt-w-full mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-200',
-                          'mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-sm mdt-text-foreground mdt-outline-none',
+                          'mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
                           i === active && 'mdt-bg-neutral-10',
                           option.disabled && 'mdt-pointer-events-none mdt-opacity-50',
                           /* the pick on the pale ground in every state, its tick at the right (2026-10-21) */
@@ -451,7 +451,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                             <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col">
                               <span className="mdt-truncate">{option.label}</span>
                               {option.description && (
-                                <span className="mdt-text-xs mdt-text-muted-foreground">
+                                <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                                   {option.description}
                                 </span>
                               )}
@@ -473,7 +473,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the Select's alert mark, 12, before the message */}
@@ -487,7 +487,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

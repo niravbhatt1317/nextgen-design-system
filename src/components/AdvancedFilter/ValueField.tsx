@@ -108,19 +108,19 @@ const NAMES: Record<FilterMatch, string> = {
 };
 
 /* the label ink of the panel (neutral-90), at the panel's 13 */
-const QUIET = 'mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90';
+const QUIET = 'mdt-text-size-body mdt-leading-500 mdt-text-neutral-90';
 /* a keyboard stop wears the panel's own focus mark (the 28 box's) */
 const FOCUS =
   'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none';
 /* the Select's pill and its "+N", class for class (Select.tsx renderPill / renderSelectedValueDisplay) */
 const PILL =
-  'mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-xs mdt-font-medium mdt-text-neutral-90';
+  'mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90';
 const OVERFLOW =
-  'mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-space-150 mdt-text-xs mdt-font-medium mdt-text-neutral-90';
+  'mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-space-150 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90';
 /* the Select's option row (Select.tsx OPTION_ITEM_*): 8 above and below, the words left on one line */
 const OPTION = cn(
   'mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-text-left',
-  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-sm mdt-text-foreground mdt-outline-none',
+  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
   'hover:mdt-bg-neutral-10 focus-visible:mdt-bg-neutral-10',
   /* a picked row keeps its pale ground under the keyboard too, so the keyboard's place is an inner line */
   'focus-visible:mdt-shadow-[inset_0_0_0_1px_hsl(var(--mdt-primary))]'
@@ -561,7 +561,7 @@ export function ValueField({
                   );
                 })}
                 {total === 0 && (
-                  <div className="mdt-py-space-600 mdt-text-center mdt-text-sm mdt-text-neutral-90">
+                  <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-neutral-90">
                     No options
                   </div>
                 )}

@@ -114,7 +114,7 @@ export const ChipInput = ({
           aria-invalid={error ? true : undefined}
           placeholder={values.length ? '' : placeholder}
           className={cn(
-            'mdt-h-6 mdt-min-w-0 mdt-shrink-0 mdt-grow mdt-basis-32 mdt-border-none mdt-bg-transparent mdt-text-sm mdt-text-neutral-130 mdt-outline-none placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed',
+            'mdt-h-6 mdt-min-w-0 mdt-shrink-0 mdt-grow mdt-basis-32 mdt-border-none mdt-bg-transparent mdt-text-size-body-large mdt-text-neutral-130 mdt-outline-none placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed',
             /* after a chip the caret sits 4 past it; in an empty box the placeholder sits 12 in, a field's own inset */
             values.length ? 'mdt-px-space-100' : 'mdt-px-space-250',
             mono && 'mdt-font-mono'
@@ -132,7 +132,7 @@ export const ChipInput = ({
       </div>
       {error && (
         <p
-          className="mdt-m-space-0 mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+          className="mdt-m-space-0 mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
           role="alert"
         >
           <Icon

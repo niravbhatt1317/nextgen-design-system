@@ -47,8 +47,8 @@ export const toastVariants = cva(
        * inline in a form.
        */
       size: {
-        sm: 'mdt-gap-space-250 mdt-px-space-300 mdt-py-space-250 mdt-text-xs mdt-leading-450',
-        md: 'mdt-gap-space-300 mdt-px-space-350 mdt-py-space-300 mdt-text-sm mdt-leading-500',
+        sm: 'mdt-gap-space-250 mdt-px-space-300 mdt-py-space-250 mdt-text-size-body-small mdt-leading-450',
+        md: 'mdt-gap-space-300 mdt-px-space-350 mdt-py-space-300 mdt-text-size-body-large mdt-leading-500',
       },
     },
     defaultVariants: { tone: 'neutral', size: 'sm' },
@@ -61,8 +61,8 @@ const ICON_SIZE: Record<ToastSize, string> = {
 };
 
 const TITLE_SIZE: Record<ToastSize, string> = {
-  sm: 'mdt-text-xs',
-  md: 'mdt-text-sm',
+  sm: 'mdt-text-size-body-small',
+  md: 'mdt-text-size-body-large',
 };
 
 /**
@@ -97,8 +97,8 @@ export const ToastBody = ({
         <span
           className={cn(
             glyphClass,
-            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-none [&>svg]:mdt-h-full [&>svg]:mdt-w-full',
-            size === 'sm' ? 'mdt-text-[14px]' : 'mdt-text-[16px]'
+            'mdt-inline-flex mdt-items-center mdt-justify-center mdt-leading-flat [&>svg]:mdt-h-full [&>svg]:mdt-w-full',
+            size === 'sm' ? 'mdt-text-size-body-large' : 'mdt-text-size-heading-small'
           )}
           aria-hidden="true"
         >

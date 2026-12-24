@@ -8,6 +8,7 @@ import type { ChartPalette } from './chartTheme';
 import { formatCount, shareOf } from '../Chart/chartFormat';
 import type { BarListProps, BarListRow } from '../Chart/Chart.types';
 import '../Chart/chart.css';
+import { CHART_SIZE } from './chartType';
 
 /* ── The row, out of `chart.css` ──────────────────────────────────────────────
    `.mdt-chart-bar` is 4px of padding, a 20px line box and 4px again; the list
@@ -177,7 +178,7 @@ const build =
           axisPointer: { show: false },
           axisLabel: {
             color: p.text,
-            fontSize: 13,
+            fontSize: CHART_SIZE.body,
             align: 'left',
             /* INSIDE the plot now, which a negative margin is how an axis says. The plot is the
                whole host, so this is the row's own 8px pad and nothing else — the one number here
@@ -187,7 +188,7 @@ const build =
             overflow: 'truncate',
             formatter: (v: string, i: number) =>
               rows[i]?.current === true ? `${v} {q|current}` : v,
-            rich: { q: { color: p.mutedText, fontSize: 12 } },
+            rich: { q: { color: p.mutedText, fontSize: CHART_SIZE.bodySmall } },
           },
         },
         ...valueColumns(rows, total, p),

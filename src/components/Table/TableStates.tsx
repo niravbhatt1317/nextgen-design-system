@@ -88,16 +88,18 @@ function TableBlank({ kind, title, body, action, onAction }: TableBlankProps) {
       >
         <Icon name={c.icon} size={22} />
       </span>
-      <span className="mdt-text-sm mdt-font-semibold mdt-leading-500 mdt-text-neutral-130">
+      <span className="mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-neutral-130">
         {title ?? c.title}
       </span>
-      <span className="mdt-max-w-[360px] mdt-text-xs mdt-text-faint">{body ?? c.body}</span>
+      <span className="mdt-max-w-[360px] mdt-text-size-body-small mdt-text-faint">
+        {body ?? c.body}
+      </span>
       {onAction && (
         <button
           type="button"
           onClick={onAction}
           className={cn(
-            'mdt-mt-space-300 mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-lg mdt-border mdt-border-solid mdt-px-space-300 mdt-text-[13px] mdt-font-medium',
+            'mdt-mt-space-300 mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-lg mdt-border mdt-border-solid mdt-px-space-300 mdt-text-size-body mdt-font-medium',
             primary
               ? 'mdt-border-neutral-150 mdt-bg-neutral-150 mdt-text-primary-foreground'
               : 'mdt-border-neutral-30 mdt-bg-background mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10'

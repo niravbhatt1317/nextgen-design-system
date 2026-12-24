@@ -88,7 +88,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
     return (
       <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
-          <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <label htmlFor={id} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             {label}
           </label>
         )}
@@ -168,7 +168,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10) */}
@@ -182,7 +182,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

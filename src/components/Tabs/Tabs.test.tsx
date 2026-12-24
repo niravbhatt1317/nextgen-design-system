@@ -244,8 +244,8 @@ describe('underline geometry (K-Tabs-06, 08)', () => {
 });
 
 describe('option B: labels on the content edge, the line under the label (Pranjal 2026-10-14)', () => {
-  const FIRST_TAB = '[&>[role=tab]:first-child]:-mdt-ms-3';
-  const FIRST_WRAPPED_TAB = '[&>:first-child:has(>[role=tab])]:-mdt-ms-3';
+  const FIRST_TAB = '[&>[role=tab]:first-child]:-mdt-ms-space-300';
+  const FIRST_WRAPPED_TAB = '[&>:first-child:has(>[role=tab])]:-mdt-ms-space-300';
 
   it('steps the first tab 12 into the margin - its own padding - so its label starts on the edge', () => {
     render(three());
@@ -260,7 +260,7 @@ describe('option B: labels on the content edge, the line under the label (Pranja
   it('leaves the strip and its hairline where they are - only the first tab steps out', () => {
     render(three());
     expect(list()).toHaveClass('mdt-w-full', 'mdt-border-b');
-    expect(list()).not.toHaveClass('-mdt-ms-3');
+    expect(list()).not.toHaveClass('-mdt-ms-space-300');
     expect(list()).not.toHaveClass('-mdt-ml-space-300');
   });
 
@@ -448,9 +448,9 @@ describe('the icon and the count (K-Tabs-13, 14, 20)', () => {
       'mdt-h-[18px]',
       'mdt-min-w-[18px]',
       'mdt-rounded-[9px]',
-      'mdt-text-[11px]',
+      'mdt-text-size-caption',
       'mdt-font-semibold',
-      'mdt-leading-none'
+      'mdt-leading-flat'
     );
     expect(tab('Grants').lastElementChild).toBe(count);
   });

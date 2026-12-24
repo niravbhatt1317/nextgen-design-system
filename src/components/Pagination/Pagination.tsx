@@ -18,7 +18,7 @@ const paginationLinkVariants = cva(
   [
     'mdt-inline-flex mdt-items-center mdt-justify-center',
     'mdt-h-9 mdt-min-w-9 mdt-px-space-300',
-    'mdt-rounded-md mdt-text-sm mdt-font-medium',
+    'mdt-rounded-md mdt-text-size-body-large mdt-font-medium',
     'mdt-transition-colors',
     'focus-visible:mdt-outline-none focus-visible:mdt-ring-2',
     'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
@@ -33,9 +33,9 @@ const paginationLinkVariants = cva(
         active: 'mdt-bg-primary mdt-text-primary-foreground hover:mdt-bg-primary/90',
       },
       size: {
-        sm: 'mdt-h-8 mdt-min-w-8 mdt-px-space-200 mdt-text-xs',
-        md: 'mdt-h-9 mdt-min-w-9 mdt-px-space-300 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-min-w-10 mdt-px-space-400 mdt-text-base',
+        sm: 'mdt-h-8 mdt-min-w-8 mdt-px-space-200 mdt-text-size-body-small',
+        md: 'mdt-h-9 mdt-min-w-9 mdt-px-space-300 mdt-text-size-body-large',
+        lg: 'mdt-h-10 mdt-min-w-10 mdt-px-space-400 mdt-text-size-heading-small',
       },
     },
     defaultVariants: {

@@ -6638,7 +6638,7 @@
       "file": "src/components/HoverCard/HoverCard.tsx",
       "area": "HoverCard",
       "summary": "HoverCardContent - the content container for the hover card.",
-      "doc": "HoverCardContent - the content container for the hover card. ```tsx <HoverCard> <HoverCardTrigger asChild> <Button variant=\"link\">@username</Button> </HoverCardTrigger> <HoverCardContent> <div className=\"mdt-flex mdt-gap-space-400\"> <img src=\"avatar.jpg\" className=\"mdt-h-12 mdt-w-12 mdt-rounded-full\" /> <div> <h4 className=\"mdt-font-semibold\">Username</h4> <p className=\"mdt-text-sm mdt-text-muted-foreground\">Bio text here</p> </div> </div> </HoverCardContent> </HoverCard> ```",
+      "doc": "HoverCardContent - the content container for the hover card. ```tsx <HoverCard> <HoverCardTrigger asChild> <Button variant=\"link\">@username</Button> </HoverCardTrigger> <HoverCardContent> <div className=\"mdt-flex mdt-gap-space-400\"> <img src=\"avatar.jpg\" className=\"mdt-h-12 mdt-w-12 mdt-rounded-full\" /> <div> <h4 className=\"mdt-font-semibold\">Username</h4> <p className=\"mdt-text-size-body-large mdt-text-muted-foreground\">Bio text here</p> </div> </div> </HoverCardContent> </HoverCard> ```",
       "props": [
         "children",
         "side",

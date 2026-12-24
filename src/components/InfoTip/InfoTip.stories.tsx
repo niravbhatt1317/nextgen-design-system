@@ -36,7 +36,7 @@ const meta: Meta<typeof InfoTip> = {
   },
   decorators: [
     (Story) => (
-      <div className="mdt-flex mdt-min-h-[220px] mdt-items-start mdt-justify-center mdt-pt-6">
+      <div className="mdt-flex mdt-min-h-[220px] mdt-items-start mdt-justify-center mdt-pt-space-600">
         <Story />
       </div>
     ),
@@ -52,9 +52,9 @@ export const Default: Story = {};
 export const InContext: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-w-[24rem] mdt-flex-col mdt-gap-6">
-      <div className="mdt-flex mdt-items-center mdt-gap-1">
-        <h3 className="mdt-m-0 mdt-text-base mdt-font-semibold mdt-text-foreground">
+    <div className="mdt-flex mdt-w-[24rem] mdt-flex-col mdt-gap-space-600">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-100">
+        <h3 className="mdt-m-space-0 mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
           Security policy
         </h3>
         <InfoTip label="About Security policy">
@@ -62,8 +62,8 @@ export const InContext: Story = {
           one.
         </InfoTip>
       </div>
-      <div className="mdt-flex mdt-items-center mdt-gap-1">
-        <span className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">Entity ID</span>
+      <div className="mdt-flex mdt-items-center mdt-gap-space-100">
+        <span className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">Entity ID</span>
         <InfoTip label="About Entity ID">
           The name your identity provider knows OneOps by. Paste it into the provider&apos;s SAML
           settings.
@@ -83,8 +83,8 @@ export const HoveredOnATintedCard: Story = {
     await userEvent.hover(within(canvasElement).getByRole('button', { name: 'About retiring' }));
   },
   render: () => (
-    <div className="mdt-flex mdt-w-[24rem] mdt-items-center mdt-gap-1 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-feedback-danger-border mdt-bg-feedback-danger-bg mdt-p-4">
-      <h3 className="mdt-m-0 mdt-text-sm mdt-font-semibold mdt-text-foreground">
+    <div className="mdt-flex mdt-w-[24rem] mdt-items-center mdt-gap-space-100 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-feedback-danger-border mdt-bg-feedback-danger-bg mdt-p-space-400">
+      <h3 className="mdt-m-space-0 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
         Retire this agent
       </h3>
       <InfoTip label="About retiring">
