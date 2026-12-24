@@ -64,7 +64,7 @@ export const LongList: Story = {
 export const AfterBadges: Story = {
   name: 'After badges',
   render: (args) => (
-    <span className="mdt-inline-flex mdt-items-center mdt-gap-1">
+    <span className="mdt-inline-flex mdt-items-center mdt-gap-space-100">
       <Badge size="sm" shape="square">
         Support
       </Badge>

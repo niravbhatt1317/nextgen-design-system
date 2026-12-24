@@ -11,9 +11,9 @@ const ZONES: KpiGaugeZone[] = [
 const READINGS = [56, 44, 32, 38, 26, 34];
 
 const Row = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="mdt-mb-6">
-    <h3 className="mdt-mb-2 mdt-text-size-body-large mdt-font-semibold">{title}</h3>
-    <div className="mdt-flex mdt-flex-wrap mdt-items-end mdt-gap-6">{children}</div>
+  <section className="mdt-mb-space-600">
+    <h3 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-semibold">{title}</h3>
+    <div className="mdt-flex mdt-flex-wrap mdt-items-end mdt-gap-space-600">{children}</div>
   </section>
 );
 

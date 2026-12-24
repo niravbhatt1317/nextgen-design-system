@@ -65,7 +65,7 @@ const CF_ROWS = [
 
 /* the console's heading: the title and its ⓘ */
 const Title = ({ children }: { children: string }) => (
-  <span className="mdt-inline-flex mdt-items-center mdt-gap-1">
+  <span className="mdt-inline-flex mdt-items-center mdt-gap-space-100">
     {children}
     <InfoTip label={`How to read ${children.toLowerCase()}`}>
       One bar per module, the most crashes first. Click a colour in the legend to hide or show it.

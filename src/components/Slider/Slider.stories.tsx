@@ -64,7 +64,7 @@ const PolicyCard = ({ children }: { children: ReactNode }) => (
     padding="none"
     className="mdt-w-[36rem] mdt-max-w-full mdt-rounded-xl mdt-bg-background"
   >
-    <CardBody className="mdt-px-6 mdt-pb-6 mdt-pt-5">{children}</CardBody>
+    <CardBody className="mdt-px-space-600 mdt-pb-space-600 mdt-pt-space-500">{children}</CardBody>
   </Card>
 );
 

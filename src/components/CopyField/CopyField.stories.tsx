@@ -39,7 +39,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Stack = ({ children }: { children: ReactNode }) => (
-  <div className="mdt-flex mdt-w-[28rem] mdt-max-w-full mdt-flex-col mdt-gap-4">{children}</div>
+  <div className="mdt-flex mdt-w-[28rem] mdt-max-w-full mdt-flex-col mdt-gap-space-400">
+    {children}
+  </div>
 );
 
 export const Default: Story = {
@@ -90,7 +92,7 @@ export const CopyTipIconOnly: Story = {
   name: 'CopyTip · icon only',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-pt-10 mdt-text-size-body-large mdt-text-foreground">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-pt-space-1000 mdt-text-size-body-large mdt-text-foreground">
       <span className="mdt-font-mono mdt-text-size-body-small">agt-7f3c91e2</span>
       {/* in its own slot, as the console's code blocks hold it - CopyTip's inline anchor is not a flex item there */}
       <span>
@@ -113,7 +115,7 @@ export const CopyTipOnAButton: Story = {
   name: 'CopyTip · on a button that says Copy',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-3 mdt-pt-10">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-300 mdt-pt-space-1000">
       <CopyTip text="https://login.oneops.example.com/invite/8f3a2c" hoverTip={false}>
         <Button variant="secondary" leftIcon={<Icon name="copy" size="sm" aria-hidden />}>
           Copy link

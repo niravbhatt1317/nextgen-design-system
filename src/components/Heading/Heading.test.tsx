@@ -24,7 +24,7 @@ describe('Heading', () => {
 
     it('is always semibold with no margin', () => {
       render(<Heading level={2}>{TITLE}</Heading>);
-      expect(screen.getByRole('heading')).toHaveClass('mdt-font-semibold', 'mdt-m-0');
+      expect(screen.getByRole('heading')).toHaveClass('mdt-font-semibold', 'mdt-m-space-0');
     });
   });
 
@@ -176,7 +176,7 @@ describe('Heading', () => {
           {TITLE}
         </Heading>
       );
-      expect(screen.getByRole('heading')).not.toHaveClass('mdt-m-0');
+      expect(screen.getByRole('heading')).not.toHaveClass('mdt-m-space-0');
     });
   });
 

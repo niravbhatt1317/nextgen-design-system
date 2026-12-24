@@ -31,7 +31,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-space-600">{children}</div>
 );
 
 /** A plain card at its 174 floor: label, value, supporting line. A number is rounded to one decimal with k or M. */
@@ -143,7 +143,7 @@ const ZONES_VERSION: KpiGaugeZone[] = [
 ];
 /* three cards a row, each as wide as its share: the console's KpiRow columns={3} */
 const Three = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-grid mdt-max-w-[884px] mdt-grid-cols-3 mdt-gap-3">{children}</div>
+  <div className="mdt-grid mdt-max-w-[884px] mdt-grid-cols-3 mdt-gap-space-300">{children}</div>
 );
 
 /**
@@ -230,7 +230,7 @@ export const Clickable: Story = {
   render: function ClickableStory() {
     const [note, setNote] = useState('Click a card.');
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Row>
           <KpiCard
             label="Pending invites"
@@ -260,7 +260,7 @@ export const Clickable: Story = {
           />
         </Row>
         <p
-          className="mdt-m-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          className="mdt-m-space-0 mdt-text-size-body-small mdt-text-muted-foreground"
           aria-live="polite"
         >
           {note}
@@ -359,7 +359,7 @@ export const GroupWithCharts: Story = {
  */
 export const Small: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       <Row>
         <KpiCard label="Total users" value={8200} hint="across all organisations" />
         <KpiCard size="sm" label="Total users" value={8200} hint="across all organisations" />
@@ -404,7 +404,7 @@ export const GroupClickable: Story = {
   render: function GroupClickableStory() {
     const [note, setNote] = useState('Click a segment.');
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <KpiCard
           label="Invitations"
           items={[
@@ -428,7 +428,7 @@ export const GroupClickable: Story = {
           ]}
         />
         <p
-          className="mdt-m-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          className="mdt-m-space-0 mdt-text-size-body-small mdt-text-muted-foreground"
           aria-live="polite"
         >
           {note}
@@ -492,7 +492,7 @@ export const FilledGroup: Story = {
       setNote(`${what}: the drawer shows the targets behind it.`);
     };
     return (
-      <div className="mdt-flex mdt-w-[670px] mdt-max-w-full mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-w-[670px] mdt-max-w-full mdt-flex-col mdt-gap-space-200">
         <KpiCard
           variant="filled"
           label="Yield"
@@ -516,7 +516,7 @@ export const FilledGroup: Story = {
           ]}
         />
         <p
-          className="mdt-m-0 mdt-text-size-body-small mdt-text-muted-foreground"
+          className="mdt-m-space-0 mdt-text-size-body-small mdt-text-muted-foreground"
           aria-live="polite"
         >
           {note}

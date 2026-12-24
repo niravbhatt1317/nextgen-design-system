@@ -156,8 +156,8 @@ const Row = ({
   note,
   children,
 }: Readonly<{ label: string; note?: string; children: React.ReactNode }>) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-2">
-    <div className="mdt-flex mdt-flex-col mdt-gap-0.5">
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-050">
       <span className="mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
         {label}
       </span>
@@ -165,7 +165,7 @@ const Row = ({
         <span className="mdt-text-size-body-small mdt-text-muted-foreground">{note}</span>
       ) : null}
     </div>
-    <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2">{children}</div>
+    <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200">{children}</div>
   </div>
 );
 
@@ -294,7 +294,7 @@ export const ToastVariants: Story = {
   name: 'Toast variants',
   parameters: { layout: 'padded', controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-max-w-3xl mdt-flex-col mdt-gap-7">
+    <div className="mdt-flex mdt-max-w-3xl mdt-flex-col mdt-gap-space-700">
       <Row label="Types" note="Six tones. Only the tint and the icon carry the tone - no border.">
         <Fire onClick={() => toast.success('Changes saved successfully')}>Success</Fire>
         <Fire onClick={() => toast.danger('Failed to save changes')}>Danger</Fire>

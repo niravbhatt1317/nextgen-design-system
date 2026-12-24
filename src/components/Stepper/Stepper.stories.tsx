@@ -79,13 +79,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+  <p className="mdt-mb-space-300 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
     {children}
   </p>
 );
 
 const Stack = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-9">{children}</div>
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-900">{children}</div>
 );
 
 export const Default: Story = {};
@@ -173,7 +173,7 @@ export const WhenSomethingGoesWrong: Story = {
   name: 'When something goes wrong',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-4">
+    <div className="mdt-flex mdt-max-w-2xl mdt-flex-col mdt-gap-space-400">
       <Stepper
         aria-label="Import assets"
         current={1}
@@ -184,7 +184,7 @@ export const WhenSomethingGoesWrong: Story = {
           { label: 'Review' },
         ]}
       />
-      <p className="mdt-rounded-lg mdt-border mdt-border-destructive/40 mdt-bg-destructive/5 mdt-px-3.5 mdt-py-3 mdt-text-size-body-large mdt-text-foreground">
+      <p className="mdt-rounded-lg mdt-border mdt-border-destructive/40 mdt-bg-destructive/5 mdt-px-space-350 mdt-py-space-300 mdt-text-size-body-large mdt-text-foreground">
         <span className="mdt-font-semibold">Could not reach the connector.</span> The host answered
         but rejected the credentials — check the service account has read access.
       </p>
@@ -236,7 +236,7 @@ export const Clickable: Story = {
     const [at, setAt] = useState(3);
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-6">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
         <Stepper
           aria-label="Import assets"
           steps={IMPORT}
@@ -245,7 +245,7 @@ export const Clickable: Story = {
             setAt(index);
           }}
         />
-        <div className="mdt-flex mdt-items-center mdt-gap-2">
+        <div className="mdt-flex mdt-items-center mdt-gap-space-200">
           <Button
             variant="outline"
             size="sm"
@@ -287,16 +287,16 @@ export const InANarrowColumn: Story = {
   name: 'In a narrow column',
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-9">
-      <div className="mdt-w-[380px] mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-border mdt-p-4">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-900">
+      <div className="mdt-w-[380px] mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-border mdt-p-space-400">
         <Label>380px — dropped to inline on its own</Label>
         <Stepper steps={IMPORT} current={2} aria-label="Import assets" />
       </div>
-      <div className="mdt-w-[380px] mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-border mdt-p-4">
+      <div className="mdt-w-[380px] mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-border mdt-p-space-400">
         <Label>380px with responsive={'{false}'} — held stacked, labels break</Label>
         <Stepper steps={IMPORT} current={2} responsive={false} aria-label="Import assets" />
       </div>
-      <div className="mdt-w-[720px] mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-border mdt-p-4">
+      <div className="mdt-w-[720px] mdt-rounded-lg mdt-border mdt-border-dashed mdt-border-border mdt-p-space-400">
         <Label>720px — room enough, stays stacked</Label>
         <Stepper steps={IMPORT} current={2} aria-label="Import assets" />
       </div>
@@ -357,7 +357,7 @@ export const InAWizard: Story = {
     const last = IMPORT.length - 1;
 
     return (
-      <div className="mdt-max-w-2xl mdt-rounded-xl mdt-border mdt-border-border mdt-bg-background mdt-p-6">
+      <div className="mdt-max-w-2xl mdt-rounded-xl mdt-border mdt-border-border mdt-bg-background mdt-p-space-600">
         <Stepper
           aria-label="Import assets"
           steps={IMPORT}
@@ -368,7 +368,7 @@ export const InAWizard: Story = {
           }}
         />
 
-        <div className="mdt-my-7 mdt-flex mdt-min-h-[132px] mdt-flex-col mdt-gap-3 mdt-rounded-lg mdt-bg-muted/40 mdt-p-5">
+        <div className="mdt-my-space-700 mdt-flex mdt-min-h-[132px] mdt-flex-col mdt-gap-space-300 mdt-rounded-lg mdt-bg-muted/40 mdt-p-space-500">
           <p className="mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
             Step {at + 1} — {IMPORT[at]?.label}
           </p>
@@ -436,7 +436,7 @@ export const Vertical: Story = {
     const [current, setCurrent] = useState(args.current);
     const [reached, setReached] = useState(args.reached ?? args.current);
     return (
-      <div className="mdt-w-[280px] mdt-p-4">
+      <div className="mdt-w-[280px] mdt-p-space-400">
         <Stepper
           {...args}
           current={current}
@@ -463,9 +463,9 @@ const RAIL_STATES: StepperStep[] = [
 export const VerticalStates: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div className="mdt-flex mdt-flex-wrap mdt-gap-8">
-      <div className="mdt-w-[280px] mdt-p-4">
-        <p className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-flex-wrap mdt-gap-space-800">
+      <div className="mdt-w-[280px] mdt-p-space-400">
+        <p className="mdt-mb-space-300 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
           clickable - current 1, reached 2
         </p>
         <Stepper
@@ -477,8 +477,8 @@ export const VerticalStates: Story = {
           aria-label="Every state"
         />
       </div>
-      <div className="mdt-w-[280px] mdt-p-4">
-        <p className="mdt-mb-3 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+      <div className="mdt-w-[280px] mdt-p-space-400">
+        <p className="mdt-mb-space-300 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
           read only - no onStepSelect
         </p>
         <Stepper
@@ -561,7 +561,7 @@ export const ClickableOrNot: Story = {
   render: () => (
     <Stack>
       {(['stacked', 'inline', 'underline'] as const).map((layout) => (
-        <div key={layout} className="mdt-flex mdt-flex-col mdt-gap-4">
+        <div key={layout} className="mdt-flex mdt-flex-col mdt-gap-space-400">
           <div data-testid={`plain-${layout}`}>
             <Label>{layout} — read only</Label>
             <Stepper steps={IMPORT} current={2} layout={layout} aria-label="Import assets" />

@@ -9,7 +9,7 @@
  * 1.4 line; the lightest tint under the pointer. */
 
 .mdt-tree {
-  padding: 4px;
+  padding: var(--mdt-space-100);
   max-height: 320px;
   overflow: auto;
   border: 1px solid hsl(var(--mdt-neutral-30));
@@ -23,9 +23,9 @@
   min-width: 100%;
   box-sizing: border-box;
   white-space: nowrap;
-  padding-top: 5px;
-  padding-right: 8px;
-  padding-bottom: 5px;
+  padding-top: var(--mdt-space-125);
+  padding-right: var(--mdt-space-200);
+  padding-bottom: var(--mdt-space-125);
   border-radius: 6px;
   cursor: pointer;
   font-size: var(--mdt-font-size-body-small);
@@ -56,7 +56,7 @@
 /* an item: 8 between the 12 glyph, the label and its value; the secondary ink, the value mono 10 faint at the end.
  * Picked: the blue ink on a 6% blue wash, the value blue too. Just arrived: the success ink. */
 .mdt-tree__row--item {
-  gap: 8px;
+  gap: var(--mdt-space-200);
   color: hsl(var(--mdt-neutral-90));
 }
 .mdt-tree__row--item:hover:not([aria-selected='true']) {

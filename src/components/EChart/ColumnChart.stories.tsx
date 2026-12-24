@@ -82,7 +82,7 @@ export const Collectors: Story = {
 /** Without `fill`: shorter, tighter, every column in the chart blue (or `tone="crit"` for all). */
 export const Plain: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-[436px] mdt-flex-col mdt-gap-8">
+    <div className="mdt-flex mdt-w-[436px] mdt-flex-col mdt-gap-space-800">
       <ColumnChart cols={SILENT.map(({ tone: _tone, ...c }) => c)} />
       <ColumnChart tone="crit" cols={SILENT.map(({ tone: _tone, ...c }) => c)} />
     </div>

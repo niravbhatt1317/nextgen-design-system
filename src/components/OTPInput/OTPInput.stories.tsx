@@ -90,7 +90,7 @@ export const Default: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput
           value={otp}
           onChange={setOtp}
@@ -115,7 +115,7 @@ export const FourDigit: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput
           length={4}
           value={otp}
@@ -141,7 +141,7 @@ export const EightDigit: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput
           length={8}
           value={otp}
@@ -167,7 +167,7 @@ export const Alphanumeric: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput
           type="alphanumeric"
           value={otp}
@@ -196,7 +196,7 @@ export const PreFilled: Story = {
     const [otp, setOtp] = useState('123456');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput value={otp} onChange={setOtp} />
         <p className="mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
           Current value: {otp}
@@ -214,7 +214,7 @@ export const Disabled: Story = {
     const [otp] = useState('123456');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput value={otp} disabled />
         <p className="mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
           This OTP input is disabled
@@ -232,7 +232,7 @@ export const CustomPlaceholder: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <OTPInput value={otp} onChange={setOtp} placeholder="−" />
         <p className="mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
           Using "−" as placeholder
@@ -251,7 +251,7 @@ export const NoAutoFocus: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         {/* eslint-disable-next-line jsx-a11y/no-autofocus */}
         <OTPInput value={otp} onChange={setOtp} autoFocus={false} />
         <p className="mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
@@ -296,13 +296,16 @@ export const FormExample: Story = {
     };
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-4" style={{ width: '400px' }}>
+      <div
+        className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-400"
+        style={{ width: '400px' }}
+      >
         <div className="mdt-text-center">
           <h3 className="mdt-text-size-heading-small mdt-font-semibold">Verify Your Account</h3>
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
             Enter the 6-digit code sent to your phone
           </p>
-          <p className="mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
+          <p className="mdt-mt-space-100 mdt-text-size-body-small mdt-text-muted-foreground">
             (Hint: Try 123456)
           </p>
         </div>
@@ -321,7 +324,7 @@ export const FormExample: Story = {
         {error && <p className="mdt-text-size-body-large mdt-text-destructive">{error}</p>}
 
         {isVerified && (
-          <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-2">
+          <div className="mdt-flex mdt-flex-col mdt-items-center mdt-gap-space-200">
             <p className="mdt-text-size-body-large mdt-text-green-600">
               ✓ Verification successful!
             </p>
@@ -389,21 +392,21 @@ export const Sizes: Story = {
     const [otp3, setOtp3] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-8">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-800">
         {/* Small */}
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
           <div className="mdt-text-size-body-large mdt-font-medium">Small (4-digit PIN)</div>
           <OTPInput length={4} size="sm" value={otp1} onChange={setOtp1} />
         </div>
 
         {/* Medium (default) */}
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
           <div className="mdt-text-size-body-large mdt-font-medium">Medium (6-digit OTP)</div>
           <OTPInput length={6} size="md" value={otp2} onChange={setOtp2} />
         </div>
 
         {/* Large */}
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
           <div className="mdt-text-size-body-large mdt-font-medium">Large (6-digit OTP)</div>
           <OTPInput length={6} size="lg" value={otp3} onChange={setOtp3} />
         </div>
@@ -420,7 +423,7 @@ export const PasteDemo: Story = {
     const [otp, setOtp] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ width: '400px' }}>
         <div className="mdt-text-center">
           <h3 className="mdt-text-size-heading-small mdt-font-semibold">Paste OTP</h3>
           <p className="mdt-text-size-body-large mdt-text-muted-foreground">
@@ -430,9 +433,9 @@ export const PasteDemo: Story = {
 
         <OTPInput value={otp} onChange={setOtp} />
 
-        <div className="mdt-rounded-md mdt-bg-muted mdt-p-3 mdt-text-size-body-large">
+        <div className="mdt-rounded-md mdt-bg-muted mdt-p-space-300 mdt-text-size-body-large">
           <p className="mdt-font-medium">Features:</p>
-          <ul className="mdt-mt-2 mdt-list-inside mdt-list-disc mdt-space-y-1 mdt-text-muted-foreground">
+          <ul className="mdt-mt-space-200 mdt-list-inside mdt-list-disc mdt-space-y-space-100 mdt-text-muted-foreground">
             <li>Paste complete OTP from clipboard</li>
             <li>Auto-fills all inputs at once</li>
             <li>Validates pasted content</li>

@@ -133,7 +133,7 @@ export const WithConsequences: Story = {
       typedWord="delete"
       confirmLabel="Permanently delete"
     >
-      <div className="mdt-flex mdt-flex-col mdt-gap-3.5">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-350">
         <p>
           This will permanently delete <b>Employee ID</b> and purge its values. This action cannot
           be undone.
@@ -217,10 +217,10 @@ const Consequence = ({
   danger?: boolean;
   children: React.ReactNode;
 }) => (
-  <li className="mdt-flex mdt-items-start mdt-gap-2">
+  <li className="mdt-flex mdt-items-start mdt-gap-space-200">
     <span
       aria-hidden
-      className={`mdt-mt-1.5 mdt-size-1.5 mdt-shrink-0 mdt-rounded-full ${danger ? 'mdt-bg-destructive' : 'mdt-bg-neutral-90'}`}
+      className={`mdt-mt-space-150 mdt-size-1.5 mdt-shrink-0 mdt-rounded-full ${danger ? 'mdt-bg-destructive' : 'mdt-bg-neutral-90'}`}
     />
     <span>{children}</span>
   </li>
@@ -261,13 +261,13 @@ export const DeleteWithReplacement: Story = {
           confirmDisabled={mode === 'existing' && target === ''}
           onConfirm={() => undefined}
         >
-          <div className="mdt-flex mdt-flex-col mdt-gap-4">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
             <Banner
               tone="info"
               icon={<Icon name="tabler-info-circle" />}
               title="Held by 2 people and 1 team"
               description={
-                <ul className="mdt-flex mdt-flex-col mdt-gap-2">
+                <ul className="mdt-flex mdt-flex-col mdt-gap-space-200">
                   <Consequence danger>
                     <b className="mdt-text-destructive">Removed without a replacement,</b> every
                     holder loses what this profile opens, immediately - 4 roles in 6 organizations.
@@ -279,7 +279,7 @@ export const DeleteWithReplacement: Story = {
                 </ul>
               }
             />
-            <div className="mdt-flex mdt-flex-col mdt-gap-2.5">
+            <div className="mdt-flex mdt-flex-col mdt-gap-space-250">
               <span
                 id="holders-mode"
                 className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
@@ -363,19 +363,19 @@ export const FormDialog: Story = {
           confirmDisabled={!valid}
           onConfirm={() => undefined}
         >
-          <div className="mdt-flex mdt-flex-col mdt-gap-4">
+          <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
             <section
               aria-label="About custom domains"
-              className="mdt-flex mdt-flex-col mdt-gap-3 mdt-rounded-lg mdt-bg-secondary mdt-p-4"
+              className="mdt-flex mdt-flex-col mdt-gap-space-300 mdt-rounded-lg mdt-bg-secondary mdt-p-space-400"
             >
               <p>
                 Set up a custom domain where your platform will be directly accessible. Once
                 connected, your platform will be available on the domain entered below.
               </p>
               <b className="mdt-text-foreground">Why use a custom domain</b>
-              <ul className="mdt-flex mdt-flex-col mdt-gap-2">
+              <ul className="mdt-flex mdt-flex-col mdt-gap-space-200">
                 {REASONS.map((reason) => (
-                  <li key={reason} className="mdt-flex mdt-items-center mdt-gap-2">
+                  <li key={reason} className="mdt-flex mdt-items-center mdt-gap-space-200">
                     <span
                       aria-hidden
                       className="mdt-inline-flex mdt-size-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-full mdt-bg-azure-60 mdt-text-background"

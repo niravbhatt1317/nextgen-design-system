@@ -188,7 +188,7 @@ export const Default: Story = {
  */
 export const Sizes: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
       <Item icon={<UserIcon />} label="Small Item" description="Small size" size="sm" />
       <Item icon={<UserIcon />} label="Medium Item" description="Medium size (default)" size="md" />
       <Item icon={<UserIcon />} label="Large Item" description="Large size" size="lg" />
@@ -201,7 +201,7 @@ export const Sizes: Story = {
  */
 export const Variants: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
       <Item icon={<UserIcon />} label="Default" description="Default variant" />
       <Item icon={<UserIcon />} label="Ghost" description="Ghost variant" variant="ghost" />
       <Item icon={<UserIcon />} label="Active" description="Active variant" variant="active" />
@@ -220,7 +220,7 @@ export const Variants: Story = {
  */
 export const WithIcon: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
       <Item icon={<UserIcon />} label="Profile" />
       <Item icon={<SettingsIcon />} label="Settings" />
       <Item icon={<FileIcon />} label="Documents" />
@@ -234,7 +234,7 @@ export const WithIcon: Story = {
  */
 export const WithoutIcon: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
       <Item label="Profile" />
       <Item label="Settings" />
       <Item label="Documents" />
@@ -251,8 +251,8 @@ export const Clickable: Story = {
     const [clicked, setClicked] = useState<string>('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
-        <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
+        <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
           <Item
             icon={<UserIcon />}
             label="Profile"
@@ -291,7 +291,7 @@ export const Clickable: Story = {
  */
 export const Disabled: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
       <Item icon={<UserIcon />} label="Enabled Item" description="You can click this" />
       <Item icon={<UserIcon />} label="Disabled Item" description="Cannot click this" disabled />
       <Item
@@ -313,7 +313,7 @@ export const ActiveState: Story = {
     const [active, setActive] = useState('profile');
 
     return (
-      <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+      <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
         <Item
           icon={<UserIcon />}
           label="Profile"
@@ -360,11 +360,11 @@ export const ActiveState: Story = {
  */
 export const MenuList: Story = {
   render: () => (
-    <div className="mdt-w-64 mdt-rounded-md mdt-border mdt-border-border mdt-bg-popover mdt-p-1 mdt-shadow-md">
+    <div className="mdt-w-64 mdt-rounded-md mdt-border mdt-border-border mdt-bg-popover mdt-p-space-100 mdt-shadow-md">
       <Item icon={<UserIcon />} label="Profile" />
       <Item icon={<SettingsIcon />} label="Settings" />
       <Item icon={<InboxIcon />} label="Inbox" />
-      <div className="mdt-my-1 mdt-h-px mdt-bg-border" />
+      <div className="mdt-my-space-100 mdt-h-px mdt-bg-border" />
       <Item icon={<TrashIcon />} label="Delete" variant="destructive" />
     </div>
   ),
@@ -378,8 +378,8 @@ export const SidebarNav: Story = {
     const [active, setActive] = useState('inbox');
 
     return (
-      <div className="mdt-flex mdt-h-96 mdt-w-64 mdt-flex-col mdt-gap-1 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-3">
-        <h3 className="mdt-mb-2 mdt-px-3 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+      <div className="mdt-flex mdt-h-96 mdt-w-64 mdt-flex-col mdt-gap-space-100 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-space-300">
+        <h3 className="mdt-mb-space-200 mdt-px-space-300 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
           Navigation
         </h3>
         <Item
@@ -409,8 +409,8 @@ export const SidebarNav: Story = {
             setActive('notifications');
           }}
         />
-        <div className="mdt-my-2 mdt-h-px mdt-bg-border" />
-        <h3 className="mdt-mb-2 mdt-px-3 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+        <div className="mdt-my-space-200 mdt-h-px mdt-bg-border" />
+        <h3 className="mdt-mb-space-200 mdt-px-space-300 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
           Account
         </h3>
         <Item
@@ -439,22 +439,22 @@ export const SidebarNav: Story = {
  */
 export const CustomContent: Story = {
   render: () => (
-    <div className="mdt-flex mdt-w-80 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-w-80 mdt-flex-col mdt-gap-space-200">
       <Item>
         <div className="mdt-flex mdt-w-full mdt-items-center mdt-justify-between">
           <span>Custom Layout</span>
-          <span className="mdt-rounded mdt-bg-primary mdt-px-2 mdt-py-0.5 mdt-text-size-body-small mdt-text-primary-foreground">
+          <span className="mdt-rounded mdt-bg-primary mdt-px-space-200 mdt-py-space-050 mdt-text-size-body-small mdt-text-primary-foreground">
             New
           </span>
         </div>
       </Item>
       <Item>
         <div className="mdt-flex mdt-w-full mdt-items-center mdt-justify-between">
-          <div className="mdt-flex mdt-items-center mdt-gap-2">
+          <div className="mdt-flex mdt-items-center mdt-gap-space-200">
             <UserIcon />
             <span>With Badge</span>
           </div>
-          <span className="mdt-rounded-full mdt-bg-destructive mdt-px-2 mdt-py-0.5 mdt-text-size-body-small mdt-text-destructive-foreground">
+          <span className="mdt-rounded-full mdt-bg-destructive mdt-px-space-200 mdt-py-space-050 mdt-text-size-body-small mdt-text-destructive-foreground">
             3
           </span>
         </div>
@@ -476,8 +476,8 @@ export const CustomContent: Story = {
  */
 export const KeyboardNavigation: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4">
-      <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-2">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
+      <div className="mdt-flex mdt-w-64 mdt-flex-col mdt-gap-space-200">
         <Item
           icon={<UserIcon />}
           label="First Item"

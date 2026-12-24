@@ -59,7 +59,7 @@ export const Default: Story = {
  */
 export const IconAddons: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ width: '400px' }}>
       {/* Icon at start */}
       <InputGroup>
         <InputGroupAddon align="inline-start">
@@ -95,7 +95,7 @@ export const IconAddons: Story = {
  */
 export const TextAddons: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ width: '400px' }}>
       {/* URL prefix */}
       <InputGroup>
         <InputGroupText align="inline-start">https://</InputGroupText>
@@ -123,7 +123,7 @@ export const TextAddons: Story = {
  */
 export const ButtonAddons: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ width: '400px' }}>
       {/* Search button */}
       <InputGroup>
         <InputGroupInput placeholder="Search..." aria-label="Search" />
@@ -272,12 +272,12 @@ export const TextareaAddon: Story = {
  */
 export const FormPatterns: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ width: '400px' }}>
       {/* Username with icon */}
       <div>
         <label
           htmlFor="username"
-          className="mdt-mb-1.5 mdt-block mdt-text-size-body-large mdt-font-medium"
+          className="mdt-mb-space-150 mdt-block mdt-text-size-body-large mdt-font-medium"
         >
           Username
         </label>
@@ -293,7 +293,7 @@ export const FormPatterns: Story = {
       <div>
         <label
           htmlFor="email"
-          className="mdt-mb-1.5 mdt-block mdt-text-size-body-large mdt-font-medium"
+          className="mdt-mb-space-150 mdt-block mdt-text-size-body-large mdt-font-medium"
         >
           Email
         </label>
@@ -310,7 +310,7 @@ export const FormPatterns: Story = {
       <div>
         <label
           htmlFor="amount"
-          className="mdt-mb-1.5 mdt-block mdt-text-size-body-large mdt-font-medium"
+          className="mdt-mb-space-150 mdt-block mdt-text-size-body-large mdt-font-medium"
         >
           Amount
         </label>
@@ -326,7 +326,7 @@ export const FormPatterns: Story = {
       <div>
         <label
           htmlFor="date"
-          className="mdt-mb-1.5 mdt-block mdt-text-size-body-large mdt-font-medium"
+          className="mdt-mb-space-150 mdt-block mdt-text-size-body-large mdt-font-medium"
         >
           Date
         </label>
@@ -346,7 +346,7 @@ export const FormPatterns: Story = {
  */
 export const Disabled: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ width: '400px' }}>
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ width: '400px' }}>
       <InputGroup>
         <InputGroupText align="inline-start">https://</InputGroupText>
         <InputGroupInput placeholder="example.com" disabled aria-label="Website URL" />

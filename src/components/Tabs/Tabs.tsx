@@ -67,8 +67,8 @@ const TabsListContext = createContext<TabsListContextValue>({ type: 'underline',
  * when it comes first the wrapper is what steps out. Inline-start, so a
  * right-to-left strip steps out on its own first side. */
 const FIRST_TAB_ON_EDGE = cn(
-  '[&>[role=tab]:first-child]:-mdt-ms-3',
-  '[&>:first-child:has(>[role=tab])]:-mdt-ms-3'
+  '[&>[role=tab]:first-child]:-mdt-ms-space-300',
+  '[&>:first-child:has(>[role=tab])]:-mdt-ms-space-300'
 );
 
 /* THE STRIP. Underline with a hairline: the drawer band's own line (neutral-30),

@@ -26,15 +26,15 @@ type Story = StoryObj<typeof meta>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const PANEL = 'mdt-flex mdt-max-w-md mdt-flex-col mdt-gap-4';
+const PANEL = 'mdt-flex mdt-max-w-md mdt-flex-col mdt-gap-space-400';
 const READOUT =
-  'mdt-rounded-md mdt-bg-muted mdt-p-3 mdt-font-mono mdt-text-size-body-small mdt-text-foreground';
+  'mdt-rounded-md mdt-bg-muted mdt-p-space-300 mdt-font-mono mdt-text-size-body-small mdt-text-foreground';
 
 /** The hook's state, shown as it is. Every story ends with one of these. */
 const Readout = ({ rows }: { rows: readonly (readonly [string, boolean | string])[] }) => (
   <dl className={READOUT}>
     {rows.map(([label, value]) => (
-      <div key={label} className="mdt-flex mdt-justify-between mdt-gap-4">
+      <div key={label} className="mdt-flex mdt-justify-between mdt-gap-space-400">
         <dt>{label}</dt>
         <dd>{typeof value === 'boolean' ? String(value) : value}</dd>
       </div>
@@ -162,7 +162,7 @@ const DependsDemo = () => {
   });
   return (
     <div className={PANEL}>
-      <div className="mdt-flex mdt-items-center mdt-gap-3">
+      <div className="mdt-flex mdt-items-center mdt-gap-space-300">
         <MotadataSwitch
           checked={form.values.all}
           onCheckedChange={(next) => {

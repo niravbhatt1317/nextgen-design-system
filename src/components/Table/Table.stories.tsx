@@ -135,7 +135,11 @@ export const Headings: Story = {
               sortable
               movable
               resizable
-              menu={<span className="mdt-px-2 mdt-text-size-body-small">Menu items go here</span>}
+              menu={
+                <span className="mdt-px-space-200 mdt-text-size-body-small">
+                  Menu items go here
+                </span>
+              }
             />
             <TableHead
               columnKey="contact"
@@ -143,7 +147,11 @@ export const Headings: Story = {
               width={200}
               movable
               resizable
-              menu={<span className="mdt-px-2 mdt-text-size-body-small">Menu items go here</span>}
+              menu={
+                <span className="mdt-px-space-200 mdt-text-size-body-small">
+                  Menu items go here
+                </span>
+              }
             />
             <TableHead
               columnKey="status"
@@ -154,7 +162,11 @@ export const Headings: Story = {
               resizable
               filtered
               glyph={<Icon name="loader" size={14} />}
-              menu={<span className="mdt-px-2 mdt-text-size-body-small">Menu items go here</span>}
+              menu={
+                <span className="mdt-px-space-200 mdt-text-size-body-small">
+                  Menu items go here
+                </span>
+              }
             />
           </tr>
         </TableHeader>
@@ -282,7 +294,7 @@ export const Footers: Story = {
     const [size, setSize] = useState(25);
     const [shown, setShown] = useState(25);
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-6">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
         <Table label="Pager">
           <TablePager
             total={10001}
@@ -311,7 +323,7 @@ export const Footers: Story = {
 /** Nothing yet, nothing found, could not load. Centred in the card: an icon, a title, one line, one button. */
 export const BlankStates: Story = {
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       {(['first', 'empty', 'error'] as const).map((kind) => (
         <Table key={kind} label={kind}>
           <TableBlank kind={kind} onAction={() => undefined} />
@@ -369,7 +381,7 @@ export const Skeleton: Story = {
 /** The cells the Users list uses: the person, the contact chips, teams with a "+N", a missing value. Every pill is Badge. */
 export const Cells: Story = {
   render: () => (
-    <div className="mdt-grid mdt-grid-cols-[160px_1fr] mdt-items-center mdt-gap-x-6 mdt-gap-y-4 mdt-text-size-body-small">
+    <div className="mdt-grid mdt-grid-cols-[160px_1fr] mdt-items-center mdt-gap-x-space-600 mdt-gap-y-space-400 mdt-text-size-body-small">
       <span className="mdt-text-muted-foreground">Person, owner</span>
       <PersonCell name="Sarah Johnson" owner />
       <span className="mdt-text-muted-foreground">Person, invited</span>
@@ -379,7 +391,7 @@ export const Cells: Story = {
       <span className="mdt-text-muted-foreground">Contact, none</span>
       <ContactChips />
       <span className="mdt-text-muted-foreground">Status</span>
-      <span className="mdt-flex mdt-gap-2">
+      <span className="mdt-flex mdt-gap-space-200">
         <Badge size="sm" tone="success" dot>
           Active
         </Badge>
@@ -391,7 +403,7 @@ export const Cells: Story = {
         </Badge>
       </span>
       <span className="mdt-text-muted-foreground">Source</span>
-      <span className="mdt-flex mdt-gap-2">
+      <span className="mdt-flex mdt-gap-space-200">
         <Badge size="sm" shape="square">
           Manual
         </Badge>
@@ -448,9 +460,9 @@ export const DocksOnScroll: Story = {
         className="mdt-h-[720px] mdt-overflow-y-auto mdt-bg-neutral-10 mdt-font-sans mdt-text-neutral-130"
         style={{ scrollbarWidth: 'none' }}
       >
-        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-bg-neutral-10 mdt-px-6">
+        <div className="mdt-sticky mdt-top-0 mdt-z-10 mdt-bg-neutral-10 mdt-px-space-600">
           <div className="mdt-flex mdt-h-[72px] mdt-items-center">
-            <h1 className="mdt-m-0 mdt-text-size-heading mdt-font-semibold">Users</h1>
+            <h1 className="mdt-m-space-0 mdt-text-size-heading mdt-font-semibold">Users</h1>
           </div>
           <Toolbar className="mdt-h-12">
             <ToolbarSection>
@@ -463,18 +475,18 @@ export const DocksOnScroll: Story = {
             </ToolbarSection>
           </Toolbar>
         </div>
-        <div className="mdt-px-6 mdt-pt-6">
-          <div className="mdt-mb-6 mdt-grid mdt-grid-cols-3 mdt-gap-4">
+        <div className="mdt-px-space-600 mdt-pt-space-600">
+          <div className="mdt-mb-space-600 mdt-grid mdt-grid-cols-3 mdt-gap-space-400">
             {kpi.map(([k, v, note]) => (
               <div
                 key={k}
-                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-background mdt-p-5"
+                className="mdt-rounded-xl mdt-border mdt-border-solid mdt-border-divider mdt-bg-background mdt-p-space-500"
               >
                 <div className="mdt-text-size-body-small mdt-text-muted-foreground">{k}</div>
-                <div className="mdt-mt-1 mdt-text-size-display mdt-font-semibold mdt-tabular-nums">
+                <div className="mdt-mt-space-100 mdt-text-size-display mdt-font-semibold mdt-tabular-nums">
                   {v}
                 </div>
-                <div className="mdt-mt-1 mdt-text-size-body-small mdt-text-muted-foreground">
+                <div className="mdt-mt-space-100 mdt-text-size-body-small mdt-text-muted-foreground">
                   {note}
                 </div>
               </div>

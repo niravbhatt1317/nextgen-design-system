@@ -57,12 +57,14 @@ const tags = Array.from({ length: 50 }).map((_, i, a) => `v1.2.0-beta.${String(a
 export const Default: Story = {
   render: () => (
     <ScrollArea className="mdt-h-72 mdt-w-48 mdt-rounded-md mdt-border mdt-border-border">
-      <div className="mdt-p-4">
-        <h4 className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium mdt-leading-flat">Tags</h4>
+      <div className="mdt-p-space-400">
+        <h4 className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium mdt-leading-flat">
+          Tags
+        </h4>
         {tags.map((tag) => (
           <div key={tag}>
             <div className="mdt-text-size-body-large">{tag}</div>
-            <Separator className="mdt-my-2" />
+            <Separator className="mdt-my-space-200" />
           </div>
         ))}
       </div>
@@ -76,7 +78,7 @@ export const Default: Story = {
 export const Horizontal: Story = {
   render: () => (
     <ScrollArea className="mdt-w-96 mdt-whitespace-nowrap mdt-rounded-md mdt-border mdt-border-border">
-      <div className="mdt-flex mdt-w-max mdt-space-x-4 mdt-p-4">
+      <div className="mdt-flex mdt-w-max mdt-space-x-space-400 mdt-p-space-400">
         {Array.from({ length: 20 }).map((_, i) => (
           <figure key={`photo-${String(i)}`} className="mdt-shrink-0">
             <div className="mdt-flex mdt-h-24 mdt-w-36 mdt-items-center mdt-justify-center mdt-overflow-hidden mdt-rounded-md mdt-bg-muted">
@@ -84,7 +86,7 @@ export const Horizontal: Story = {
                 {i + 1}
               </span>
             </div>
-            <figcaption className="mdt-pt-2 mdt-text-size-body-small mdt-text-muted-foreground">
+            <figcaption className="mdt-pt-space-200 mdt-text-size-body-small mdt-text-muted-foreground">
               Photo by Artist {i + 1}
             </figcaption>
           </figure>
@@ -104,13 +106,13 @@ export const BothDirections: Story = {
       className="mdt-h-72 mdt-w-96 mdt-rounded-md mdt-border mdt-border-border"
       orientation="both"
     >
-      <div className="mdt-w-[600px] mdt-p-4">
-        <h4 className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium mdt-leading-flat">
+      <div className="mdt-w-[600px] mdt-p-space-400">
+        <h4 className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium mdt-leading-flat">
           Wide & Tall Content
         </h4>
-        <div className="mdt-space-y-4">
+        <div className="mdt-space-y-space-400">
           {Array.from({ length: 30 }).map((_, i) => (
-            <div key={`row-${String(i)}`} className="mdt-flex mdt-space-x-4">
+            <div key={`row-${String(i)}`} className="mdt-flex mdt-space-x-space-400">
               {Array.from({ length: 5 }).map((_, j) => (
                 <div
                   key={`cell-${String(i)}-${String(j)}`}
@@ -138,14 +140,14 @@ export const AlwaysVisible: Story = {
       type="always"
       className="mdt-h-72 mdt-w-48 mdt-rounded-md mdt-border mdt-border-border"
     >
-      <div className="mdt-p-4">
-        <h4 className="mdt-mb-4 mdt-text-size-body-large mdt-font-medium mdt-leading-flat">
+      <div className="mdt-p-space-400">
+        <h4 className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium mdt-leading-flat">
           Always Visible
         </h4>
         {Array.from({ length: 30 }).map((_, i) => (
           <div key={`item-${String(i)}`}>
             <div className="mdt-text-size-body-large">Item {i + 1}</div>
-            <Separator className="mdt-my-2" />
+            <Separator className="mdt-my-space-200" />
           </div>
         ))}
       </div>
@@ -237,19 +239,19 @@ export const ChatMessages: Story = {
 
     return (
       <div className="mdt-w-80 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background">
-        <div className="mdt-border-b mdt-border-border mdt-p-3">
+        <div className="mdt-border-b mdt-border-border mdt-p-space-300">
           <h4 className="mdt-font-semibold">Chat with Alice</h4>
           <p className="mdt-text-size-body-small mdt-text-muted-foreground">Online</p>
         </div>
         <ScrollArea className="mdt-h-80">
-          <div className="mdt-space-y-4 mdt-p-4">
+          <div className="mdt-space-y-space-400 mdt-p-space-400">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`mdt-flex ${msg.isMe ? 'mdt-justify-end' : 'mdt-justify-start'}`}
               >
                 <div
-                  className={`mdt-max-w-[70%] mdt-rounded-lg mdt-px-3 mdt-py-2 ${
+                  className={`mdt-max-w-[70%] mdt-rounded-lg mdt-px-space-300 mdt-py-space-200 ${
                     msg.isMe
                       ? 'mdt-bg-primary mdt-text-primary-foreground'
                       : 'mdt-bg-muted mdt-text-foreground'
@@ -257,7 +259,7 @@ export const ChatMessages: Story = {
                 >
                   <p className="mdt-text-size-body-large">{msg.message}</p>
                   <p
-                    className={`mdt-mt-1 mdt-text-size-body-small ${msg.isMe ? 'mdt-text-primary-foreground/70' : 'mdt-text-muted-foreground'}`}
+                    className={`mdt-mt-space-100 mdt-text-size-body-small ${msg.isMe ? 'mdt-text-primary-foreground/70' : 'mdt-text-muted-foreground'}`}
                   >
                     {msg.time}
                   </p>
@@ -306,17 +308,17 @@ export const MenuList: Story = {
 
     return (
       <ScrollArea className="mdt-h-80 mdt-w-64 mdt-rounded-md mdt-border mdt-border-border mdt-bg-background">
-        <div className="mdt-p-4">
+        <div className="mdt-p-space-400">
           {menuItems.map((menu) => (
-            <div key={menu.section} className="mdt-mb-4">
-              <h4 className="mdt-mb-2 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
+            <div key={menu.section} className="mdt-mb-space-400">
+              <h4 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-semibold mdt-text-foreground">
                 {menu.section}
               </h4>
-              <div className="mdt-space-y-1">
+              <div className="mdt-space-y-space-100">
                 {menu.items.map((item) => (
                   <div
                     key={item}
-                    className="mdt-cursor-pointer mdt-rounded-md mdt-px-2 mdt-py-1.5 mdt-text-size-body-large mdt-text-muted-foreground hover:mdt-bg-muted hover:mdt-text-foreground"
+                    className="mdt-cursor-pointer mdt-rounded-md mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-text-muted-foreground hover:mdt-bg-muted hover:mdt-text-foreground"
                   >
                     {item}
                   </div>
@@ -336,7 +338,7 @@ export const MenuList: Story = {
 export const CodeBlock: Story = {
   render: () => (
     <ScrollArea className="mdt-h-64 mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-zinc-950">
-      <div className="mdt-p-4 mdt-font-mono mdt-text-size-body-large">
+      <div className="mdt-p-space-400 mdt-font-mono mdt-text-size-body-large">
         <pre className="mdt-text-zinc-100">
           {`import { ScrollArea } from '@/components';
 
@@ -421,21 +423,21 @@ export const CardList: Story = {
 
     return (
       <ScrollArea className="mdt-h-80 mdt-w-80">
-        <div className="mdt-space-y-3 mdt-pr-4">
+        <div className="mdt-space-y-space-300 mdt-pr-space-400">
           {cards.map((card) => (
             <div
               key={card.title}
-              className="mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-4"
+              className="mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background mdt-p-space-400"
             >
               <div className="mdt-flex mdt-items-start mdt-justify-between">
                 <h4 className="mdt-font-semibold">{card.title}</h4>
                 <span
-                  className={`mdt-rounded-full mdt-px-2 mdt-py-0.5 mdt-text-size-body-small ${statusColors[card.status] ?? ''}`}
+                  className={`mdt-rounded-full mdt-px-space-200 mdt-py-space-050 mdt-text-size-body-small ${statusColors[card.status] ?? ''}`}
                 >
                   {card.status}
                 </span>
               </div>
-              <p className="mdt-mt-2 mdt-text-size-body-large mdt-text-muted-foreground">
+              <p className="mdt-mt-space-200 mdt-text-size-body-large mdt-text-muted-foreground">
                 {card.description}
               </p>
             </div>
@@ -459,7 +461,7 @@ export const ImageGallery: Story = {
 
     return (
       <ScrollArea className="mdt-w-full mdt-max-w-2xl mdt-rounded-lg mdt-border mdt-border-border mdt-bg-background">
-        <div className="mdt-flex mdt-gap-4 mdt-p-4">
+        <div className="mdt-flex mdt-gap-space-400 mdt-p-space-400">
           {images.map((image) => (
             <div
               key={image.id}
@@ -474,7 +476,7 @@ export const ImageGallery: Story = {
                   {image.id}
                 </span>
               </div>
-              <p className="mdt-mt-2 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
+              <p className="mdt-mt-space-200 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
                 {image.title}
               </p>
             </div>
@@ -504,16 +506,16 @@ export const TableWithScroll: Story = {
         <table className="mdt-w-full">
           <thead className="mdt-sticky mdt-top-0 mdt-bg-muted">
             <tr>
-              <th className="mdt-px-4 mdt-py-3 mdt-text-left mdt-text-size-body-large mdt-font-medium">
+              <th className="mdt-px-space-400 mdt-py-space-300 mdt-text-left mdt-text-size-body-large mdt-font-medium">
                 ID
               </th>
-              <th className="mdt-px-4 mdt-py-3 mdt-text-left mdt-text-size-body-large mdt-font-medium">
+              <th className="mdt-px-space-400 mdt-py-space-300 mdt-text-left mdt-text-size-body-large mdt-font-medium">
                 Name
               </th>
-              <th className="mdt-px-4 mdt-py-3 mdt-text-left mdt-text-size-body-large mdt-font-medium">
+              <th className="mdt-px-space-400 mdt-py-space-300 mdt-text-left mdt-text-size-body-large mdt-font-medium">
                 Role
               </th>
-              <th className="mdt-px-4 mdt-py-3 mdt-text-left mdt-text-size-body-large mdt-font-medium">
+              <th className="mdt-px-space-400 mdt-py-space-300 mdt-text-left mdt-text-size-body-large mdt-font-medium">
                 Status
               </th>
             </tr>
@@ -521,12 +523,18 @@ export const TableWithScroll: Story = {
           <tbody>
             {data.map((row) => (
               <tr key={row.id} className="mdt-border-t mdt-border-border">
-                <td className="mdt-px-4 mdt-py-3 mdt-text-size-body-large">{row.id}</td>
-                <td className="mdt-px-4 mdt-py-3 mdt-text-size-body-large">{row.name}</td>
-                <td className="mdt-px-4 mdt-py-3 mdt-text-size-body-large">{row.role}</td>
-                <td className="mdt-px-4 mdt-py-3 mdt-text-size-body-large">
+                <td className="mdt-px-space-400 mdt-py-space-300 mdt-text-size-body-large">
+                  {row.id}
+                </td>
+                <td className="mdt-px-space-400 mdt-py-space-300 mdt-text-size-body-large">
+                  {row.name}
+                </td>
+                <td className="mdt-px-space-400 mdt-py-space-300 mdt-text-size-body-large">
+                  {row.role}
+                </td>
+                <td className="mdt-px-space-400 mdt-py-space-300 mdt-text-size-body-large">
                   <span
-                    className={`mdt-rounded-full mdt-px-2 mdt-py-0.5 mdt-text-size-body-small ${
+                    className={`mdt-rounded-full mdt-px-space-200 mdt-py-space-050 mdt-text-size-body-small ${
                       row.status === 'Active'
                         ? 'mdt-bg-green-80 mdt-text-white'
                         : row.status === 'Inactive'

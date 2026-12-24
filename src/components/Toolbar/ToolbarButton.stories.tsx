@@ -132,10 +132,10 @@ export const AsATrigger: Story = {
         <PopoverTrigger asChild>
           <ToolbarButton icon={<Icon name="arrow-up-down" />} dot={sorted} aria-label="Sort" />
         </PopoverTrigger>
-        <PopoverContent align="start" className="mdt-w-56 mdt-p-2">
+        <PopoverContent align="start" className="mdt-w-56 mdt-p-space-200">
           <button
             type="button"
-            className="mdt-w-full mdt-rounded-md mdt-px-2 mdt-py-1.5 mdt-text-left mdt-text-size-body-large hover:mdt-bg-muted"
+            className="mdt-w-full mdt-rounded-md mdt-px-space-200 mdt-py-space-150 mdt-text-left mdt-text-size-body-large hover:mdt-bg-muted"
             onClick={() => {
               setSorted((s) => !s);
             }}

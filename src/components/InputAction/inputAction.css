@@ -81,7 +81,7 @@
 .mdt-inaction__words {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--mdt-space-150);
   white-space: nowrap;
 }
 .mdt-inaction__words[data-swap] {
