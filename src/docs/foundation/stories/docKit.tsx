@@ -264,6 +264,34 @@ export const PageLink = ({
   </button>
 );
 
+/** A card that opens the evidence a decision was made from, on another site, in a new tab. */
+export const EvidenceLink = ({
+  href,
+  title,
+  children,
+}: {
+  href: string;
+  title: string;
+  children: ReactNode;
+}): ReactNode => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noreferrer"
+    className={cn(
+      'mdt-block mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-500 mdt-no-underline',
+      'mdt-transition-colors hover:mdt-border-primary',
+      'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+    )}
+  >
+    <div className="mdt-flex mdt-items-center mdt-justify-between mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
+      {title}
+      <Icon name="external-link" size="sm" aria-hidden />
+    </div>
+    <div className="mdt-mt-space-150 mdt-text-size-body mdt-text-muted-foreground">{children}</div>
+  </a>
+);
+
 /** A reason set apart from the page: why a rule is the rule. */
 export const Callout = ({ title, children }: { title: string; children: ReactNode }): ReactNode => (
   <div className="mdt-my-space-600 mdt-max-w-[80ch] mdt-rounded-lg mdt-border mdt-border-border mdt-bg-muted mdt-p-space-500">

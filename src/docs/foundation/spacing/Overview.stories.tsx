@@ -1,6 +1,6 @@
 import { SPACE_STEPS } from '@/styles/spacing';
 
-import { Columns, DocPage, Hero, PageLink, Panel, Section } from '../stories/docKit';
+import { Columns, DocPage, EvidenceLink, Hero, PageLink, Panel, Section } from '../stories/docKit';
 import { Gapped, Inset, SPACE_TINT, Slab, spacePx, spaceVar } from '../stories/spaceKit';
 
 import type { Meta, StoryObj } from '@storybook/react';
@@ -190,6 +190,21 @@ const Page = (): ReactNode => (
         <PageLink to={`${SPACING}/Using spacing`} title="Using spacing">
           Padding, gaps, recipes, and what to do when the scale does not fit.
         </PageLink>
+      </Columns>
+    </Section>
+
+    <Section
+      title="The evidence"
+      lead="What the scale was measured from. Opens as a Claude artifact."
+    >
+      <Columns count={2}>
+        <EvidenceLink
+          href="https://claude.ai/artifact/GCtN3q8NYPDCEBx3YWBFNR"
+          title="Tokenisation Findings"
+        >
+          Four design systems read from their packages, our own tokens measured, and what the
+          console really uses.
+        </EvidenceLink>
       </Columns>
     </Section>
   </DocPage>

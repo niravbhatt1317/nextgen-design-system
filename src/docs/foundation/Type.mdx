@@ -28,6 +28,11 @@ what is left after every other one was moved onto them.
 
 ---
 
+**Evidence — Claude artifacts:** the [Type Size Index](https://claude.ai/artifact/4UYYF3zR9jMcLLMLDjjVFk) lists every text
+size the library and the console wrote, measured, with what moved and what stayed off-scale.
+[Off-Scale Type Leftovers](https://claude.ai/artifact/2tgEAFqnTqfPcvpB5mwgev) shows the values the rename left alone —
+18, 36, 15 and the half-pixel sizes — as drawn before and on the step each one moved to.
+
 ## Why these names and not numbers
 
 Spacing is numbered — `mdt-p-space-200` — and type is not. That is deliberate, and it follows the
@@ -78,6 +83,10 @@ Each size utility sets a line height as well as a size, the way Tailwind's own d
 
 Text that wants the default writes **no leading class at all**.
 
+**Evidence — Claude artifact:** [Token Rename Moves](https://claude.ai/artifact/EWEgzhSwM2b1qALzYmKKjU) shows what moved
+on screen when the shipped components switched from the old size classes to these, with before and
+after pictures of the eight largest moves. None is more than a pixel or two of line height.
+
 ## Departing from the default
 
 The leading ladder is its own scale — `mdt-leading-350` (14px, for an 11px second line only) and
@@ -113,6 +122,9 @@ Four weights, and the product writes no others.
 The classes are Tailwind's own names, pointed at the tokens. Hierarchy comes from size, not weight:
 a heading is never bold.
 
+**Evidence — Claude artifact:** [Weight 700 in Console](https://claude.ai/artifact/8HSTJsBJTUraqqvk2dBhjJ) shows where the
+console wrote bold, and why it is kept to a strong word inside a sentence.
+
 ## Letter spacing
 
 Two values, each with one job. Text that is neither takes none.
@@ -124,6 +136,10 @@ Two values, each with one job. Text that is neither takes none.
 
 Masked secrets and one-time-code fields spread their dots and digits with their own wide spacing.
 That belongs to those parts and is not a type token.
+
+**Evidence — Claude artifact:** [Letter Spacing Fold](https://claude.ai/artifact/PnBfbfZPU9GwKB9FLxV9TJ) lists every line
+that set letter spacing in the console and the library, with before and after pictures of folding
+ten values into these two.
 
 ## Below the floor
 
@@ -145,6 +161,9 @@ library draw smaller text by ruling (Nirav, 2026-12-24). This table is the whole
 | E-10 | 7.4  | `EChart/segmentOptions.ts`         | The end labels of the segment gauge                  | Placed as the zones gauge places its own |
 
 Four values, ten places, six components.
+
+**Evidence — Claude artifact:** [Text Under 11px](https://claude.ai/artifact/MdWbfMTPJWkL4FikGhu9Cr) is the page these ten
+rows were ruled from.
 
 ### 10 is the only one anybody may reach for
 
