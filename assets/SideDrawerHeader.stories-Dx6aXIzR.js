@@ -1,0 +1,40 @@
+import{j as e,r as O}from"./iframe-pzS-wUbD.js";import{b as c,c as m}from"./Sheet-DssbeSQQ.js";import{S as L,F as Y,R as h,a as G,b as J}from"./record-Ccg-OSr_.js";import{S as d}from"./strip-BqqumVOT.js";import{B as _}from"./Breadcrumb-Baqdhgo8.js";import"./preload-helper-Dp1pzeXC.js";import"./index-CmnH4SVY.js";import"./index-lNdGJnSX.js";import"./index-Dp3tj2Fv.js";import"./index-D-nsvYSr.js";import"./index-D65USGfj.js";import"./index-DFhLFjO7.js";import"./index-ByXA2OB8.js";import"./index-Brn2_59x.js";import"./index-CjJip14o.js";import"./index-BSo05PGH.js";import"./index-Blea2Qht.js";import"./index-BjizltHY.js";import"./index-DXAUsCas.js";import"./index-BARkj9Z8.js";import"./index-C6xV686X.js";import"./Icon-Dq_QfnuK.js";import"./Popover-BmvoKQVA.js";import"./DropdownMenu-DWExn0FZ.js";import"./index-X4Yg9KZ-.js";import"./index-CwT3rnK8.js";import"./index-CnIdG8-1.js";import"./index-DF3JTiYA.js";import"./index-DfeY39IF.js";import"./picked-row-BGnBNViw.js";import"./index-c_lMDvYz.js";import"./Input-wlDhgqv2.js";import"./RequiredMark-CuSS6QSn.js";import"./Checkbox-B0aOinIU.js";import"./index-D9s2oaJJ.js";import"./Command-ejeAqJ4b.js";import"./index-BVjsiWXH.js";import"./KpiCard-Sqm2PwY4.js";/* empty css                */import"./Badge-BeuIedvq.js";import"./Text-0V9kLi-W.js";import"./SheetParts-CPPHTWqZ.js";import"./metaLine-spTRrrsy.js";import"./index-jGJepCav.js";import"./Heading-CVQ0xwXk.js";import"./InfoTip-1Ym39FtX.js";import"./Tooltip-CcHCIrok.js";import"./index-_tsqMz7W.js";import"./index-CvuVXdFy.js";import"./Button-DBY9tsKm.js";import"./icon-at-drawn-size-BLeqhrB1.js";import"./IconTile-CzoMfarv.js";import"./Banner-DR-6tiQb.js";import"./feedback-tones-Bp5xfkjC.js";import"./Tabs-CveiOvCJ.js";import"./index-QjayYRop.js";import"./RowList-C7kz21Ha.js";import"./Table-D4-XROxd.js";/* empty css              */import"./Switch-BUdL7V-c.js";import"./index-YUmnKD1A.js";const p=()=>{},rt={title:"New Components/Side Drawer/Header",tags:["autodocs"],parameters:{layout:"padded",docs:{description:{component:["The header holds the title and the ✕, nothing else; actions live in the header section below it. Four ways","to say where you are, each shown below as the title row alone:","","- **Text** - the drawer's noun or the record's name, 14/600 (`SheetTitle`). On an attribute being edited it","  is the locked type.","- **Breadcrumbs** - ‹ then a nick, the parent in the faint ink, the current page in the heading ink",'  (`Breadcrumb variant="drawer"`). The page\'s own header: ‹ goes one step up, and every step before the',"  last is a way back too - the foreground and a dashed underline under the pointer.","- **Dropdown** - the title is the choice: «Text ▾» on the attribute drawers opens the twelve types in four","  groups with a search, ✓ on the current one; ↑ ↓ step without opening (`SheetTitleMenu`).","- **Breadcrumbs + dropdown** - a page with siblings; the last crumb is the ⇅ switcher (`SheetSwitcher`","  as the last crumb's label, `count={false}` here).","","Every kind is set in the title's 14 on a 20 line. The inks, as the console draws them: the title and the","current step neutral-130; an earlier step and the › between steps the faint ink (neutral-50); the ‹","and the ✕ neutral-90, neutral-130 on neutral-10 under the pointer; the nick neutral-30; the ▾","neutral-90; the ⇅ the faint ink. A title that is a choice sits in a quiet box 32 tall - neutral-20 under","the pointer for the menu, neutral-10 for the switcher.","","The row never changes height: 60, the words and the ✕ centred on it. The menus below work. «All kinds»","beside this page stacks the four in one canvas."].join(`
+`)}}}},z=()=>e.jsx(c,{children:e.jsx(m,{children:"Record 1"})}),M=()=>e.jsx(c,{children:e.jsx(m,{children:e.jsx(_,{variant:"drawer",onBack:p,items:[{id:"parent",label:"Parent",onSelect:p},{id:"current",label:"Record 1"}]})})}),V=()=>{const[t,r]=O.useState("Text");return e.jsx(c,{children:e.jsx(m,{children:e.jsx(L,{label:"Field type",value:t,onValueChange:r,options:Y})})})},q=()=>{const[t,r]=O.useState(h[0]);return e.jsx(c,{children:e.jsx(m,{children:e.jsx(_,{variant:"drawer",onBack:p,items:[{id:"parent",label:"Parent",onSelect:p},{id:"current",label:e.jsx(G,{label:"Record",items:J(h),value:t,onValueChange:r,count:!1})}]})})})},a={tags:["!dev"],render:()=>e.jsx(d,{part:"sheet-header",children:e.jsx(z,{})})},s={tags:["!dev"],render:()=>e.jsx(d,{part:"sheet-header",children:e.jsx(M,{})})},o={tags:["!dev"],render:()=>e.jsx(d,{part:"sheet-header",children:e.jsx(V,{})})},i={name:"Breadcrumbs + dropdown",tags:["!dev"],render:()=>e.jsx(d,{part:"sheet-header",children:e.jsx(q,{})})},Q=[{name:"Text",Kind:z},{name:"Breadcrumbs",Kind:M},{name:"Dropdown",Kind:V},{name:"Breadcrumbs + dropdown",Kind:q}],n={name:"All kinds",tags:["!autodocs"],render:()=>e.jsx("div",{className:"mdt-flex mdt-flex-col mdt-gap-space-600",children:Q.map(({name:t,Kind:r})=>e.jsxs("section",{"data-kind":t,children:[e.jsx("p",{className:"mdt-mb-space-200 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90",children:t}),e.jsx(d,{part:"sheet-header",children:e.jsx(r,{})})]},t))})};var l,u,w,x,b;a.parameters={...a.parameters,docs:{...(l=a.parameters)==null?void 0:l.docs,source:{originalSource:`{
+  tags: ['!dev'],
+  render: () => <Strip part="sheet-header">
+      <TextHeader />
+    </Strip>
+}`,...(w=(u=a.parameters)==null?void 0:u.docs)==null?void 0:w.source},description:{story:"The drawer's noun or the record's name.",...(b=(x=a.parameters)==null?void 0:x.docs)==null?void 0:b.description}}};var g,S,j,f,k;s.parameters={...s.parameters,docs:{...(g=s.parameters)==null?void 0:g.docs,source:{originalSource:`{
+  tags: ['!dev'],
+  render: () => <Strip part="sheet-header">
+      <BreadcrumbsHeader />
+    </Strip>
+}`,...(j=(S=s.parameters)==null?void 0:S.docs)==null?void 0:j.source},description:{story:"«‹ | Parent › Record 1»: ‹ then the nick, the parent faint (a way back - point at it), the current in ink.",...(k=(f=s.parameters)==null?void 0:f.docs)==null?void 0:k.description}}};var v,T,y,B,D;o.parameters={...o.parameters,docs:{...(v=o.parameters)==null?void 0:v.docs,source:{originalSource:`{
+  tags: ['!dev'],
+  render: () => <Strip part="sheet-header">
+      <DropdownHeader />
+    </Strip>
+}`,...(y=(T=o.parameters)==null?void 0:T.docs)==null?void 0:y.source},description:{story:"«Text ▾» on the attribute drawer: the twelve types in four groups, a search, ✓ on the current. ↑ ↓ on the closed title step.",...(D=(B=o.parameters)==null?void 0:B.docs)==null?void 0:D.description}}};var A,H,K,R,C;i.parameters={...i.parameters,docs:{...(A=i.parameters)==null?void 0:A.docs,source:{originalSource:`{
+  name: 'Breadcrumbs + dropdown',
+  tags: ['!dev'],
+  render: () => <Strip part="sheet-header">
+      <CrumbsAndSwitcherHeader />
+    </Strip>
+}`,...(K=(H=i.parameters)==null?void 0:H.docs)==null?void 0:K.source},description:{story:"The last crumb is the switcher: «Record 1 ⇅». Click for the list; ↑ ↓ to step through the records.",...(C=(R=i.parameters)==null?void 0:R.docs)==null?void 0:C.description}}};var E,N,F,I,P;n.parameters={...n.parameters,docs:{...(E=n.parameters)==null?void 0:E.docs,source:{originalSource:`{
+  name: 'All kinds',
+  tags: ['!autodocs'],
+  render: () => <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
+      {KINDS.map(({
+      name,
+      Kind
+    }) => <section key={name} data-kind={name}>
+          <p className="mdt-mb-space-200 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
+            {name}
+          </p>
+          <Strip part="sheet-header">
+            <Kind />
+          </Strip>
+        </section>)}
+    </div>
+}`,...(F=(N=n.parameters)==null?void 0:N.docs)==null?void 0:F.source},description:{story:"The four title rows stacked, each the header alone at 560.",...(P=(I=n.parameters)==null?void 0:I.docs)==null?void 0:P.description}}};const at=["Text","Breadcrumbs","Dropdown","BreadcrumbsAndDropdown","AllKinds"];export{n as AllKinds,s as Breadcrumbs,i as BreadcrumbsAndDropdown,o as Dropdown,a as Text,at as __namedExportsOrder,rt as default};
+//# sourceMappingURL=SideDrawerHeader.stories-Dx6aXIzR.js.map
