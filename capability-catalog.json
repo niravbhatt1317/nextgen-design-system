@@ -1,11 +1,11 @@
 {
   "generatedFrom": "src/components and src/utils (exports + JSDoc)",
   "generatedBy": "scripts/extract-capabilities.mjs",
-  "capabilityCount": 1700,
+  "capabilityCount": 1702,
   "counts": {
     "story": 1126,
-    "component": 421,
-    "utility": 111,
+    "component": 422,
+    "utility": 112,
     "hook": 42
   },
   "capabilities": [
@@ -150,7 +150,7 @@
         "title",
         "className"
       ],
-      "propDocs": "Whether the panel shows. The page owns this, so the door can toggle it. Asked for on Apply, Escape and a press outside. The keys this list can be filtered on. Whatever the page already offers as a quick filter is never one of them. What is applied now. Every open starts from it. Apply, Enter, and Clear all (with an empty filter). The panel's width. 748: the Figma frame's 656 and 92 more for the value, which holds the Any / All switch, two chips and a \"+N\" (2026-12-11). The rows' columns are fixed, so a narrower panel clips the row's action. The heading. \"Filters\" unless the page says otherwise. Extra classes on the panel."
+      "propDocs": "Whether the panel shows. The page owns this, so the door can toggle it. Asked for on Apply, Escape and a press outside. The keys this list can be filtered on. Whatever the page already offers as a quick filter is never one of them. What is applied now. Every open starts from it. Apply, Enter, and Clear all (with an empty filter). The panel's width. 748: the Figma frame's 656 and 92 more for the value, which holds two chips and a \"+N\" (2026-12-11). The rows' columns are fixed, so a narrower panel clips the row's action. The heading. \"Filters\" unless the page says otherwise. Extra classes on the panel."
     },
     {
       "name": "AdvancedToolbar",
@@ -9528,6 +9528,16 @@
       "propDocs": ""
     },
     {
+      "name": "OperatorField",
+      "kind": "component",
+      "file": "src/components/AdvancedFilter/OperatorField.tsx",
+      "area": "AdvancedFilter",
+      "summary": "The operator of a filter row whose key offers Any / All: the Select's field and single list, with a separator before the operators that take no value, a line of description under an option that has one, and the one-second highlight the row plays when the operator turns by itself.",
+      "doc": "The operator of a filter row whose key offers Any / All: the Select's field and single list, with a separator before the operators that take no value, a line of description under an option that has one, and the one-second highlight the row plays when the operator turns by itself. Internal to AdvancedFilter; see the note at the top of this file.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "OrderedByTone",
       "kind": "story",
       "file": "src/components/BannerStack/BannerStack.stories.tsx",
@@ -12316,6 +12326,16 @@
       "propDocs": ""
     },
     {
+      "name": "shownOperator",
+      "kind": "utility",
+      "file": "src/components/AdvancedFilter/AdvancedFilter.tsx",
+      "area": "AdvancedFilter",
+      "summary": "The operator a row SHOWS, by its id in the operator menu and its words: the plural form of its pair once it shows one (`showsMatch`) - *is* with All reads *is all of* - and the key's own operator otherwise.",
+      "doc": "The operator a row SHOWS, by its id in the operator menu and its words: the plural form of its pair once it shows one (`showsMatch`) - *is* with All reads *is all of* - and the key's own operator otherwise. Null while the row has no operator.",
+      "props": [],
+      "propDocs": ""
+    },
+    {
       "name": "showRange",
       "kind": "utility",
       "file": "src/components/EChart/chartRange.ts",
@@ -12330,8 +12350,8 @@
       "kind": "utility",
       "file": "src/components/AdvancedFilter/AdvancedFilter.tsx",
       "area": "AdvancedFilter",
-      "summary": "Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes values (is / is not), and two or more are picked.",
-      "doc": "Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes values (is / is not), and two or more are picked. In 2.5.0 this was true of every key with a list of options; a key whose entries hold one value has no match now.",
+      "summary": "Does the row show its Any / All - since 2026-12-15 as the plural form of its operator (*is any of*), before that as a switch in the value field.",
+      "doc": "Does the row show its Any / All - since 2026-12-15 as the plural form of its operator (*is any of*), before that as a switch in the value field. The three conditions: the key offers it (`many`), the operator takes values (is / is not), and two or more are picked. In 2.5.0 this was true of every key with a list of options; a key whose entries hold one value has no match now.",
       "props": [],
       "propDocs": ""
     },
@@ -16677,7 +16697,7 @@
       "file": "src/components/AdvancedFilter/ValueField.tsx",
       "area": "AdvancedFilter",
       "summary": "The value of a filter row whose key has a list of options.",
-      "doc": "The value of a filter row whose key has a list of options. Closed: the chips and a \"+N\", and - once two values are picked on a key that offers it - the Any / All switch docked in the front of the field. Open: one header line (a count, Select all and Clear) over a multi-select listbox. Internal to AdvancedFilter; see the note at the top of this file.",
+      "doc": "The value of a filter row whose key has a list of options. Closed: the chips and a \"+N\". Open: one header line (a count, Select all and Clear) over a multi-select listbox. Internal to AdvancedFilter; see the note at the top of this file.",
       "props": [],
       "propDocs": ""
     },

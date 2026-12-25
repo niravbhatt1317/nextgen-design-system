@@ -357,6 +357,18 @@ const config: Config = {
           },
           '100%': { boxShadow: 'inset 2px 0 0 transparent' },
         },
+        // AdvancedFilter: the operator turned by itself (is ↔ is any of). A wash that comes up over the first 350ms
+        // and goes over the rest, opacity only. The timing function is per keyframe interval, so both halves ease.
+        'operator-turned': {
+          '0%': { opacity: '0' },
+          '35%': { opacity: '1' },
+          '100%': { opacity: '0' },
+        },
+        // The same second for a person who asked for less motion: the wash is simply there, then it is not.
+        'operator-turned-still': {
+          '0%': { opacity: '1' },
+          '100%': { opacity: '0' },
+        },
         'accordion-down': {
           from: { height: '0' },
           to: { height: 'var(--radix-accordion-content-height)' },
@@ -429,6 +441,9 @@ const config: Config = {
       },
       animation: {
         'tag-landed': 'tag-landed 1.1s ease-out',
+        'operator-turned': 'operator-turned 1s cubic-bezier(0.4, 0, 0.6, 1)',
+        // steps(1, end) holds the first frame for the whole second
+        'operator-turned-still': 'operator-turned-still 1s steps(1, end)',
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in': 'fade-in 0.2s ease-out',

@@ -580,6 +580,71 @@ Proposed, not yet ruled: splitting `data-theme="dark"` into `data-theme` for the
 once a second theme exists. That is a coordinated change with the console, which owns the
 switch, and it is cheap now and expensive later.
 
+### In the More filters panel, the operator carries Any / All: there is no separate control
+
+**Nikhil**, brief of 2026-12-15 (design reference: prototype version F with list option 4): "there
+is no separate control. The operator dropdown carries the choice. It offers the simple operators
+while no value or one value is selected. At the second value it turns into its plural form, and its
+menu offers the plural operators. A brief, very light blue highlight on the operator shows that it
+changed." And of what 2.6.0 shipped: "This brief replaces all of it. End state: no separate Any /
+All control anywhere in the row or the list."
+
+What that settles, in `AdvancedFilter`:
+
+- **The docked switch of 2026-12-11 is gone**, with `AdvancedFilter/switchLook.ts`. The And / Or
+  switch keeps its look, as a private constant again.
+- **Two operator sets on a key that offers Any / All.** With no value or one, the key's own
+  operators, untouched. With two or more: _is any of_, _is all of_, _is none of_, _is not all of_,
+  each over a line that says what it means, then a separator and the operators that take no value.
+- **The plural operators are words, not operators of the filter.** A row still carries `op` (is /
+  is not) and `match` (any / all): is + any = is any of, is + all = is all of, is not + any = is
+  none of, is not + all = is not all of. `OPERATORS`, `FilterRow`, `matchRow`, `showsMatch` and
+  `defaultMatch` answer what they answered. "No API change."
+- **The row keeps its choice while its field stays the same**: "is all of, dropped to one value and
+  grown back to two, comes back as is all of." A simple operator picked by the person in between
+  puts it back on Any - also when it is the one already shown. A new field, a removed row and Clear
+  all start on Any.
+- **The highlight**: one second, on the operator alone, each time its words change by themselves
+  (the count crossing two, either way, by any path). Not when the person changes the operator, not
+  when the field changes, not on the first paint of a saved filter, never on a key without the
+  plural set. It is also said, in a polite live region.
+- **The operator is one width for both sets**, so the row does not move when its words change.
+
+**Where the build reads the brief one way, or keeps what was there - told to Nikhil, his to
+confirm:**
+
+- **Which keys offer it.** A key marked `many`, the rule `showsMatch` reads since 2.6.0. The brief
+  asks for "the same rule the current Any / All dropdown uses" and "Do not hard-code field names";
+  this is that rule, and it names no field.
+- **The kept choice lives in the open panel, not in the filter.** The brief asks for both "Any /
+  All is kept for the row" and "send what is sent today when fewer than two values are selected".
+  What is sent today with fewer than two values carries no `match`. So the choice waits beside the
+  row while the panel is open and is taken off before the page is handed the filter. A filter
+  applied with one value and opened again therefore starts on Any: it never carried the choice.
+- **A plural operator writes `match` only where it changes.** A row nobody moved off Any is still
+  sent without a `match`, as before.
+- **An operator that takes no value still takes the values and the match with them**, as before
+  ("Keep whatever happens today to the selected values when an operator that takes no value is
+  chosen"). The way back is _is_ or _is not_, then the values; it starts on Any.
+- **The highlight's colours are ours**: `blue-10`, the selected row's tint (#EBF4FF as drawn; the
+  brief's #eef4fe), under the words, and `blue-20` at 20% over the field's own edge (#D6E3F5 as
+  drawn; the brief's #dbe7fc). The brief: "If we have tokens for a light blue this close, such as
+  the selected-row tint, use them." No new token.
+- **A crossing while a highlight is playing starts it again**; the row drawing again for any other
+  reason does not (the brief's "it carries on from where it was. It must not restart" is about a
+  third value, which is not a crossing).
+- **Enter on the closed operator still applies the panel**, as on every dropdown in it. Space and
+  the arrow keys open its menu; Enter inside the menu picks.
+
+**Not ruled, built:**
+
+- The operator of such a key is the panel's own part, `OperatorField` (not exported): the Select's
+  field, option row, tick and picked ground on the same primitive, with the one thing the Select's
+  list does not have, a separator between two sets of options. `Select` is not changed. A key
+  without the plural set keeps the library `Select`.
+- In a group the operator column is 132, where it was 106 and cut "is not empty" short; the 26 came
+  off the value column (248 to 222). Outside a group nothing moved: the operator was already 140.
+
 ---
 
 ## 2026-12-13

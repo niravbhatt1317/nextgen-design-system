@@ -23,15 +23,17 @@ export interface FilterKey<Row = unknown> {
   get?: ((row: Row) => unknown) | undefined;
   /**
    * For a `pick` key: a row holds SEVERAL of its values at once (tags, teams), so the row's value - or what `get`
-   * returns - is the list. Such a key can ask for *all* of the picked values, so it is the key that offers the
-   * Any / All switch; a key whose rows hold one value cannot, and has none.
+   * returns - is the list. Such a key can ask for *all* of the picked values, so it is the key whose operator turns
+   * plural at the second value (is any of · is all of · is none of · is not all of); a key whose rows hold one value
+   * cannot, and keeps is / is not.
    */
   many?: boolean | undefined;
 }
 
 /**
- * How several picked values are read: the row must answer **all** of them, or **any** one. The panel offers the choice
- * as a switch docked in the front of the value field of a `many` key, once two or more values are picked.
+ * How several picked values are read: the row must answer **all** of them, or **any** one. The panel shows the choice
+ * in the operator of a `many` key, once two or more values are picked: *is* with `'any'` reads *is any of*, with
+ * `'all'` *is all of*; *is not* reads *is none of* and *is not all of*.
  */
 export type FilterMatch = 'all' | 'any';
 
@@ -45,8 +47,9 @@ export interface FilterRow {
   /** A string for text and dates, a string[] for a pick key, a number of days as a string for "within the last". */
   value: unknown;
   /**
-   * All or any of the picked values, on a `many` key. Unset means Any (`defaultMatch`). The panel drops it when
-   * fewer than two values are left, and it is not read on a key whose rows hold one value.
+   * All or any of the picked values, on a `many` key. Unset means Any (`defaultMatch`). A row the panel hands over
+   * carries none with fewer than two values (the open panel remembers the choice for when a second value returns),
+   * and it is not read on a key whose rows hold one value.
    */
   match?: FilterMatch | undefined;
 }
@@ -78,8 +81,8 @@ export interface AdvancedFilterProps<Row = unknown> {
   /** Apply, Enter, and Clear all (with an empty filter). */
   onApply: (next: FilterValue) => void;
   /**
-   * The panel's width. 748: the Figma frame's 656 and 92 more for the value, which holds the Any / All switch, two
-   * chips and a "+N" (2026-12-11). The rows' columns are fixed, so a narrower panel clips the row's action.
+   * The panel's width. 748: the Figma frame's 656 and 92 more for the value, which holds two chips and a "+N"
+   * (2026-12-11). The rows' columns are fixed, so a narrower panel clips the row's action.
    */
   width?: number | undefined;
   /** The heading. "Filters" unless the page says otherwise. */

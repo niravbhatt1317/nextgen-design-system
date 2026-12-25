@@ -2,54 +2,26 @@
 
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import * as ScrollAreaPrimitive from '@radix-ui/react-scroll-area';
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from 'react';
+import { useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { cn } from '@/utils';
 import { PICKED_ROW_CLASSES } from '@/utils/picked-row';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { ScrollBar } from '@/components/ScrollArea';
 import { selectTriggerVariants } from '@/components/Select';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/Tooltip';
-import type { FilterMatch } from './AdvancedFilter.types';
-import { SWITCH_DOCKED, SWITCH_DOCKED_WIDTH, SWITCH_GLYPH } from './switchLook';
 
 /**
  * ValueField - the value of a filter row whose key has a list of options: the closed field and the list it opens.
  *
- * Nikhil's second brief of 2026-12-11 ("Rebuild how the filter row in the 'More filters' panel handles Any / All,
- * plus the value list's header and scrollbar"). It replaces the library Select the row used, the All / Any field that
- * stood beside it from 2026-12-09, and the Match switch his first brief of the day had put in the list's header.
- *
- * ## Any / All, docked in the front of the field
- *
- * "It moves inside the value field, at the front, the way a phone number field holds its country code, and it
- * becomes a one-click switch in place of a dropdown."
- *
- * - **When it shows**: the key offers it (`matchable` - the row decides), and two or more values are picked. With
- *   fewer "there is nothing to choose between", and the field is the plain field: no switch, no hairline, the chips
- *   and the placeholder at their usual 12.
- * - **What it is**: the panel's And / Or switch - the word, the exchange glyph, one press to turn it (`switchLook`) -
- *   without a box of its own. The field's border is its edge, a hairline is its right side, and it is one width for
- *   both words, so nothing moves on a press. Enter and Space turn it; no list opens. A hint says what the word in it
- *   means under this operator, and what a press does.
- * - **Coming and going**: it fades in while the chips slide over, and out while they slide back - 200ms, nothing for
- *   a person who asked for less motion, and nothing on the first paint of a saved filter. The list stays open through
- *   both and through a press on it. If it leaves while it holds the focus, the field takes the focus.
- * - It stands **before the field's door** in the tab order: operator, the switch, the value.
+ * It is a plain value field (Nikhil, 2026-12-15: "chips, then +N, with no joining words and no Any / All part"). The
+ * Any / All switch that was docked in its front from 2.6.0 is gone: the row's operator carries that choice now
+ * (`OperatorField`). The list under it - a count, Select all and Clear over the options, behind the thin bar - is the
+ * one his brief of 2026-12-11 asked for, and stays.
  *
  * ## The chips
  *
- * At most two, then "+N" - and only as many as the room that is left can hold, so with the switch in the field a chip
- * gives way and the "+N" counts it. One value has the field to itself; none shows the placeholder. A long name ends in
- * "…" and the field never grows taller.
+ * At most two, then "+N" - and only as many as the field's room can hold. One value has the field to itself; none
+ * shows the placeholder. A long name ends in "…" and the field never grows taller. No word stands between two chips.
  *
  * ## The list: one header line, then the options
  *
@@ -69,7 +41,7 @@ import { SWITCH_DOCKED, SWITCH_DOCKED_WIDTH, SWITCH_GLYPH } from './switchLook';
  *
  * The field is the Select's box (`selectTriggerVariants`) and its chips are the Select's pills, class for class; the
  * option rows are its option rows with `PICKED_ROW_CLASSES`; the two actions are the ghost Button; the thumb is the
- * ScrollArea's bar; the hint is the Tooltip; the switch is the panel's And / Or.
+ * ScrollArea's bar.
  */
 
 export interface ValueFieldProps {
@@ -80,32 +52,8 @@ export interface ValueFieldProps {
   /** What is picked. */
   value: string[];
   onChange: (next: string[]) => void;
-  /** The key offers Any / All under this operator. The switch still waits for a second value. */
-  matchable: boolean;
-  /** The row's match: the word the switch shows. */
-  match: FilterMatch;
-  onMatch: (next: FilterMatch) => void;
-  /** The operator is "is not": the hint says what Any and All mean under it. */
-  negated?: boolean;
   className?: string | undefined;
 }
-
-/* what the word in the switch means under "is" and under "is not", and what a press does */
-const HINTS: Record<'is' | 'isnot', Record<FilterMatch, string>> = {
-  is: {
-    any: 'Any: has at least one of the selected. Click to switch to All.',
-    all: 'All: has every one of the selected. Click to switch to Any.',
-  },
-  isnot: {
-    any: 'Any: has none of the selected. Click to switch to All.',
-    all: 'All: does not have every one of the selected. Click to switch to Any.',
-  },
-};
-/* the switch's name: the choice it holds, and what a press does */
-const NAMES: Record<FilterMatch, string> = {
-  any: 'Match any of the selected values. Switch to all.',
-  all: 'Match all of the selected values. Switch to any.',
-};
 
 /* the label ink of the panel (neutral-90), at the panel's 13 */
 const QUIET = 'mdt-text-size-body mdt-leading-500 mdt-text-neutral-90';
@@ -126,13 +74,10 @@ const OPTION = cn(
   'focus-visible:mdt-shadow-[inset_0_0_0_1px_hsl(var(--mdt-primary))]'
 );
 const LIST_MAX_HEIGHT = 300;
-/* how long the switch takes to come and to go; the dock's own transition carries the same number */
-const DOCK_MS = 200;
 
-/* THE CHIPS' ROOM. The field's inside, less what always stands in it: 4 (the gap after the dock's place), the chips'
- * own 8 in, 4, the 16 chevron and the 12 at the right. A lone chip is worth showing from 64 (a few letters, the "…"
- * and its ✕). Two want 80 each: two stumps ("Contra…", "Fina…") say less than one whole chip and a count. The "+N"
- * takes 30. */
+/* THE CHIPS' ROOM. The field's inside, less what always stands in it: the 12 at the left, 4, the 16 chevron and the
+ * 12 at the right. A lone chip is worth showing from 64 (a few letters, the "…" and its ✕). Two want 80 each: two
+ * stumps ("Contra…", "Fina…") say less than one whole chip and a count. The "+N" takes 30. */
 const MAX_CHIPS = 2;
 const FIELD_CHROME = 44;
 const MIN_CHIP = 64;
@@ -158,57 +103,21 @@ const countLine = (picked: number, total: number): string => {
 };
 
 /**
- * The value of a filter row whose key has a list of options. Closed: the chips and a "+N", and - once two values are
- * picked on a key that offers it - the Any / All switch docked in the front of the field. Open: one header line (a
+ * The value of a filter row whose key has a list of options. Closed: the chips and a "+N". Open: one header line (a
  * count, Select all and Clear) over a multi-select listbox. Internal to AdvancedFilter; see the note at the top of
  * this file.
  */
-export function ValueField({
-  label,
-  options,
-  value,
-  onChange,
-  matchable,
-  match,
-  onMatch,
-  negated = false,
-  className,
-}: ValueFieldProps) {
+export function ValueField({ label, options, value, onChange, className }: ValueFieldProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const summaryId = useId();
   const field = useRef<HTMLDivElement>(null);
-  const dock = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement | null>(null);
 
   const picked = value.length;
   const total = options.length;
-  /* THE THREE CONDITIONS: the key offers it under this operator (the row's word), and two or more values are picked */
-  const shows = matchable && picked > 1;
-
-  /* IT LEAVES IN 200ms: the switch stays drawn, out of reach, while its place closes - then it is gone. `linger` is
-   * set as `shows` falls, in the render that sees it fall, so there is no frame between the two. */
-  const [was, setWas] = useState(shows);
-  const [linger, setLinger] = useState(false);
-  if (was !== shows) {
-    setWas(shows);
-    setLinger(!shows);
-  }
-  useEffect(() => {
-    if (!linger) return undefined;
-    const t = window.setTimeout(() => {
-      setLinger(false);
-    }, DOCK_MS);
-    return () => {
-      window.clearTimeout(t);
-    };
-  }, [linger]);
-  /* if it held the focus as it left, the field takes it: the focus is never left on something that is going */
-  useLayoutEffect(() => {
-    if (!shows && dock.current?.contains(document.activeElement)) trigger.current?.focus();
-  }, [shows]);
 
   /* the field's inside width, read when it arrives and whenever it changes: what the chips have to share */
   const [inside, setInside] = useState(0);
@@ -226,9 +135,8 @@ export function ValueField({
       seen.disconnect();
     };
   }, []);
-  /* the room is counted from the field and the switch's known width, not read off the chips' row: that row is still
-   * sliding while the switch comes and goes. A field not laid out yet (width 0) shows the two it may. */
-  const room = inside - (shows ? SWITCH_DOCKED_WIDTH : 0) - FIELD_CHROME;
+  /* a field not laid out yet (width 0) shows the two it may */
+  const room = inside - FIELD_CHROME;
   const chips = inside > 0 ? chipsFor(room, picked) : Math.min(MAX_CHIPS, picked);
   const shown = value.slice(0, chips);
   const hidden = value.slice(chips);
@@ -290,81 +198,24 @@ export function ValueField({
 
   /* what the field holds, for a screen reader: the chips are beside the door, not inside it. Always a sentence, so
    * a value's own name stands once on the page (a page's checks look for it) */
-  const spoken =
-    picked === 0
-      ? 'Nothing selected'
-      : 'Selected: ' +
-        value.join(', ') +
-        (shows ? '. Matching ' + (match === 'all' ? 'all' : 'any') + ' of them' : '');
+  const spoken = picked === 0 ? 'Nothing selected' : 'Selected: ' + value.join(', ');
 
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      {/* the field is a box, not a button: the list's door lies under the chips, so the switch and a chip's ✕ are
-       * buttons of their own and nothing interactive sits inside anything interactive */}
+      {/* the field is a box, not a button: the list's door lies under the chips, so a chip's ✕ is a button of its
+       * own and nothing interactive sits inside anything interactive */}
       <div
         ref={field}
         className={cn(
           'mdt-group mdt-relative',
           selectTriggerVariants({ size: 'sm' }),
-          /* the 12 at the left is the chips' own now (4 + 8), so the switch can stand flush against the border */
-          'mdt-pl-space-0',
-          /* the field lights for its door alone: the switch and a chip's ✕ show their own focus */
+          /* the field lights for its door alone: a chip's ✕ shows its own focus */
           '[&:has([role=combobox]:focus-visible)]:mdt-border-primary [&:has([role=combobox]:focus-visible)]:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
           className
         )}
         data-filter-value=""
         data-state={open ? 'open' : 'closed'}
-        data-match={shows ? match : undefined}
       >
-        {/* THE DOCK: the switch's place at the front of the field, 0 wide until the switch shows. It is always here,
-         * so its width has something to move from: the chips slide as it opens and closes, and a field that is first
-         * painted with the switch in it (a saved filter) is simply painted so. Before the door, so Tab reaches the
-         * switch first. */}
-        <span
-          ref={dock}
-          className={cn(
-            'mdt-relative mdt-z-[1] mdt-flex mdt-shrink-0 mdt-self-stretch mdt-overflow-hidden',
-            'mdt-transition-[width,opacity] mdt-duration-200 mdt-ease-out motion-reduce:mdt-transition-none',
-            shows ? 'mdt-w-[62px] mdt-opacity-100' : 'mdt-pointer-events-none mdt-w-0 mdt-opacity-0'
-          )}
-          data-match-dock=""
-          data-state={shows ? 'open' : 'closed'}
-        >
-          {(shows || linger) && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <button
-                    type="button"
-                    className={SWITCH_DOCKED}
-                    aria-label={NAMES[match]}
-                    /* on its way out it is drawn and nothing more */
-                    aria-hidden={shows ? undefined : true}
-                    tabIndex={shows ? undefined : -1}
-                    data-match-switch=""
-                    data-match={match}
-                    /* a press while the list is open leaves the focus in the list */
-                    onMouseDown={(e) => {
-                      if (open) e.preventDefault();
-                    }}
-                    onKeyDown={(e) => {
-                      /* Enter turns the switch (the button's own press); the panel, which applies on Enter from
-                       * anywhere inside it, must not hear it */
-                      if (e.key === 'Enter') e.stopPropagation();
-                    }}
-                    onClick={() => {
-                      if (shows) onMatch(match === 'any' ? 'all' : 'any');
-                    }}
-                  >
-                    <span>{match === 'any' ? 'Any' : 'All'}</span>
-                    <Icon name={SWITCH_GLYPH.name} size={SWITCH_GLYPH.size} aria-hidden />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent side="top">{HINTS[negated ? 'isnot' : 'is'][match]}</TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          )}
-        </span>
         <PopoverPrimitive.Trigger asChild>
           <button
             ref={trigger}
@@ -390,7 +241,7 @@ export function ValueField({
         <span id={summaryId} className="mdt-sr-only">
           {spoken}
         </span>
-        <div className="mdt-select-picks mdt-pointer-events-none mdt-relative mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-nowrap mdt-items-center mdt-gap-space-100 mdt-overflow-hidden mdt-pl-space-200">
+        <div className="mdt-select-picks mdt-pointer-events-none mdt-relative mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-nowrap mdt-items-center mdt-gap-space-100 mdt-overflow-hidden">
           {picked === 0 ? (
             <span className="mdt-truncate mdt-font-normal mdt-text-faint">Select value</span>
           ) : (
@@ -468,8 +319,8 @@ export function ValueField({
             start?.focus();
           }}
           onInteractOutside={(e) => {
-            /* the switch and a chip's ✕ stand in the field, outside the list: using them leaves the list open. The
-             * field's door is not theirs - it closes the list itself. */
+            /* a chip's ✕ stands in the field, outside the list: using it leaves the list open. The field's door is
+             * not the chip's - it closes the list itself. */
             const target = e.detail.originalEvent.target as Node | null;
             if (target && field.current?.contains(target) && !trigger.current?.contains(target))
               e.preventDefault();

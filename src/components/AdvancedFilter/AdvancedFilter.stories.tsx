@@ -23,7 +23,7 @@ const meta: Meta<typeof AdvancedFilter> = {
     docs: {
       description: {
         component:
-          'Key · operator · value rows that stack; the one And / Or switch on the second row; a key with options takes many values - chips and a "+N" in the field, and a list that opens on one header line: a count, Select all and Clear. A key whose entries hold several values at once (Tags) offers Any / All: once two values are picked, a one-click switch docks in the front of its value field, the And / Or switch without a box of its own. A key is used once; a row can become a group with its own And / Or. Apply, or Enter, hands the page a filter to run through applyAdvanced().',
+          'Key · operator · value rows that stack; the one And / Or switch on the second row; a key with options takes many values - chips and a "+N" in the field, and a list that opens on one header line: a count, Select all and Clear. A key whose entries hold several values at once (Tags) offers Any / All, and its operator carries the choice: at the second value picked, "is" turns into "is any of" - lit light blue for a second - and its menu offers is any of, is all of, is none of and is not all of, each over a line that says what it means. There is no separate Any / All control. A key is used once; a row can become a group with its own And / Or. Apply, or Enter, hands the page a filter to run through applyAdvanced().',
       },
       /* EACH STORY IN ITS OWN FRAME on this page (Nikhil, 2026-12-11: "when i reopen the filter it does not open").
        * An open panel swallows every press outside itself - that is its rule - and this page drew six open panels in
@@ -331,9 +331,10 @@ export const WorkedExample: Story = {
 };
 
 /** Any / All on a key whose entries hold several values at once (Tags). Three tags are picked and the filter carries
- * **All**, so the switch docked in the front of the value field reads All and only the people who carry every one of
- * them stay. Press it once: it reads Any, nothing else in the row moves, and Apply shows everyone who carries at least
- * one. Open the value list: its header is a count, Select all and Clear. */
+ * **All**, so the operator reads *is all of* and only the people who carry every one of them stay. Open the operator:
+ * the four plural operators, each over a line that says what it means, then *is empty* and *is not empty*. Take chips
+ * off until one is left: the operator turns back into *is*, lit for a second; tick a second value and it is *is all
+ * of* again - the row keeps its choice. Open the value list: its header is a count, Select all and Clear. */
 export const MatchAll: Story = {
   render: () => (
     <Demo
@@ -347,10 +348,10 @@ export const MatchAll: Story = {
   ),
 };
 
-/** The same key on its default, **Any**, over a row whose key holds one value per person. The first row shows the
- * switch because three things are true: Tags offers it, the operator is *is*, and two values are picked - take one
- * chip off and it leaves, tick a second in the list and it is back. Organization never shows it, however many are
- * picked. The And / Or under it is the same switch in a box of its own. */
+/** The same key on its default, **Any**, over a row whose key holds one value per person. The first row reads *is any
+ * of* because two things are true: Tags offers Any / All, and two values are picked - take one chip off and it reads
+ * *is*, tick a second in the list and it is *is any of* again, with a light blue wash each time it turns by itself.
+ * Organization keeps *is* and its own operators, however many are picked. */
 export const MatchAny: Story = {
   render: () => (
     <Demo
@@ -365,8 +366,9 @@ export const MatchAny: Story = {
   ),
 };
 
-/** In a group the value field is narrower, and the switch takes its place out of that: the chips count the room that
- * is left, so one gives way and the "+N" counts it. Nothing runs out of the row. */
+/** In a group the fields are narrower. The operator is wide enough for its longest words - *is not all of*, *is not
+ * empty* - so the row does not move when it turns, and the chips count the room the value field has: one gives way
+ * and the "+N" counts it. Nothing runs out of the row. */
 export const MatchInAGroup: Story = {
   render: () => (
     <Demo
@@ -387,9 +389,9 @@ export const MatchInAGroup: Story = {
   ),
 };
 
-/** A key whose entries hold ONE value (nobody is in two teams at once) never shows the switch - All could never be
- * true of it - however many values are picked. Its list opens on the same header line. The second row asks *is not
- * empty*, which takes no value, so no value control is drawn. */
+/** A key whose entries hold ONE value (nobody is in two teams at once) keeps its own operators - All could never be
+ * true of it - however many values are picked, and nothing is lit. Its list opens on the same header line. The second
+ * row asks *is not empty*, which takes no value, so no value control is drawn. */
 export const OneValueKeys: Story = {
   render: () => (
     <Demo

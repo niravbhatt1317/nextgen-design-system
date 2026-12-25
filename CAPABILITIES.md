@@ -18,7 +18,7 @@ bury the handful of hooks that are the whole point of this file. They are still
 searchable, which is what matters: `npm run find -- selectable rows` finds the
 story that already exists. They are in `capability-catalog.json` in full.
 
-1700 capabilities: 421 components, 42 hooks, 111 utilities, 1126 stories
+1702 capabilities: 422 components, 42 hooks, 112 utilities, 1126 stories
 
 ## Components
 
@@ -197,6 +197,7 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `MotadataSwitchOld2` | SwitchOld2 | Kept for side-by-side review while products move across; the removal version is the design owner's to set. |
 | `NumberInput` | NumberInput | _undocumented_ |
 | `OldButton` | .. | _undocumented_ |
+| `OperatorField` | AdvancedFilter | The operator of a filter row whose key offers Any / All: the Select's field and single list, with a separator before the operators that take no value, a line of description under an option that has one, and the one-second highlight the row plays when the operator turns by itself. |
 | `OTPInput` | OTPInput | A one-time-password field nothing here uses. |
 | `OverflowCount` | OverflowCount | OverflowCount - the quiet "+N" that ends a row of badges, avatars or tags, with the hidden values in its tooltip. |
 | `OverflowTip` | OverflowTip | OverflowTip - shows the full text of anything cut short with "…" (or a line clamp) in the library tooltip when the pointer rests on it. |
@@ -579,8 +580,9 @@ story that already exists. They are in `capability-catalog.json` in full.
 | `segmentOption` | EChart | _undocumented_ |
 | `seriesColors` | EChart | Every series colour, in token order. |
 | `shareOf` | Chart | A share in percent to one decimal: 40 of 2,114 is 1.9. |
+| `shownOperator` | AdvancedFilter | The operator a row SHOWS, by its id in the operator menu and its words: the plural form of its pair once it shows one (`showsMatch`) - *is* with All reads *is all of* - and the key's own operator otherwise. |
 | `showRange` | EChart | Show a range as picked, or clear it with `null`. |
-| `showsMatch` | AdvancedFilter | Does the row show the Any / All switch - the three conditions: the key offers it (`many`), the operator takes values (is / is not), and two or more are picked. |
+| `showsMatch` | AdvancedFilter | Does the row show its Any / All - since 2026-12-15 as the plural form of its operator (*is any of*), before that as a switch in the value field. |
 | `sliderTicks` | Slider | The ticks under a slider from `min` to `max`, in order. |
 | `sparkScale` | EChart | Work out a sparkline's scale from its readings. |
 | `splitPhone` | PhoneInput | "+44 20 7946 0958" → { country: "GB", number: "20 7946 0958" }; a bare number keeps the hinted country. |
