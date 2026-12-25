@@ -1,5 +1,187 @@
 # Changelog
 
+## 2.8.0
+
+### Minor Changes
+
+- f1589bb: AdvancedFilter: **one default changes from 2.7.1**, with the operator that carries Any / All. It has no opt-out.
+  - **In a group, the operator column is 132 wide and the value column 222.** They were 106 and 248. At 106 the operator cut "is not empty" short, and it could not hold "is not all of"; 132 reads both whole, so the row does not move when the operator's words change. The 26 came off the value field, which counts its own room: it shows the chips that fit and a "+N" for the rest. A row outside a group is unchanged (operator 140, value 298), and so is the panel's `width` (748).
+
+- f1589bb: AdvancedFilter (the More filters panel): **the operator carries Any / All, and there is no separate control.** The switch that 2.6.0 docked in the front of the value field is gone. On a key marked `many`, the operator offers its own operators while no value or one value is picked. At the second value it turns into its plural form by itself, and its menu offers the plural operators.
+  - **The plural set**, each over one line that says what it means: _is any of_ ("Has at least one of the selected"), _is all of_ ("Has every one of the selected"), _is none of_ ("Has none of the selected"), _is not all of_ ("Does not have every one of the selected"). Then a separator and the operators that take no value, _is empty_ and _is not empty_. The current one is ticked.
+  - **Which keys.** The ones that showed the switch: a key marked `many`. Every other key keeps its own operators with any number of values, and nothing about it changes.
+  - **The filter is what it was.** The plural operators are words, not new operators: a row still carries `op` (`is` / `isnot`) and `match` (`any` / `all`). _is any of_ is `is` + `any`, _is all of_ is `is` + `all`, _is none of_ is `isnot` + `any`, _is not all of_ is `isnot` + `all`. A row with fewer than two values is still handed over without a `match`, and a row nobody moved off Any still carries none. `OPERATORS`, `matchRow`, `showsMatch`, `defaultMatch` and `applyAdvanced` answer what they answered in 2.7.1.
+  - **The row keeps its choice while the panel is open.** _is all of_, taken down to one value and back up to two, is _is all of_ again. A simple operator picked by the person with fewer than two values puts it back on Any, also when it is the one already shown. Another key, a removed row and Clear all start on Any. The kept choice never leaves the panel: a filter applied with one value has no `match`, so it opens on Any.
+  - **A highlight says the operator changed by itself.** For one second the operator wears a very light blue wash (`blue-10` under its words, `blue-20` at 20% over its edge), up over the first 350ms and out over the rest. It plays each time the count crosses two, either way: a tick, an untick, Select all, Clear, a chip removed. It does not play when the person changes the operator, when the key changes, on the first paint of a saved filter, or on a key without the plural set. A third value ticked while it plays does not start it over. Under reduced motion the wash shows for the second with no fade. The change is also said, in a polite live region: "Operator changed to is any of." The value list stays open and the focus stays where it is.
+  - **The value field is plain again**: chips, then a "+N", with nothing in front of them. Its list keeps the header line of 2.6.0 (a count, Select all, Clear) and its thin scrollbar.
+  - **What does not change.** An operator that takes no value still takes the values and the `match` with them. Enter on a closed dropdown still applies the panel; Enter in a menu picks.
+  - The operator of a `many` key is the panel's own part (`OperatorField`, not exported): the Select's field, option row, tick and picked ground on the same primitive, plus a separator between two sets of options, which the Select's list does not have. The Select itself is not changed. `switchLook` (not exported) is removed; the And / Or switch keeps the classes it always had.
+  - No public name is added or removed.
+
+- ba295e1: **Font weight is tokenised.**
+
+  New tokens (4): `--mdt-font-weight-regular` (400), `--mdt-font-weight-medium` (500),
+  `--mdt-font-weight-semibold` (600), `--mdt-font-weight-bold` (700).
+
+  `mdt-font-normal`, `mdt-font-medium`, `mdt-font-semibold` and `mdt-font-bold` now read those tokens
+  instead of a fixed number. The values are the same, so nothing changes on screen; a theme can now
+  set a weight in one place. Ruled by Nirav on 2026-12-24: bold is for a word made strong inside a
+  sentence, never a heading.
+
+- ba295e1: **A default changed: the font tokens now name Inter and JetBrains Mono first.**
+
+  `--mdt-font-sans` begins `'Inter', ui-sans-serif, system-ui, …` and `--mdt-font-mono` begins
+  `'JetBrains Mono', ui-monospace, …`. Both previously led with the system face.
+
+  This reaches every consumer, so plainly: **if your app loads Inter or JetBrains Mono, text that
+  was rendering in the system face will now render in them.** If it loads neither, nothing moves —
+  the rest of each stack is unchanged and the library still ships no font file. An app that already
+  overrides either token is unaffected.
+
+  Why: the console and Storybook each overrode `--mdt-font-sans` to put Inter in front, so the
+  default was not what any known consumer rendered. And with `ui-monospace` leading, a Mac drew
+  SF Mono from the token while styles naming JetBrains Mono directly drew that — two mono faces on
+  one screen. Ruled by Nirav, 2026-12-22.
+
+- ba295e1: **Line height is tokenised, and every type step now carries one.**
+
+  New tokens (10): `--mdt-leading-flat`, `--mdt-leading-350`, `--mdt-leading-400`, `-450`, `-500`, `-600`, `-700`, `-800`,
+  `-900`, and `--mdt-font-size-code`. New utilities: `mdt-leading-350` … `mdt-leading-900`,
+  `mdt-leading-flat`, `mdt-text-size-code`.
+
+  **A behaviour changed, on utilities nothing used yet:** each `mdt-text-size-*` utility now sets a
+  line height as well as a font size (11/16, 12/16, 13/20, 14/20, 16/24, 20/28, 24/32, 30/36, 32/36).
+  They previously set the size alone, which is why no component could migrate onto them. If you
+  already wrote one of these utilities in your own code, the text now takes the paired leading;
+  write a `mdt-leading-*` step **after** it to choose another.
+
+  `Tabs` and `KpiCard` moved onto the tokens. Neither changed on screen.
+
+- ba295e1: **Letter spacing is tokenised: two values.**
+
+  New tokens (2): `--mdt-tracking-tight` (−0.01em) and `--mdt-tracking-caps` (0.04em). New utility:
+  `mdt-tracking-caps`.
+
+  **A default changed:** `mdt-tracking-tight` is now −0.01em; it was Tailwind's −0.025em. If you wrote
+  that class in your own code, that text is very slightly looser.
+
+  **Visible in components** (each a fraction of a pixel per letter): uppercase labels in `Label`,
+  `TreeSelect`, `TagPicker`, `AdvancedFilter`, `IconTile` and the `PhoneInput` tile now share 0.04em;
+  shortcut hints in `Command` and `DropdownMenu` go from 0.1em to 0.04em; `Card` and `Dialog` titles
+  from −0.025em to −0.01em. Ruled by Nirav on 2026-12-24 after a before/after picture of every line.
+
+- ba295e1: **The spacing scale becomes tokens** — sixteen steps, `--mdt-space-0` through `--mdt-space-2000`,
+  the first non-colour scale minted under the token rulings of 15 December. Added names only; nothing
+  removed and nothing renamed.
+
+  **Three more steps on 17 December: `--mdt-space-450` (18px), `--mdt-space-550` (22px) and
+  `--mdt-space-700` (28px).** Nineteen steps in all. These are the first that name a value Tailwind
+  does not have, and they exist because the scale was measured against the console as well as this
+  library: each is used about 31 times across the platform, where the library alone showed 3 or 4.
+  28px was invisible from here twice over - the library writes it as `p-7`, a real Tailwind step that
+  no escape scan flags, and the scale jumped 24 to 32 straight past it. Added names only.
+
+  **No pixels move.** Every value is byte-for-byte what the Tailwind step it replaces compiles to, and
+  Tailwind's own steps are kept rather than replaced, so `mdt-p-2` still works and still means 8px.
+  Verified against the published `dist/styles.css` with old classes beside new, in light, in dark, and
+  at a 20px root font size.
+
+  **rem, not px**, and that is the load-bearing part: a px scale would compare equal at the default
+  font size and then pin every gap in the library while an enlarged reader's text grew around it.
+
+  **The number is a ratio to the 4px base, not a position in a list.** `space-100` is 4px, `space-050`
+  is half of it, `space-200` is twice. A position-number cannot take a new step without renaming its
+  neighbours; a ratio can. `space-250` is that already — 10px had 137 uses and no name.
+
+  **Utilities carry the namespace**: `mdt-p-space-200`, not `mdt-p-100`. Tailwind's numbers are a
+  ratio to 4px and these to 8px, so a bare number would mean 400px to one reader and 8px to another.
+
+  **One default changed, and it is a default rather than a variant:** `src/utils/cn.ts` now declares
+  the scale to the class merger. Without it `cn('mdt-p-space-100', 'mdt-p-space-400')` keeps both
+  classes and the browser applies the alphabetical winner — the same defect that rendered a
+  `color="error"` button black. Consumers calling `cn()` get the fix whether or not they use the new
+  utilities; no consumer class behaves differently than before.
+
+  **Badge is migrated** as the proof that a token nothing uses is a token nothing verifies. Its gap and
+  padding read `--mdt-space-*` on all three sizes and on the icon-only reset. Its heights and icon
+  sizes deliberately did not change: a chip's height is a sizing decision, not a spacing one.
+
+  Also marks spacing done in `MISSING-TOKENS.md`, retiring the superseded 4px-base proposal there, and
+  documents the scale in `TOKENS.md`, whose census goes 336 → 352.
+
+  **Three more on 17 December: `--mdt-space-025` (1px), `--mdt-space-075` (3px) and
+  `--mdt-space-125` (5px).** Twenty-three steps. These are the three values with the most platform
+  demand — 44, 32 and 35 uses — and the 8px base could never have named any of them; the move to a
+  4px base is what made them expressible.
+
+  **`--mdt-space-025` is the one step quoted in px rather than rem.** Every 1px use in the library
+  aligns to a border — a tab pulled down so its own edge sits on a strip's hairline, a table head's
+  vertical padding, a scrollbar thumb inset in a 10px track. A border is one device pixel and does not
+  grow with the reader's font size, so a hairline in rem would drift to 1.25px at a 20px root while
+  the line it aligns to stayed at 1. Tailwind makes the same call: `px` is the only one of its spacing
+  steps that is not rem. 3px and 5px **are** rem, because they are rhythm rather than alignment.
+
+- ba295e1: **Two new components: `Text` and `Heading`.**
+
+  `Text` sets running text on the type scale: `size` picks the step and its line height; `weight`,
+  `tone` and `leading` are optional and inherit when left out. `Heading` separates what a title means
+  (`level`, h1 to h6) from how big it looks (`size`), and is always semibold.
+
+  New public names: `Text`, `textVariants`, `Heading`, and the types `TextProps`, `TextSize`,
+  `TextWeight`, `TextTone`, `TextLeading`, `TextTruncate`, `TextElement`, `HeadingProps`,
+  `HeadingSize`, `HeadingLevel`. No existing component changed.
+
+  Shaped by measurement: every text on the console's 68 pages and this library's 1,131 stories was
+  compared with a first draft, which fitted 8% of it. This version fits 75% with props alone. Ruled by
+  Nirav on 2026-12-24.
+
+- ba295e1: **The type scale is tokenised.** Nine steps — `--mdt-font-size-caption` (11px) through
+  `--mdt-font-size-display-xlarge` (32px) — with the utilities `mdt-text-size-*` and the class
+  merger told about them. Published tokens 367 → 376.
+
+  Named for the job, not the value: `body` is 13 because the rulebook makes 13 the default, and
+  `caption` is 11 because it floors the scale there. Spacing earned ratio-numbers because padding
+  has no roles; type has roles the console already measured, so it names them.
+
+  **No component is migrated, deliberately.** Tailwind's size utilities set a line-height as well as
+  a size and these tokens set only the size, so swapping one for the other keeps the pixels and
+  silently drops the leading. Line height is the next category. Nothing that ships today changes.
+
+### Patch Changes
+
+- ba295e1: The per-cent sign beside the number in the ring chart (`ringOption`, and the ring gauge in
+  `KpiCard`) moves from 15px to 14px. 15 was not a step on the type scale; 14 is `size-body-large`.
+  The sign still sits on the number's baseline — measured, no offset change was needed.
+- ba295e1: The library's own stylesheets now write the spacing tokens: the padding, margin and gap values in
+  eleven component CSS files (`left-nav.css`, `chart.css`, `rowList.css` and eight more) read
+  `var(--mdt-space-*)` instead of typed-in pixels, and the last old-form spacing classes in `Text`,
+  `Heading` and `Tabs` use the token utilities.
+
+  Nothing moves on screen at the usual 16px root: every value converted was already a step on the
+  scale. Because the tokens are rem, this spacing now grows with the reader's browser font size, as
+  the rest of the library's spacing already did.
+
+- ba295e1: `Card`, `Dialog`, `ConfirmDialog`, `EmptyState` and the Sheet parts now draw their text with `Text`
+  and `Heading`. Nothing changes on screen and no tag or attribute changes; the class names on those
+  text elements move from Tailwind's size steps to the type tokens.
+- ba295e1: The shipped components now write the type tokens instead of Tailwind's size steps and typed-in
+  pixel values: 284 size classes, 38 line-height classes, 79 CSS declarations and 38 CSS weights, in
+  84 files. Charts read their sizes and weights from `chartType.ts`, which is read off the same
+  token lists.
+
+  **This moves some line heights by up to half a pixel per line.** The old classes set only the size
+  and the line height came from the page (1.5 times the size); a type token sets both. Text that was
+  inheriting that ratio now sits on the ladder:
+  - 13px text: 19.5px → 20px (Stepper, Select, Textarea, Input, Popover, Advanced filter, Progress,
+    Dropdown menu)
+  - 11px text: 16.5px → 16px (avatar letters, row lists, action cards)
+  - 12px tile descriptions in `SelectableCard`: 17.4px → 18px
+  - an 11px avatar letter inside a table cell: 20px → 16px (the letter is centred in a fixed circle,
+    so no pixel changes)
+
+  No size, weight or letter spacing changes. Across all 1,131 stories, 985 are identical and the
+  largest shift of any element is 2.5px, at the bottom of a long drawer form.
+
 ## 2.7.1
 
 ### Patch Changes
