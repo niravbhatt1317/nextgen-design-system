@@ -87,16 +87,17 @@ const TooltipContent = forwardRef<
           sideOffset={sideOffset}
           align={align}
           className={cn(
-            'tt mdt-z-50 mdt-rounded-lg mdt-bg-inverse mdt-p-3', // 8 radius, 12 on every side (Pranjal 2026-10-03),
-            'mdt-text-xs mdt-leading-4 mdt-text-inverse-foreground',
+            'tt mdt-z-50 mdt-rounded-lg mdt-bg-inverse mdt-p-space-300', // 8 radius, 12 on every side (Pranjal 2026-10-03),
+            'mdt-text-size-body-small mdt-leading-400 mdt-text-inverse-foreground',
             fromLeft ? 'mdt-text-left' : 'mdt-text-center',
             className
           )}
           style={{ maxWidth, ...style }}
           {...props}
         >
+          {/* 3 between lines: the list reads as one block; the 4 step opens it into separate rows */}
           {items !== undefined ? (
-            <ul className="tt-list mdt-m-0 mdt-flex mdt-max-h-[133px] mdt-list-none mdt-flex-col mdt-gap-[3px] mdt-overflow-y-auto mdt-p-0">
+            <ul className="tt-list mdt-m-space-0 mdt-flex mdt-max-h-[133px] mdt-list-none mdt-flex-col mdt-gap-space-075 mdt-overflow-y-auto mdt-p-space-0">
               {items.map((item) => (
                 <li key={item} className="tt-li mdt-shrink-0 mdt-truncate">
                   {item}
@@ -107,7 +108,8 @@ const TooltipContent = forwardRef<
             children
           )}
           {hint !== undefined && (
-            <span className="tt-hint mdt-mt-px mdt-block mdt-text-[10px] mdt-leading-[14px] mdt-opacity-[0.62]">
+            /* E-01, 10 on a 14 line. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
+            <span className="tt-hint mdt-mt-space-025 mdt-block mdt-text-[10px] mdt-leading-350 mdt-opacity-[0.62]">
               {hint}
             </span>
           )}

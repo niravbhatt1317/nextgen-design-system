@@ -25,8 +25,8 @@ import type { TagPillProps } from './TagPill.types';
 export const tagPillVariants = cva(
   [
     'mdt-inline-flex mdt-shrink-0 mdt-items-center',
-    'mdt-h-7 mdt-gap-2',
-    'mdt-whitespace-nowrap mdt-text-xs mdt-font-medium',
+    'mdt-h-7 mdt-gap-space-200',
+    'mdt-whitespace-nowrap mdt-text-size-body-small mdt-font-medium',
     // No border. The edge sat a full step darker than the fill, which made the
     // chip read as a dark-edged object rather than a soft one - and on a white
     // page that is heavier still. The fill alone carries the shape at 1.22
@@ -53,16 +53,16 @@ export const tagPillVariants = cva(
       },
       /** An avatar hugs the edge; anything else sits back. */
       hasAvatar: {
-        true: 'mdt-pl-1',
-        false: 'mdt-pl-3',
+        true: 'mdt-pl-space-100',
+        false: 'mdt-pl-space-300',
       },
       /**
        * With a cross, the right inset drops to 8px: the 16px well adds 2px around
        * its 12px glyph, so the glyph lands 10px from the edge, as on the console.
        */
       removable: {
-        true: 'mdt-pr-2',
-        false: 'mdt-pr-3',
+        true: 'mdt-pr-space-200',
+        false: 'mdt-pr-space-300',
       },
       /**
        * The chip lifts on hover. It does not change width; a tag that grows
@@ -113,7 +113,7 @@ const REMOVE_CLASSES = [
   "before:mdt-absolute before:-mdt-inset-1 before:mdt-content-['']",
   // Corners 8 on the 16px well: the full circle, drawn the way the console's icon-only rule
   // (2026-08-24: icon-only buttons are rounded squares of 8) renders it - measured equal by the twin.
-  'mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0',
+  'mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-space-0',
   'mdt-text-muted-foreground mdt-transition-colors',
   // One step above the hovered chip. Two steps measured 2.18 against it and
   // read as a hard grey blob rather than a surface.

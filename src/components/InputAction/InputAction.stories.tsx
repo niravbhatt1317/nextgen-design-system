@@ -42,7 +42,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Frame = ({ children }: { children: ReactNode }) => (
-  <div className="mdt-flex mdt-w-[42rem] mdt-max-w-full mdt-flex-col mdt-gap-4">{children}</div>
+  <div className="mdt-flex mdt-w-[42rem] mdt-max-w-full mdt-flex-col mdt-gap-space-400">
+    {children}
+  </div>
 );
 
 /* the console's HashiCorp Vault tree (credential-profiles data.js pathTreeFor) and the key a sync brings in */
@@ -200,7 +202,7 @@ function StoredSecretField({ label }: { label: string }) {
       style={{ paddingRight: 236 }}
       endAdornment={
         <span className="mdt-inline-flex mdt-items-center">
-          <span className="mdt-mr-2.5 mdt-whitespace-nowrap mdt-text-xs mdt-leading-none mdt-text-faint">
+          <span className="mdt-mr-space-250 mdt-whitespace-nowrap mdt-text-size-body-small mdt-leading-flat mdt-text-faint">
             Stored · write-only
           </span>
           <InputAction

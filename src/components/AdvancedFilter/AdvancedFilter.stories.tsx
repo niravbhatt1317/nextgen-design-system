@@ -212,8 +212,8 @@ function Demo({
   const shown = useMemo(() => applyAdvanced(PEOPLE, applied, KEYS), [applied]);
   const count = countConditions(applied);
   return (
-    <div className="mdt-flex mdt-flex-col mdt-gap-4" style={{ minHeight: 560 }}>
-      <div className="mdt-flex mdt-items-center mdt-gap-2.5">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-400" style={{ minHeight: 560 }}>
+      <div className="mdt-flex mdt-items-center mdt-gap-space-250">
         {/* the door and the panel share one relative wrapper: the panel hangs 40 under the door's top, on its left edge */}
         <span className="mdt-relative mdt-inline-flex">
           <ToolbarButton
@@ -242,18 +242,18 @@ function Demo({
             onApply={setApplied}
           />
         </span>
-        <span className="mdt-ml-auto mdt-text-xs mdt-text-neutral-90">
+        <span className="mdt-ml-auto mdt-text-size-body-small mdt-text-neutral-90">
           {count ? String(count) + (count === 1 ? ' filter · ' : ' filters · ') : ''}
           {shown.length} of {PEOPLE.length} people
         </span>
       </div>
-      <table className="mdt-w-full mdt-border-collapse mdt-text-[13px]">
+      <table className="mdt-w-full mdt-border-collapse mdt-text-size-body">
         <thead>
-          <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-90">
+          <tr className="mdt-bg-neutral-10 mdt-text-left mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
             {['Name', 'Role', 'Team', 'Source', 'Organization', 'Tags'].map((h) => (
               <th
                 key={h}
-                className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2 mdt-font-semibold"
+                className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-200 mdt-font-semibold"
               >
                 {h}
               </th>
@@ -263,29 +263,32 @@ function Demo({
         <tbody>
           {shown.map((p) => (
             <tr key={p.email}>
-              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-foreground">
+              <td className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-250 mdt-text-foreground">
                 {p.name}
               </td>
-              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-250 mdt-text-neutral-90">
                 {p.role}
               </td>
-              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-250 mdt-text-neutral-90">
                 {p.team}
               </td>
-              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-250 mdt-text-neutral-90">
                 {p.source}
               </td>
-              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-250 mdt-text-neutral-90">
                 {p.org}
               </td>
-              <td className="mdt-border-b mdt-border-divider mdt-px-3 mdt-py-2.5 mdt-text-neutral-90">
+              <td className="mdt-border-b mdt-border-divider mdt-px-space-300 mdt-py-space-250 mdt-text-neutral-90">
                 {tagsOf(p).join(', ') || '-'}
               </td>
             </tr>
           ))}
           {shown.length === 0 && (
             <tr>
-              <td colSpan={6} className="mdt-px-3 mdt-py-6 mdt-text-center mdt-text-neutral-90">
+              <td
+                colSpan={6}
+                className="mdt-px-space-300 mdt-py-space-600 mdt-text-center mdt-text-neutral-90"
+              >
                 Nobody matches these filters.
               </td>
             </tr>

@@ -21,7 +21,7 @@ import type {
 // ============================================================================
 // Shared CSS class constants to reduce duplication (SonarJS: no-duplicate-string)
 // ============================================================================
-const FLEX_ITEMS_CENTER_GAP = 'mdt-flex mdt-items-center mdt-gap-2';
+const FLEX_ITEMS_CENTER_GAP = 'mdt-flex mdt-items-center mdt-gap-space-200';
 const HOVER_BG_MUTED_TEXT = 'hover:mdt-bg-muted hover:mdt-text-foreground';
 
 /**
@@ -109,7 +109,7 @@ const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
             {icon}
           </div>
         )}
-        <span className="mdt-flex-1 mdt-truncate mdt-text-sm mdt-font-medium mdt-text-foreground">
+        <span className="mdt-flex-1 mdt-truncate mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
           {children}
         </span>
       </>
@@ -121,7 +121,7 @@ const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
           ref={ref}
           className={cn(
             FLEX_ITEMS_CENTER_GAP,
-            'mdt-px-4 mdt-py-3',
+            'mdt-px-space-400 mdt-py-space-300',
             showBorder && 'mdt-border-b mdt-border-border',
             className
           )}
@@ -154,7 +154,7 @@ const SidebarHeader = forwardRef<HTMLDivElement, SidebarHeaderProps>(
         ref={ref}
         className={cn(
           FLEX_ITEMS_CENTER_GAP,
-          'mdt-px-4 mdt-py-3',
+          'mdt-px-space-400 mdt-py-space-300',
           showBorder && 'mdt-border-b mdt-border-border',
           className
         )}
@@ -185,7 +185,7 @@ const SidebarSearch = forwardRef<HTMLInputElement, SidebarSearchProps>(
     );
 
     return (
-      <div className={cn('mdt-px-3 mdt-py-2', className)}>
+      <div className={cn('mdt-px-space-300 mdt-py-space-200', className)}>
         <div className="mdt-relative">
           <Icon
             name="search"
@@ -199,8 +199,8 @@ const SidebarSearch = forwardRef<HTMLInputElement, SidebarSearchProps>(
             placeholder={placeholder}
             className={cn(
               'mdt-w-full mdt-rounded-md mdt-border mdt-border-border',
-              'mdt-bg-background mdt-py-1.5 mdt-pl-9 mdt-pr-12',
-              'mdt-text-sm mdt-text-foreground mdt-placeholder-muted-foreground',
+              'mdt-bg-background mdt-py-space-150 mdt-pl-space-900 mdt-pr-space-1200',
+              'mdt-text-size-body-large mdt-text-foreground mdt-placeholder-muted-foreground',
               'focus:mdt-outline-none focus:mdt-ring-2 focus:mdt-ring-ring focus:mdt-ring-offset-0',
               'hover:mdt-bg-muted/50'
             )}
@@ -208,7 +208,7 @@ const SidebarSearch = forwardRef<HTMLInputElement, SidebarSearchProps>(
             {...props}
           />
           {shortcut && (
-            <kbd className="mdt-absolute mdt-right-2 mdt-top-1/2 mdt--translate-y-1/2 mdt-rounded mdt-border mdt-border-border mdt-bg-muted mdt-px-1.5 mdt-py-0.5 mdt-text-[10px] mdt-font-medium mdt-text-muted-foreground">
+            <kbd className="mdt-absolute mdt-right-2 mdt-top-1/2 mdt--translate-y-1/2 mdt-rounded mdt-border mdt-border-border mdt-bg-muted mdt-px-space-150 mdt-py-space-050 mdt-text-[10px] mdt-font-medium mdt-text-muted-foreground">
               {shortcut}
             </kbd>
           )}
@@ -228,7 +228,10 @@ const SidebarContent = forwardRef<HTMLDivElement, SidebarContentProps>(
     return (
       <div
         ref={ref}
-        className={cn('mdt-flex-1 mdt-overflow-y-auto mdt-px-2 mdt-py-2', className)}
+        className={cn(
+          'mdt-flex-1 mdt-overflow-y-auto mdt-px-space-200 mdt-py-space-200',
+          className
+        )}
         {...props}
       >
         {children}
@@ -245,7 +248,7 @@ SidebarContent.displayName = 'SidebarContent';
 const SidebarSection = forwardRef<HTMLDivElement, SidebarSectionProps>(
   ({ className, children, ...props }, ref) => {
     return (
-      <div ref={ref} className={cn('mdt-mb-4', className)} {...props}>
+      <div ref={ref} className={cn('mdt-mb-space-400', className)} {...props}>
         {children}
       </div>
     );
@@ -263,14 +266,14 @@ const SidebarLabel = forwardRef<HTMLDivElement, SidebarLabelProps>(
       <div
         ref={ref}
         className={cn(
-          'mdt-mb-1 mdt-flex mdt-items-center mdt-justify-between mdt-px-2 mdt-py-1',
-          'mdt-text-xs mdt-font-medium mdt-text-muted-foreground',
+          'mdt-mb-space-100 mdt-flex mdt-items-center mdt-justify-between mdt-px-space-200 mdt-py-space-100',
+          'mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground',
           className
         )}
         {...props}
       >
         <span>{children}</span>
-        {action && <div className="mdt-flex mdt-items-center mdt-gap-1">{action}</div>}
+        {action && <div className="mdt-flex mdt-items-center mdt-gap-space-100">{action}</div>}
       </div>
     );
   }
@@ -286,7 +289,7 @@ const SidebarCollapse = forwardRef<HTMLDivElement, SidebarCollapseProps>(
     const [isOpen, setIsOpen] = useState(defaultOpen);
 
     return (
-      <div ref={ref} className={cn('mdt-mb-2', className)} {...props}>
+      <div ref={ref} className={cn('mdt-mb-space-200', className)} {...props}>
         <button
           type="button"
           onClick={() => {
@@ -294,8 +297,8 @@ const SidebarCollapse = forwardRef<HTMLDivElement, SidebarCollapseProps>(
           }}
           className={cn(
             'mdt-flex mdt-w-full mdt-items-center mdt-justify-between',
-            'mdt-rounded-md mdt-px-2 mdt-py-1.5',
-            'mdt-text-xs mdt-font-medium mdt-text-muted-foreground',
+            'mdt-rounded-md mdt-px-space-200 mdt-py-space-150',
+            'mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground',
             HOVER_BG_MUTED_TEXT,
             'mdt-transition-colors'
           )}
@@ -308,7 +311,7 @@ const SidebarCollapse = forwardRef<HTMLDivElement, SidebarCollapseProps>(
             aria-hidden
           />
         </button>
-        {isOpen && <div className="mdt-mt-1 mdt-space-y-0.5">{children}</div>}
+        {isOpen && <div className="mdt-mt-space-100 mdt-space-y-space-050">{children}</div>}
       </div>
     );
   }
@@ -328,11 +331,11 @@ const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(
       <button
         ref={ref}
         className={cn(
-          'mdt-group mdt-flex mdt-w-full mdt-items-center mdt-gap-2',
-          'mdt-rounded-md mdt-px-2 mdt-py-1.5',
-          'mdt-text-left mdt-text-sm',
+          'mdt-group mdt-flex mdt-w-full mdt-items-center mdt-gap-space-200',
+          'mdt-rounded-md mdt-px-space-200 mdt-py-space-150',
+          'mdt-text-left mdt-text-size-body-large',
           'mdt-transition-colors',
-          nested && 'mdt-ml-2 mdt-pl-6',
+          nested && 'mdt-ml-space-200 mdt-pl-space-600',
           variant === 'default' && [
             'mdt-font-normal',
             'hover:mdt-bg-muted',
@@ -353,7 +356,7 @@ const SidebarItem = forwardRef<HTMLButtonElement, SidebarItemProps>(
         )}
         <span className="mdt-flex-1 mdt-truncate">{children}</span>
         {action && (
-          <span className="mdt-flex mdt-items-center mdt-gap-1 mdt-opacity-0 group-hover:mdt-opacity-100">
+          <span className="mdt-flex mdt-items-center mdt-gap-space-100 mdt-opacity-0 group-hover:mdt-opacity-100">
             {action}
           </span>
         )}
@@ -375,8 +378,8 @@ const SidebarFooter = forwardRef<HTMLDivElement, SidebarFooterProps>(
         className={cn(
           FLEX_ITEMS_CENTER_GAP,
           showBorder && 'mdt-border-t mdt-border-border',
-          'mdt-px-3 mdt-py-3',
-          'mdt-text-sm mdt-font-medium mdt-text-muted-foreground',
+          'mdt-px-space-300 mdt-py-space-300',
+          'mdt-text-size-body-large mdt-font-medium mdt-text-muted-foreground',
           HOVER_BG_MUTED_TEXT,
           'mdt-cursor-pointer mdt-transition-colors',
           className
@@ -420,7 +423,7 @@ const DataDrivenSidebar = forwardRef<HTMLDivElement, DataDrivenSidebarProps>(
         <button
           key={action.label}
           type="button"
-          className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+          className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
           aria-label={action.label}
           onClick={(e) => {
             e.stopPropagation();
@@ -462,7 +465,7 @@ const DataDrivenSidebar = forwardRef<HTMLDivElement, DataDrivenSidebarProps>(
           <button
             key={action.label}
             type="button"
-            className="mdt-rounded mdt-p-0.5 hover:mdt-bg-muted"
+            className="mdt-rounded mdt-p-space-050 hover:mdt-bg-muted"
             aria-label={action.label}
             onClick={action.onClick}
           >
@@ -534,11 +537,11 @@ const DataDrivenSidebar = forwardRef<HTMLDivElement, DataDrivenSidebarProps>(
                     <button
                       key={project.id}
                       type="button"
-                      className="mdt-flex mdt-w-full mdt-cursor-pointer mdt-items-center mdt-gap-2 mdt-rounded mdt-border-0 mdt-bg-transparent mdt-px-2 mdt-py-1.5 mdt-text-left hover:mdt-bg-muted"
+                      className="mdt-flex mdt-w-full mdt-cursor-pointer mdt-items-center mdt-gap-space-200 mdt-rounded mdt-border-0 mdt-bg-transparent mdt-px-space-200 mdt-py-space-150 mdt-text-left hover:mdt-bg-muted"
                       onClick={project.onClick}
                     >
                       {project.icon && (
-                        <div className="mdt-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-primary mdt-text-xs mdt-text-primary-foreground">
+                        <div className="mdt-flex mdt-h-6 mdt-w-6 mdt-items-center mdt-justify-center mdt-rounded mdt-bg-primary mdt-text-size-body-small mdt-text-primary-foreground">
                           {project.icon}
                         </div>
                       )}

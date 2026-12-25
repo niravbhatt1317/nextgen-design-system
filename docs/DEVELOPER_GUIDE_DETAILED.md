@@ -852,12 +852,12 @@ The library uses **system fonts by default** for optimal performance and user ex
 ```css
 /* Sans-serif (primary) */
 --mdt-font-sans:
-  ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+  'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
   'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
   'Noto Color Emoji';
 
 /* Monospace (code blocks, inputs) */
---mdt-font-mono: ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+--mdt-font-mono: 'JetBrains Mono', ui-monospace, 'Fira Code', Consolas, monospace;
 ```
 
 #### Platform-Specific Fonts

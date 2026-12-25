@@ -35,23 +35,23 @@ export const DialogDensityContext = createContext<DialogDensity>('comfortable');
  * relationships between two pieces of text rather than between text and a box.
  */
 const GUTTER = {
-  compact: 'mdt-px-3',
-  comfortable: 'mdt-px-4',
-  spacious: 'mdt-px-6',
+  compact: 'mdt-px-space-300',
+  comfortable: 'mdt-px-space-400',
+  spacious: 'mdt-px-space-600',
 } as const;
 
 /** The space above the first region. The bottom belongs to the content. */
 const TOP = {
-  compact: 'mdt-pt-3',
-  comfortable: 'mdt-pt-4',
-  spacious: 'mdt-pt-6',
+  compact: 'mdt-pt-space-300',
+  comfortable: 'mdt-pt-space-400',
+  spacious: 'mdt-pt-space-600',
 } as const;
 
 /** The step minus 4: the room between the footer's rule and its buttons. */
 const FOOTER_TOP = {
-  compact: 'mdt-pt-2',
-  comfortable: 'mdt-pt-3',
-  spacious: 'mdt-pt-5',
+  compact: 'mdt-pt-space-200',
+  comfortable: 'mdt-pt-space-300',
+  spacious: 'mdt-pt-space-500',
 } as const;
 
 /**
@@ -77,7 +77,7 @@ export const CLOSE_POSITION = {
  * box on the title's line rather than on the padding above it. Measured before
  * this existed: the glyph sat 4px low of the title beside it.
  */
-export const CLOSE_PULL = '-mdt-mr-1.5 -mdt-mt-1';
+export const CLOSE_PULL = '-mdt-mr-space-150 -mdt-mt-space-100';
 
 /** The left and right padding every region in this dialog shares. */
 export const useDialogGutter = () => GUTTER[useContext(DialogDensityContext)];
@@ -110,9 +110,9 @@ export const useDialogScrollsBody = () => useContext(DialogScrollContext) === 'b
  * short rather than content continuing underneath.
  */
 const FOOTER_PULL = {
-  compact: '[&>[data-dialog-scroller]+*]:-mdt-mt-3',
-  comfortable: '[&>[data-dialog-scroller]+*]:-mdt-mt-4',
-  spacious: '[&>[data-dialog-scroller]+*]:-mdt-mt-6',
+  compact: '[&>[data-dialog-scroller]+*]:-mdt-mt-space-300',
+  comfortable: '[&>[data-dialog-scroller]+*]:-mdt-mt-space-400',
+  spacious: '[&>[data-dialog-scroller]+*]:-mdt-mt-space-600',
 } as const;
 
 /**
@@ -139,9 +139,9 @@ export const useDialogScrollerPull = () => FOOTER_PULL[useContext(DialogDensityC
  * breaking the scrolling one.
  */
 const SCROLL_TAIL = {
-  compact: 'mdt-pb-3',
-  comfortable: 'mdt-pb-4',
-  spacious: 'mdt-pb-6',
+  compact: 'mdt-pb-space-300',
+  comfortable: 'mdt-pb-space-400',
+  spacious: 'mdt-pb-space-600',
 } as const;
 
 /** The room under the last thing in a scrolling body. */

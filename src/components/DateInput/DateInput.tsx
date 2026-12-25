@@ -86,9 +86,9 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
     const calendarName = typeof label === 'string' ? label : (ariaLabel ?? 'Calendar');
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {label && (
-          <label htmlFor={id} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+          <label htmlFor={id} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             {label}
           </label>
         )}
@@ -116,7 +116,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
                   /* open, the field keeps the focus look - the primary border and the halo */
                   'data-[state=open]:mdt-border-primary data-[state=open]:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
                   /* the text stops before the glyph: 12 + the 16 calendar + 8 = 36; held, 12 + the 14 lock + 8 = 34 */
-                  held ? 'mdt-pr-[34px]' : 'mdt-pr-9',
+                  held ? 'mdt-pr-[34px]' : 'mdt-pr-space-900',
                   className
                 )}
                 {...rest}
@@ -146,7 +146,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
              * own padding inside the picker; the overlay ground, the neutral-30 hairline and the lg shadow */
             sideOffset={4}
             collisionPadding={8}
-            className="mdt-w-auto mdt-rounded-xl mdt-p-0"
+            className="mdt-w-auto mdt-rounded-xl mdt-p-space-0"
             onOpenAutoFocus={(e) => {
               /* the focus lands on the picked day (or today), not on the first arrow */
               e.preventDefault();
@@ -168,16 +168,21 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the alert mark, 12, before the message (K-Field-10) */}
-            <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+            <Icon
+              name="alert-circle"
+              size={12}
+              className="mdt-mt-space-050 mdt-shrink-0"
+              aria-hidden
+            />
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

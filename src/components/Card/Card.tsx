@@ -3,6 +3,7 @@ import { createContext, forwardRef, useCallback, useContext, useId, useState } f
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from 'react';
 import { cn } from '@/utils';
 import { Icon } from '../Icon';
+import { Text } from '../Text';
 import type {
   CardBodyProps,
   CardFooterProps,
@@ -51,7 +52,7 @@ export const cardVariants = cva(
     // stacked bands. The header after media therefore goes plain on its own -
     // no prop to remember, and no way to get the four-band version by accident.
     '[&>[data-slot=card-media]+[data-slot=card-header]]:mdt-border-b-0',
-    '[&>[data-slot=card-media]+[data-slot=card-header]]:mdt-pb-0',
+    '[&>[data-slot=card-media]+[data-slot=card-header]]:mdt-pb-space-0',
   ],
   {
     variants: {
@@ -73,10 +74,10 @@ export const cardVariants = cva(
 
 /** 20px, 16px, 14px, 0 - the four insets, split so each part can use the sides it needs. */
 const PAD: Record<CardPadding, { x: string; top: string; bottom: string }> = {
-  normal: { x: 'mdt-px-5', top: 'mdt-pt-5', bottom: 'mdt-pb-5' },
-  medium: { x: 'mdt-px-4', top: 'mdt-pt-4', bottom: 'mdt-pb-4' },
-  compact: { x: 'mdt-px-3.5', top: 'mdt-pt-3.5', bottom: 'mdt-pb-3.5' },
-  none: { x: 'mdt-px-0', top: 'mdt-pt-0', bottom: 'mdt-pb-0' },
+  normal: { x: 'mdt-px-space-500', top: 'mdt-pt-space-500', bottom: 'mdt-pb-space-500' },
+  medium: { x: 'mdt-px-space-400', top: 'mdt-pt-space-400', bottom: 'mdt-pb-space-400' },
+  compact: { x: 'mdt-px-space-350', top: 'mdt-pt-space-350', bottom: 'mdt-pb-space-350' },
+  none: { x: 'mdt-px-space-0', top: 'mdt-pt-space-0', bottom: 'mdt-pb-space-0' },
 };
 
 /**
@@ -86,10 +87,10 @@ const PAD: Record<CardPadding, { x: string; top: string; bottom: string }> = {
  * so the title does not move when the card opens. The sides keep the inset.
  */
 const COLLAPSIBLE_HEADER_Y: Record<CardPadding, string> = {
-  normal: 'mdt-py-4',
-  medium: 'mdt-py-4',
-  compact: 'mdt-py-3.5',
-  none: 'mdt-py-0',
+  normal: 'mdt-py-space-400',
+  medium: 'mdt-py-space-400',
+  compact: 'mdt-py-space-350',
+  none: 'mdt-py-space-0',
 };
 
 interface CardContextValue {
@@ -192,10 +193,10 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
       <div
         ref={ref}
         className={cn(
-          'mdt-flex mdt-items-start mdt-gap-3',
+          'mdt-flex mdt-items-start mdt-gap-space-300',
           pad.x,
           pad.top,
-          plain ? 'mdt-pb-0' : pad.bottom,
+          plain ? 'mdt-pb-space-0' : pad.bottom,
           !plain && 'mdt-border-b mdt-border-solid mdt-border-divider',
           // Nothing after it, so nothing to divide.
           'last:mdt-border-b-0',
@@ -206,7 +207,7 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
         {...rest}
       >
         {leading !== undefined ? (
-          <span className="mdt-mt-px mdt-shrink-0" data-testid="card-header-leading">
+          <span className="mdt-mt-space-025 mdt-shrink-0" data-testid="card-header-leading">
             {leading}
           </span>
         ) : null}
@@ -214,29 +215,26 @@ const CardHeader = forwardRef<HTMLDivElement, CardHeaderInternalProps>(
         {/* Centred, so a one-line title shares a middle with a taller icon
             button or leading tile. On a multi-line header it is the tallest
             thing in the row, so centring changes nothing. */}
-        <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-1 mdt-self-center">
+        <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col mdt-gap-space-100 mdt-self-center">
           {heading !== undefined ? (
             <HeadingTag
-              className="mdt-m-0 mdt-text-base mdt-font-semibold mdt-leading-tight mdt-tracking-tight"
+              className="mdt-m-space-0 mdt-text-size-heading-small mdt-font-semibold mdt-leading-500 mdt-tracking-tight"
               data-testid="card-header-heading"
             >
               {heading}
             </HeadingTag>
           ) : null}
           {supporting !== undefined ? (
-            <p
-              className="mdt-m-0 mdt-text-sm mdt-leading-normal mdt-text-neutral-90"
-              data-testid="card-header-supporting"
-            >
+            <Text as="p" size="body-large" tone="secondary" data-testid="card-header-supporting">
               {supporting}
-            </p>
+            </Text>
           ) : null}
           {children}
         </div>
 
         {trailing !== undefined ? (
           <div
-            className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-1.5 mdt-self-center"
+            className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-150 mdt-self-center"
             data-testid="card-header-trailing"
           >
             {trailing}
@@ -254,15 +252,17 @@ const CardBody = forwardRef<HTMLDivElement, CardBodyProps>(
   ({ className, children, ...rest }, ref) => {
     const pad = PAD[useCard().padding];
     return (
-      <div
+      <Text
+        as="div"
         ref={ref}
-        className={cn('mdt-text-sm mdt-leading-normal', pad.x, pad.top, pad.bottom, className)}
+        // 14 / 20, given as a class and not as `size`: a caller's own size or leading class must still win
+        className={cn('mdt-text-size-body-large', pad.x, pad.top, pad.bottom, className)}
         data-slot="card-body"
         data-testid="card-body"
         {...rest}
       >
         {children}
-      </div>
+      </Text>
     );
   }
 );
@@ -277,9 +277,9 @@ const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
       <div
         ref={ref}
         className={cn(
-          'mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3',
+          'mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-300',
           pad.x,
-          plain ? 'mdt-pt-0' : pad.top,
+          plain ? 'mdt-pt-space-0' : pad.top,
           pad.bottom,
           !plain && 'mdt-border-t mdt-border-solid mdt-border-divider',
           className
@@ -289,14 +289,14 @@ const CardFooter = forwardRef<HTMLDivElement, CardFooterProps>(
         {...rest}
       >
         {meta !== undefined ? (
-          <span className="mdt-text-xs mdt-text-neutral-60" data-testid="card-footer-meta">
+          <Text size="body-small" className="mdt-text-neutral-60" data-testid="card-footer-meta">
             {meta}
-          </span>
+          </Text>
         ) : null}
         {children}
         {actions !== undefined ? (
           <div
-            className="mdt-ml-auto mdt-flex mdt-items-center mdt-gap-2"
+            className="mdt-ml-auto mdt-flex mdt-items-center mdt-gap-space-200"
             data-testid="card-footer-actions"
           >
             {actions}
@@ -413,14 +413,14 @@ const CollapsibleCard = forwardRef<HTMLDivElement, CollapsibleCardProps>(
         >
           {/* The heading wraps the control rather than sitting inside it, so the
               card still announces itself as a heading to a screen reader. */}
-          <HeadingTag className="mdt-m-0 mdt-flex mdt-flex-col">
+          <HeadingTag className="mdt-m-space-0 mdt-flex mdt-flex-col">
             <button
               type="button"
               onClick={toggle}
               aria-expanded={isOpen}
               aria-controls={panelId}
               className={cn(
-                'mdt-block mdt-w-full mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-left',
+                'mdt-block mdt-w-full mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-left',
                 'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-ring'
               )}
               data-testid="card-toggle"

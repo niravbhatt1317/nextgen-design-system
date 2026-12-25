@@ -467,7 +467,7 @@ function DataTableOld2<Row>({
             <Icon
               name="arrow-up-narrow-wide"
               size={16}
-              className="mdt-mr-2 mdt-text-neutral-90 dark:mdt-text-neutral-40"
+              className="mdt-mr-space-200 mdt-text-neutral-90 dark:mdt-text-neutral-40"
             />
             Sort A to Z
           </DropdownMenuItem>
@@ -479,7 +479,7 @@ function DataTableOld2<Row>({
             <Icon
               name="arrow-down-wide-narrow"
               size={16}
-              className="mdt-mr-2 mdt-text-neutral-90 dark:mdt-text-neutral-40"
+              className="mdt-mr-space-200 mdt-text-neutral-90 dark:mdt-text-neutral-40"
             />
             Sort Z to A
           </DropdownMenuItem>
@@ -494,7 +494,7 @@ function DataTableOld2<Row>({
         <Icon
           name="eye-off"
           size={16}
-          className="mdt-mr-2 mdt-text-neutral-90 dark:mdt-text-neutral-40"
+          className="mdt-mr-space-200 mdt-text-neutral-90 dark:mdt-text-neutral-40"
         />
         Hide column
       </DropdownMenuItem>
@@ -506,7 +506,7 @@ function DataTableOld2<Row>({
         <Icon
           name="chevrons-left"
           size={16}
-          className="mdt-mr-2 mdt-text-neutral-90 dark:mdt-text-neutral-40"
+          className="mdt-mr-space-200 mdt-text-neutral-90 dark:mdt-text-neutral-40"
         />
         Move to start
       </DropdownMenuItem>
@@ -518,7 +518,7 @@ function DataTableOld2<Row>({
         <Icon
           name="chevrons-right"
           size={16}
-          className="mdt-mr-2 mdt-text-neutral-90 dark:mdt-text-neutral-40"
+          className="mdt-mr-space-200 mdt-text-neutral-90 dark:mdt-text-neutral-40"
         />
         Move to end
       </DropdownMenuItem>
@@ -560,16 +560,16 @@ function DataTableOld2<Row>({
           <PopoverContent
             align="start"
             sideOffset={6}
-            className="mdt-w-[264px] mdt-rounded-xl mdt-px-3.5 mdt-pb-2.5 mdt-pt-4"
+            className="mdt-w-[264px] mdt-rounded-xl mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-400"
             aria-label="Filters"
           >
-            <div className="mdt-mb-1 mdt-flex mdt-items-center mdt-justify-between">
+            <div className="mdt-mb-space-100 mdt-flex mdt-items-center mdt-justify-between">
               <span className="mdt-text-base mdt-font-semibold mdt-text-neutral-130 dark:mdt-text-neutral-10">
                 Filters
               </span>
               <button
                 type="button"
-                className="-mdt-mr-1.5 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-1.5 mdt-py-0.5 mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-40 dark:hover:mdt-bg-neutral-130"
+                className="-mdt-mr-space-150 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-150 mdt-py-space-050 mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-40 dark:hover:mdt-bg-neutral-130"
                 onClick={() => {
                   setTicked({});
                   resetPaging();
@@ -580,7 +580,7 @@ function DataTableOld2<Row>({
             </div>
             {filters.map((g) => (
               <div key={g.key}>
-                <div className="mdt-mb-0.5 mdt-mt-2.5 mdt-text-xs mdt-font-medium mdt-text-neutral-90 dark:mdt-text-neutral-40">
+                <div className="mdt-mb-space-050 mdt-mt-space-250 mdt-text-xs mdt-font-medium mdt-text-neutral-90 dark:mdt-text-neutral-40">
                   {g.label}
                 </div>
                 {g.options.map((o) => {
@@ -588,7 +588,7 @@ function DataTableOld2<Row>({
                   return (
                     <label
                       key={o}
-                      className="mdt-flex mdt-min-h-[34px] mdt-cursor-pointer mdt-items-center mdt-gap-2.5 mdt-rounded-md mdt-px-1 mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-10 dark:hover:mdt-bg-neutral-130"
+                      className="mdt-flex mdt-min-h-[34px] mdt-cursor-pointer mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-px-space-100 mdt-text-[13px] mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10 dark:mdt-text-neutral-10 dark:hover:mdt-bg-neutral-130"
                     >
                       <Checkbox
                         className="mdt-border-neutral-40 dark:mdt-border-neutral-90"
@@ -643,7 +643,7 @@ function DataTableOld2<Row>({
                        always has: a person sees at a glance which values are on and
                        that several can be. The menu's own tick, which only appears
                        once checked, is hidden in favour of the box. */
-                  className="mdt-min-h-[34px] mdt-gap-2.5 mdt-pl-2 mdt-pr-2 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
+                  className="mdt-min-h-[34px] mdt-gap-space-250 mdt-pl-space-200 mdt-pr-space-200 mdt-text-[13px] mdt-font-medium [&>span:first-child]:mdt-hidden"
                   checked={set.has(o)}
                   onSelect={(e) => {
                     e.preventDefault();
@@ -718,7 +718,7 @@ function DataTableOld2<Row>({
   );
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-4', className)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-400', className)}>
       {/* THE TOOLBAR CAN BE LEFT OFF (Pranjal, 2026-09-11). On a screen with a
           tab strip the page carries its own toolbar up there, and a second strip
           here would draw search, Filters, Sort and Columns twice. Everything
@@ -734,7 +734,7 @@ function DataTableOld2<Row>({
            to the card is the plain 16px he asked for, not 14px of empty strip
            plus a gap. A table without its own toolbar leaves all of this to
            the page's structure. */
-        <Toolbar label={`${label} controls`} className="mdt-h-auto mdt-px-0">
+        <Toolbar label={`${label} controls`} className="mdt-h-auto mdt-px-space-0">
           {stripControls}
         </Toolbar>
       )}
@@ -898,7 +898,7 @@ function DataTableOld2<Row>({
                             <DropdownMenuTrigger asChild>
                               <button
                                 type="button"
-                                className="mdt-inline-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-muted-foreground hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90 dark:hover:mdt-bg-neutral-120 dark:hover:mdt-text-neutral-40 dark:data-[state=open]:mdt-bg-neutral-120 dark:data-[state=open]:mdt-text-neutral-40"
+                                className="mdt-inline-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-neutral-90 dark:hover:mdt-bg-neutral-120 dark:hover:mdt-text-neutral-40 dark:data-[state=open]:mdt-bg-neutral-120 dark:data-[state=open]:mdt-text-neutral-40"
                                 aria-label="Row actions"
                                 tabIndex={-1}
                               >
@@ -932,7 +932,7 @@ function DataTableOld2<Row>({
             pagingState.loaded < sorted.length && (
               <tbody>
                 <tr>
-                  <td colSpan={widths.length + 1} className="mdt-p-0">
+                  <td colSpan={widths.length + 1} className="mdt-p-space-0">
                     <div ref={sentinelRef} className="mdt-h-px" />
                   </td>
                 </tr>
@@ -1000,7 +1000,7 @@ function DataTableOld2<Row>({
           <button
             ref={insertBtn}
             type="button"
-            className="mdt-absolute mdt-z-[8] mdt-inline-flex mdt-h-5 mdt-w-5 -mdt-translate-x-1/2 -mdt-translate-y-1/2 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-p-0 mdt-text-neutral-90 mdt-shadow-sm hover:mdt-border-neutral-90 hover:mdt-text-neutral-130 dark:mdt-border-neutral-110 dark:mdt-text-neutral-40 dark:hover:mdt-text-neutral-10"
+            className="mdt-absolute mdt-z-[8] mdt-inline-flex mdt-h-5 mdt-w-5 -mdt-translate-x-1/2 -mdt-translate-y-1/2 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-p-space-0 mdt-text-neutral-90 mdt-shadow-sm hover:mdt-border-neutral-90 hover:mdt-text-neutral-130 dark:mdt-border-neutral-110 dark:mdt-text-neutral-40 dark:hover:mdt-text-neutral-10"
             style={{ left: insert.x, top: insert.y }}
             aria-label={`Insert a column after ${labelOf(insert.key)}`}
             onPointerEnter={() => {
@@ -1056,7 +1056,7 @@ function DataTableOld2<Row>({
       {drag.drag && (
         <>
           <div
-            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-2.5 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-3 mdt-pr-4 mdt-text-[11px] mdt-leading-[1.5] mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)] dark:mdt-border-neutral-110 dark:mdt-text-neutral-40"
+            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-[11px] mdt-leading-[1.5] mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)] dark:mdt-border-neutral-110 dark:mdt-text-neutral-40"
             style={{ left: drag.drag.x - 20, top: drag.drag.y - 20 }}
             aria-hidden="true"
           >

@@ -55,6 +55,13 @@ const SERVICES = [
   { name: 'Reporting', base: 420, seed: 3.9 },
 ];
 
+/** The small heading over each themed chart: body size, semibold, on the 18 line. */
+const THEME_HEAD = {
+  fontSize: 'var(--mdt-font-size-body)',
+  fontWeight: 600,
+  lineHeight: 'var(--mdt-leading-450)',
+} as const;
+
 const lineOption: EChartsOption = {
   grid: { left: 48, right: 16, top: 28, bottom: 48 },
   tooltip: { trigger: 'axis' },
@@ -127,11 +134,11 @@ export const ThemeSwitch: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
       <div>
-        <h3 style={{ font: '600 13px/1.4 inherit', margin: '0 0 6px' }}>Default theme</h3>
+        <h3 style={{ ...THEME_HEAD, margin: '0 0 6px' }}>Default theme</h3>
         <EChart spoken="Response time, default theme" option={lineOption} height={260} />
       </div>
       <div data-chart-theme="calm">
-        <h3 style={{ font: '600 13px/1.4 inherit', margin: '0 0 6px' }}>
+        <h3 style={{ ...THEME_HEAD, margin: '0 0 6px' }}>
           Calm theme — one attribute on the wrapper
         </h3>
         <EChart spoken="Response time, calm theme" option={lineOption} height={260} />

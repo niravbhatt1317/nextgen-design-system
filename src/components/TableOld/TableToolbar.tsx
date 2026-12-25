@@ -3,11 +3,11 @@ import { cn } from '@/utils';
 import type { TableToolbarActionsOldProps, TableToolbarOldProps } from './TableOld.types';
 
 const TOOLBAR = [
-  'mdt-flex mdt-w-full mdt-flex-wrap mdt-items-center mdt-gap-2',
+  'mdt-flex mdt-w-full mdt-flex-wrap mdt-items-center mdt-gap-space-200',
   // Wraps rather than scrolls. A toolbar that scrolls sideways hides controls
   // behind a gesture nobody looks for, and these are the controls that decide
   // what the table below even shows.
-  'mdt-py-2',
+  'mdt-py-space-200',
 ].join(' ');
 
 /**
@@ -74,7 +74,7 @@ const TableToolbarActionsOld = forwardRef<HTMLDivElement, TableToolbarActionsOld
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      className={cn('mdt-ml-auto mdt-flex mdt-items-center mdt-gap-2', className)}
+      className={cn('mdt-ml-auto mdt-flex mdt-items-center mdt-gap-space-200', className)}
       {...props}
     />
   )

@@ -339,7 +339,7 @@ describe('Dialog', () => {
     it('keeps the dialog off the edge of a small screen', () => {
       render(open);
       const scroller = screen.getByRole('dialog').parentElement?.parentElement;
-      expect(scroller?.className).toContain('mdt-p-4');
+      expect(scroller?.className).toContain('mdt-p-space-400');
     });
   });
 
@@ -591,7 +591,7 @@ describe('DialogSteps', () => {
     // 20 to whatever follows, against 16 everywhere else - the grid's gap plus
     // this 4. The reading starts below the steps.
     const { container } = render(<DialogSteps steps={steps} current={0} />);
-    expect(container.firstElementChild?.className).toContain('mdt-mb-1');
+    expect(container.firstElementChild?.className).toContain('mdt-mb-space-100');
   });
 });
 
@@ -627,13 +627,13 @@ describe('DialogFooter', () => {
 
   it('pads its own contents by the gutter the rest of the dialog uses', () => {
     withDensity('comfortable');
-    expect(footerClasses()).toContain('mdt-px-4');
+    expect(footerClasses()).toContain('mdt-px-space-400');
   });
 
   it('follows the density, so the three regions cannot drift apart', () => {
     withDensity('compact');
-    expect(footerClasses()).toContain('mdt-px-3');
-    expect(footerClasses()).not.toContain('mdt-px-4');
+    expect(footerClasses()).toContain('mdt-px-space-300');
+    expect(footerClasses()).not.toContain('mdt-px-space-400');
   });
 
   it('can go without', () => {
@@ -648,11 +648,11 @@ describe('DialogFooter', () => {
     // buttons 12 below it. Dropping to the bare 16 read as a footer that had
     // lost something rather than one that never had it.
     const { container: bare } = render(<DialogFooter divider={false}>ok</DialogFooter>);
-    expect(bare.firstElementChild?.className).toContain('mdt-mt-2');
+    expect(bare.firstElementChild?.className).toContain('mdt-mt-space-200');
     expect(bare.firstElementChild?.className).not.toContain('mdt-pt-');
 
     const { container: ruled } = render(<DialogFooter>ok</DialogFooter>);
-    expect(ruled.firstElementChild?.className).toContain('mdt-pt-3');
+    expect(ruled.firstElementChild?.className).toContain('mdt-pt-space-300');
   });
 
   it('pushes the two apart when there is a way back', () => {
@@ -689,13 +689,13 @@ describe('the regions', () => {
     // visible at a glance.
     const gutters = at('comfortable').filter((c) => c.includes('mdt-px-'));
     expect(gutters).toHaveLength(3);
-    expect(gutters.every((c) => c.includes('mdt-px-4'))).toBe(true);
+    expect(gutters.every((c) => c.includes('mdt-px-space-400'))).toBe(true);
   });
 
   it.each([
-    ['compact', 'mdt-px-3'],
-    ['comfortable', 'mdt-px-4'],
-    ['spacious', 'mdt-px-6'],
+    ['compact', 'mdt-px-space-300'],
+    ['comfortable', 'mdt-px-space-400'],
+    ['spacious', 'mdt-px-space-600'],
   ] as const)('moves all three together at %s', (density, gutter) => {
     const gutters = at(density).filter((c) => c.includes('mdt-px-'));
     expect(gutters).toHaveLength(3);
@@ -703,17 +703,17 @@ describe('the regions', () => {
   });
 
   it.each([
-    ['compact', 'mdt-pt-3'],
-    ['comfortable', 'mdt-pt-4'],
-    ['spacious', 'mdt-pt-6'],
+    ['compact', 'mdt-pt-space-300'],
+    ['comfortable', 'mdt-pt-space-400'],
+    ['spacious', 'mdt-pt-space-600'],
   ] as const)('puts the space above the first region on the header at %s', (density, top) => {
     expect(at(density)[0]).toContain(top);
   });
 
   it.each([
-    ['compact', 'mdt-pt-2', 'mdt-pb-2'],
-    ['comfortable', 'mdt-pt-3', 'mdt-pb-3'],
-    ['spacious', 'mdt-pt-5', 'mdt-pb-5'],
+    ['compact', 'mdt-pt-space-200', 'mdt-pb-space-200'],
+    ['comfortable', 'mdt-pt-space-300', 'mdt-pb-space-300'],
+    ['spacious', 'mdt-pt-space-500', 'mdt-pb-space-500'],
   ] as const)('is even about its buttons at %s', (density, above, below) => {
     // The step minus 4, both sides. This is what `compact` was getting wrong:
     // it kept `comfortable`'s 12 above the buttons while using 8 below them.
@@ -800,7 +800,7 @@ describe('scroll', () => {
     // would fix the resting state by breaking the scrolling one.
     const { dialog } = at('body');
     const scroller = dialog.querySelector('.mdt-overflow-y-auto');
-    expect(scroller?.className).toContain('mdt-pb-4');
+    expect(scroller?.className).toContain('mdt-pb-space-400');
   });
 
   it('closes the gap above the footer rule, so the cut lands on the line', () => {
@@ -808,8 +808,8 @@ describe('scroll', () => {
     // content cut short rather than content continuing under it.
     const footer = (scroll: 'page' | 'body') =>
       at(scroll).regions.find((c) => c.includes('mdt-border-t')) ?? '';
-    expect(footer('page')).toContain('mdt-mt-2');
-    expect(footer('body')).not.toContain('mdt-mt-2');
+    expect(footer('page')).toContain('mdt-mt-space-200');
+    expect(footer('body')).not.toContain('mdt-mt-space-200');
   });
 
   it('takes that gap back from whatever follows the scroller, not from the footer', () => {
@@ -817,7 +817,7 @@ describe('scroll', () => {
     // against the header on a dialog with no scrolling body at all - measured
     // at 0px between a description and the rule, the two touching.
     const { dialog } = at('body');
-    expect(dialog.className).toContain('[&>[data-dialog-scroller]+*]:-mdt-mt-4');
+    expect(dialog.className).toContain('[&>[data-dialog-scroller]+*]:-mdt-mt-space-400');
     expect(dialog.querySelector('[data-dialog-scroller]')).toBeInTheDocument();
   });
 
@@ -870,7 +870,9 @@ describe('the Panel slots', () => {
     // top inset for a top it was no longer at; at 16 - the content's gap alone
     // - the words sat against the edge of the image.
     panel();
-    expect(screen.getByRole('dialog').className).toContain('[&>[data-dialog-media]+*]:mdt-pt-1');
+    expect(screen.getByRole('dialog').className).toContain(
+      '[&>[data-dialog-media]+*]:mdt-pt-space-100'
+    );
     expect(screen.getByRole('dialog').firstElementChild).toHaveAttribute('data-dialog-media');
   });
 
@@ -948,11 +950,11 @@ describe('DialogTitle', () => {
   it('tightens the gap under itself when it carries one', () => {
     // 6 under a title with a tag, against 8 under one without. A tag is taller
     // than the text beside it, so it closes some of that gap on its own.
-    expect(title(true).className).toContain('-mdt-mb-0.5');
+    expect(title(true).className).toContain('-mdt-mb-space-050');
   });
 
   it('leaves the gap alone when it does not', () => {
-    expect(title().className).not.toContain('-mdt-mb-0.5');
+    expect(title().className).not.toContain('-mdt-mb-space-050');
   });
 });
 
@@ -1021,17 +1023,17 @@ describe('size and density', () => {
     // box - a dialog with a footer wants 12 under its buttons and one without
     // wants 12 under its body, and this is what makes those the same number.
     const classes = at({});
-    expect(classes).toContain('mdt-gap-4');
-    expect(classes).toContain('mdt-pb-3');
-    expect(classes).not.toContain('mdt-p-4');
-    expect(classes).not.toContain('mdt-px-4');
-    expect(classes).not.toContain('mdt-pt-4');
+    expect(classes).toContain('mdt-gap-space-400');
+    expect(classes).toContain('mdt-pb-space-300');
+    expect(classes).not.toContain('mdt-p-space-400');
+    expect(classes).not.toContain('mdt-px-space-400');
+    expect(classes).not.toContain('mdt-pt-space-400');
   });
 
   it.each([
-    ['compact', 'mdt-gap-3'],
-    ['comfortable', 'mdt-gap-4'],
-    ['spacious', 'mdt-gap-6'],
+    ['compact', 'mdt-gap-space-300'],
+    ['comfortable', 'mdt-gap-space-400'],
+    ['spacious', 'mdt-gap-space-600'],
   ] as const)('sets the rhythm between regions at %s', (density, gap) => {
     expect(at({ density })).toContain(gap);
   });

@@ -8,8 +8,8 @@ import type { ReactNode } from 'react';
  * «10.32.0.0/16 | Windows 11 | agent 7.2.6»).
  */
 const RULE = {
-  soft: 'mdt-mx-2 mdt-h-2.5 mdt-w-px mdt-shrink-0 mdt-bg-neutral-20',
-  strong: 'mdt-mx-2 mdt-h-3.5 mdt-w-px mdt-shrink-0 mdt-bg-neutral-40',
+  soft: 'mdt-mx-space-200 mdt-h-2.5 mdt-w-px mdt-shrink-0 mdt-bg-neutral-20',
+  strong: 'mdt-mx-space-200 mdt-h-3.5 mdt-w-px mdt-shrink-0 mdt-bg-neutral-40',
 } as const;
 
 /**

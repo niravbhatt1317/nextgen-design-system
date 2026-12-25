@@ -38,16 +38,16 @@ describe('SecretDots', () => {
   });
 
   it.each([
-    ['sm', 'mdt-text-xs'],
-    ['md', 'mdt-text-sm'],
+    ['sm', 'mdt-text-size-body-small'],
+    ['md', 'mdt-text-size-body-large'],
   ] as const)('applies the %s size', (size, expected) => {
     const { container } = render(<SecretDots size={size} />);
     expect(container.firstChild).toHaveClass(expected);
   });
 
   it('merges a custom className', () => {
-    const { container } = render(<SecretDots className="mdt-ml-2" />);
-    expect(container.firstChild).toHaveClass('mdt-ml-2');
+    const { container } = render(<SecretDots className="mdt-ml-space-200" />);
+    expect(container.firstChild).toHaveClass('mdt-ml-space-200');
   });
 
   it('forwards a ref', () => {

@@ -164,10 +164,10 @@ describe('TableOld', () => {
 
   describe('density', () => {
     const cases: [TableDensityOld, string, string][] = [
-      ['short', 'mdt-h-8', 'mdt-px-2'],
-      ['compact', 'mdt-h-10', 'mdt-px-3'],
-      ['default', 'mdt-h-12', 'mdt-p-4'],
-      ['relaxed', 'mdt-h-14', 'mdt-px-6'],
+      ['short', 'mdt-h-8', 'mdt-px-space-200'],
+      ['compact', 'mdt-h-10', 'mdt-px-space-300'],
+      ['default', 'mdt-h-12', 'mdt-p-space-400'],
+      ['relaxed', 'mdt-h-14', 'mdt-px-space-600'],
     ];
 
     it.each(cases)('applies %s density to head and cell', (density, headClass, cellClass) => {
@@ -199,8 +199,8 @@ describe('TableOld', () => {
           </TableBodyOld>
         </TableOld>
       );
-      expect(container.querySelector('td')).toHaveClass('mdt-px-3');
-      expect(container.querySelector('td')).toHaveClass('mdt-py-2');
+      expect(container.querySelector('td')).toHaveClass('mdt-px-space-300');
+      expect(container.querySelector('td')).toHaveClass('mdt-py-space-200');
     });
   });
 
@@ -518,9 +518,9 @@ describe('TableOld', () => {
 
   describe('indentation', () => {
     it.each([
-      [1, 'mdt-pl-8'],
+      [1, 'mdt-pl-space-800'],
       [2, 'mdt-pl-14'],
-      [3, 'mdt-pl-20'],
+      [3, 'mdt-pl-space-2000'],
     ] as const)('indents a cell to level %i', (indent, expected) => {
       const { container } = render(
         <TableOld>
@@ -545,9 +545,9 @@ describe('TableOld', () => {
         </TableOld>
       );
       const td = container.querySelector('td');
-      expect(td).not.toHaveClass('mdt-pl-8');
+      expect(td).not.toHaveClass('mdt-pl-space-800');
       expect(td).not.toHaveClass('mdt-pl-14');
-      expect(td).not.toHaveClass('mdt-pl-20');
+      expect(td).not.toHaveClass('mdt-pl-space-2000');
     });
   });
 

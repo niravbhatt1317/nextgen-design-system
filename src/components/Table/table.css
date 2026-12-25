@@ -213,7 +213,7 @@
 .tbl-head[data-movable='true']:hover .tbl-hcell,
 .tbl-head[data-movable='true']:focus-within .tbl-hcell,
 .tbl-head[data-open='true'] .tbl-hcell {
-  padding-left: 22px;
+  padding-left: var(--mdt-space-550);
   max-width: calc(100% - 32px);
 }
 /* a quick-filter column's glyph becomes the grip, in the same slot */

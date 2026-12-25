@@ -53,15 +53,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2">{children}</div>
+  <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200">{children}</div>
 );
 
 const Group = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-600">{children}</div>
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-space-200 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 export const Default: Story = {
@@ -246,12 +248,14 @@ export const LeadingSlot: Story = {
 export const LongLabels: Story = {
   parameters: { controls: { disable: true }, layout: 'padded' },
   render: (args) => (
-    <div className="mdt-flex mdt-flex-col mdt-items-start mdt-gap-3">
+    <div className="mdt-flex mdt-flex-col mdt-items-start mdt-gap-space-300">
       <TagPill truncate onRemove={args.onRemove}>
         Infrastructure and platform
       </TagPill>
       <TagPill onRemove={args.onRemove}>Infrastructure and platform</TagPill>
-      <p className="mdt-text-xs mdt-text-muted-foreground">Cut off above, loose below.</p>
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+        Cut off above, loose below.
+      </p>
     </div>
   ),
 };
@@ -263,8 +267,10 @@ export const LongLabels: Story = {
 export const InPlace: Story = {
   parameters: { controls: { disable: true }, layout: 'padded' },
   render: (args) => (
-    <div className="mdt-flex mdt-w-full mdt-max-w-xl mdt-flex-col mdt-gap-3">
-      <p className="mdt-text-xs mdt-text-muted-foreground">Applied to payments-gateway</p>
+    <div className="mdt-flex mdt-w-full mdt-max-w-xl mdt-flex-col mdt-gap-space-300">
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
+        Applied to payments-gateway
+      </p>
       <Row>
         <TagPill icon={<Icon name="tag" />} onRemove={args.onRemove}>
           Infrastructure
@@ -278,7 +284,7 @@ export const InPlace: Story = {
         </TagPill>
         <TagPill readOnly>Owned by IAM</TagPill>
       </Row>
-      <p className="mdt-text-xs mdt-text-muted-foreground">
+      <p className="mdt-text-size-body-small mdt-text-muted-foreground">
         The last one is read-only — applied by a policy, not by a person, so there is nothing to
         remove.
       </p>

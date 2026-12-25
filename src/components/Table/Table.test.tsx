@@ -86,9 +86,9 @@ describe('Table', () => {
     expect(card).toHaveClass('tbl', 'mdt-border-divider');
     expect(card.style.getPropertyValue('--tbl-morph')).toBe('0');
     const th = screen.getByRole('columnheader', { name: /Name/ });
-    expect(th).toHaveClass('mdt-h-10', 'mdt-text-[11px]', 'mdt-text-neutral-90', 'mdt-sticky');
+    expect(th).toHaveClass('mdt-h-10', 'mdt-text-size-caption', 'mdt-text-neutral-90', 'mdt-sticky');
     const cell = screen.getByText('sarah@company.com').closest('td');
-    expect(cell).toHaveClass('mdt-h-[54px]', 'mdt-px-4');
+    expect(cell).toHaveClass('mdt-h-[54px]', 'mdt-px-space-400');
   });
 
   it('speaks the sort and offers the heading as a sort button', () => {
@@ -1071,7 +1071,7 @@ describe('TableGroupRow', () => {
     const cell = screen.getByRole('cell');
     expect(cell).toHaveAttribute('colspan', '3');
     expect(cell).toHaveTextContent('SSH Credentials · SSH · 3');
-    expect(cell).toHaveClass('mdt-h-9', 'mdt-bg-secondary', 'mdt-text-xs');
+    expect(cell).toHaveClass('mdt-h-9', 'mdt-bg-secondary', 'mdt-text-size-body-small');
     expect(screen.getByText('SSH Credentials')).toHaveClass(
       'mdt-font-semibold',
       'mdt-text-neutral-90'

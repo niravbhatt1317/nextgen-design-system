@@ -83,9 +83,9 @@ export const Default: Story = {
   args: {},
   render: (args) => (
     <div className="mdt-w-96">
-      <p className="mdt-text-sm">Content above</p>
+      <p className="mdt-text-size-body-large">Content above</p>
       <Separator {...args} />
-      <p className="mdt-text-sm">Content below</p>
+      <p className="mdt-text-size-body-large">Content below</p>
     </div>
   ),
 };
@@ -98,10 +98,10 @@ export const Vertical: Story = {
     orientation: 'vertical',
   },
   render: (args) => (
-    <div className="mdt-flex mdt-h-20 mdt-items-center mdt-gap-4">
-      <p className="mdt-text-sm">Left content</p>
+    <div className="mdt-flex mdt-h-20 mdt-items-center mdt-gap-space-400">
+      <p className="mdt-text-size-body-large">Left content</p>
       <Separator {...args} />
-      <p className="mdt-text-sm">Right content</p>
+      <p className="mdt-text-size-body-large">Right content</p>
     </div>
   ),
 };
@@ -111,19 +111,19 @@ export const Vertical: Story = {
  */
 export const Variants: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-space-y-8">
+    <div className="mdt-w-96 mdt-space-y-space-800">
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Solid (default)</p>
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Solid (default)</p>
         <Separator variant="solid" />
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Dashed</p>
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Dashed</p>
         <Separator variant="dashed" />
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Dotted</p>
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Dotted</p>
         <Separator variant="dotted" />
       </div>
     </div>
@@ -135,19 +135,19 @@ export const Variants: Story = {
  */
 export const Thickness: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-space-y-8">
+    <div className="mdt-w-96 mdt-space-y-space-800">
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Thin (1px)</p>
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Thin (1px)</p>
         <Separator thickness="thin" />
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Medium (2px)</p>
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Medium (2px)</p>
         <Separator thickness="medium" />
       </div>
 
       <div>
-        <p className="mdt-mb-2 mdt-text-sm mdt-font-medium">Thick (4px)</p>
+        <p className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Thick (4px)</p>
         <Separator thickness="thick" />
       </div>
     </div>
@@ -159,35 +159,35 @@ export const Thickness: Story = {
  */
 export const Spacing: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-space-y-8">
+    <div className="mdt-w-96 mdt-space-y-space-800">
       <div>
-        <p className="mdt-text-sm mdt-font-medium">None (no spacing)</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">None (no spacing)</p>
         <Separator spacing="none" />
-        <p className="mdt-text-sm mdt-font-medium">Next item</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Next item</p>
       </div>
 
       <div>
-        <p className="mdt-text-sm mdt-font-medium">Small spacing (8px)</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Small spacing (8px)</p>
         <Separator spacing="sm" />
-        <p className="mdt-text-sm mdt-font-medium">Next item</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Next item</p>
       </div>
 
       <div>
-        <p className="mdt-text-sm mdt-font-medium">Medium spacing (16px)</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Medium spacing (16px)</p>
         <Separator spacing="md" />
-        <p className="mdt-text-sm mdt-font-medium">Next item</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Next item</p>
       </div>
 
       <div>
-        <p className="mdt-text-sm mdt-font-medium">Large spacing (24px)</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Large spacing (24px)</p>
         <Separator spacing="lg" />
-        <p className="mdt-text-sm mdt-font-medium">Next item</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Next item</p>
       </div>
 
       <div>
-        <p className="mdt-text-sm mdt-font-medium">Extra large spacing (32px)</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Extra large spacing (32px)</p>
         <Separator spacing="xl" />
-        <p className="mdt-text-sm mdt-font-medium">Next item</p>
+        <p className="mdt-text-size-body-large mdt-font-medium">Next item</p>
       </div>
     </div>
   ),
@@ -209,19 +209,21 @@ export const WithLabel: Story = {
  */
 export const LabelPositions: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-space-y-8">
+    <div className="mdt-w-96 mdt-space-y-space-800">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Left aligned</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Left aligned</p>
         <Separator label="Continue with" labelPosition="left" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Center aligned (default)</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">
+          Center aligned (default)
+        </p>
         <Separator label="OR" labelPosition="center" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Right aligned</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Right aligned</p>
         <Separator label="Continue with" labelPosition="right" />
       </div>
     </div>
@@ -233,24 +235,24 @@ export const LabelPositions: Story = {
  */
 export const LabelWithVariants: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-space-y-8">
+    <div className="mdt-w-96 mdt-space-y-space-800">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Solid (default)</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Solid (default)</p>
         <Separator label="OR" variant="solid" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Dashed</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Dashed</p>
         <Separator label="OR" variant="dashed" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Dotted</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Dotted</p>
         <Separator label="OR" variant="dotted" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Thick</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Thick</p>
         <Separator label="OR" thickness="thick" />
       </div>
     </div>
@@ -262,32 +264,34 @@ export const LabelWithVariants: Story = {
  */
 export const LoginFormExample: Story = {
   render: () => (
-    <div className="mdt-mx-auto mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
-      <h2 className="mdt-mb-6 mdt-text-center mdt-text-2xl mdt-font-bold">Sign In</h2>
+    <div className="mdt-mx-auto mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-600">
+      <h2 className="mdt-mb-space-600 mdt-text-center mdt-text-size-display mdt-font-semibold">
+        Sign In
+      </h2>
 
-      <button className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+      <button className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large hover:mdt-bg-muted">
         Continue with Google
       </button>
 
-      <button className="mdt-mt-2 mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-4 mdt-py-2 mdt-text-sm hover:mdt-bg-muted">
+      <button className="mdt-mt-space-200 mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large hover:mdt-bg-muted">
         Continue with GitHub
       </button>
 
-      <Separator label="OR" className="mdt-my-6" />
+      <Separator label="OR" className="mdt-my-space-600" />
 
       <input
         type="email"
         placeholder="Email"
-        className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+        className="mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large"
       />
 
       <input
         type="password"
         placeholder="Password"
-        className="mdt-mt-2 mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-3 mdt-py-2 mdt-text-sm"
+        className="mdt-mt-space-200 mdt-w-full mdt-rounded-md mdt-border mdt-border-input mdt-bg-background mdt-px-space-300 mdt-py-space-200 mdt-text-size-body-large"
       />
 
-      <button className="mdt-mt-4 mdt-w-full mdt-rounded-md mdt-bg-primary mdt-px-4 mdt-py-2 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90">
+      <button className="mdt-mt-space-400 mdt-w-full mdt-rounded-md mdt-bg-primary mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90">
         Sign In
       </button>
     </div>
@@ -299,27 +303,27 @@ export const LoginFormExample: Story = {
  */
 export const CustomLabelStyling: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-space-y-8">
+    <div className="mdt-w-96 mdt-space-y-space-800">
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Bold uppercase</p>
-        <Separator label="OR" labelClassName="mdt-font-bold mdt-uppercase" />
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Bold uppercase</p>
+        <Separator label="OR" labelClassName="mdt-font-semibold mdt-uppercase" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Primary color</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Primary color</p>
         <Separator label="OR" labelClassName="mdt-text-primary mdt-font-semibold" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">Larger text</p>
-        <Separator label="OR" labelClassName="mdt-text-base mdt-font-medium" />
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">Larger text</p>
+        <Separator label="OR" labelClassName="mdt-text-size-heading-small mdt-font-medium" />
       </div>
 
       <div>
-        <p className="mdt-mb-4 mdt-text-sm mdt-font-medium">With background</p>
+        <p className="mdt-mb-space-400 mdt-text-size-body-large mdt-font-medium">With background</p>
         <Separator
           label="OR"
-          labelClassName="mdt-bg-muted mdt-px-4 mdt-py-1 mdt-rounded-full mdt-font-medium"
+          labelClassName="mdt-bg-muted mdt-px-space-400 mdt-py-space-100 mdt-rounded-full mdt-font-medium"
         />
       </div>
     </div>
@@ -331,24 +335,24 @@ export const CustomLabelStyling: Story = {
  */
 export const VerticalWithLabel: Story = {
   render: () => (
-    <div className="mdt-space-y-8">
+    <div className="mdt-space-y-space-800">
       <div className="mdt-flex mdt-h-32 mdt-items-center">
         <div className="mdt-flex-1 mdt-text-center">
-          <p className="mdt-text-sm">Left content</p>
+          <p className="mdt-text-size-body-large">Left content</p>
         </div>
         <Separator orientation="vertical" label="OR" className="mdt-h-full" />
         <div className="mdt-flex-1 mdt-text-center">
-          <p className="mdt-text-sm">Right content</p>
+          <p className="mdt-text-size-body-large">Right content</p>
         </div>
       </div>
 
       <div className="mdt-flex mdt-h-32 mdt-items-center">
         <div className="mdt-flex-1 mdt-text-center">
-          <p className="mdt-text-sm">Left content</p>
+          <p className="mdt-text-size-body-large">Left content</p>
         </div>
         <Separator orientation="vertical" label="OR" labelPosition="left" className="mdt-h-full" />
         <div className="mdt-flex-1 mdt-text-center">
-          <p className="mdt-text-sm">Right content</p>
+          <p className="mdt-text-size-body-large">Right content</p>
         </div>
       </div>
     </div>
@@ -360,23 +364,23 @@ export const VerticalWithLabel: Story = {
  */
 export const VerticalVariations: Story = {
   render: () => (
-    <div className="mdt-flex mdt-items-center mdt-gap-4">
-      <div className="mdt-flex mdt-h-12 mdt-items-center mdt-gap-4">
-        <span className="mdt-text-sm">Item 1</span>
+    <div className="mdt-flex mdt-items-center mdt-gap-space-400">
+      <div className="mdt-flex mdt-h-12 mdt-items-center mdt-gap-space-400">
+        <span className="mdt-text-size-body-large">Item 1</span>
         <Separator orientation="vertical" />
-        <span className="mdt-text-sm">Item 2</span>
+        <span className="mdt-text-size-body-large">Item 2</span>
       </div>
 
-      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-gap-4">
-        <span className="mdt-text-sm">Taller</span>
+      <div className="mdt-flex mdt-h-16 mdt-items-center mdt-gap-space-400">
+        <span className="mdt-text-size-body-large">Taller</span>
         <Separator orientation="vertical" thickness="medium" />
-        <span className="mdt-text-sm">Items</span>
+        <span className="mdt-text-size-body-large">Items</span>
       </div>
 
-      <div className="mdt-flex mdt-h-20 mdt-items-center mdt-gap-4">
-        <span className="mdt-text-sm">Even</span>
+      <div className="mdt-flex mdt-h-20 mdt-items-center mdt-gap-space-400">
+        <span className="mdt-text-size-body-large">Even</span>
         <Separator orientation="vertical" thickness="thick" />
-        <span className="mdt-text-sm">Taller</span>
+        <span className="mdt-text-size-body-large">Taller</span>
       </div>
     </div>
   ),
@@ -388,19 +392,19 @@ export const VerticalVariations: Story = {
 export const ListExample: Story = {
   render: () => (
     <div className="mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border">
-      <div className="mdt-p-4">
+      <div className="mdt-p-space-400">
         <h4 className="mdt-font-medium">Item 1</h4>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Description for item 1</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Description for item 1</p>
       </div>
       <Separator />
-      <div className="mdt-p-4">
+      <div className="mdt-p-space-400">
         <h4 className="mdt-font-medium">Item 2</h4>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Description for item 2</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Description for item 2</p>
       </div>
       <Separator />
-      <div className="mdt-p-4">
+      <div className="mdt-p-space-400">
         <h4 className="mdt-font-medium">Item 3</h4>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Description for item 3</p>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">Description for item 3</p>
       </div>
     </div>
   ),
@@ -411,20 +415,20 @@ export const ListExample: Story = {
  */
 export const NavigationExample: Story = {
   render: () => (
-    <nav className="mdt-flex mdt-items-center mdt-gap-4 mdt-rounded-lg mdt-border mdt-border-border mdt-p-4">
-      <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+    <nav className="mdt-flex mdt-items-center mdt-gap-space-400 mdt-rounded-lg mdt-border mdt-border-border mdt-p-space-400">
+      <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
         Home
       </button>
       <Separator orientation="vertical" className="mdt-h-4" />
-      <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+      <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
         About
       </button>
       <Separator orientation="vertical" className="mdt-h-4" />
-      <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+      <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
         Services
       </button>
       <Separator orientation="vertical" className="mdt-h-4" />
-      <button type="button" className="mdt-text-sm hover:mdt-text-primary">
+      <button type="button" className="mdt-text-size-body-large hover:mdt-text-primary">
         Contact
       </button>
     </nav>
@@ -438,8 +442,10 @@ export const SectionDivider: Story = {
   render: () => (
     <div className="mdt-w-96">
       <section>
-        <h2 className="mdt-mb-2 mdt-text-lg mdt-font-bold">Section 1</h2>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <h2 className="mdt-mb-space-200 mdt-text-size-heading-small mdt-font-semibold">
+          Section 1
+        </h2>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           This is the first section with some content explaining the first topic.
         </p>
       </section>
@@ -447,8 +453,10 @@ export const SectionDivider: Story = {
       <Separator spacing="lg" thickness="medium" />
 
       <section>
-        <h2 className="mdt-mb-2 mdt-text-lg mdt-font-bold">Section 2</h2>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <h2 className="mdt-mb-space-200 mdt-text-size-heading-small mdt-font-semibold">
+          Section 2
+        </h2>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           This is the second section with different content.
         </p>
       </section>
@@ -456,8 +464,10 @@ export const SectionDivider: Story = {
       <Separator spacing="lg" thickness="medium" />
 
       <section>
-        <h2 className="mdt-mb-2 mdt-text-lg mdt-font-bold">Section 3</h2>
-        <p className="mdt-text-sm mdt-text-muted-foreground">
+        <h2 className="mdt-mb-space-200 mdt-text-size-heading-small mdt-font-semibold">
+          Section 3
+        </h2>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
           This is the third section continuing the content.
         </p>
       </section>
@@ -470,17 +480,21 @@ export const SectionDivider: Story = {
  */
 export const CardSections: Story = {
   render: () => (
-    <div className="mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-6">
+    <div className="mdt-w-96 mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-600">
       <div>
-        <h3 className="mdt-mb-1 mdt-text-base mdt-font-semibold">Card Title</h3>
-        <p className="mdt-text-sm mdt-text-muted-foreground">Card subtitle or description</p>
+        <h3 className="mdt-mb-space-100 mdt-text-size-heading-small mdt-font-semibold">
+          Card Title
+        </h3>
+        <p className="mdt-text-size-body-large mdt-text-muted-foreground">
+          Card subtitle or description
+        </p>
       </div>
 
       <Separator spacing="md" variant="dashed" />
 
       <div>
-        <h4 className="mdt-mb-2 mdt-text-sm mdt-font-medium">Details</h4>
-        <ul className="mdt-space-y-1 mdt-text-sm mdt-text-muted-foreground">
+        <h4 className="mdt-mb-space-200 mdt-text-size-body-large mdt-font-medium">Details</h4>
+        <ul className="mdt-space-y-space-100 mdt-text-size-body-large mdt-text-muted-foreground">
           <li>• Detail item 1</li>
           <li>• Detail item 2</li>
           <li>• Detail item 3</li>
@@ -489,11 +503,11 @@ export const CardSections: Story = {
 
       <Separator spacing="md" variant="dashed" />
 
-      <div className="mdt-flex mdt-justify-end mdt-gap-2">
-        <button className="mdt-rounded-md mdt-border mdt-border-input mdt-px-3 mdt-py-1.5 mdt-text-sm hover:mdt-bg-muted">
+      <div className="mdt-flex mdt-justify-end mdt-gap-space-200">
+        <button className="mdt-rounded-md mdt-border mdt-border-input mdt-px-space-300 mdt-py-space-150 mdt-text-size-body-large hover:mdt-bg-muted">
           Cancel
         </button>
-        <button className="mdt-rounded-md mdt-bg-primary mdt-px-3 mdt-py-1.5 mdt-text-sm mdt-text-primary-foreground hover:mdt-bg-primary/90">
+        <button className="mdt-rounded-md mdt-bg-primary mdt-px-space-300 mdt-py-space-150 mdt-text-size-body-large mdt-text-primary-foreground hover:mdt-bg-primary/90">
           Submit
         </button>
       </div>

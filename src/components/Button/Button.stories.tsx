@@ -26,8 +26,8 @@ const Stack = ({ children }: { children: React.ReactNode }) => (
 const Label = ({ children }: { children: React.ReactNode }) => (
   <div
     style={{
-      font: '600 11px/1 ui-monospace, monospace',
-      letterSpacing: '0.08em',
+      font: '600 11px/1 var(--mdt-font-mono)',
+      letterSpacing: 'var(--mdt-tracking-caps)',
       textTransform: 'uppercase',
       color: 'hsl(var(--mdt-neutral-70))',
       marginBottom: 10,
@@ -367,7 +367,7 @@ export const Active: Story = {
 export const AsLink: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ fontSize: 13, color: 'hsl(var(--mdt-neutral-90))' }}>
+    <div style={{ fontSize: 'var(--mdt-font-size-body)', color: 'hsl(var(--mdt-neutral-90))' }}>
       Drop a file here, or{' '}
       <Button variant="link" href="https://example.com" target="_blank">
         select one from your computer

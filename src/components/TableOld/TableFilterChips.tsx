@@ -38,7 +38,10 @@ const TableFilterChipsOld = ({
   if (filters.length === 0) return null;
 
   return (
-    <div className={cn('mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2', className)} {...props}>
+    <div
+      className={cn('mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200', className)}
+      {...props}
+    >
       {filters.map((filter) => (
         <TagPill
           key={filter.attribute}
@@ -58,7 +61,7 @@ const TableFilterChipsOld = ({
       ))}
 
       {onClear !== undefined && filters.length > 1 && (
-        <Button variant="link" size="sm" className="mdt-h-auto mdt-p-0" onClick={onClear}>
+        <Button variant="link" size="sm" className="mdt-h-auto mdt-p-space-0" onClick={onClear}>
           Clear all
         </Button>
       )}

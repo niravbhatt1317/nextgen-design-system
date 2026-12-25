@@ -43,7 +43,7 @@ describe('SheetFigures', () => {
       expect(figures()).toHaveLength(4);
       expect(screen.getByText('Modules')).toHaveClass('kpi-label');
       expect(screen.getByText('4')).toHaveAttribute('data-slot', 'sheet-figure-value');
-      expect(screen.getByText('86')).toHaveClass('mdt-text-[13px]', 'mdt-font-medium');
+      expect(screen.getByText('86')).toHaveClass('mdt-text-size-body', 'mdt-font-medium');
       expect(figures()[0]).toHaveTextContent('Modules4');
     });
 

@@ -133,7 +133,7 @@ SheetOverlay.displayName = 'SheetOverlay';
  */
 const sheetVariants = cva(
   [
-    'mdt-fixed mdt-z-50 mdt-gap-4 mdt-bg-background mdt-p-6 mdt-shadow-lg',
+    'mdt-fixed mdt-z-50 mdt-gap-space-400 mdt-bg-background mdt-p-space-600 mdt-shadow-lg',
     'mdt-transition mdt-ease-in-out',
     'data-[state=closed]:mdt-duration-300 data-[state=open]:mdt-duration-500',
   ],
@@ -211,7 +211,7 @@ const HAIRLINE_B = 'mdt-border-b mdt-border-divider';
  * `marginBottom: -1`). A strip without a hairline keeps the band's neutral-20 line. */
 const TABS_LINE = cn(
   'has-[[data-hairline="true"]]:mdt-border-neutral-30',
-  'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-px'
+  'has-[[data-hairline="true"]]:[&>*]:-mdt-mb-space-025'
 );
 
 /* THE DRAWER'S SCROLLBAR where nothing pins (the console's global rule, every admin drawer): a 10 bar, the thumb a
@@ -225,9 +225,9 @@ const SCROLLBAR = [
 /* the drawer's side inset - the console's `pad`: 24 by default, 20 for the Users and
  * Organizations drawers, 16 asked for once */
 const INSET_CLASS: Record<SheetInset, string> = {
-  16: 'mdt-px-4',
-  20: 'mdt-px-5',
-  24: 'mdt-px-6',
+  16: 'mdt-px-space-400',
+  20: 'mdt-px-space-500',
+  24: 'mdt-px-space-600',
 };
 
 interface SheetFrame {
@@ -371,7 +371,7 @@ const SheetContent = forwardRef<
               /* the frame: header, band, body and footer each carry their own inset; and NO EDGE ON A
                * SIDE DRAWER (Pranjal 2026-09-10) - the panel already separates itself from the page by
                * sitting on top of the scrim, a hairline down its side read as a stray grey strip */
-              drawer && 'mdt-flex mdt-flex-col mdt-gap-0 mdt-border-0 mdt-p-0',
+              drawer && 'mdt-flex mdt-flex-col mdt-gap-space-0 mdt-border-0 mdt-p-space-0',
               className
             )}
             {...props}
@@ -409,7 +409,7 @@ const SheetHeader = forwardRef<HTMLDivElement, SheetHeaderProps>(
         <div
           ref={ref}
           className={cn(
-            'mdt-flex mdt-flex-col mdt-space-y-2 mdt-text-center sm:mdt-text-left',
+            'mdt-flex mdt-flex-col mdt-space-y-space-200 mdt-text-center sm:mdt-text-left',
             className
           )}
           {...props}
@@ -426,7 +426,7 @@ const SheetHeader = forwardRef<HTMLDivElement, SheetHeaderProps>(
         className={cn(
           /* 60 header, the title tight in it (Pranjal 2026-08-24); one row, the title left and the ✕ right,
            * both centred on it (Pranjal 2026-09-17: "align this x in centre") */
-          'mdt-flex mdt-min-h-[60px] mdt-shrink-0 mdt-flex-row mdt-items-center mdt-justify-between mdt-gap-3 mdt-py-1.5',
+          'mdt-flex mdt-min-h-[60px] mdt-shrink-0 mdt-flex-row mdt-items-center mdt-justify-between mdt-gap-space-300 mdt-py-space-150',
           INSET_CLASS[inset],
           HAIRLINE_B,
           className
@@ -437,7 +437,7 @@ const SheetHeader = forwardRef<HTMLDivElement, SheetHeaderProps>(
         {hasContent(actions) && (
           <div
             data-slot="sheet-header-actions"
-            className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-2"
+            className="mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-200"
           >
             {actions}
           </div>
@@ -466,7 +466,7 @@ SheetHeader.displayName = 'SheetHeader';
  * hairline, an identity strip and the compact progress stepper keep it. `hairline={false}`
  * switches it off for any other reason.
  *
- * A stepper wraps itself in 12 of vertical padding (`mdt-py-3`) in the band, as the console's
+ * A stepper wraps itself in 12 of vertical padding (`mdt-py-space-300`) in the band, as the console's
  * StepsBand does.
  */
 const SheetBand = forwardRef<HTMLDivElement, SheetBandProps>(
@@ -589,7 +589,7 @@ const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(
           }}
           data-slot="sheet-body"
           className={cn(
-            'mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto mdt-py-5',
+            'mdt-min-h-0 mdt-flex-1 mdt-overflow-y-auto mdt-py-space-500',
             INSET_CLASS[inset],
             SCROLLBAR,
             className
@@ -647,7 +647,7 @@ const SheetBody = forwardRef<HTMLDivElement, SheetBodyProps>(
         )}
         <div
           data-slot="sheet-body-content"
-          className={cn('mdt-py-5', INSET_CLASS[inset])}
+          className={cn('mdt-py-space-500', INSET_CLASS[inset])}
           style={hasTabs ? { minHeight: floor } : undefined}
         >
           <SheetDividersContext.Provider value={dividers}>{children}</SheetDividersContext.Provider>
@@ -678,21 +678,30 @@ const SheetFooter = forwardRef<HTMLDivElement, SheetFooterProps>(
         data-slot="sheet-footer"
         className={cn(
           hasStart
-            ? 'mdt-flex mdt-flex-row mdt-items-center mdt-gap-2'
-            : 'mdt-flex mdt-flex-col-reverse sm:mdt-flex-row sm:mdt-justify-end sm:mdt-space-x-2',
-          drawer && ['mdt-shrink-0 mdt-border-t mdt-border-divider mdt-py-4', INSET_CLASS[inset]],
+            ? 'mdt-flex mdt-flex-row mdt-items-center mdt-gap-space-200'
+            : 'mdt-flex mdt-flex-col-reverse sm:mdt-flex-row sm:mdt-justify-end sm:mdt-space-x-space-200',
+          drawer && [
+            'mdt-shrink-0 mdt-border-t mdt-border-divider mdt-py-space-400',
+            INSET_CLASS[inset],
+          ],
           className
         )}
         {...props}
       >
         {hasStart ? (
           <>
-            <div data-slot="sheet-footer-start" className="mdt-flex mdt-items-center mdt-gap-2">
+            <div
+              data-slot="sheet-footer-start"
+              className="mdt-flex mdt-items-center mdt-gap-space-200"
+            >
               {start}
             </div>
             <span aria-hidden className="mdt-flex-1" />
             {hasContent(children) && (
-              <div data-slot="sheet-footer-end" className="mdt-flex mdt-items-center mdt-gap-2">
+              <div
+                data-slot="sheet-footer-end"
+                className="mdt-flex mdt-items-center mdt-gap-space-200"
+              >
                 {children}
               </div>
             )}
@@ -715,6 +724,11 @@ SheetFooter.displayName = 'SheetFooter';
  * sidebar header should have 13px heading size even the breadcrumb should be the same. Even for
  * the dropdown version of heading", then "actually make the sidedrawer heading to be 14px"; it
  * was 16, and 18 before that).
+ *
+ * In the modal frame: 16/600. It was 18 until 2026-12-22, when 18 left the ruled scale
+ * (Nirav: "for the sheet title change it to 16"). That also closes a disagreement inside
+ * one component - the drawer frame had been 14 since 2026-10-26 while the modal frame was
+ * still carrying a size the scale no longer has.
  */
 const SheetTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, SheetTitleProps>(
   ({ className, ...props }, ref) => {
@@ -724,8 +738,8 @@ const SheetTitle = forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, Sh
         ref={ref}
         className={cn(
           layout === 'drawer'
-            ? 'mdt-min-w-0 mdt-flex-1 mdt-text-sm mdt-font-semibold mdt-leading-5 mdt-text-neutral-150'
-            : 'mdt-text-lg mdt-font-semibold mdt-text-foreground',
+            ? 'mdt-min-w-0 mdt-flex-1 mdt-text-size-body-large mdt-font-semibold mdt-leading-500 mdt-text-neutral-150'
+            : 'mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground',
           className
         )}
         {...props}
@@ -744,7 +758,7 @@ const SheetDescription = forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('mdt-text-sm mdt-text-muted-foreground', className)}
+    className={cn('mdt-text-size-body-large mdt-text-muted-foreground', className)}
     {...props}
   />
 ));

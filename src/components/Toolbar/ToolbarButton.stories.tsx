@@ -49,11 +49,11 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
       style={{
         width: 160,
         flex: 'none',
-        fontSize: 11,
-        letterSpacing: '.08em',
+        fontSize: 'var(--mdt-font-size-caption)',
+        letterSpacing: 'var(--mdt-tracking-caps)',
         textTransform: 'uppercase',
         color: 'hsl(var(--mdt-muted-foreground))',
-        fontWeight: 600,
+        fontWeight: 'var(--mdt-font-weight-semibold)',
       }}
     >
       {label}
@@ -93,7 +93,11 @@ export const States: Story = {
         <ToolbarButton icon={<Icon name="check-circle" />} dot aria-label="Status" />
         <ToolbarButton icon={<Icon name="arrow-up-down" />} dot aria-label="Sort" />
         <span
-          style={{ fontSize: 12, color: 'hsl(var(--mdt-muted-foreground))', fontStyle: 'italic' }}
+          style={{
+            fontSize: 'var(--mdt-font-size-body-small)',
+            color: 'hsl(var(--mdt-muted-foreground))',
+            fontStyle: 'italic',
+          }}
         >
           Columns has no active state
         </span>
@@ -128,10 +132,10 @@ export const AsATrigger: Story = {
         <PopoverTrigger asChild>
           <ToolbarButton icon={<Icon name="arrow-up-down" />} dot={sorted} aria-label="Sort" />
         </PopoverTrigger>
-        <PopoverContent align="start" className="mdt-w-56 mdt-p-2">
+        <PopoverContent align="start" className="mdt-w-56 mdt-p-space-200">
           <button
             type="button"
-            className="mdt-w-full mdt-rounded-md mdt-px-2 mdt-py-1.5 mdt-text-left mdt-text-sm hover:mdt-bg-muted"
+            className="mdt-w-full mdt-rounded-md mdt-px-space-200 mdt-py-space-150 mdt-text-left mdt-text-size-body-large hover:mdt-bg-muted"
             onClick={() => {
               setSorted((s) => !s);
             }}

@@ -172,7 +172,7 @@ describe('DropdownMenu', () => {
       );
 
       await user.click(screen.getByRole('button', { name: 'Open Menu' }));
-      expect(screen.getByRole('menuitem', { name: 'Inset Item' })).toHaveClass('mdt-pl-8');
+      expect(screen.getByRole('menuitem', { name: 'Inset Item' })).toHaveClass('mdt-pl-space-800');
     });
   });
 
@@ -192,10 +192,10 @@ describe('DropdownMenu', () => {
       for (const c of [
         'mdt-min-h-[34px]',
         'mdt-rounded-[7px]',
-        'mdt-px-2.5',
-        'mdt-py-0',
-        'mdt-gap-2.5',
-        'mdt-text-[13px]',
+        'mdt-px-space-250',
+        'mdt-py-space-0',
+        'mdt-gap-space-250',
+        'mdt-text-size-body',
         'mdt-font-medium',
         'mdt-text-neutral-150',
         'data-[highlighted]:mdt-bg-neutral-10',
@@ -204,7 +204,7 @@ describe('DropdownMenu', () => {
       }
       expect(item).not.toHaveClass('focus:mdt-text-foreground');
       expect(item).not.toHaveClass('mdt-rounded-sm');
-      expect(item).not.toHaveClass('mdt-text-sm');
+      expect(item).not.toHaveClass('mdt-text-size-body-large');
     });
 
     it('the box has corners 10, 6 inside, a neutral-30 hairline and the lg shadow', async () => {
@@ -221,7 +221,7 @@ describe('DropdownMenu', () => {
       const box = await screen.findByRole('menu');
       for (const c of [
         'mdt-rounded-[10px]',
-        'mdt-p-1.5',
+        'mdt-p-space-150',
         'mdt-border-neutral-30',
         'mdt-shadow-lg',
       ]) {
@@ -452,7 +452,7 @@ describe('DropdownMenu', () => {
 
       await waitFor(() => {
         const subTrigger = screen.getByText('Inset Sub Trigger').closest('[role="menuitem"]');
-        expect(subTrigger).toHaveClass('mdt-pl-8');
+        expect(subTrigger).toHaveClass('mdt-pl-space-800');
       });
     });
 
@@ -530,7 +530,7 @@ describe('DropdownMenu', () => {
 
       await waitFor(() => {
         const label = screen.getByText('Inset Label');
-        expect(label).toHaveClass('mdt-pl-8');
+        expect(label).toHaveClass('mdt-pl-space-800');
       });
     });
   });
@@ -579,12 +579,12 @@ describe('DropdownMenu - the one selection look', () => {
     const ticked = screen.getByRole('menuitemcheckbox', { name: 'Ticked' });
     const plain = screen.getByRole('menuitemcheckbox', { name: 'Not ticked' });
     expect(ticked).toHaveClass(
-      'mdt-pr-8',
+      'mdt-pr-space-800',
       'data-[state=checked]:mdt-bg-blue-10',
       'data-[state=checked]:data-[highlighted]:mdt-bg-blue-10',
       'data-[highlighted]:mdt-bg-neutral-10'
     );
-    expect(ticked).not.toHaveClass('mdt-pl-8');
+    expect(ticked).not.toHaveClass('mdt-pl-space-800');
     const mark = ticked.firstElementChild;
     expect(mark?.tagName.toLowerCase()).toBe('span');
     expect(mark).toHaveClass('mdt-absolute', 'mdt-right-2.5');
@@ -609,8 +609,8 @@ describe('DropdownMenu - the one selection look', () => {
     const chosen = screen.getByRole('menuitemradio', { name: 'Teams' });
     const other = screen.getByRole('menuitemradio', { name: 'Users' });
     expect(chosen).toHaveAttribute('data-state', 'checked');
-    expect(chosen).toHaveClass('mdt-pr-8', 'data-[state=checked]:mdt-bg-blue-10');
-    expect(chosen).not.toHaveClass('mdt-pl-8');
+    expect(chosen).toHaveClass('mdt-pr-space-800', 'data-[state=checked]:mdt-bg-blue-10');
+    expect(chosen).not.toHaveClass('mdt-pl-space-800');
     expect(chosen.firstElementChild).toHaveClass('mdt-right-2.5');
     expect(chosen.querySelectorAll('svg')).toHaveLength(1);
     expect(other.querySelector('svg')).not.toBeInTheDocument();
@@ -622,7 +622,10 @@ describe('DropdownMenu - the one selection look', () => {
       <DropdownMenu>
         <DropdownMenuTrigger>Open Menu</DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuCheckboxItem checked className="mdt-pr-2 [&>span:first-child]:mdt-hidden">
+          <DropdownMenuCheckboxItem
+            checked
+            className="mdt-pr-space-200 [&>span:first-child]:mdt-hidden"
+          >
             Square instead
           </DropdownMenuCheckboxItem>
         </DropdownMenuContent>
@@ -630,7 +633,7 @@ describe('DropdownMenu - the one selection look', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Open Menu' }));
     const row = screen.getByRole('menuitemcheckbox', { name: 'Square instead' });
-    expect(row).toHaveClass('mdt-pr-2', '[&>span:first-child]:mdt-hidden');
-    expect(row).not.toHaveClass('mdt-pr-8');
+    expect(row).toHaveClass('mdt-pr-space-200', '[&>span:first-child]:mdt-hidden');
+    expect(row).not.toHaveClass('mdt-pr-space-800');
   });
 });

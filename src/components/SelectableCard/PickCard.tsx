@@ -69,8 +69,8 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
       data-slot="pick-card"
       aria-label={label}
       className={cn(
-        'mdt-group mdt-relative mdt-box-border mdt-flex mdt-w-full mdt-min-w-0 mdt-cursor-pointer mdt-select-none mdt-flex-col mdt-gap-1.5',
-        'mdt-rounded-xl mdt-border mdt-border-solid mdt-bg-background mdt-p-3.5 mdt-text-left mdt-font-[inherit] mdt-text-foreground',
+        'mdt-group mdt-relative mdt-box-border mdt-flex mdt-w-full mdt-min-w-0 mdt-cursor-pointer mdt-select-none mdt-flex-col mdt-gap-space-150',
+        'mdt-rounded-xl mdt-border mdt-border-solid mdt-bg-background mdt-p-space-350 mdt-text-left mdt-font-[inherit] mdt-text-foreground',
         'mdt-transition-[border-color,box-shadow] mdt-duration-100 hover:mdt-bg-secondary',
         'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
         SELECTABLE_CARD_EDGE.rest,
@@ -83,7 +83,7 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
       }}
       {...rest}
     >
-      <span className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-3">
+      <span className="mdt-flex mdt-w-full mdt-min-w-0 mdt-items-center mdt-gap-space-300">
         <span
           aria-hidden="true"
           className={cn(
@@ -95,16 +95,16 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
         >
           {iconAtDrawnSize(icon, GLYPH_PX)}
         </span>
-        <span className="mdt-flex mdt-min-w-0 mdt-flex-auto mdt-flex-col mdt-gap-0.5 mdt-pr-1">
+        <span className="mdt-flex mdt-min-w-0 mdt-flex-auto mdt-flex-col mdt-gap-space-050 mdt-pr-space-100">
           <span
-            className="mdt-inline-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-2 mdt-text-sm mdt-font-medium mdt-leading-5 mdt-text-foreground"
+            className="mdt-inline-flex mdt-min-w-0 mdt-flex-wrap mdt-items-center mdt-gap-space-200 mdt-text-size-body-large mdt-font-medium mdt-leading-500 mdt-text-foreground"
             data-slot="pick-card-title"
           >
             {title}
           </span>
           {hasDescription ? (
             <span
-              className="mdt-truncate mdt-text-xs mdt-leading-normal mdt-text-faint"
+              className="mdt-truncate mdt-text-size-body-small mdt-leading-450 mdt-text-faint"
               data-slot="pick-card-description"
             >
               {description}
@@ -127,7 +127,7 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
           />
           <span
             className={cn(
-              'mdt-col-start-1 mdt-row-start-1 mdt-whitespace-nowrap mdt-text-[13px] mdt-font-medium mdt-leading-5 mdt-text-foreground',
+              'mdt-col-start-1 mdt-row-start-1 mdt-whitespace-nowrap mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-foreground',
               'mdt-underline mdt-underline-offset-[3px] mdt-opacity-0',
               'group-hover:mdt-opacity-100 group-focus-visible:mdt-opacity-100',
               FADE

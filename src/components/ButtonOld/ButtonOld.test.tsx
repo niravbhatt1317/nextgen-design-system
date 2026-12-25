@@ -625,7 +625,7 @@ describe('ButtonOld', () => {
           Add
         </ButtonOld>
       );
-      expect(screen.getByRole('button')).toHaveClass('mdt-gap-1');
+      expect(screen.getByRole('button')).toHaveClass('mdt-gap-space-100');
     });
 
     it('applies icon spacing relaxed', () => {
@@ -634,7 +634,7 @@ describe('ButtonOld', () => {
           Add
         </ButtonOld>
       );
-      expect(screen.getByRole('button')).toHaveClass('mdt-gap-3');
+      expect(screen.getByRole('button')).toHaveClass('mdt-gap-space-300');
     });
 
     it('applies icon rotation class to left icon', () => {

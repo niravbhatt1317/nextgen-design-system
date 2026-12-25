@@ -124,8 +124,8 @@ describe('Avatar', () => {
     });
 
     it('merges a custom className', () => {
-      render(<Avatar name={NAME} className="mdt-ml-2" />);
-      expect(getAvatar()).toHaveClass('mdt-ml-2');
+      render(<Avatar name={NAME} className="mdt-ml-space-200" />);
+      expect(getAvatar()).toHaveClass('mdt-ml-space-200');
     });
 
     it('forwards a ref', () => {
@@ -333,10 +333,10 @@ describe('Avatar', () => {
 
     it('keeps the ref and className on the avatar itself', () => {
       const ref = createRef<HTMLSpanElement>();
-      render(<Avatar name={NAME} status="active" className="mdt-ml-2" ref={ref} />);
-      expect(getAvatar()).toHaveClass('mdt-ml-2');
+      render(<Avatar name={NAME} status="active" className="mdt-ml-space-200" ref={ref} />);
+      expect(getAvatar()).toHaveClass('mdt-ml-space-200');
       expect(ref.current).toBe(getAvatar());
-      expect(screen.getByTestId('avatar-frame')).not.toHaveClass('mdt-ml-2');
+      expect(screen.getByTestId('avatar-frame')).not.toHaveClass('mdt-ml-space-200');
     });
   });
 
@@ -467,7 +467,7 @@ describe('AvatarStack', () => {
   it('overlaps all but the first', () => {
     const { container } = stack({ max: 3 });
     const wrappers = [...container.querySelectorAll('span > span')].slice(0, 3);
-    expect(wrappers[0]).not.toHaveClass('-mdt-ml-2');
+    expect(wrappers[0]).not.toHaveClass('-mdt-ml-space-200');
   });
 
   it('ignores non-element children', () => {

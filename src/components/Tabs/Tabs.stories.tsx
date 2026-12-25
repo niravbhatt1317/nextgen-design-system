@@ -81,7 +81,7 @@ type Story = StoryObj<typeof meta>;
 /* ── shared pieces ─────────────────────────────────────────────────────── */
 
 const Text = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-m-0 mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">{children}</p>
+  <p className="mdt-m-space-0 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">{children}</p>
 );
 
 /** The Users drawer's five tabs (K-Tabs-15): About · Grants 3 · Teams 2 · Effective permissions · Sessions. */
@@ -245,8 +245,9 @@ const MatrixCell = ({ type, state }: { type: TabsType; state: MatrixState }) => 
 };
 
 const HEAD =
-  'mdt-bg-neutral-10 mdt-px-4 mdt-py-3 mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-[0.04em] mdt-text-neutral-90';
-const CELL = 'mdt-flex mdt-items-end mdt-border-t mdt-border-divider mdt-px-4 mdt-py-5';
+  'mdt-bg-neutral-10 mdt-px-space-400 mdt-py-space-300 mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90';
+const CELL =
+  'mdt-flex mdt-items-end mdt-border-t mdt-border-divider mdt-px-space-400 mdt-py-space-500';
 
 /**
  * Two types × six states (K-Tabs-15). In every cell the second tab carries the
@@ -263,7 +264,7 @@ export const States: Story = {
     },
   },
   render: () => (
-    <div className="mdt-p-8">
+    <div className="mdt-p-space-800">
       <div
         className="mdt-grid mdt-w-max mdt-overflow-hidden mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background"
         style={{ gridTemplateColumns: '150px repeat(4, 236px) 300px 390px' }}
@@ -278,10 +279,10 @@ export const States: Story = {
           <>
             <div
               key={`${type}-kind`}
-              className={`${CELL} mdt-flex-col mdt-items-start mdt-justify-center mdt-text-[13px] mdt-font-medium mdt-text-primary`}
+              className={`${CELL} mdt-flex-col mdt-items-start mdt-justify-center mdt-text-size-body mdt-font-medium mdt-text-primary`}
             >
               {type === 'underline' ? 'Underline' : 'Filled'}
-              <span className="mdt-text-xs mdt-font-normal mdt-text-neutral-90">
+              <span className="mdt-text-size-body-small mdt-font-normal mdt-text-neutral-90">
                 {type === 'underline' ? 'the default' : 'track 32, chip 26'}
               </span>
             </div>
@@ -316,13 +317,13 @@ export const InADrawerBand: Story = {
   render: () => (
     <div className="mdt-w-[720px] mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background">
       <Tabs defaultValue="about">
-        <div className="mdt-px-5">
+        <div className="mdt-px-space-500">
           <TabsList className="mdt-h-12">
             <DrawerTriggers />
           </TabsList>
         </div>
-        <div className="mdt-px-5 mdt-py-4">
-          <DrawerPanels className="mdt-mt-0" />
+        <div className="mdt-px-space-500 mdt-py-space-400">
+          <DrawerPanels className="mdt-mt-space-0" />
         </div>
       </Tabs>
     </div>
@@ -347,7 +348,7 @@ export const InAPageBand: Story = {
   render: () => (
     <div className="mdt-min-h-[320px] mdt-bg-neutral-10">
       <Tabs defaultValue="users">
-        <div className="mdt-flex mdt-h-[60px] mdt-items-stretch mdt-bg-background mdt-px-6">
+        <div className="mdt-flex mdt-h-[60px] mdt-items-stretch mdt-bg-background mdt-px-space-600">
           <TabsList>
             <TabsTrigger value="users" count={1284}>
               Users
@@ -361,10 +362,10 @@ export const InAPageBand: Story = {
             <TabsTrigger value="grants">Grants</TabsTrigger>
           </TabsList>
         </div>
-        <div className="mdt-px-6 mdt-py-4">
+        <div className="mdt-px-space-600 mdt-py-space-400">
           {['users', 'teams', 'roles', 'grants'].map((value) => (
-            <TabsContent key={value} value={value} className="mdt-mt-0">
-              <div className="mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-p-4">
+            <TabsContent key={value} value={value} className="mdt-mt-space-0">
+              <div className="mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-p-space-400">
                 <Text>
                   The {value} table starts here, on the same 24 as the strip; 16 above it so the
                   active line and the table’s top edge never read as one line.
@@ -396,8 +397,8 @@ const EDGE_ROWS: { active: string; caption: string }[] = [
 
 /** One strip of the option B story, with the text under it on the same edge. */
 const EdgeRow = ({ active, caption }: { active: string; caption: string }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-2">
-    <p className="mdt-m-0 mdt-text-xs mdt-text-neutral-90">{caption}</p>
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+    <p className="mdt-m-space-0 mdt-text-size-body-small mdt-text-neutral-90">{caption}</p>
     <Tabs defaultValue={active}>
       <TabsList>
         {EDGE_TABS.map((tab) => (
@@ -407,7 +408,7 @@ const EdgeRow = ({ active, caption }: { active: string; caption: string }) => (
         ))}
       </TabsList>
       {EDGE_TABS.map((tab) => (
-        <TabsContent key={tab.value} value={tab.value} className="mdt-pt-3">
+        <TabsContent key={tab.value} value={tab.value} className="mdt-pt-space-300">
           <Text>{tab.label}: this text starts on the same edge as the first label.</Text>
         </TabsContent>
       ))}
@@ -432,8 +433,8 @@ export const LabelsOnTheContentEdge: Story = {
     },
   },
   render: () => (
-    <div className="mdt-w-[640px] mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-px-5 mdt-py-5">
-      <div className="mdt-relative mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-w-[640px] mdt-rounded-xl mdt-border mdt-border-divider mdt-bg-background mdt-px-space-500 mdt-py-space-500">
+      <div className="mdt-relative mdt-flex mdt-flex-col mdt-gap-space-600">
         <span
           aria-hidden="true"
           data-testid="content-edge"
@@ -463,7 +464,7 @@ export const WithCounts: Story = {
     },
   },
   render: () => (
-    <div className="mdt-flex mdt-w-[560px] mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-w-[560px] mdt-flex-col mdt-gap-space-600">
       <Tabs defaultValue="grants">
         <TabsList>
           <TabsTrigger value="about">About</TabsTrigger>
@@ -571,7 +572,7 @@ export const Closable: Story = {
     },
   },
   render: () => (
-    <div className="mdt-flex mdt-w-[560px] mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-w-[560px] mdt-flex-col mdt-gap-space-600">
       <ClosableDemo type="underline" />
       <ClosableDemo type="filled" />
     </div>
@@ -628,7 +629,7 @@ export const WithAdd: Story = {
     },
   },
   render: () => (
-    <div className="mdt-flex mdt-w-[560px] mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-w-[560px] mdt-flex-col mdt-gap-space-600">
       <EditableDemo type="underline" />
       <EditableDemo type="filled" />
     </div>

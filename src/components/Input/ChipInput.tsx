@@ -20,7 +20,7 @@ const splitValues = (raw: string) =>
  * 2 on every side: a chip sits as close to the left edge as to the top and bottom (Ronak, 2026-10-28: "reduce the spacing
  * the left side and make the same spacing ... which we have used top and bottom") */
 const BOX =
-  'mdt-h-auto mdt-min-h-8 mdt-cursor-text mdt-flex-wrap mdt-items-center mdt-gap-1.5 mdt-p-0.5';
+  'mdt-h-auto mdt-min-h-8 mdt-cursor-text mdt-flex-wrap mdt-items-center mdt-gap-space-150 mdt-p-space-050';
 const BOX_FOCUS =
   'focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]';
 const BOX_ERROR_FOCUS =
@@ -82,7 +82,7 @@ export const ChipInput = ({
   };
 
   return (
-    <div className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-1', className)}>
+    <div className={cn('mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-100', className)}>
       {/* a click anywhere on the box lands in the input, as on a plain field */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- the input inside takes the keyboard; the box only forwards a pointer press to it */}
       <div
@@ -114,9 +114,9 @@ export const ChipInput = ({
           aria-invalid={error ? true : undefined}
           placeholder={values.length ? '' : placeholder}
           className={cn(
-            'mdt-h-6 mdt-min-w-0 mdt-shrink-0 mdt-grow mdt-basis-32 mdt-border-none mdt-bg-transparent mdt-text-sm mdt-text-neutral-130 mdt-outline-none placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed',
+            'mdt-h-6 mdt-min-w-0 mdt-shrink-0 mdt-grow mdt-basis-32 mdt-border-none mdt-bg-transparent mdt-text-size-body-large mdt-text-neutral-130 mdt-outline-none placeholder:mdt-font-normal placeholder:mdt-text-faint disabled:mdt-cursor-not-allowed',
             /* after a chip the caret sits 4 past it; in an empty box the placeholder sits 12 in, a field's own inset */
-            values.length ? 'mdt-px-1' : 'mdt-px-2.5',
+            values.length ? 'mdt-px-space-100' : 'mdt-px-space-250',
             mono && 'mdt-font-mono'
           )}
           onChange={(e) => {
@@ -132,10 +132,15 @@ export const ChipInput = ({
       </div>
       {error && (
         <p
-          className="mdt-m-0 mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+          className="mdt-m-space-0 mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
           role="alert"
         >
-          <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+          <Icon
+            name="alert-circle"
+            size={12}
+            className="mdt-mt-space-050 mdt-shrink-0"
+            aria-hidden
+          />
           {error}
         </p>
       )}

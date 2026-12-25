@@ -42,15 +42,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Row = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-3">{children}</div>
+  <div className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-300">{children}</div>
 );
 
 const Group = ({ children }: { children: React.ReactNode }) => (
-  <div className="mdt-flex mdt-flex-col mdt-gap-6">{children}</div>
+  <div className="mdt-flex mdt-flex-col mdt-gap-space-600">{children}</div>
 );
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="mdt-mb-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground">{children}</p>
+  <p className="mdt-mb-space-200 mdt-text-size-body-small mdt-font-medium mdt-text-muted-foreground">
+    {children}
+  </p>
 );
 
 const PEOPLE = ['Sarah Johnson', 'Ravi Patel', 'Mei Chen', 'Tom Green', 'Ana Silva', 'Ken Watts'];
@@ -255,7 +257,7 @@ export const Stack: Story = {
       </div>
       <div>
         <Label>Every size</Label>
-        <div className="mdt-flex mdt-flex-col mdt-gap-3">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-300">
           {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => (
             <AvatarStack key={s} size={s} max={4}>
               {PEOPLE.map((n) => (

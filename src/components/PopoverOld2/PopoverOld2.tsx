@@ -66,7 +66,7 @@ const PopoverOld2Content = forwardRef<
       sideOffset={sideOffset}
       data-surface="overlay"
       className={cn(
-        'mdt-z-50 mdt-w-72 mdt-p-4 mdt-outline-none',
+        'mdt-z-50 mdt-w-72 mdt-p-space-400 mdt-outline-none',
         popoverOld2Surface,
         'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
         'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',

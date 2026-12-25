@@ -60,21 +60,25 @@ describe('Textarea', () => {
       const textarea = screen.getByLabelText('Small');
       expect(textarea).toHaveClass('mdt-min-h-[80px]');
       // 14, the form ladder's reading text (Pranjal, 2026-09-17) - text-sm is 14
-      expect(textarea).toHaveClass('mdt-text-sm', 'mdt-font-medium', 'mdt-text-neutral-130');
+      expect(textarea).toHaveClass(
+        'mdt-text-size-body-large',
+        'mdt-font-medium',
+        'mdt-text-neutral-130'
+      );
     });
 
     it('renders medium size (default)', () => {
       render(<Textarea size="md" label="Medium" />);
       const textarea = screen.getByLabelText('Medium');
       expect(textarea).toHaveClass('mdt-min-h-[100px]');
-      expect(textarea).toHaveClass('mdt-text-sm');
+      expect(textarea).toHaveClass('mdt-text-size-body-large');
     });
 
     it('renders large size', () => {
       render(<Textarea size="lg" label="Large" />);
       const textarea = screen.getByLabelText('Large');
       expect(textarea).toHaveClass('mdt-min-h-[120px]');
-      expect(textarea).toHaveClass('mdt-text-base');
+      expect(textarea).toHaveClass('mdt-text-size-heading-small');
     });
   });
 

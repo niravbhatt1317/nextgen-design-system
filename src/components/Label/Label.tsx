@@ -13,16 +13,18 @@ import { cn } from '@/utils';
  * line-height drifting across six files, and notes it is the only positive
  * tracking in the system with no token behind it.
  *
- * This settles on 0.05em - the middle of the three, and an existing step on the
- * scale rather than a fourth bespoke value.
+ * It first settled on 0.05em, the middle of the three. On 2026-12-24 letter
+ * spacing was tokenised and every uppercase label in the product folded onto
+ * the `caps` token (0.04em), this one included - shown before and after, and
+ * approved by Nirav.
  */
 export const labelVariants = cva(
-  'mdt-block mdt-font-semibold mdt-uppercase mdt-tracking-wider mdt-text-muted-foreground',
+  'mdt-block mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-muted-foreground',
   {
     variants: {
       size: {
-        sm: 'mdt-text-xs',
-        md: 'mdt-text-sm',
+        sm: 'mdt-text-size-body-small',
+        md: 'mdt-text-size-body-large',
       },
     },
     defaultVariants: { size: 'sm' },

@@ -14,7 +14,7 @@ import type { TableLoadMoreProps, TablePagerProps } from './Table.types';
 const fmt = (n: number) => n.toLocaleString('en-US');
 
 const CONTROL =
-  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-justify-center mdt-gap-1.5 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-text-[13px] mdt-font-medium mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 disabled:mdt-cursor-default disabled:mdt-opacity-[0.45] disabled:hover:mdt-border-neutral-30 disabled:hover:mdt-bg-background';
+  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-text-size-body mdt-font-medium mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 disabled:mdt-cursor-default disabled:mdt-opacity-[0.45] disabled:hover:mdt-border-neutral-30 disabled:hover:mdt-bg-background';
 
 /**
  * The pager on the card's foot: the count on the left, rows per page, first,
@@ -49,16 +49,16 @@ function TablePager({
   const disabled = total === 0;
 
   return (
-    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-px-4 mdt-py-2 mdt-text-[13px] mdt-font-medium mdt-leading-[1.5] mdt-text-neutral-90">
+    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-between mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-px-space-400 mdt-py-space-200 mdt-text-size-body mdt-font-medium mdt-leading-500 mdt-text-neutral-90">
       <span className="tbl-count">
         {message ?? `${fmt(from)}–${fmt(to)} of ${fmt(total)} ${noun}`}
       </span>
-      <span className="mdt-inline-flex mdt-items-center mdt-gap-2">
+      <span className="mdt-inline-flex mdt-items-center mdt-gap-space-200">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className={cn(CONTROL, 'mdt-px-2.5')}
+              className={cn(CONTROL, 'mdt-px-space-250')}
               aria-label="Rows per page"
               disabled={disabled}
             >
@@ -109,7 +109,7 @@ function TablePager({
           className={cn(
             CONTROL,
             /* the typed page wears the reading ink at 14, as every field's value (Pranjal, 2026-09-27) */
-            'mdt-w-11 mdt-text-center mdt-text-sm mdt-tabular-nums mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90'
+            'mdt-w-11 mdt-text-center mdt-text-size-body-large mdt-tabular-nums mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90'
           )}
           value={typed}
           inputMode="numeric"
@@ -152,14 +152,14 @@ function TablePager({
 /** The other footer: a count and a "Load more" button that the table also presses as you scroll near the bottom. */
 function TableLoadMore({ shown, total, noun, loading = false, onMore }: TableLoadMoreProps) {
   return (
-    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-3 mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+    <div className="tbl-foot mdt-flex mdt-h-[49px] mdt-items-center mdt-justify-center mdt-gap-space-300 mdt-border-t mdt-border-solid mdt-border-divider mdt-bg-card mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
       <span>
         Showing {fmt(Math.min(shown, total))} of {fmt(total)} {noun}
       </span>
       {shown < total && (
         <button
           type="button"
-          className={cn(CONTROL, 'mdt-px-2.5')}
+          className={cn(CONTROL, 'mdt-px-space-250')}
           onClick={onMore}
           disabled={loading}
           aria-busy={loading}

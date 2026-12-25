@@ -189,7 +189,9 @@ describe('NumberInput', () => {
       const { rerender } = render(<NumberInput aria-label="Timeout" unit="Seconds" />);
       expect(screen.getByRole('spinbutton')).toHaveAccessibleDescription('Seconds');
       rerender(<NumberInput aria-label="Timeout" unit="Seconds" helperText="Between 5 and 300" />);
-      expect(screen.getByRole('spinbutton')).toHaveAccessibleDescription('Seconds Between 5 and 300');
+      expect(screen.getByRole('spinbutton')).toHaveAccessibleDescription(
+        'Seconds Between 5 and 300'
+      );
       rerender(<NumberInput aria-label="Timeout" unit="Seconds" error="Too long" />);
       expect(screen.getByRole('spinbutton')).toHaveAccessibleDescription('Seconds Too long');
       rerender(<NumberInput aria-label="Timeout" />);

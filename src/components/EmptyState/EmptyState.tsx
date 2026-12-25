@@ -3,6 +3,7 @@ import { cn } from '@/utils';
 import { Icon } from '../Icon';
 import type { IconName } from '../Icon';
 import { IconTile } from '../IconTile';
+import { Text } from '../Text';
 import type { EmptyStateProps } from './EmptyState.types';
 
 /**
@@ -57,7 +58,7 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
         ref={ref}
         role="status"
         className={cn(
-          'mdt-flex mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-2 mdt-px-6 mdt-py-10 mdt-text-center',
+          'mdt-flex mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-space-200 mdt-px-space-600 mdt-py-space-1000 mdt-text-center',
           className
         )}
         {...rest}
@@ -71,16 +72,16 @@ const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
           icon={glyph}
           className="mdt-rounded-lg mdt-bg-muted mdt-text-muted-foreground [&_svg]:mdt-size-[18px]"
         />
-        <div className="mdt-text-[13px] mdt-font-semibold mdt-leading-[1.35] mdt-text-foreground">
+        <Text as="div" size="body" weight="semibold" leading="450" tone="foreground">
           {title}
-        </div>
+        </Text>
         {description !== undefined && description !== null && description !== '' ? (
-          <div className="mdt-max-w-[360px] mdt-text-xs mdt-leading-normal mdt-text-muted-foreground">
+          <Text as="div" size="body-small" leading="450" tone="muted" className="mdt-max-w-[360px]">
             {description}
-          </div>
+          </Text>
         ) : null}
         {action !== undefined && action !== null && action !== false ? (
-          <div className="mdt-mt-1.5">{action}</div>
+          <div className="mdt-mt-space-150">{action}</div>
         ) : null}
       </div>
     );

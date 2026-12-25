@@ -34,7 +34,7 @@ import type {
 } from './LeftNavOld.types';
 
 /** One row height for everything clickable, so the rhythm never breaks. */
-const ROW = 'mdt-h-8 mdt-rounded-md mdt-px-2';
+const ROW = 'mdt-h-8 mdt-rounded-md mdt-px-space-200';
 
 /**
  * The panel's own colour, going transparent.
@@ -143,7 +143,7 @@ const FOCUS =
  */
 export const leftNavItemVariants = cva(
   [
-    'mdt-group/nav-item mdt-relative mdt-flex mdt-w-full mdt-items-center mdt-gap-2',
+    'mdt-group/nav-item mdt-relative mdt-flex mdt-w-full mdt-items-center mdt-gap-space-200',
     ROW,
     'mdt-text-sm mdt-text-foreground/70 mdt-transition-colors',
     'hover:mdt-text-foreground',
@@ -289,7 +289,7 @@ const LeftNavExit = forwardRef<HTMLAnchorElement | HTMLButtonElement, LeftNavExi
 
     const shared = {
       className: cn(
-        'mdt-group/exit mdt-absolute mdt-flex mdt-items-center mdt-gap-2',
+        'mdt-group/exit mdt-absolute mdt-flex mdt-items-center mdt-gap-space-200',
         'mdt-text-sm mdt-font-normal mdt-text-muted-foreground',
         'hover:mdt-text-foreground focus-visible:mdt-outline-none',
         className
@@ -355,7 +355,7 @@ const LeftNavExit = forwardRef<HTMLAnchorElement | HTMLButtonElement, LeftNavExi
     return (
       <div
         className={cn(
-          'mdt-relative mdt-shrink-0 mdt-px-3',
+          'mdt-relative mdt-shrink-0 mdt-px-space-300',
           // Only while unfolding. Under the wheel this has to track exactly.
           smooth && 'mdt-transition-all mdt-duration-200 mdt-ease-out',
           'motion-reduce:mdt-transition-none'
@@ -400,7 +400,7 @@ const LeftNavSearch = forwardRef<HTMLInputElement, LeftNavSearchProps>(
         // gap below the field is the floor for how close that header can sit -
         // a -8px margin on the section did nothing until this came down to match.
         className={cn(
-          'mdt-shrink-0 mdt-px-3 mdt-pb-2',
+          'mdt-shrink-0 mdt-px-space-300 mdt-pb-space-200',
           smooth && 'mdt-transition-all mdt-duration-200 mdt-ease-out',
           'motion-reduce:mdt-transition-none'
         )}
@@ -580,7 +580,10 @@ const LeftNavBody = forwardRef<HTMLDivElement, LeftNavBodyProps>(
             measure(event.currentTarget);
             onScroll?.(event);
           }}
-          className={cn('mdt-h-full mdt-overflow-y-auto mdt-overflow-x-hidden mdt-px-3', className)}
+          className={cn(
+            'mdt-h-full mdt-overflow-y-auto mdt-overflow-x-hidden mdt-px-space-300',
+            className
+          )}
           {...props}
         >
           {/*
@@ -595,7 +598,7 @@ const LeftNavBody = forwardRef<HTMLDivElement, LeftNavBodyProps>(
           <div
             key={viewKey ?? level}
             className={cn(
-              'mdt-flex mdt-flex-col mdt-gap-0.5 mdt-pb-1 mdt-pt-2',
+              'mdt-flex mdt-flex-col mdt-gap-space-050 mdt-pb-space-100 mdt-pt-space-200',
               // 8px of travel in the direction you went: right on the way in,
               // left on the way back, so going back reads as undo rather than
               // as another step forward. The header above does not move - it is
@@ -672,7 +675,7 @@ const LeftNavSection = forwardRef<HTMLDivElement, LeftNavSectionProps>(
         // Pulled up 8px, so the gap from the search is 8px here rather than the
         // 16px a group heading sits at. A section header is a heavier thing than
         // a group label and belongs to the field above it more than a label does.
-        className={cn('-mdt-mt-2 mdt-flex mdt-flex-col mdt-gap-0.5', className)}
+        className={cn('-mdt-mt-space-200 mdt-flex mdt-flex-col mdt-gap-space-050', className)}
         {...props}
       >
         <div
@@ -692,8 +695,8 @@ const LeftNavSection = forwardRef<HTMLDivElement, LeftNavSectionProps>(
             // carries 8px of its own padding and this header carried none, so
             // both sat 4px to the left of everything they head - the 24px back
             // control holds its 16px glyph 4px in, and 4 + 4 makes up the 8.
-            'mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-items-center mdt-gap-1 mdt-pl-1',
-            'mdt-pb-2.5 mdt-pt-2',
+            'mdt-sticky mdt-top-0 mdt-z-10 mdt-flex mdt-items-center mdt-gap-space-100 mdt-pl-space-100',
+            'mdt-pb-space-250 mdt-pt-space-200',
             'mdt-bg-[hsl(var(--mdt-nav-background))]'
           )}
         >
@@ -752,7 +755,7 @@ const LeftNavSection = forwardRef<HTMLDivElement, LeftNavSectionProps>(
         the header is the first child, the first group is the second, and it
         keeps its 16px - which put 22px between a heading and the rows it names.
       */}
-        <div className="mdt-flex mdt-flex-col mdt-gap-0.5">{children}</div>
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-050">{children}</div>
       </div>
     );
   }
@@ -777,11 +780,14 @@ const LeftNavGroup = forwardRef<HTMLDivElement, LeftNavGroupProps>(
       // other rows needs the gap to read as a new block; the first group in a
       // panel or under a section header already has one above it, and adding a
       // second leaves the header floating away from what it names.
-      className={cn('mdt-flex mdt-flex-col mdt-gap-0.5 mdt-pt-4 first:mdt-pt-0', className)}
+      className={cn(
+        'mdt-flex mdt-flex-col mdt-gap-space-050 mdt-pt-space-400 first:mdt-pt-space-0',
+        className
+      )}
       {...props}
     >
       {label !== undefined && (
-        <div className="mdt-flex mdt-h-6 mdt-items-center mdt-px-2 mdt-text-xs mdt-font-medium mdt-text-muted-foreground/70">
+        <div className="mdt-flex mdt-h-6 mdt-items-center mdt-px-space-200 mdt-text-xs mdt-font-medium mdt-text-muted-foreground/70">
           {label}
         </div>
       )}
@@ -820,7 +826,11 @@ const LeftNavExpandable = forwardRef<HTMLDivElement, LeftNavExpandableProps>(
     };
 
     return (
-      <div ref={ref} className={cn('mdt-flex mdt-flex-col mdt-gap-0.5', className)} {...props}>
+      <div
+        ref={ref}
+        className={cn('mdt-flex mdt-flex-col mdt-gap-space-050', className)}
+        {...props}
+      >
         <button
           type="button"
           onClick={toggle}
@@ -854,7 +864,7 @@ const LeftNavExpandable = forwardRef<HTMLDivElement, LeftNavExpandableProps>(
           // you need to see where it ends. Indented to sit under the label
           // rather than under the icon, so the nesting reads as belonging to
           // the words rather than to the glyph.
-          <div className="mdt-ml-4 mdt-flex mdt-flex-col mdt-gap-0.5 mdt-border-l mdt-border-border mdt-pl-2">
+          <div className="mdt-ml-space-400 mdt-flex mdt-flex-col mdt-gap-space-050 mdt-border-l mdt-border-border mdt-pl-space-200">
             {children}
           </div>
         )}
@@ -968,7 +978,10 @@ const LeftNavFooter = forwardRef<HTMLDivElement, LeftNavFooterProps>(
       // the bottom of one, and the extra 4px is what separates it from them
       // now that no line does. The bottom stays at 12px - it already has the
       // panel's own edge under it.
-      className={cn('mdt-mt-auto mdt-shrink-0 mdt-px-4 mdt-pb-3 mdt-pt-4', className)}
+      className={cn(
+        'mdt-mt-auto mdt-shrink-0 mdt-px-space-400 mdt-pb-space-300 mdt-pt-space-400',
+        className
+      )}
       {...props}
     />
   )

@@ -34,23 +34,27 @@ export const Compare = ({ atomId }: { atomId: string }) => {
   const built = systems.filter((s) => (row.specimens[s.key] ?? []).length > 0);
 
   return (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
-      <header className="mdt-flex mdt-flex-col mdt-gap-2">
-        <div className="mdt-flex mdt-items-center mdt-gap-3">
-          <h2 className="mdt-text-xl mdt-font-semibold mdt-text-foreground">{row.type}</h2>
-          <span className="mdt-rounded-sm mdt-bg-muted mdt-px-2 mdt-py-0.5 mdt-text-xs mdt-text-muted-foreground">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
+      <header className="mdt-flex mdt-flex-col mdt-gap-space-200">
+        <div className="mdt-flex mdt-items-center mdt-gap-space-300">
+          <h2 className="mdt-text-size-heading mdt-font-semibold mdt-text-foreground">
+            {row.type}
+          </h2>
+          <span className="mdt-rounded-sm mdt-bg-muted mdt-px-space-200 mdt-py-space-050 mdt-text-size-body-small mdt-text-muted-foreground">
             {row.category}
           </span>
-          <span className="mdt-text-xs mdt-text-muted-foreground">
+          <span className="mdt-text-size-body-small mdt-text-muted-foreground">
             built by {built.length} of 4
           </span>
         </div>
         {row.note ? (
-          <p className="mdt-max-w-3xl mdt-text-sm mdt-text-muted-foreground">{row.note}</p>
+          <p className="mdt-max-w-3xl mdt-text-size-body-large mdt-text-muted-foreground">
+            {row.note}
+          </p>
         ) : null}
       </header>
 
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         {systems.map((sys) => {
           const specs = row.specimens[sys.key] ?? [];
           return (
@@ -58,28 +62,30 @@ export const Compare = ({ atomId }: { atomId: string }) => {
               key={sys.key}
               className="mdt-rounded-md mdt-border mdt-border-border mdt-bg-card"
             >
-              <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-border-b mdt-border-border mdt-px-4 mdt-py-2">
+              <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-border-b mdt-border-border mdt-px-space-400 mdt-py-space-200">
                 <span
                   className="mdt-h-2 mdt-w-2 mdt-rounded-full"
                   style={{ background: sys.color }}
                   aria-hidden="true"
                 />
-                <span className="mdt-text-sm mdt-font-medium mdt-text-foreground">{sys.label}</span>
+                <span className="mdt-text-size-body-large mdt-font-medium mdt-text-foreground">
+                  {sys.label}
+                </span>
                 {specs.length === 0 ? (
-                  <span className="mdt-text-xs mdt-text-muted-foreground">
+                  <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                     &mdash; did not build this
                   </span>
                 ) : null}
               </div>
 
               {specs.length > 0 ? (
-                <div className="mdt-flex mdt-flex-col mdt-gap-4 mdt-bg-white mdt-p-4">
+                <div className="mdt-flex mdt-flex-col mdt-gap-space-400 mdt-bg-white mdt-p-space-400">
                   {specs.map((spec) => (
                     <div key={spec.id}>
                       {isEmptyCanvas(spec.html) ? (
                         <p
                           style={{
-                            fontSize: 13,
+                            fontSize: 'var(--mdt-font-size-body)',
                             color: 'hsl(var(--mdt-orange-80))',
                             background: 'hsl(var(--mdt-feedback-warning-bg))',
                             border: '1px solid hsl(var(--mdt-feedback-warning-border))',

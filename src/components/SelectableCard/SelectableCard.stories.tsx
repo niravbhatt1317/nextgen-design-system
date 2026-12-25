@@ -148,7 +148,12 @@ export const LogoTiles: Story = {
     const [provider, setProvider] = useState('aws');
     return (
       <Box width={710}>
-        <SelectableCardGroup layout="tiles" aria-label="Provider" value={provider} onValueChange={setProvider}>
+        <SelectableCardGroup
+          layout="tiles"
+          aria-label="Provider"
+          value={provider}
+          onValueChange={setProvider}
+        >
           {PROVIDERS.map((p) => (
             <SelectableCard
               key={p.id}
@@ -292,8 +297,8 @@ export const PickCardFolds: Story = {
     const chosen = SHIP.find((s) => s.value === way) ?? SHIP[0];
     return (
       <Box>
-        <div className="mdt-flex mdt-flex-col mdt-gap-2">
-          <span id="ship-label" className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+        <div className="mdt-flex mdt-flex-col mdt-gap-space-200">
+          <span id="ship-label" className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
             How it ships
           </span>
           {open ? (

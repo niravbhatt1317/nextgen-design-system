@@ -65,12 +65,12 @@ const TablePaginationOld = forwardRef<HTMLDivElement, TablePaginationOldProps>(
     <div
       ref={ref}
       className={cn(
-        'mdt-flex mdt-flex-wrap mdt-items-center mdt-justify-between mdt-gap-3 mdt-text-sm',
+        'mdt-flex mdt-flex-wrap mdt-items-center mdt-justify-between mdt-gap-space-300 mdt-text-sm',
         className
       )}
       {...props}
     >
-      <span className="mdt-flex mdt-items-center mdt-gap-3 mdt-text-muted-foreground">
+      <span className="mdt-flex mdt-items-center mdt-gap-space-300 mdt-text-muted-foreground">
         {/*
           `from` is a 0-based index and this is a sentence about rows, so it
           reads one higher. An empty table says "0 of 0" rather than "1-0 of 0".
@@ -80,7 +80,7 @@ const TablePaginationOld = forwardRef<HTMLDivElement, TablePaginationOldProps>(
         </span>
 
         {onPageSizeChange !== undefined && (
-          <span className="mdt-flex mdt-items-center mdt-gap-2">
+          <span className="mdt-flex mdt-items-center mdt-gap-space-200">
             <span className="mdt-whitespace-nowrap">Rows per page</span>
             <Select
               size="sm"

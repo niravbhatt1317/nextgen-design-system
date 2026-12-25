@@ -37,9 +37,9 @@ describe('AddPill', () => {
         'mdt-text-neutral-90',
         'mdt-rounded-full',
         'mdt-h-5',
-        'mdt-px-2',
-        'mdt-gap-1',
-        'mdt-text-xs',
+        'mdt-px-space-200',
+        'mdt-gap-space-100',
+        'mdt-text-size-body-small',
         'mdt-font-medium'
       );
     });
@@ -52,11 +52,11 @@ describe('AddPill', () => {
     it('merges a custom className and forwards the ref', () => {
       const ref = createRef<HTMLButtonElement>();
       render(
-        <AddPill ref={ref} className="mdt-ml-2">
+        <AddPill ref={ref} className="mdt-ml-space-200">
           Add tag
         </AddPill>
       );
-      expect(getPill()).toHaveClass('mdt-ml-2');
+      expect(getPill()).toHaveClass('mdt-ml-space-200');
       expect(ref.current).toBeInstanceOf(HTMLButtonElement);
     });
 

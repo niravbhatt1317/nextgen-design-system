@@ -147,11 +147,11 @@ type Story = StoryObj<typeof meta>;
  * head 11/600 upper-case in neutral-90, as the mock's column heads. */
 function Cell({ head, note, children }: { head: string; note?: string; children: ReactNode }) {
   return (
-    <div className="mdt-flex mdt-w-[188px] mdt-shrink-0 mdt-flex-col mdt-gap-2">
-      <div className="mdt-text-[11px] mdt-font-semibold mdt-uppercase mdt-tracking-wide mdt-text-neutral-90">
+    <div className="mdt-flex mdt-w-[188px] mdt-shrink-0 mdt-flex-col mdt-gap-space-200">
+      <div className="mdt-text-size-caption mdt-font-semibold mdt-uppercase mdt-tracking-caps mdt-text-neutral-90">
         {head}
         {note && (
-          <span className="mdt-ml-1.5 mdt-font-normal mdt-normal-case mdt-tracking-normal mdt-text-faint">
+          <span className="mdt-ml-space-150 mdt-font-normal mdt-normal-case mdt-tracking-normal mdt-text-faint">
             {note}
           </span>
         )}
@@ -163,7 +163,9 @@ function Cell({ head, note, children }: { head: string; note?: string; children:
 
 function Frame({ children }: { children: ReactNode }) {
   return (
-    <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-x-8 mdt-gap-y-6">{children}</div>
+    <div className="mdt-flex mdt-flex-wrap mdt-items-start mdt-gap-x-space-800 mdt-gap-y-space-600">
+      {children}
+    </div>
   );
 }
 
@@ -279,7 +281,7 @@ const UnitField = ({ start = '', ...props }: { start?: string } & NumberInputPro
 export const NumberWithUnit: Story = {
   name: 'Number with unit',
   render: () => (
-    <div className="mdt-grid mdt-max-w-[720px] mdt-grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] mdt-gap-x-6 mdt-gap-y-5">
+    <div className="mdt-grid mdt-max-w-[720px] mdt-grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] mdt-gap-x-space-600 mdt-gap-y-space-500">
       <UnitField label="Connection timeout" unit="Seconds" min={1} start="30" />
       <UnitField label="Path sync interval" unit="Minutes" min={1} start="10" />
       <UnitField label="Session lifetime" unit="Hours" min={1} start="8" />
@@ -332,7 +334,7 @@ const CarryDemo = () => {
     setBusy(false);
   };
   return (
-    <div className="mdt-flex mdt-flex-col mdt-items-start mdt-gap-2">
+    <div className="mdt-flex mdt-flex-col mdt-items-start mdt-gap-space-200">
       <DurationInput
         ref={box}
         label="Max runtime"
@@ -367,7 +369,7 @@ const CarryDemo = () => {
 export const NumberWithUnitGroup: Story = {
   name: 'Number with unit group',
   render: () => (
-    <div className="mdt-grid mdt-max-w-[720px] mdt-grid-cols-[repeat(auto-fill,minmax(346px,1fr))] mdt-gap-x-6 mdt-gap-y-5">
+    <div className="mdt-grid mdt-max-w-[720px] mdt-grid-cols-[repeat(auto-fill,minmax(346px,1fr))] mdt-gap-x-space-600 mdt-gap-y-space-500">
       <CarryDemo />
       <DurationField label="Keep findings for" start={7 * 1440 + 12 * 60} required />
       <DurationField label="Retry window" error="At least one minute." />

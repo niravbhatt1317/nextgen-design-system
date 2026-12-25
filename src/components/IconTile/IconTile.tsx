@@ -44,7 +44,7 @@ export const iconTileVariants = cva(
          * .dp-pmark). A vendor with no mark that reads small wears a monogram ("OCI", "VMW") in black - the ink
          * that stays black in dark, as the plate stays white - 12/600, tracked 0.02em. */
         brand:
-          'mdt-border mdt-border-solid mdt-border-divider mdt-bg-[hsl(var(--mdt-fixed-fill))] mdt-text-xs mdt-font-semibold mdt-leading-none mdt-tracking-[0.02em] mdt-text-[hsl(var(--mdt-black))]',
+          'mdt-border mdt-border-solid mdt-border-divider mdt-bg-[hsl(var(--mdt-fixed-fill))] mdt-text-size-body-small mdt-font-semibold mdt-leading-flat mdt-tracking-caps mdt-text-[hsl(var(--mdt-black))]',
       },
       /* THE TILE SIZES ITS ICON (Pranjal, 2026-09-12: "icon size is too big" - a
        * 20px glyph in a 24px tile). The glyph is a little over half the tile at
@@ -133,7 +133,7 @@ export interface IconTileProps extends Omit<
  * row tuck 6px under the one before, like an avatar stack.
  */
 const PRESSABLE = [
-  'mdt-relative mdt-cursor-pointer mdt-p-0 mdt-transition-colors mdt-duration-150',
+  'mdt-relative mdt-cursor-pointer mdt-p-space-0 mdt-transition-colors mdt-duration-150',
   'hover:mdt-z-40 data-[state=instant-open]:mdt-z-40 data-[state=delayed-open]:mdt-z-40',
   'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-1',
 ].join(' ');
@@ -142,7 +142,7 @@ const OUTLINE_PRESSABLE = [
   'data-[state=instant-open]:mdt-border-neutral-40 data-[state=instant-open]:mdt-bg-neutral-10',
   'data-[state=instant-open]:mdt-text-neutral-130 active:mdt-bg-neutral-20',
 ].join(' ');
-const STACKED = '[&+&]:-mdt-ml-1.5';
+const STACKED = '[&+&]:-mdt-ml-space-150';
 
 /**
  * IconTile - a tinted container for a single icon.

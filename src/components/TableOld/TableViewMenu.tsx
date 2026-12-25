@@ -20,7 +20,7 @@ import type { TableViewMenuOldProps } from './TableOld.types';
 type View = 'root' | 'group' | 'columns';
 
 const ROW = [
-  'mdt-flex mdt-w-full mdt-items-center mdt-gap-3 mdt-rounded-sm mdt-px-3 mdt-py-2 mdt-text-sm',
+  'mdt-flex mdt-w-full mdt-items-center mdt-gap-space-300 mdt-rounded-sm mdt-px-space-300 mdt-py-space-200 mdt-text-sm',
   'hover:mdt-bg-muted focus-visible:mdt-outline-none focus-visible:mdt-bg-muted',
 ].join(' ');
 
@@ -63,11 +63,11 @@ const TableViewMenuOld = ({
   };
 
   const back = (title: string) => (
-    <div className="mdt-flex mdt-items-center mdt-gap-2 mdt-px-2 mdt-pt-2">
+    <div className="mdt-flex mdt-items-center mdt-gap-space-200 mdt-px-space-200 mdt-pt-space-200">
       <Button
         variant="ghost"
         size="sm"
-        className="mdt-w-8 mdt-px-0"
+        className="mdt-w-8 mdt-px-space-0"
         aria-label="Back to view settings"
         onClick={() => {
           setView('root');
@@ -92,15 +92,15 @@ const TableViewMenuOld = ({
           variant="outline"
           size="sm"
           aria-label={label}
-          className={cn('mdt-w-8 mdt-px-0', changed && 'mdt-border-primary', className)}
+          className={cn('mdt-w-8 mdt-px-space-0', changed && 'mdt-border-primary', className)}
         >
           <Icon name="sliders-horizontal" size="sm" aria-hidden />
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent align="end" className="mdt-w-72 mdt-p-0">
+      <PopoverContent align="end" className="mdt-w-72 mdt-p-space-0">
         {view === 'root' && (
-          <div className="mdt-p-1">
+          <div className="mdt-p-space-100">
             <button
               type="button"
               className={ROW}
@@ -226,12 +226,12 @@ const TableViewMenuOld = ({
             {(onShowAll !== undefined || onHideAll !== undefined) && (
               <>
                 <Separator />
-                <div className="mdt-flex mdt-justify-between mdt-p-2">
+                <div className="mdt-flex mdt-justify-between mdt-p-space-200">
                   {onHideAll !== undefined && (
                     <Button
                       variant="link"
                       size="sm"
-                      className="mdt-h-auto mdt-p-0"
+                      className="mdt-h-auto mdt-p-space-0"
                       onClick={onHideAll}
                     >
                       Hide all
@@ -241,7 +241,7 @@ const TableViewMenuOld = ({
                     <Button
                       variant="link"
                       size="sm"
-                      className="mdt-ml-auto mdt-h-auto mdt-p-0"
+                      className="mdt-ml-auto mdt-h-auto mdt-p-space-0"
                       onClick={onShowAll}
                     >
                       Show all

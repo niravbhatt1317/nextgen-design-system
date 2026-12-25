@@ -89,7 +89,7 @@ function Caption({
     <div
       data-slot={slot}
       className={cn(
-        'mdt-flex mdt-items-baseline mdt-gap-4',
+        'mdt-flex mdt-items-baseline mdt-gap-space-400',
         left === null ? 'mdt-justify-end' : 'mdt-justify-between',
         className
       )}
@@ -117,7 +117,7 @@ function Legend({ items }: { readonly items: ProgressLegendItem[] }) {
   return (
     <div
       data-slot="progress-legend"
-      className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-x-4 mdt-gap-y-1.5 mdt-text-xs mdt-text-muted-foreground"
+      className="mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-x-space-400 mdt-gap-y-space-150 mdt-text-size-body-small mdt-text-muted-foreground"
     >
       {items.map((item, i) => (
         <span
@@ -127,7 +127,7 @@ function Legend({ items }: { readonly items: ProgressLegendItem[] }) {
           // eslint-disable-next-line react/no-array-index-key
           key={i}
           data-slot="progress-legend-item"
-          className="mdt-inline-flex mdt-items-center mdt-gap-1.5 mdt-whitespace-nowrap"
+          className="mdt-inline-flex mdt-items-center mdt-gap-space-150 mdt-whitespace-nowrap"
         >
           <span
             aria-hidden="true"
@@ -267,14 +267,14 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={safeMax}
-        className={cn('mdt-flex mdt-w-full mdt-flex-col mdt-gap-1.5', className)}
+        className={cn('mdt-flex mdt-w-full mdt-flex-col mdt-gap-space-150', className)}
         {...rest}
       >
         {above !== undefined ? (
           <Caption
             caption={above}
             slot="progress-above"
-            className="mdt-text-[13px] mdt-font-medium mdt-text-foreground"
+            className="mdt-text-size-body mdt-font-medium mdt-text-foreground"
           />
         ) : null}
 
@@ -284,7 +284,7 @@ const Progress = forwardRef<HTMLDivElement, ProgressProps>(
           <Caption
             caption={below}
             slot="progress-below"
-            className="mdt-text-xs mdt-text-muted-foreground"
+            className="mdt-text-size-body-small mdt-text-muted-foreground"
           />
         ) : null}
 
@@ -370,14 +370,14 @@ const ProgressBreakdown = forwardRef<HTMLDivElement, ProgressBreakdownProps>(
         // Not a progressbar: there is no single value to announce, so it is one
         // picture and `aria-label` is the whole description of it.
         role="img"
-        className={cn('mdt-flex mdt-w-full mdt-flex-col mdt-gap-1.5', className)}
+        className={cn('mdt-flex mdt-w-full mdt-flex-col mdt-gap-space-150', className)}
         {...rest}
       >
         {above !== undefined ? (
           <Caption
             caption={above}
             slot="progress-above"
-            className="mdt-text-[13px] mdt-font-medium mdt-text-foreground"
+            className="mdt-text-size-body mdt-font-medium mdt-text-foreground"
           />
         ) : null}
 
@@ -405,7 +405,7 @@ const ProgressBreakdown = forwardRef<HTMLDivElement, ProgressBreakdownProps>(
           <Caption
             caption={below}
             slot="progress-below"
-            className="mdt-text-xs mdt-text-muted-foreground"
+            className="mdt-text-size-body-small mdt-text-muted-foreground"
           />
         ) : null}
 

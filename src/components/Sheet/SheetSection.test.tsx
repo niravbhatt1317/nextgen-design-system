@@ -16,27 +16,27 @@ describe('SheetSection - the console drawer section', () => {
       'mdt-min-h-6',
       'mdt-items-center',
       'mdt-justify-between',
-      'mdt-gap-3'
+      'mdt-gap-space-300'
     );
     expect(head()).not.toHaveClass('mdt-min-h-8');
   });
 
-  it('sets the heading 14/600 on its 1.5 line in the title ink', () => {
+  it('sets the heading 14/600 on a 20 line in the title ink', () => {
     render(<SheetSection title="Health" />);
     expect(screen.getByRole('heading', { name: 'Health' })).toHaveClass(
-      'mdt-text-sm',
+      // the body-large step is 14 on its own 20 line, so no leading class is written
+      'mdt-text-size-body-large',
       'mdt-font-semibold',
-      'mdt-leading-normal',
       'mdt-text-neutral-150'
     );
   });
 
-  it('sets the hint 12 on a 1.5 line in the quiet ink, 4 under the heading', () => {
+  it('sets the hint 12 on an 18 line in the quiet ink, 4 under the heading', () => {
     render(<SheetSection title="Health" hint="The last 24 hours." />);
     expect(screen.getByText('The last 24 hours.')).toHaveClass(
-      'mdt-mt-1',
-      'mdt-text-xs',
-      'mdt-leading-normal',
+      'mdt-mt-space-100',
+      'mdt-text-size-body-small',
+      'mdt-leading-450',
       'mdt-text-neutral-70'
     );
   });
@@ -49,20 +49,20 @@ describe('SheetSection - the console drawer section', () => {
       </SheetSection>
     );
     expect(screen.getByText('One').parentElement).toHaveClass(
-      'mdt-mt-4',
+      'mdt-mt-space-400',
       'mdt-flex-col',
-      'mdt-gap-3'
+      'mdt-gap-space-300'
     );
   });
 
   it('splits a following section off by the divider hairline, 22 above and below it (the profile drawer, the default)', () => {
     render(<SheetSection title="Health" />);
     const el = section();
-    expect(el?.className).toContain('[&+&]:mdt-mt-[22px]');
+    expect(el?.className).toContain('[&+&]:mdt-mt-space-550');
     expect(el?.className).toContain('[&+&]:mdt-border-t');
     expect(el?.className).toContain('[&+&]:mdt-border-divider');
-    expect(el?.className).toContain('[&+&]:mdt-pt-[22px]');
-    expect(el?.className).not.toContain('[&+&]:mdt-mt-8');
+    expect(el?.className).toContain('[&+&]:mdt-pt-space-550');
+    expect(el?.className).not.toContain('[&+&]:mdt-mt-space-800');
   });
 
   it('keeps the hairline in a body that leaves dividers on', () => {
@@ -81,9 +81,9 @@ describe('SheetSection - the console drawer section', () => {
       </SheetBody>
     );
     const el = section();
-    expect(el?.className).toContain('[&+&]:mdt-mt-8');
+    expect(el?.className).toContain('[&+&]:mdt-mt-space-800');
     expect(el?.className).not.toContain('[&+&]:mdt-border-t');
-    expect(el?.className).not.toContain('[&+&]:mdt-pt-[22px]');
+    expect(el?.className).not.toContain('[&+&]:mdt-pt-space-550');
   });
 
   it('draws no hint and no content box when given none', () => {

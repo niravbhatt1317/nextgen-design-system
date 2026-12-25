@@ -110,8 +110,8 @@ describe('Progress', () => {
   });
 
   it('merges a custom className', () => {
-    render(<Progress value={50} className="mdt-mt-2" aria-label={LABEL} />);
-    expect(bar()).toHaveClass('mdt-mt-2');
+    render(<Progress value={50} className="mdt-mt-space-200" aria-label={LABEL} />);
+    expect(bar()).toHaveClass('mdt-mt-space-200');
   });
 
   it('forwards a ref', () => {

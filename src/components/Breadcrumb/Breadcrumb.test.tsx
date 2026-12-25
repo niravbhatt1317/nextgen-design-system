@@ -182,7 +182,7 @@ describe('Breadcrumb', () => {
         'hover:mdt-decoration-dashed'
       );
       // a bare button: no box or padding of its own, so the words sit where a plain step's would
-      expect(step).toHaveClass('mdt-border-0', 'mdt-bg-transparent', 'mdt-p-0');
+      expect(step).toHaveClass('mdt-border-0', 'mdt-bg-transparent', 'mdt-p-space-0');
     });
 
     it('renders an earlier step with an href as a link to it', () => {
@@ -216,7 +216,7 @@ describe('Breadcrumb', () => {
 
     it('is set in the drawer title’s 14 on a 20 line, seven either side of the chevron', () => {
       render(<Breadcrumb variant="drawer" items={DRAWER} onBack={vi.fn()} />);
-      expect(nav()).toHaveClass('mdt-text-sm', 'mdt-leading-5', 'mdt-gap-2.5');
+      expect(nav()).toHaveClass('mdt-text-size-body-large', 'mdt-leading-500', 'mdt-gap-space-250');
       expect(nav().querySelector('[data-slot="breadcrumb-trail"]')).toHaveClass('mdt-gap-[7px]');
       expect(items()[1]).toHaveClass('mdt-gap-[7px]');
     });

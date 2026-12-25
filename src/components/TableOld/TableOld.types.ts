@@ -44,7 +44,7 @@ export type TableSortOrderOld = 'ascend' | 'descend' | null;
  *
  * Density is set once on the table but has to be applied by every header and
  * data cell. Context is used rather than descendant selectors on purpose: a
- * rule like `[&_td]:mdt-p-2` outranks a cell's own `mdt-p-4`, so per-cell
+ * rule like `[&_td]:mdt-p-space-200` outranks a cell's own `mdt-p-space-400`, so per-cell
  * overrides would silently lose.
  */
 export interface TableContextValue {

@@ -35,13 +35,13 @@ import { HoverCard, HoverCardTrigger, HoverCardContent } from '../HoverCard';
  * break"): a multi option is a <button>, which centres its text by default, so the row says left itself; the 8 gap keeps
  * a long name's "…" off the tick slot. */
 const OPTION_ITEM_BASE_CLASSES =
-  'mdt-group mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-2 mdt-text-left';
+  'mdt-group mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-text-left';
 /* every option takes 8 above and below, one line or two (Pranjal, 2026-10-16: "8 of padding top and bottom per option" -
  * what the console has drawn since) */
 const OPTION_ITEM_STYLE_CLASSES =
-  'mdt-rounded-sm mdt-py-2 mdt-pl-2 mdt-pr-2 mdt-text-sm mdt-outline-none';
+  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none';
 /* the option's prefix and words: they take the room the tick slot leaves and may shrink, so the words can end in "…" */
-const OPTION_LEAD_CLASSES = 'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-2';
+const OPTION_LEAD_CLASSES = 'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-space-200';
 /* THE CLOSED FIELD'S VALUE (Pranjal, 2026-10-16: "only show the selection" + "and truncate it"): the chosen label alone,
  * left, on one line, ending in "…" - it fills the room between the prefix and the chevron and may shrink */
 const TRIGGER_VALUE_CLASSES = 'mdt-min-w-0 mdt-flex-1 mdt-truncate mdt-text-left';
@@ -130,7 +130,7 @@ function OptionContent({
       {option.description && (
         <span
           id={descriptionId}
-          className="mdt-mt-0.5 mdt-max-w-full mdt-truncate mdt-text-xs mdt-text-[hsl(var(--mdt-option-subtext))]"
+          className="mdt-mt-space-050 mdt-max-w-full mdt-truncate mdt-text-size-body-small mdt-text-[hsl(var(--mdt-option-subtext))]"
         >
           {option.description}
         </span>
@@ -144,7 +144,7 @@ function OptionContent({
  */
 function OptionSeparator({ show }: Readonly<{ show: boolean }>) {
   if (!show) return null;
-  return <div className="mdt-my-1 mdt-h-px mdt-bg-border" />;
+  return <div className="mdt-my-space-100 mdt-h-px mdt-bg-border" />;
 }
 
 /**
@@ -217,7 +217,7 @@ function CustomRenderItemWrapper({
           onToggle(option.value.toString());
         }
       }}
-      className="mdt-w-full mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-left"
+      className="mdt-w-full mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-left"
     >
       {renderItem({
         option,
@@ -260,9 +260,9 @@ export const selectTriggerVariants = cva(
       },
       size: {
         /* 14, not 13: the ladder's reading text, in the 32 box (2026-09-17). */
-        sm: 'mdt-h-8 mdt-gap-1 mdt-px-3 mdt-text-sm',
-        md: 'mdt-h-9 mdt-gap-2 mdt-px-3 mdt-text-sm',
-        lg: 'mdt-h-10 mdt-gap-2 mdt-px-4 mdt-text-base',
+        sm: 'mdt-h-8 mdt-gap-space-100 mdt-px-space-300 mdt-text-size-body-large',
+        md: 'mdt-h-9 mdt-gap-space-200 mdt-px-space-300 mdt-text-size-body-large',
+        lg: 'mdt-h-10 mdt-gap-space-200 mdt-px-space-400 mdt-text-size-heading-small',
       },
       hasError: {
         true: 'mdt-border-destructive hover:mdt-border-destructive',
@@ -369,9 +369,12 @@ function renderSingleSelectMode(props: {
   }
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {label && (
-        <label htmlFor={selectId} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+        <label
+          htmlFor={selectId}
+          className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
+        >
           {label}
           {/* Radix puts aria-required on the trigger, so the mark stays quiet */}
           {required && <RequiredMark announce={false} />}
@@ -439,7 +442,7 @@ function renderSingleSelectMode(props: {
           >
             <SelectPrimitive.Viewport
               className={cn(
-                'mdt-p-1',
+                'mdt-p-space-100',
                 position === 'popper' &&
                   'mdt-h-[var(--radix-select-trigger-height)] mdt-w-full mdt-min-w-[var(--radix-select-trigger-width)]'
               )}
@@ -497,7 +500,7 @@ function renderSingleSelectMode(props: {
               })}
 
               {filteredOptions.length === 0 && (
-                <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
                   {renderEmpty ? renderEmpty() : emptyMessage}
                 </div>
               )}
@@ -509,16 +512,21 @@ function renderSingleSelectMode(props: {
       {error && (
         <p
           id={errorId}
-          className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+          className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
           role="alert"
         >
           {/* the alert mark, 12, before the message (K-Field-10) */}
-          <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+          <Icon
+            name="alert-circle"
+            size={12}
+            className="mdt-mt-space-050 mdt-shrink-0"
+            aria-hidden
+          />
           {error}
         </p>
       )}
       {!error && helperText && (
-        <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+        <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
           {helperText}
         </p>
       )}
@@ -566,7 +574,7 @@ function renderSingleSelectIcons(props: {
                 handleValueChange(null);
               }
             }}
-            className="mdt-absolute mdt-inset-0 mdt-flex mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-muted-foreground mdt-opacity-0 mdt-transition-colors hover:mdt-text-foreground focus:mdt-opacity-100 group-hover/icon:mdt-opacity-100"
+            className="mdt-absolute mdt-inset-0 mdt-flex mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground mdt-opacity-0 mdt-transition-colors hover:mdt-text-foreground focus:mdt-opacity-100 group-hover/icon:mdt-opacity-100"
             aria-label="Clear selection"
           >
             <Icon name="x" size={14} aria-hidden />
@@ -622,7 +630,7 @@ function renderPill(
   const pillContent = (
     <span
       key={option.value}
-      className="mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-1 mdt-rounded-md mdt-bg-neutral-20 mdt-py-0 mdt-pl-2 mdt-pr-1 mdt-text-xs mdt-font-medium mdt-text-neutral-90"
+      className="mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90"
     >
       {option.avatar && (
         <img src={option.avatar} alt={option.label} className="mdt-h-4 mdt-w-4 mdt-rounded-full" />
@@ -639,7 +647,7 @@ function renderPill(
           handlePillRemove(option.value.toString());
         }}
         /* a disabled or held trigger offers no removal (the field mock, 2026-09-17) */
-        className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-ml-0.5 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 group-disabled:mdt-hidden"
+        className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-ml-space-050 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 group-disabled:mdt-hidden"
       >
         <Icon name="x" size={12} aria-hidden />
       </button>
@@ -694,7 +702,7 @@ function renderSelectedValueDisplay(props: {
           )}
         {/* the "+N" never shrinks: a pill gives way to it */}
         {selectedOptions.length > _maxPills && (
-          <span className="mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-1.5 mdt-text-xs mdt-font-medium mdt-text-neutral-90">
+          <span className="mdt-select-overflow mdt-inline-flex mdt-h-[22px] mdt-shrink-0 mdt-items-center mdt-whitespace-nowrap mdt-rounded-md mdt-bg-neutral-20 mdt-px-space-150 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90">
             {_overflowLabel(selectedOptions.length - _maxPills)}
           </span>
         )}
@@ -744,7 +752,7 @@ function renderMultiSelectTriggerContent(props: {
    * wrap - a pill shrinks to "…", and the row clips rather than spilling over the chevron. `mdt-select-picks` names the
    * row for a page's own checks. */
   return (
-    <div className="mdt-select-picks mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-nowrap mdt-items-center mdt-gap-1 mdt-overflow-hidden">
+    <div className="mdt-select-picks mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-nowrap mdt-items-center mdt-gap-space-100 mdt-overflow-hidden">
       {prefixIcon && (
         <span className="mdt-flex mdt-shrink-0 mdt-items-center mdt-text-muted-foreground">
           {prefixIcon}
@@ -853,7 +861,7 @@ function renderDefaultMultiSelectTrigger(props: {
             e.stopPropagation();
             handleClearAll();
           }}
-          className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-flex mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-1"
+          className="mdt-hover:bg-accent mdt-hover:text-accent-foreground mdt-flex mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-100"
         >
           <Icon name="x" size={16} aria-hidden />
         </button>
@@ -888,7 +896,7 @@ function renderMultiSelectSearchInput(props: {
   const { _searchPlaceholder, searchQuery, handleSearchChange, _autoFocus } = props;
 
   return (
-    <div className="mdt-border-b mdt-p-2">
+    <div className="mdt-border-b mdt-p-space-200">
       {/* the library field (Pranjal, 2026-10-11: every search clears with its ✕ and Escape); with nothing typed, Escape
        * passes through and closes the list as before */}
       <Input
@@ -922,11 +930,11 @@ function renderSelectAllButton(props: {
   const enabledCount = filteredOptions.filter((o) => !o.disabled).length;
 
   return (
-    <div className="mdt-border-b mdt-p-2">
+    <div className="mdt-border-b mdt-p-space-200">
       <button
         type="button"
         onClick={handleSelectAll}
-        className="mdt-hover:underline mdt-w-full mdt-text-left mdt-text-sm mdt-text-primary"
+        className="mdt-hover:underline mdt-w-full mdt-text-left mdt-text-size-body-large mdt-text-primary"
       >
         Select all ({enabledCount})
       </button>
@@ -941,7 +949,7 @@ function renderLoadMoreButton(props: { _loadMore: () => Promise<void> }): ReactN
   const { _loadMore } = props;
 
   return (
-    <div className="mdt-border-t mdt-p-2">
+    <div className="mdt-border-t mdt-p-space-200">
       <button
         type="button"
         onClick={() => {
@@ -949,7 +957,7 @@ function renderLoadMoreButton(props: { _loadMore: () => Promise<void> }): ReactN
             console.error('Failed to load more options:', err);
           });
         }}
-        className="mdt-hover:underline mdt-w-full mdt-text-center mdt-text-sm mdt-text-primary"
+        className="mdt-hover:underline mdt-w-full mdt-text-center mdt-text-size-body-large mdt-text-primary"
       >
         Load more...
       </button>
@@ -972,11 +980,11 @@ function renderHelperOrError(props: {
     return (
       <p
         id={errorId}
-        className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+        className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
         role="alert"
       >
         {/* the alert mark, 12, before the message (K-Field-10) */}
-        <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+        <Icon name="alert-circle" size={12} className="mdt-mt-space-050 mdt-shrink-0" aria-hidden />
         {error}
       </p>
     );
@@ -984,7 +992,7 @@ function renderHelperOrError(props: {
 
   if (helperText) {
     return (
-      <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+      <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
         {helperText}
       </p>
     );
@@ -1006,7 +1014,7 @@ function renderSelectLabel(props: {
   if (!label) return null;
 
   return (
-    <label htmlFor={selectId} className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90">
+    <label htmlFor={selectId} className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90">
       {label}
       {/* the multi trigger is a plain button with no required state of its own, so the mark says it */}
       {required && <RequiredMark />}
@@ -1094,7 +1102,7 @@ function renderPopoverDropdownContent(props: {
 
       <div
         ref={parentRef}
-        className="mdt-overflow-y-auto mdt-p-1"
+        className="mdt-overflow-y-auto mdt-p-space-100"
         style={{ maxHeight: `${String(maxHeight)}px` }}
       >
         {renderMultiSelectOptionsContent({
@@ -1164,7 +1172,7 @@ function renderMultiSelectOptionsContent(props: {
 
   if (_loading) {
     return (
-      <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
         Loading...
       </div>
     );
@@ -1172,7 +1180,7 @@ function renderMultiSelectOptionsContent(props: {
 
   if (displayOptions.length === 0) {
     return (
-      <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+      <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
         {renderEmpty ? renderEmpty() : emptyMessage}
       </div>
     );
@@ -1182,8 +1190,8 @@ function renderMultiSelectOptionsContent(props: {
     return (
       <>
         {groupedOptions.map((group) => (
-          <div key={group.label} className="mdt-py-1">
-            <div className="mdt-px-2 mdt-py-1.5 mdt-text-xs mdt-font-semibold mdt-text-muted-foreground">
+          <div key={group.label} className="mdt-py-space-100">
+            <div className="mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-small mdt-font-semibold mdt-text-muted-foreground">
               {group.label}
             </div>
             {group.options.map((option) => {
@@ -1947,7 +1955,7 @@ function renderMultiSelectMode(props: MultiSelectModeProps): ReactNode {
   } = props;
 
   return (
-    <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+    <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
       {renderSelectLabel({ ...(label && { label }), selectId, ...(required && { required }) })}
 
       <PopoverPrimitive.Root open={open} onOpenChange={handleOpenChange}>

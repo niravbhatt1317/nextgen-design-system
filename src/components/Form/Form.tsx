@@ -23,7 +23,12 @@ const Form = forwardRef<HTMLFormElement, FormProps>(
     };
 
     return (
-      <form ref={ref} className={cn('mdt-space-y-4', className)} onSubmit={handleSubmit} {...props}>
+      <form
+        ref={ref}
+        className={cn('mdt-space-y-space-400', className)}
+        onSubmit={handleSubmit}
+        {...props}
+      >
         {children}
       </form>
     );

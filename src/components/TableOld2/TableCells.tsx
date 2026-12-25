@@ -30,7 +30,7 @@ function PersonCellOld2({
   return (
     <span
       className={cn(
-        'mdt-inline-flex mdt-min-w-0 mdt-max-w-full mdt-items-center mdt-gap-2.5',
+        'mdt-inline-flex mdt-min-w-0 mdt-max-w-full mdt-items-center mdt-gap-space-250',
         className
       )}
     >
@@ -75,7 +75,7 @@ export interface ContactChipsOld2Props {
 }
 
 const CHIP =
-  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-p-0 mdt-text-neutral-90 hover:mdt-border-azure-60 hover:mdt-text-azure-60 data-[state=delayed-open]:mdt-border-azure-60 data-[state=delayed-open]:mdt-text-azure-60 data-[state=instant-open]:mdt-border-azure-60 data-[state=instant-open]:mdt-text-azure-60 dark:mdt-border-neutral-110 dark:mdt-text-neutral-40 [&+&]:-mdt-ml-1.5';
+  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-p-space-0 mdt-text-neutral-90 hover:mdt-border-azure-60 hover:mdt-text-azure-60 data-[state=delayed-open]:mdt-border-azure-60 data-[state=delayed-open]:mdt-text-azure-60 data-[state=instant-open]:mdt-border-azure-60 data-[state=instant-open]:mdt-text-azure-60 dark:mdt-border-neutral-110 dark:mdt-text-neutral-40 [&+&]:-mdt-ml-space-150';
 
 /**
  * One chip: the value in an instant bubble with the click-to-copy hint; after a
@@ -165,7 +165,7 @@ function TagListOld2({ items, max = 2 }: TagListOld2Props) {
   const shown = items.slice(0, max);
   const rest = items.slice(max);
   return (
-    <span className="mdt-inline-flex mdt-items-center mdt-gap-1">
+    <span className="mdt-inline-flex mdt-items-center mdt-gap-space-100">
       {shown.map((t) => (
         <Badge key={t} size="sm" shape="square">
           {t}
@@ -177,7 +177,7 @@ function TagListOld2({ items, max = 2 }: TagListOld2Props) {
             <TooltipTrigger asChild>
               <button
                 type="button"
-                className="mdt-inline-flex mdt-cursor-default mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-0"
+                className="mdt-inline-flex mdt-cursor-default mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-space-0"
                 aria-label={`${String(rest.length)} more: ${rest.join(', ')}`}
               >
                 <Badge size="sm" shape="square" tone="slate" aria-hidden="true">

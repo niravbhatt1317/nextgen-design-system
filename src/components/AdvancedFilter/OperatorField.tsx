@@ -60,8 +60,8 @@ export interface OperatorFieldProps {
 
 /* the Select's option row (Select.tsx OPTION_ITEM_*), with the keyboard's grey ground and the picked row's blue-10 */
 const OPTION = cn(
-  'mdt-group mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-2 mdt-text-left',
-  'mdt-rounded-sm mdt-py-2 mdt-pl-2 mdt-pr-2 mdt-text-sm mdt-outline-none',
+  'mdt-group mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-text-left',
+  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none',
   'mdt-text-foreground hover:mdt-bg-neutral-10 data-[highlighted]:mdt-bg-neutral-10',
   CHECKED_ROW_CLASSES,
   'data-[disabled]:mdt-pointer-events-none data-[disabled]:mdt-opacity-50'
@@ -115,7 +115,7 @@ export function OperatorField({
           if (e.key === 'Enter' || e.key === ' ') again(option.value);
         }}
       >
-        <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-2">
+        <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-space-200">
           <div className="mdt-flex mdt-min-w-0 mdt-flex-col">
             {/* only the name is ItemText: the closed field mirrors it, and must not carry the description */}
             <span className="mdt-max-w-full mdt-truncate mdt-font-medium mdt-text-neutral-130">
@@ -124,7 +124,7 @@ export function OperatorField({
             {option.description && (
               <span
                 id={descriptionId}
-                className="mdt-mt-0.5 mdt-max-w-full mdt-truncate mdt-text-xs mdt-text-[hsl(var(--mdt-option-subtext))]"
+                className="mdt-mt-space-050 mdt-max-w-full mdt-truncate mdt-text-size-body-small mdt-text-[hsl(var(--mdt-option-subtext))]"
               >
                 {option.description}
               </span>
@@ -204,11 +204,11 @@ export function OperatorField({
             {/* THE LIST IS SHORT BY ITS NATURE - six operators at most - so it is never capped at a number (the
                 Select's 300 would cut the plural set, 305 tall, by its last 5 and make it scroll): it is whole
                 wherever the window has the room, and scrolls only in a window too short to hold it. */}
-            <SelectPrimitive.Viewport className="mdt-h-[var(--radix-select-trigger-height)] mdt-max-h-[var(--radix-select-content-available-height)] mdt-w-full mdt-min-w-[var(--radix-select-trigger-width)] mdt-p-1">
+            <SelectPrimitive.Viewport className="mdt-h-[var(--radix-select-trigger-height)] mdt-max-h-[var(--radix-select-content-available-height)] mdt-w-full mdt-min-w-[var(--radix-select-trigger-width)] mdt-p-space-100">
               {options.map(item)}
               {tail && tail.length > 0 && (
                 <SelectPrimitive.Separator
-                  className="mdt-my-1 mdt-h-px mdt-bg-border"
+                  className="mdt-my-space-100 mdt-h-px mdt-bg-border"
                   data-operator-separator=""
                 />
               )}

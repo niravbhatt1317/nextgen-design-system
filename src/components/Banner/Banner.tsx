@@ -28,57 +28,64 @@ import type { BannerProps, BannerTone } from './Banner.types';
  * page because it arrived from somewhere else; a banner is part of the layout
  * and sits flat in it.
  */
-export const bannerVariants = cva(['mdt-flex mdt-w-full mdt-text-sm mdt-leading-normal'], {
-  variants: {
-    tone: {
-      info: 'mdt-bg-feedback-info-bg',
-      warning: 'mdt-bg-feedback-warning-bg',
-      danger: 'mdt-bg-feedback-danger-bg',
-      success: 'mdt-bg-feedback-success-bg',
-      ai: 'mdt-bg-feedback-ai-bg',
-      neutral: 'mdt-bg-feedback-neutral-bg',
+export const bannerVariants = cva(
+  ['mdt-flex mdt-w-full mdt-text-size-body-large mdt-leading-500'],
+  {
+    variants: {
+      tone: {
+        info: 'mdt-bg-feedback-info-bg',
+        warning: 'mdt-bg-feedback-warning-bg',
+        danger: 'mdt-bg-feedback-danger-bg',
+        success: 'mdt-bg-feedback-success-bg',
+        ai: 'mdt-bg-feedback-ai-bg',
+        neutral: 'mdt-bg-feedback-neutral-bg',
+      },
+      placement: {
+        inline:
+          'mdt-gap-space-250 mdt-rounded-lg mdt-py-space-300 mdt-pl-space-350 mdt-pr-space-300',
+        // Edge to edge: no rounding, because there is nothing beside it to be
+        // rounded against. A touch more room at the sides, since the banner is
+        // now as wide as the view.
+        page: 'mdt-gap-space-250 mdt-rounded-none mdt-py-space-300 mdt-pl-space-500 mdt-pr-space-400',
+        // THE PAGE'S NOTICE STRIP (ported from the console, Pranjal 2026-10-28: organizations/Strip.jsx +
+        // strip.css, the Collector Fleet and Organization detail notices). Edge to edge across the top of a page,
+        // square, a hairline under it in the tone's own border; at least 44 tall; the glyph starts 22 in, where the
+        // header band's sidebar-collapse icon starts, and the actions end 24 in, on the header band's inset.
+        // The 22 stays an arbitrary value even though --mdt-space-550 is 22px: this is ALIGNMENT to
+        // another band's geometry, not an amount of air. If that icon moves, this moves with it and
+        // the spacing scale has no opinion. Same number, different concept.
+        strip:
+          'mdt-box-border mdt-min-h-11 mdt-gap-space-250 mdt-rounded-none mdt-border-0 mdt-border-b mdt-border-solid mdt-py-space-300 mdt-pl-[22px] mdt-pr-space-600',
+      },
+      /**
+       * A single row of content - everything centres on it together. Once the
+       * banner has a paragraph under the title, or the actions have dropped to
+       * their own line, the glyph and the cross belong beside the *first* line
+       * rather than halfway down the block.
+       *
+       * Switched on what the banner is *made of*, never on how it happens to
+       * wrap: a title that runs onto a second line by itself still centres,
+       * because measuring the wrap would mean the same banner rendered two ways
+       * at two window widths. A wrapped title is a sentence; a description is a
+       * second thing to read, and that is the line worth drawing.
+       */
+      stacked: {
+        true: 'mdt-items-start',
+        false: 'mdt-items-center',
+      },
     },
-    placement: {
-      inline: 'mdt-gap-2.5 mdt-rounded-lg mdt-py-3 mdt-pl-3.5 mdt-pr-3',
-      // Edge to edge: no rounding, because there is nothing beside it to be
-      // rounded against. A touch more room at the sides, since the banner is
-      // now as wide as the view.
-      page: 'mdt-gap-2.5 mdt-rounded-none mdt-py-3 mdt-pl-5 mdt-pr-4',
-      // THE PAGE'S NOTICE STRIP (ported from the console, Pranjal 2026-10-28: organizations/Strip.jsx +
-      // strip.css, the Collector Fleet and Organization detail notices). Edge to edge across the top of a page,
-      // square, a hairline under it in the tone's own border; at least 44 tall; the glyph starts 22 in, where the
-      // header band's sidebar-collapse icon starts, and the actions end 24 in, on the header band's inset.
-      strip:
-        'mdt-box-border mdt-min-h-11 mdt-gap-2.5 mdt-rounded-none mdt-border-0 mdt-border-b mdt-border-solid mdt-py-3 mdt-pl-[22px] mdt-pr-6',
-    },
-    /**
-     * A single row of content - everything centres on it together. Once the
-     * banner has a paragraph under the title, or the actions have dropped to
-     * their own line, the glyph and the cross belong beside the *first* line
-     * rather than halfway down the block.
-     *
-     * Switched on what the banner is *made of*, never on how it happens to
-     * wrap: a title that runs onto a second line by itself still centres,
-     * because measuring the wrap would mean the same banner rendered two ways
-     * at two window widths. A wrapped title is a sentence; a description is a
-     * second thing to read, and that is the line worth drawing.
-     */
-    stacked: {
-      true: 'mdt-items-start',
-      false: 'mdt-items-center',
-    },
-  },
-  /* the strip's hairline is its tone's feedback border, the edge the BannerStack bar draws */
-  compoundVariants: [
-    { placement: 'strip', tone: 'info', class: 'mdt-border-feedback-info-border' },
-    { placement: 'strip', tone: 'warning', class: 'mdt-border-feedback-warning-border' },
-    { placement: 'strip', tone: 'danger', class: 'mdt-border-feedback-danger-border' },
-    { placement: 'strip', tone: 'success', class: 'mdt-border-feedback-success-border' },
-    { placement: 'strip', tone: 'ai', class: 'mdt-border-feedback-ai-border' },
-    { placement: 'strip', tone: 'neutral', class: 'mdt-border-feedback-neutral-border' },
-  ],
-  defaultVariants: { tone: 'neutral', placement: 'inline', stacked: false },
-});
+    /* the strip's hairline is its tone's feedback border, the edge the BannerStack bar draws */
+    compoundVariants: [
+      { placement: 'strip', tone: 'info', class: 'mdt-border-feedback-info-border' },
+      { placement: 'strip', tone: 'warning', class: 'mdt-border-feedback-warning-border' },
+      { placement: 'strip', tone: 'danger', class: 'mdt-border-feedback-danger-border' },
+      { placement: 'strip', tone: 'success', class: 'mdt-border-feedback-success-border' },
+      { placement: 'strip', tone: 'ai', class: 'mdt-border-feedback-ai-border' },
+      { placement: 'strip', tone: 'neutral', class: 'mdt-border-feedback-neutral-border' },
+    ],
+    defaultVariants: { tone: 'neutral', placement: 'inline', stacked: false },
+  }
+);
 
 /** Only the icon carries the tone. */
 const ICON_TONE: Record<BannerTone, string> = {
@@ -268,14 +275,14 @@ export const Banner = ({
         ) : null}
 
         {description !== undefined && description !== null && description !== '' ? (
-          <p className={cn(hasTitle && 'mdt-mt-0.5')} data-slot="banner-description">
+          <p className={cn(hasTitle && 'mdt-mt-space-050')} data-slot="banner-description">
             {description}
           </p>
         ) : null}
 
         {below ? (
           <div
-            className="mdt-mt-2.5 mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-2"
+            className="mdt-mt-space-250 mdt-flex mdt-flex-wrap mdt-items-center mdt-gap-space-200"
             data-slot="banner-actions"
           >
             {actions}
@@ -286,7 +293,7 @@ export const Banner = ({
       {beside || onDismiss ? (
         <div
           className={cn(
-            'mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-2',
+            'mdt-flex mdt-shrink-0 mdt-items-center mdt-gap-space-200',
             // Whatever is in here sits on the banner's own centre line, however
             // many lines of text are beside it. A control is not part of the
             // sentence, so pinning it to the first line leaves it stranded in
@@ -300,7 +307,7 @@ export const Banner = ({
           data-slot="banner-end"
         >
           {beside ? (
-            <div className="mdt-flex mdt-items-center mdt-gap-2" data-slot="banner-actions">
+            <div className="mdt-flex mdt-items-center mdt-gap-space-200" data-slot="banner-actions">
               {actions}
             </div>
           ) : null}

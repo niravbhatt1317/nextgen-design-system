@@ -16,15 +16,20 @@ describe('ToolbarButton', () => {
       render(<ToolbarButton icon={<Glyph />}>Filters</ToolbarButton>);
       const button = screen.getByRole('button', { name: 'Filters' });
       expect(screen.getByTestId('glyph')).toBeInTheDocument();
-      expect(button).toHaveClass('mdt-h-8', 'mdt-rounded-lg', 'mdt-pl-2.5', 'mdt-pr-3');
+      expect(button).toHaveClass(
+        'mdt-h-8',
+        'mdt-rounded-lg',
+        'mdt-pl-space-250',
+        'mdt-pr-space-300'
+      );
       expect(button).toHaveAttribute('type', 'button');
     });
 
     it('becomes a 32px square when there is no label', () => {
       render(<ToolbarButton icon={<Glyph />} aria-label="Sort" />);
       const button = screen.getByRole('button', { name: 'Sort' });
-      expect(button).toHaveClass('mdt-w-8', 'mdt-px-0');
-      expect(button).not.toHaveClass('mdt-pl-2.5');
+      expect(button).toHaveClass('mdt-w-8', 'mdt-px-space-0');
+      expect(button).not.toHaveClass('mdt-pl-space-250');
     });
 
     it('merges a custom className, forwards the ref and fires onClick', async () => {
@@ -78,7 +83,7 @@ describe('ToolbarButton', () => {
       render(<ToolbarButton count={2}>Filters</ToolbarButton>);
       const count = screen.getByTestId('toolbar-button-count');
       expect(count).toHaveTextContent('2');
-      expect(count).toHaveClass('bdg-solid', 'mdt-ml-1.5');
+      expect(count).toHaveClass('bdg-solid', 'mdt-ml-space-150');
       expect(count.style.getPropertyValue('--bdg-dot')).toBe('hsl(var(--mdt-neutral-90))');
       expect(screen.getByRole('button')).toHaveAccessibleName(/Filters,? ?2 applied/);
     });

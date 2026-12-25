@@ -382,9 +382,9 @@ export const Controlled: Story = {
     const [value, setValue] = useState<string | null>('react');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Combobox {...args} value={value} onValueChange={setValue} />
-        <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-3 mdt-text-sm">
+        <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-space-300 mdt-text-size-body-large">
           <div className="mdt-font-medium">Selected value:</div>
           <div className="mdt-font-mono mdt-text-muted-foreground">{value || 'null'}</div>
         </div>
@@ -416,11 +416,13 @@ export const CustomRenderOption: Story = {
     placeholder: 'Select framework...',
     searchPlaceholder: 'Search frameworks...',
     renderOption: ({ option, selected }) => (
-      <div className="mdt-flex mdt-w-full mdt-items-center mdt-gap-3">
+      <div className="mdt-flex mdt-w-full mdt-items-center mdt-gap-space-300">
         <div className="mdt-flex mdt-flex-1 mdt-flex-col">
           <span className="mdt-font-medium">{option.label}</span>
           {option.description && (
-            <span className="mdt-text-xs mdt-text-muted-foreground">{option.description}</span>
+            <span className="mdt-text-size-body-small mdt-text-muted-foreground">
+              {option.description}
+            </span>
           )}
         </div>
         <span className="mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center">
@@ -471,10 +473,10 @@ export const CustomTrigger: Story = {
         aria-expanded={open}
         aria-controls="combobox-list"
         disabled={disabled}
-        className="mdt-flex mdt-h-10 mdt-w-full mdt-items-center mdt-justify-between mdt-rounded-lg mdt-border-2 mdt-border-primary mdt-bg-primary/5 mdt-px-4 mdt-py-2 mdt-text-sm mdt-font-medium mdt-transition-colors hover:mdt-bg-primary/10"
+        className="mdt-flex mdt-h-10 mdt-w-full mdt-items-center mdt-justify-between mdt-rounded-lg mdt-border-2 mdt-border-primary mdt-bg-primary/5 mdt-px-space-400 mdt-py-space-200 mdt-text-size-body-large mdt-font-medium mdt-transition-colors hover:mdt-bg-primary/10"
       >
         {selectedOption ? (
-          <span className="mdt-flex mdt-items-center mdt-gap-2">
+          <span className="mdt-flex mdt-items-center mdt-gap-space-200">
             <span className="mdt-h-2 mdt-w-2 mdt-rounded-full mdt-bg-primary" />
             <span className="mdt-text-primary">{selectedOption.label}</span>
           </span>
@@ -515,10 +517,10 @@ export const CountrySelector: Story = {
     const [value, setValue] = useState<string | null>(null);
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Combobox {...args} value={value} onValueChange={setValue} />
         {value && (
-          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-3 mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-space-300 mdt-text-size-body-large">
             <div className="mdt-font-medium">Selected country:</div>
             <div className="mdt-font-semibold mdt-text-primary">
               {countries.find((c) => c.value === value)?.label}
@@ -564,10 +566,12 @@ export const AsyncDataLoading: Story = {
     }, []);
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Combobox {...args} options={options} value={value} onValueChange={setValue} />
         {loading && (
-          <div className="mdt-text-sm mdt-text-muted-foreground">Loading users from API...</div>
+          <div className="mdt-text-size-body-large mdt-text-muted-foreground">
+            Loading users from API...
+          </div>
         )}
       </div>
     );
@@ -609,7 +613,7 @@ export const ServerSideFiltering: Story = {
     };
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Combobox
           {...args}
           options={options}
@@ -618,7 +622,9 @@ export const ServerSideFiltering: Story = {
           onSearch={handleSearch}
         />
         {loading && (
-          <div className="mdt-text-sm mdt-text-muted-foreground">Searching on server...</div>
+          <div className="mdt-text-size-body-large mdt-text-muted-foreground">
+            Searching on server...
+          </div>
         )}
       </div>
     );
@@ -641,7 +647,7 @@ export const AllSizes: Story = {
     const [valueLg, setValueLg] = useState<string | null>(null);
 
     return (
-      <div className="mdt-flex mdt-w-[350px] mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-w-[350px] mdt-flex-col mdt-gap-space-400">
         <Combobox
           options={languages}
           value={valueSm}
@@ -683,7 +689,7 @@ export const AllVariants: Story = {
     const [valueOutline, setValueOutline] = useState<string | null>(null);
 
     return (
-      <div className="mdt-flex mdt-w-[350px] mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-w-[350px] mdt-flex-col mdt-gap-space-400">
         <Combobox
           options={frameworks}
           value={valueDefault}
@@ -716,7 +722,7 @@ export const WithSearchCallback: Story = {
     const [searchQuery, setSearchQuery] = useState('');
 
     return (
-      <div className="mdt-flex mdt-flex-col mdt-gap-4">
+      <div className="mdt-flex mdt-flex-col mdt-gap-space-400">
         <Combobox
           {...args}
           value={value}
@@ -727,7 +733,7 @@ export const WithSearchCallback: Story = {
           }}
         />
         {searchQuery && (
-          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-3 mdt-text-sm">
+          <div className="mdt-rounded-md mdt-border mdt-bg-muted/50 mdt-p-space-300 mdt-text-size-body-large">
             <div className="mdt-font-medium">Current search:</div>
             <div className="mdt-font-mono mdt-text-muted-foreground">{searchQuery}</div>
           </div>

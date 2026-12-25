@@ -1889,14 +1889,14 @@ describe('Select - every field is one line', () => {
 
     // the name is the option's name; the description is its description, not part of it
     const admin = screen.getByRole('option', { name: 'Admin' });
-    expect(admin).toHaveClass('mdt-text-left', 'mdt-justify-between', 'mdt-gap-2');
+    expect(admin).toHaveClass('mdt-text-left', 'mdt-justify-between', 'mdt-gap-space-200');
     const description = screen.getByText('Full access to all resources');
     expect(admin).toHaveAttribute('aria-describedby', description.id);
     expect(description).toHaveClass(
       'mdt-truncate',
       'mdt-max-w-full',
-      'mdt-mt-0.5',
-      'mdt-text-xs',
+      'mdt-mt-space-050',
+      'mdt-text-size-body-small',
       'mdt-text-[hsl(var(--mdt-option-subtext))]'
     );
     expect(description).not.toHaveClass('mdt-text-muted-foreground');
@@ -1912,10 +1912,10 @@ describe('Select - every field is one line', () => {
     expect(name?.closest('.mdt-flex-1')).toHaveClass('mdt-min-w-0');
 
     // every option takes 8 above and below, one line or two
-    expect(admin).toHaveClass('mdt-py-2');
-    expect(admin).not.toHaveClass('mdt-py-1.5');
+    expect(admin).toHaveClass('mdt-py-space-200');
+    expect(admin).not.toHaveClass('mdt-py-space-150');
     const guest = screen.getByRole('option', { name: 'Guest' });
-    expect(guest).toHaveClass('mdt-py-2');
+    expect(guest).toHaveClass('mdt-py-space-200');
     expect(guest).not.toHaveAttribute('aria-describedby');
   });
 
@@ -1982,7 +1982,7 @@ describe('Select - every field is one line', () => {
       LIST_CEILING
     );
     expect(list).not.toHaveClass('mdt-w-[var(--radix-popover-trigger-width)]');
-    expect(option).toHaveClass('mdt-text-left', 'mdt-gap-2', 'mdt-py-2');
+    expect(option).toHaveClass('mdt-text-left', 'mdt-gap-space-200', 'mdt-py-space-200');
     expect(screen.getByText('Editor')).toHaveClass('mdt-truncate', 'mdt-max-w-full');
     expect(screen.getByText('Can edit content')).toHaveClass(
       'mdt-truncate',

@@ -112,7 +112,10 @@ describe('Slider', () => {
   describe('rendering', () => {
     it('draws the name, the track and the value on the handle', () => {
       render(<Slider label="Session timeout" unit=" min " min={15} max={240} value={60} />);
-      expect(screen.getByText('Session timeout')).toHaveClass('mdt-text-sm', 'mdt-font-medium');
+      expect(screen.getByText('Session timeout')).toHaveClass(
+        'mdt-text-size-body-large',
+        'mdt-font-medium'
+      );
       expect(track()).toHaveAttribute('aria-label', 'Session timeout');
       expect(track()).toHaveAttribute('aria-valuetext', '60 min');
       expect(track()).toHaveValue('60');
@@ -188,7 +191,7 @@ describe('Slider', () => {
     it('writes the hint under the name', () => {
       render(<Slider label="Session" min={1} max={9} value={3} hint="Signs a person out." />);
       expect(screen.getByText('Signs a person out.')).toHaveClass(
-        'mdt-text-xs',
+        'mdt-text-size-body-small',
         'mdt-text-neutral-60'
       );
     });
@@ -209,7 +212,7 @@ describe('Slider', () => {
           aside={<span>Include</span>}
         />
       );
-      expect(screen.getByText('Edited').parentElement).toHaveClass('mdt-ml-1');
+      expect(screen.getByText('Edited').parentElement).toHaveClass('mdt-ml-space-100');
       expect(screen.getByText('Include').parentElement).toHaveClass('mdt-ml-auto');
       expect(track()).toHaveAttribute('aria-label', 'Restart attempts');
     });
@@ -226,10 +229,10 @@ describe('Slider', () => {
       expect(root).not.toHaveClass('mdt-border-t');
       rerender(<Slider label="A" min={1} max={9} value={3} divided className="extra" />);
       expect(root).toHaveClass(
-        'mdt-mt-5',
+        'mdt-mt-space-500',
         'mdt-border-t',
         'mdt-border-border',
-        'mdt-pt-5',
+        'mdt-pt-space-500',
         'extra'
       );
     });

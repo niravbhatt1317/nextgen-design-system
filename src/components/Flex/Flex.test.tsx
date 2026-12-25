@@ -128,61 +128,61 @@ describe('Flex', () => {
   it('applies gap none', () => {
     const { container } = render(<Flex gap="none">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-0');
+    expect(element).toHaveClass('mdt-gap-space-0');
   });
 
   it('applies gap xs', () => {
     const { container } = render(<Flex gap="xs">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-1');
+    expect(element).toHaveClass('mdt-gap-space-100');
   });
 
   it('applies gap sm', () => {
     const { container } = render(<Flex gap="sm">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-2');
+    expect(element).toHaveClass('mdt-gap-space-200');
   });
 
   it('applies gap md', () => {
     const { container } = render(<Flex gap="md">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-4');
+    expect(element).toHaveClass('mdt-gap-space-400');
   });
 
   it('applies gap lg', () => {
     const { container } = render(<Flex gap="lg">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-6');
+    expect(element).toHaveClass('mdt-gap-space-600');
   });
 
   it('applies gap xl', () => {
     const { container } = render(<Flex gap="xl">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-8');
+    expect(element).toHaveClass('mdt-gap-space-800');
   });
 
   it('applies gap 2xl', () => {
     const { container } = render(<Flex gap="2xl">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-12');
+    expect(element).toHaveClass('mdt-gap-space-1200');
   });
 
   it('applies gap 3xl', () => {
     const { container } = render(<Flex gap="3xl">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-16');
+    expect(element).toHaveClass('mdt-gap-space-1600');
   });
 
   it('applies gapX md', () => {
     const { container } = render(<Flex gapX="md">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-x-4');
+    expect(element).toHaveClass('mdt-gap-x-space-400');
   });
 
   it('applies gapY lg', () => {
     const { container } = render(<Flex gapY="lg">Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-y-6');
+    expect(element).toHaveClass('mdt-gap-y-space-600');
   });
 
   it('applies different gapX and gapY together', () => {
@@ -192,8 +192,8 @@ describe('Flex', () => {
       </Flex>
     );
     const element = container.firstChild as HTMLElement;
-    expect(element).toHaveClass('mdt-gap-x-2');
-    expect(element).toHaveClass('mdt-gap-y-8');
+    expect(element).toHaveClass('mdt-gap-x-space-200');
+    expect(element).toHaveClass('mdt-gap-y-space-800');
   });
 
   it('applies custom className', () => {
@@ -253,7 +253,7 @@ describe('Flex', () => {
     expect(element).toHaveClass('mdt-flex-wrap');
     expect(element).toHaveClass('mdt-justify-center');
     expect(element).toHaveClass('mdt-items-start');
-    expect(element).toHaveClass('mdt-gap-6');
+    expect(element).toHaveClass('mdt-gap-space-600');
   });
 
   it('renders multiple children correctly', () => {
@@ -271,7 +271,7 @@ describe('Flex', () => {
   it('handles no gap by default', () => {
     const { container } = render(<Flex>Content</Flex>);
     const element = container.firstChild as HTMLElement;
-    expect(element).not.toHaveClass('mdt-gap-0');
-    expect(element).not.toHaveClass('mdt-gap-4');
+    expect(element).not.toHaveClass('mdt-gap-space-0');
+    expect(element).not.toHaveClass('mdt-gap-space-400');
   });
 });

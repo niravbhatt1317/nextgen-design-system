@@ -42,11 +42,11 @@ function TableBlankOld2({ kind, title, body, action, onAction }: TableBlankOld2P
   return (
     <div
       role="status"
-      className="mdt-flex mdt-h-[300px] mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-1.5 mdt-p-6 mdt-text-center"
+      className="mdt-flex mdt-h-[300px] mdt-flex-col mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-p-space-600 mdt-text-center"
     >
       <span
         className={cn(
-          'mdt-mb-2 mdt-inline-flex mdt-h-11 mdt-w-11 mdt-items-center mdt-justify-center mdt-rounded-xl',
+          'mdt-mb-space-200 mdt-inline-flex mdt-h-11 mdt-w-11 mdt-items-center mdt-justify-center mdt-rounded-xl',
           kind === 'error'
             ? 'mdt-bg-yellow-5 mdt-text-[#8A5A00] dark:mdt-bg-[#3D2E0F] dark:mdt-text-[#F0C36A]'
             : 'mdt-bg-neutral-10 mdt-text-neutral-90 dark:mdt-bg-neutral-130 dark:mdt-text-neutral-40'
@@ -65,7 +65,7 @@ function TableBlankOld2({ kind, title, body, action, onAction }: TableBlankOld2P
           type="button"
           onClick={onAction}
           className={cn(
-            'mdt-mt-3 mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-lg mdt-border mdt-border-solid mdt-px-3 mdt-text-[13px] mdt-font-medium',
+            'mdt-mt-space-300 mdt-inline-flex mdt-h-8 mdt-items-center mdt-rounded-lg mdt-border mdt-border-solid mdt-px-space-300 mdt-text-[13px] mdt-font-medium',
             primary
               ? 'mdt-border-neutral-150 mdt-bg-neutral-150 mdt-text-white dark:mdt-border-neutral-10 dark:mdt-bg-neutral-10 dark:mdt-text-neutral-150'
               : 'mdt-border-neutral-30 mdt-bg-background mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 dark:mdt-border-neutral-110 dark:mdt-text-neutral-40 dark:hover:mdt-bg-neutral-130'
@@ -94,7 +94,7 @@ function TableSkeletonOld2({ widths, rows = 5 }: TableSkeletonOld2Props) {
               {j === 0 ? (
                 <span className={BAR} style={{ width: 12 }} />
               ) : j === 1 ? (
-                <span className="mdt-inline-flex mdt-items-center mdt-gap-2.5">
+                <span className="mdt-inline-flex mdt-items-center mdt-gap-space-250">
                   <span className={cn(BAR, 'mdt-h-8 mdt-w-8 mdt-rounded-full')} />
                   <span className={BAR} style={{ width: SHAPES[i % SHAPES.length] }} />
                 </span>

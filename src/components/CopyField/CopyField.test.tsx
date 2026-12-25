@@ -28,7 +28,7 @@ describe('CopyField', () => {
     it('shows the value on one line, cut with an ellipsis and whole on hover', () => {
       render(<CopyField value={URL} />);
       const text = screen.getByText(URL);
-      expect(text).toHaveClass('mdt-truncate', 'mdt-font-mono', 'mdt-text-xs');
+      expect(text).toHaveClass('mdt-truncate', 'mdt-font-mono', 'mdt-text-size-body-small');
       expect(text).toHaveAttribute('title', URL);
     });
 
@@ -38,15 +38,15 @@ describe('CopyField', () => {
         'mdt-h-9',
         'mdt-rounded-lg',
         'mdt-bg-secondary',
-        'mdt-pl-3',
-        'mdt-pr-1'
+        'mdt-pl-space-300',
+        'mdt-pr-space-100'
       );
     });
 
     it('puts the label above and names the group by it', () => {
       render(<CopyField label="Base URL" value={URL} />);
       expect(screen.getByRole('group', { name: 'Base URL' })).toBeInTheDocument();
-      expect(screen.getByText('Base URL')).toHaveClass('mdt-text-[13px]', 'mdt-font-medium');
+      expect(screen.getByText('Base URL')).toHaveClass('mdt-text-size-body', 'mdt-font-medium');
     });
 
     it('shows the info slot beside the label', () => {
@@ -69,7 +69,7 @@ describe('CopyField', () => {
     it('leaves the button out when copyable is off, and keeps 12 on the right', () => {
       render(<CopyField value={URL} copyable={false} />);
       expect(screen.queryByRole('button')).toBeNull();
-      expect(screen.getByTestId('copyfield-line')).toHaveClass('mdt-pr-3');
+      expect(screen.getByTestId('copyfield-line')).toHaveClass('mdt-pr-space-300');
     });
 
     it('forwards the ref and the className', () => {

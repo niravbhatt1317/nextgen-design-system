@@ -47,7 +47,7 @@ type Story = StoryObj<typeof meta>;
 const Page = ({ children }: { children: React.ReactNode }) => (
   <div className="mdt-min-h-[420px] mdt-bg-background">
     {children}
-    <div className="mdt-p-6 mdt-text-sm mdt-text-muted-foreground">
+    <div className="mdt-p-space-600 mdt-text-size-body-large mdt-text-muted-foreground">
       The page under the slot. It never moves while the stack opens.
     </div>
   </div>

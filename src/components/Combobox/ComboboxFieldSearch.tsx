@@ -211,12 +211,12 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
     const empty = typeof emptyMessage === 'function' ? emptyMessage(query.trim()) : emptyMessage;
 
     return (
-      <div className={cn('mdt-flex mdt-flex-col mdt-gap-1.5', wrapperClassName)}>
+      <div className={cn('mdt-flex mdt-flex-col mdt-gap-space-150', wrapperClassName)}>
         {/* the Select's label: the field wears the Select's box, so the two read as one family */}
         {label && (
           <label
             htmlFor={comboboxId}
-            className="mdt-text-[13px] mdt-font-medium mdt-text-neutral-90"
+            className="mdt-text-size-body mdt-font-medium mdt-text-neutral-90"
           >
             {label}
             {/* the field carries aria-required itself, so the mark stays quiet */}
@@ -293,7 +293,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                   if (open) close();
                 }}
                 className={cn(
-                  'mdt-h-full mdt-min-w-0 mdt-flex-1 mdt-border-0 mdt-bg-transparent mdt-p-0',
+                  'mdt-h-full mdt-min-w-0 mdt-flex-1 mdt-border-0 mdt-bg-transparent mdt-p-space-0',
                   'mdt-font-medium mdt-text-neutral-130 mdt-outline-none',
                   'placeholder:mdt-font-normal placeholder:mdt-text-faint',
                   'disabled:mdt-cursor-not-allowed',
@@ -304,7 +304,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
               {showValue && selectedOption && (
                 <span
                   aria-hidden
-                  className="mdt-pointer-events-none mdt-absolute mdt-inset-y-0 mdt-left-3 mdt-right-9 mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-2"
+                  className="mdt-pointer-events-none mdt-absolute mdt-inset-y-0 mdt-left-3 mdt-right-9 mdt-flex mdt-min-w-0 mdt-items-center mdt-gap-space-200"
                 >
                   {renderValue ? (
                     renderValue(selectedOption)
@@ -351,7 +351,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                       onValueChange?.(null);
                     }
                   }}
-                  className="mdt-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-0 mdt-text-muted-foreground hover:mdt-text-foreground focus-visible:mdt-outline-none"
+                  className="mdt-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground hover:mdt-text-foreground focus-visible:mdt-outline-none"
                 >
                   <Icon name="x" size={14} aria-hidden />
                 </button>
@@ -383,17 +383,17 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
               if (e.target instanceof Node && anchorRef.current?.contains(e.target))
                 e.preventDefault();
             }}
-            className="mdt-w-[var(--radix-popover-trigger-width)] mdt-overflow-hidden mdt-p-0"
+            className="mdt-w-[var(--radix-popover-trigger-width)] mdt-overflow-hidden mdt-p-space-0"
           >
             <div
               id={listId}
               role="listbox"
               aria-label={label ?? ariaLabel}
               aria-labelledby={label ? undefined : ariaLabelledBy}
-              className="mdt-max-h-[300px] mdt-overflow-y-auto mdt-overflow-x-hidden mdt-p-1"
+              className="mdt-max-h-[300px] mdt-overflow-y-auto mdt-overflow-x-hidden mdt-p-space-100"
             >
               {shown.length === 0 ? (
-                <div className="mdt-py-6 mdt-text-center mdt-text-sm mdt-text-muted-foreground">
+                <div className="mdt-py-space-600 mdt-text-center mdt-text-size-body-large mdt-text-muted-foreground">
                   {empty}
                 </div>
               ) : (
@@ -407,7 +407,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                       {heading && (
                         <div
                           role="presentation"
-                          className="mdt-px-2 mdt-py-1.5 mdt-text-xs mdt-font-semibold mdt-text-muted-foreground"
+                          className="mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-small mdt-font-semibold mdt-text-muted-foreground"
                         >
                           {option.group}
                         </div>
@@ -431,8 +431,8 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                           if (i !== active && !option.disabled) setActive(i);
                         }}
                         className={cn(
-                          'mdt-relative mdt-flex mdt-w-full mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-2',
-                          'mdt-rounded-sm mdt-px-2 mdt-py-1.5 mdt-text-sm mdt-text-foreground mdt-outline-none',
+                          'mdt-relative mdt-flex mdt-w-full mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-200',
+                          'mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
                           i === active && 'mdt-bg-neutral-10',
                           option.disabled && 'mdt-pointer-events-none mdt-opacity-50',
                           /* the pick on the pale ground in every state, its tick at the right (2026-10-21) */
@@ -451,7 +451,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                             <div className="mdt-flex mdt-min-w-0 mdt-flex-1 mdt-flex-col">
                               <span className="mdt-truncate">{option.label}</span>
                               {option.description && (
-                                <span className="mdt-text-xs mdt-text-muted-foreground">
+                                <span className="mdt-text-size-body-small mdt-text-muted-foreground">
                                   {option.description}
                                 </span>
                               )}
@@ -473,16 +473,21 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
         {error && (
           <p
             id={errorId}
-            className="mdt-flex mdt-items-start mdt-gap-1.5 mdt-text-xs mdt-text-destructive"
+            className="mdt-flex mdt-items-start mdt-gap-space-150 mdt-text-size-body-small mdt-text-destructive"
             role="alert"
           >
             {/* the Select's alert mark, 12, before the message */}
-            <Icon name="alert-circle" size={12} className="mdt-mt-0.5 mdt-shrink-0" aria-hidden />
+            <Icon
+              name="alert-circle"
+              size={12}
+              className="mdt-mt-space-050 mdt-shrink-0"
+              aria-hidden
+            />
             {error}
           </p>
         )}
         {!error && helperText && (
-          <p id={helperId} className="mdt-text-xs mdt-text-muted-foreground">
+          <p id={helperId} className="mdt-text-size-body-small mdt-text-muted-foreground">
             {helperText}
           </p>
         )}

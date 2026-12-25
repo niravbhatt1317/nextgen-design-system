@@ -79,7 +79,7 @@ const ReviewFooter = () => (
          * its «Awaiting approval» beside a module's switch - the ink Cancel wears in this slot */
         <span
           data-slot="footer-status"
-          className="mdt-text-xs mdt-font-medium mdt-leading-4 mdt-text-neutral-90"
+          className="mdt-text-size-body-small mdt-font-medium mdt-leading-400 mdt-text-neutral-90"
         >
           Awaiting approval · you are 1 of 2
         </span>
@@ -143,10 +143,12 @@ export const AllKinds: Story = {
   name: 'All kinds',
   tags: ['!autodocs'],
   render: () => (
-    <div className="mdt-flex mdt-flex-col mdt-gap-6">
+    <div className="mdt-flex mdt-flex-col mdt-gap-space-600">
       {KINDS.map(({ name, Kind }) => (
         <section key={name} data-kind={name}>
-          <p className="mdt-mb-2 mdt-text-[13px] mdt-leading-5 mdt-text-neutral-90">{name}</p>
+          <p className="mdt-mb-space-200 mdt-text-size-body mdt-leading-500 mdt-text-neutral-90">
+            {name}
+          </p>
           <Strip part="sheet-footer">
             <Kind />
           </Strip>

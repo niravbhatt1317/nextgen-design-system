@@ -155,7 +155,7 @@ export const RowPage = ({
           </Button>
         }
       />
-      <SheetSection className="mdt-mt-5" title="Section 1">
+      <SheetSection className="mdt-mt-space-500" title="Section 1">
         <List>
           {SUB_ROWS.map((sub) => (
             <Row
@@ -172,16 +172,19 @@ export const RowPage = ({
         </List>
       </SheetSection>
       <SheetSection title="Section 2">
-        <ol className="mdt-m-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-3 mdt-p-0">
+        <ol className="mdt-m-space-0 mdt-flex mdt-list-none mdt-flex-col mdt-gap-space-300 mdt-p-space-0">
           {[1, 2, 3].map((n) => (
-            <li key={n} className="mdt-flex mdt-gap-3 mdt-text-sm mdt-leading-5">
+            <li
+              key={n}
+              className="mdt-flex mdt-gap-space-300 mdt-text-size-body-large mdt-leading-500"
+            >
               <span
                 aria-hidden
-                className={`mdt-mt-1.5 mdt-size-2 mdt-shrink-0 mdt-rounded-full ${n === 3 ? 'mdt-bg-primary' : 'mdt-bg-neutral-40'}`}
+                className={`mdt-mt-space-150 mdt-size-2 mdt-shrink-0 mdt-rounded-full ${n === 3 ? 'mdt-bg-primary' : 'mdt-bg-neutral-40'}`}
               />
               <span className="mdt-flex mdt-flex-col">
                 <span>Event {n}</span>
-                <span className="mdt-text-[13px] mdt-text-faint">{DUMMY}</span>
+                <span className="mdt-text-size-body mdt-text-faint">{DUMMY}</span>
               </span>
             </li>
           ))}
@@ -205,7 +208,7 @@ export const SubRowPage = ({ sub }: { sub: string }) => (
       }
       lines={[[DUMMY, DUMMY, DUMMY]]}
     />
-    <SheetSection className="mdt-mt-5" title="Section 1">
+    <SheetSection className="mdt-mt-space-500" title="Section 1">
       <CodeWell value={`${DUMMY}\n${DUMMY}`}>{`${DUMMY}\n${DUMMY}`}</CodeWell>
     </SheetSection>
     <Fields title="Section 2" n={2} />
