@@ -1,5 +1,6 @@
 import type { Config } from 'tailwindcss';
 
+import { shippedClasses } from './src/styles/shipped';
 import { SPACE_UTILITIES } from './src/styles/spacing';
 import { LEADING_UTILITIES } from './src/styles/leading';
 import { TRACKING_UTILITIES } from './src/styles/tracking';
@@ -28,6 +29,10 @@ const config: Config = {
   darkMode: ['variant', ['&:is([data-theme="dark"] *)', '&:is([class~="dark"] *)']],
   content: ['./src/**/*.{ts,tsx}', './.storybook/**/*.{ts,tsx}'],
   prefix: 'mdt-',
+  // Spacing and type utilities ship whether or not a component here still writes them. Tailwind only
+  // emits what it finds in src/, so a class the library stopped using left styles.css, and a product
+  // that wrote it lost the style with no error (2.8.0, mdt-gap-1.5). See src/styles/shipped.ts.
+  safelist: shippedClasses(),
   theme: {
     container: {
       center: true,
