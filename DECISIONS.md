@@ -89,6 +89,22 @@ them") and each one that is used gets a job.
   dark ink.
 - This is shadow only. Layering and surface colour were not part of it.
 
+**Nothing left behind.** "i wnaa fix and tokenise wverythign with this pr." Every raw value still in
+the library after the first pass was listed in three piles. The ones that already equalled a token
+took the token, with no pixel moved. The ones off the scale were pictured and ruled: the ActionCard
+takes the inside ring ("for this one we should pick the inside ring"), and "rest i am okay with what
+yu have picked" covers the slider thumb, the TreeView row, the InputAction button, the stacked bars
+legend, the org switcher tile and search box (7 to 8), the banner tick, the NumberInput step buttons
+(3 to 4), the solid Badge dot, the Tooltip hint and the two faded text lines.
+
+- **What stays a raw value, and why:** rules used only by the deprecated "Old" charts; the Avatar
+  status ring, which is the avatar's size over 16; opacity inside drawings; edges drawn with a
+  shadow; the LeftNav tree-line curve; and the BannerStack shade, a drawing of depth far deeper than
+  any step.
+- **The class names `rounded-md`, `rounded-lg`, `shadow-md` and their kin are not renamed.** They
+  resolve to tokens already, and `button.mdt-rounded-md` gives a button 8, so renaming that class
+  would shrink every button to 6.
+
 **Left for the colour work:** a quieter ink for text on a dark tooltip, and the alert value beside a
 pinned priority.
 
