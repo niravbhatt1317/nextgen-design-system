@@ -16,6 +16,82 @@ one in `MISSING-TOKENS.md`, a capability in `CAPABILITIES.md`. This file is for 
 
 ---
 
+## 2026-12-30
+
+### The shape tokens: radius, border width, opacity, the focus ring and elevation
+
+**Nirav.** Five categories, ruled one at a time between 28 and 30 December, each from a before and
+after picture of every place it lands in the library and the console. He would not rule from counts:
+"But i want all the before after photos of each usage before taking the deciion." The pages are the
+record of what was pictured (Radius Tokens, Radius Odd Corners, Radius Fields Panels Cards, Border
+Width Tokens, Opacity Tokens, Focus Ring Tokens, Shadow Tokens, and a Before After page for each).
+The one list is `src/styles/shape.ts`.
+
+**Radius.** Seven steps: 0, 4, 6, 8, 10, 12 and fully round. "i like the total tokens you have
+suggested." The names are numbered, `--mdt-radius-0 / 100 / 150 / 200 / 250 / 300 / full`: "we have
+decidede to go with the Numbered naming." That departs from the rule of 15 December that a token is
+named for its job and never its value; it is his choice for radius and it is recorded here so that
+nobody "fixes" it.
+
+- **An inner corner has no token.** It is the outer radius less the gap between the two boxes, and
+  it is written as that sum where it is used.
+- **10 is for anything that floats off a control**, and only that: menus, popovers, the Select,
+  Combobox and Command lists, the advanced filter panel, the date panel. The Tooltip stays 8.
+- **Fields are 8**, so InputGroup, the OTP boxes, Pagination links, the segmented strip and the
+  ToggleGroup tray move from 6. The Dialog moves from 8 to 12.
+- **Two corners are set by eye, not computed:** a ToggleGroup item is 6 ("for ToggleGroup iw ill
+  make teh item 6"), and the console's enroll "how" head is 8.
+- `--mdt-radius` stays, as another name for `--mdt-radius-200`.
+
+**Border width.** Four, in pixels: none 0, hairline 1, mark 1.5, strong 2. "yes record it as four."
+`mark` is only for the ring of a small round mark (a radio, a step disc, a status dot), which is why
+the Radio moves from 1 to 1.5. The chosen radio in SelectableCard is redrawn as a filled mark with a
+6 pixel dot, where it had been a border thickened until only the middle showed.
+
+**Opacity.** One token per job: disabled 0.5, dimmed 0.65, dragging 0.4, busy 0.6, glyph 0.5. Every
+other value a job was written at folds to its token. Hover gets none, and the 36 values inside
+drawings and animations stay literal: "fro the 36 drawings and animations, yes leaving as they are."
+A disabled field does not fade; it sits on the grey ground with its full ink, as the Input does.
+
+**The focus ring.** In his words, the set is "ring color to be blue only, focus width to be 2px,
+focus gap sgould be 2 px ... and last if focus halo".
+
+- **Tokens:** `--mdt-focus-color`, `--mdt-focus-width` (2px), `--mdt-focus-gap` (2px),
+  `--mdt-focus-halo` and `--mdt-focus-halo-danger` ("yes give own token ... i am okay with it").
+  `--mdt-ring` stays as another name for the colour.
+- **Two classes,** `mdt-focus-ring` and `mdt-focus-ring-inset`: "I like the class names." There is
+  no token for the inside ring; it is the same gap, negative.
+- **Three recipes.** The ring, for everything pressed. The ring inside the edge, for a row, a
+  full-width block, a tab, a small button inside a field, a picker in a breadcrumb or heading row,
+  and anything an outer ring would be cut on. The field, which takes the primary border and the
+  halo and never the ring.
+- **A ring is not square by accident.** A part with no corner of its own takes radius 4 for its
+  ring; a round glyph standing alone takes the full round; underline tabs stay square.
+- **The colour in dark is #008CFF,** the dark value of the interactive blue the light ring already
+  uses: "for the ring color in card i like the B (#008CFF)." It was #7186A8.
+- **This replaces three earlier rulings:** the Button's own blue-40 edge (2026-09-10) becomes the
+  ring; the close box's 1 pixel ring and halo (2026-09-17) becomes the ring, keyboard only as
+  before; the toolbar control keeps its hover look (2026-09-04) and gains the ring on top.
+
+**Elevation.** No new token. The six `--mdt-shadow-*` steps keep their names ("Token names: keep
+them") and each one that is used gets a job.
+
+- **Flat, none:** cards, rows, bands, boxes, at rest.
+- **Raised control, sm:** a switch thumb, the chosen item in a toggle or filled tab, a knob.
+- **Floating panel, lg:** menus, popovers, lists, the date panel, toasts, dialogs, drawers.
+- **The bulk bar, xl,** alone.
+- **On hover:** md for a content card with at least 12 pixels clear around it; sm for a row or a
+  card with little in it, for cards stacked tighter than that, and for small controls; never xs,
+  which is too faint to see. He set the second half himself: "those card then dont hvae like that
+  much of info or ita not expaning or anyhting."
+- **This replaces two earlier rulings:** the filled tab chip's typed-in hairline shadow
+  (2026-09-17) becomes sm, and the bulk bar's own shadow (2026-08-27) becomes xl. The bar stays
+  dark ink.
+- This is shadow only. Layering and surface colour were not part of it.
+
+**Left for the colour work:** a quieter ink for text on a dark tooltip, and the alert value beside a
+pinned priority.
+
 ## 2026-12-24
 
 ### Ten places draw text below 11, and they are a list, not a step

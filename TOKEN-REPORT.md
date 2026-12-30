@@ -78,7 +78,7 @@ Scanned **450** shipped component files.
 | `src/components/InlineTags/TagPicker.tsx`          | 232  | `mdt-h-[34px]`                                        | Add a size token rather than writing the value inline |
 | `src/components/InlineTags/TagPicker.tsx`          | 322  | `mdt-max-h-[380px]`                                   | Add a size token rather than writing the value inline |
 | `src/components/InputAction/PathBrowserDialog.tsx` | 89   | `style={{ width: WIDTH, maxWidth: 'calc(100vw - 48px` | Move the value into a token and apply it with a class |
-| `src/components/InputGroup/InputGroup.tsx`         | 202  | `mdt-min-h-[60px]`                                    | Add a size token rather than writing the value inline |
+| `src/components/InputGroup/InputGroup.tsx`         | 203  | `mdt-min-h-[60px]`                                    | Add a size token rather than writing the value inline |
 | `src/components/KpiCard/KpiCard.tsx`               | 89   | `mdt-min-h-[18px]`                                    | Add a size token rather than writing the value inline |
 | `src/components/KpiCard/KpiCard.tsx`               | 186  | `mdt-min-h-[98px]`                                    | Add a size token rather than writing the value inline |
 | `src/components/NumberInput/NumberInput.tsx`       | 100  | `mdt-h-[11px]`                                        | Add a size token rather than writing the value inline |
@@ -106,7 +106,7 @@ Scanned **450** shipped component files.
 | `src/components/Sheet/Sheet.tsx`                   | 429  | `mdt-min-h-[60px]`                                    | Add a size token rather than writing the value inline |
 | `src/components/Sidebar/Sidebar.tsx`               | 211  | `mdt-text-[10px]`                                     | Add a size token rather than writing the value inline |
 | `src/components/Stepper/Stepper.tsx`               | 128  | `mdt-min-w-[92px]`                                    | Add a size token rather than writing the value inline |
-| `src/components/Stepper/Stepper.tsx`               | 288  | `mdt-top-[15px]`                                      | Add a size token rather than writing the value inline |
+| `src/components/Stepper/Stepper.tsx`               | 292  | `mdt-top-[15px]`                                      | Add a size token rather than writing the value inline |
 | `src/components/Stepper/StepperRail.tsx`           | 154  | `mdt-left-[11px]`                                     | Add a size token rather than writing the value inline |
 | `src/components/Table/DataTable.tsx`               | 808  | `mdt-w-[300px]`                                       | Add a size token rather than writing the value inline |
 | `src/components/Table/DataTable.tsx`               | 837  | `mdt-w-[264px]`                                       | Add a size token rather than writing the value inline |
@@ -319,10 +319,10 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | Category                   | Token exists?   | Uses | Components | Distinct values in use                                                                                                                                                                |
 | -------------------------- | --------------- | ---- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Font weight                | no              | 248  | 69         | `mdt-font-bold` `mdt-font-medium` `mdt-font-normal` `mdt-font-semibold`                                                                                                               |
-| Opacity                    | no              | 108  | 28         | `mdt-opacity-0` `mdt-opacity-100` `mdt-opacity-20` `mdt-opacity-40` `mdt-opacity-50` `mdt-opacity-60` `mdt-opacity-70` `mdt-opacity-80`                                               |
+| Opacity                    | yes — migrating | 108  | 28         | `mdt-opacity-0` `mdt-opacity-100` `mdt-opacity-20` `mdt-opacity-40` `mdt-opacity-50` `mdt-opacity-60` `mdt-opacity-70` `mdt-opacity-80`                                               |
 | Line height                | no              | 95   | 35         | `mdt-leading-350` `mdt-leading-400` `mdt-leading-450` `mdt-leading-500` `mdt-leading-600` `mdt-leading-700` `mdt-leading-800` `mdt-leading-900` `mdt-leading-flat` `mdt-leading-none` |
 | Type scale (size)          | no              | 86   | 12         | `mdt-text-2xl` `mdt-text-base` `mdt-text-lg` `mdt-text-sm` `mdt-text-xs`                                                                                                              |
-| Border width               | no              | 80   | 34         | `mdt-border-0` `mdt-border-2`                                                                                                                                                         |
+| Border width               | yes — migrating | 80   | 34         | `mdt-border-0` `mdt-border-2`                                                                                                                                                         |
 | Elevation / shadow         | yes — migrating | 77   | 35         | `mdt-shadow` `mdt-shadow-focus` `mdt-shadow-lg` `mdt-shadow-md` `mdt-shadow-none` `mdt-shadow-nudge` `mdt-shadow-sm` `mdt-shadow-xl`                                                  |
 | Layering / z-index         | yes — migrating | 40   | 23         | `mdt-z-0` `mdt-z-10` `mdt-z-20` `mdt-z-40` `mdt-z-50` `mdt-z-overlay` `mdt-z-popover` `mdt-z-sticky`                                                                                  |
 | Motion (duration / easing) | no              | 33   | 16         | `mdt-duration-100` `mdt-duration-150` `mdt-duration-200` `mdt-duration-300` `mdt-duration-500` `mdt-ease-in-out` `mdt-ease-out`                                                       |
@@ -443,8 +443,8 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/Input/Input.tsx`                                   | 30   | `mdt-font-medium`   |
 | `src/components/Input/Input.tsx`                                   | 31   | `mdt-font-normal`   |
 | `src/components/Input/Input.tsx`                                   | 158  | `mdt-font-medium`   |
-| `src/components/InputGroup/InputGroup.tsx`                         | 67   | `mdt-font-medium`   |
-| `src/components/InputGroup/InputGroup.tsx`                         | 174  | `mdt-font-medium`   |
+| `src/components/InputGroup/InputGroup.tsx`                         | 68   | `mdt-font-medium`   |
+| `src/components/InputGroup/InputGroup.tsx`                         | 175  | `mdt-font-medium`   |
 | `src/components/InputOld2/InputOld2.tsx`                           | 19   | `mdt-font-medium`   |
 | `src/components/InputOld2/InputOld2.tsx`                           | 111  | `mdt-font-medium`   |
 | `src/components/Item/Item.tsx`                                     | 13   | `mdt-font-medium`   |
@@ -849,7 +849,7 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/IconTile/IconTile.tsx`            | 137  | `mdt-z-40`      |
 | `src/components/IconTile/IconTile.tsx`            | 137  | `mdt-z-40`      |
 | `src/components/IconTile/IconTile.tsx`            | 137  | `mdt-z-40`      |
-| `src/components/InputGroup/InputGroup.tsx`        | 106  | `mdt-z-10`      |
+| `src/components/InputGroup/InputGroup.tsx`        | 107  | `mdt-z-10`      |
 | `src/components/LeftNavOld/LeftNavOld.tsx`        | 698  | `mdt-z-10`      |
 | `src/components/Popover/Popover.tsx`              | 137  | `mdt-z-50`      |
 | `src/components/PopoverOld/PopoverOld.tsx`        | 51   | `mdt-z-50`      |
@@ -909,8 +909,8 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/Input/ChipInput.tsx`                  | 26   | `mdt-shadow-focus` |
 | `src/components/Input/Input.tsx`                      | 33   | `mdt-shadow-focus` |
 | `src/components/Input/Input.tsx`                      | 54   | `mdt-shadow-focus` |
-| `src/components/InputGroup/InputGroup.tsx`            | 29   | `mdt-shadow-sm`    |
-| `src/components/InputGroup/InputGroup.tsx`            | 63   | `mdt-shadow-focus` |
+| `src/components/InputGroup/InputGroup.tsx`            | 30   | `mdt-shadow-sm`    |
+| `src/components/InputGroup/InputGroup.tsx`            | 64   | `mdt-shadow-focus` |
 | `src/components/LeftNavOld/LeftNavOld.tsx`            | 327  | `mdt-shadow-sm`    |
 | `src/components/LeftNavOld/LeftNavOld.tsx`            | 327  | `mdt-shadow-md`    |
 | `src/components/LeftNavOld/LeftNavOld.tsx`            | 425  | `mdt-shadow-sm`    |
@@ -986,7 +986,7 @@ A row marked **migrating** has tokens already; its uses name the same values the
 | `src/components/InlineTags/InlineTags.tsx`                         | 47   | `mdt-border-0` |
 | `src/components/Input/Input.tsx`                                   | 30   | `mdt-border-0` |
 | `src/components/Input/Input.tsx`                                   | 211  | `mdt-border-0` |
-| `src/components/InputGroup/InputGroup.tsx`                         | 67   | `mdt-border-0` |
+| `src/components/InputGroup/InputGroup.tsx`                         | 68   | `mdt-border-0` |
 | `src/components/InputOld2/InputOld2.tsx`                           | 19   | `mdt-border-0` |
 | `src/components/KpiCard/KpiCard.tsx`                               | 135  | `mdt-border-0` |
 | `src/components/KpiCard/KpiCard.tsx`                               | 195  | `mdt-border-0` |
