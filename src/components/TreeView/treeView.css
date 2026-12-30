@@ -34,7 +34,9 @@
   outline: none;
 }
 .mdt-tree__row:focus-visible {
-  box-shadow: inset 0 0 0 1px hsl(var(--mdt-primary));
+  /* a row: the ring inside the edge (was a 1px primary edge until 2026-12-30) */
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: calc(var(--mdt-focus-gap) * -1);
 }
 
 /* a folder: 7 between the 12 chevron, the 13 folder and the label, in the reading ink; the folder blue while open,

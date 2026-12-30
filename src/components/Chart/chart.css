@@ -680,7 +680,7 @@ button.mdt-chart-histo__bin:focus-visible {
 }
 .mdt-chart-stack-legend__b:focus-visible {
   outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
-  outline-offset: 1px;
+  outline-offset: var(--mdt-focus-gap);
 }
 .mdt-chart-stack-legend__b[aria-pressed='false'] {
   color: hsl(var(--mdt-muted-foreground));

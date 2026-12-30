@@ -361,7 +361,7 @@ function UploadBox({
       />
       <span className="mdt-text-size-body-large mdt-text-foreground">{label}</span>
       {supporting !== undefined && supporting !== null ? (
-        <span className="mdt-text-size-body-small mdt-opacity-80">{supporting}</span>
+        <span className="mdt-text-size-body-small mdt-text-muted-foreground">{supporting}</span>
       ) : null}
     </>
   );

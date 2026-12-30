@@ -282,7 +282,7 @@ const DropdownMenuShortcut = ({ className, ...props }: DropdownMenuShortcutProps
   return (
     <span
       className={cn(
-        'mdt-ml-auto mdt-text-size-body-small mdt-tracking-caps mdt-opacity-60',
+        'mdt-ml-auto mdt-text-size-body-small mdt-tracking-caps mdt-text-muted-foreground',
         className
       )}
       {...props}

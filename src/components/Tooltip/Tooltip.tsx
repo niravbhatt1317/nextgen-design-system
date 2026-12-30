@@ -109,7 +109,7 @@ const TooltipContent = forwardRef<
           )}
           {hint !== undefined && (
             /* E-01, 10 on a 14 line. Below the 11 floor by ruling (Nirav, 2026-12-24) - register: docs/foundation/Type.mdx, "Below the floor". */
-            <span className="tt-hint mdt-mt-space-025 mdt-block mdt-text-[10px] mdt-leading-350 mdt-opacity-[0.62]">
+            <span className="tt-hint mdt-mt-space-025 mdt-block mdt-text-[10px] mdt-leading-350 mdt-opacity-dimmed">
               {hint}
             </span>
           )}

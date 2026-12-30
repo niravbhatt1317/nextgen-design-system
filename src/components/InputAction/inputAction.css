@@ -61,10 +61,9 @@
   background: hsl(var(--mdt-neutral-10));
 }
 .mdt-inaction__btn:focus-visible {
-  outline: none;
-  box-shadow:
-    inset 0 0 0 1px hsl(var(--mdt-primary)),
-    inset 0 0 0 4px hsl(var(--mdt-primary) / 0.08);
+  /* a button joined inside a field: the ring inside the edge (Nirav, 2026-12-30) */
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: calc(var(--mdt-focus-gap) * -1);
 }
 .mdt-inaction__btn:disabled {
   color: hsl(var(--mdt-faint));

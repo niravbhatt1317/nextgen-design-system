@@ -26,25 +26,26 @@
   content: '';
   position: absolute;
   left: 50%;
-  width: 0;
-  height: 0;
+  /* a 12 x 6 box clipped to a triangle. It used to be a zero-size box with two 6px transparent
+     borders and one coloured one, which drew the same arrow out of border widths nobody chose
+     (Nirav, 2026-12-28). */
+  width: var(--mdt-space-300);
+  height: var(--mdt-space-150);
   margin-left: calc(var(--mdt-space-150) * -1);
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
+  background: hsl(var(--mdt-inverse));
   pointer-events: none;
 }
 /* the usual case: the pill sits above its mark, so the arrow points down from its foot */
 .mdt-echart-tip::after {
   top: 100%;
-  border-top: 6px solid hsl(var(--mdt-inverse));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 /* no room above, so it flipped under the mark — the arrow points up from its head, which is
    what the hand-rolled ChartTip does in the same spot */
 .mdt-echart-tip--below::after {
   top: auto;
   bottom: 100%;
-  border-top: 0;
-  border-bottom: 6px solid hsl(var(--mdt-inverse));
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 /* The swatch beside a series' reading in a multi-series hover. It is the legend's mark repeated,

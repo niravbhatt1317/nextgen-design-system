@@ -171,7 +171,7 @@
   flex: none;
   display: block;
   width: 100%;
-  border-radius: 2px;
+  border-radius: var(--mdt-radius-full);
   background: hsl(var(--mdt-foreground) / 0.22);
 }
 .mdt-bstack__tick.is-front {

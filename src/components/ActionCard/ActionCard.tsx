@@ -66,7 +66,10 @@ const ICON_PX = 16;
 const TARGET = [
   'mdt-min-w-0 mdt-text-left mdt-no-underline focus-visible:mdt-outline-none',
   "after:mdt-absolute after:-mdt-inset-px after:mdt-rounded-xl after:mdt-content-['']",
-  'focus-visible:after:mdt-ring-2 focus-visible:after:mdt-ring-ring',
+  // the ring inside the edge: these cards stack edge to edge in a list (Nirav, 2026-12-30)
+  'focus-visible:after:mdt-outline focus-visible:after:mdt-outline-[length:var(--mdt-focus-width)]',
+  'focus-visible:after:mdt-outline-[hsl(var(--mdt-focus-color))]',
+  'focus-visible:after:mdt-outline-offset-[calc(var(--mdt-focus-gap)*-1)]',
 ].join(' ');
 
 /**

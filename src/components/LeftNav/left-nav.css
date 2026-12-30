@@ -582,7 +582,7 @@
 .ogsw-hic {
   width: 26px;
   height: 26px;
-  border-radius: 7px;
+  border-radius: var(--mdt-radius-200);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -665,7 +665,7 @@
   padding: 0 var(--mdt-space-100) 0 var(--mdt-space-300);
   background: transparent;
   border: var(--mdt-border-width-hairline) solid hsl(var(--mdt-border));
-  border-radius: 7px;
+  border-radius: var(--mdt-radius-200);
   transition: border-color 0.12s;
 }
 .ogsw-inputbox:focus-within {

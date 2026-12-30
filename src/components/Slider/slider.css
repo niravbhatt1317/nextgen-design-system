@@ -70,10 +70,18 @@
     transform 120ms;
 }
 .mdt-slider__range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px hsl(var(--mdt-ring) / 0.35);
+  /* the ring, 2px at a 2px gap. A slider thumb is a pseudo-element and cannot take an outline, so the
+     gap is a band of the ground and the ring a band of the focus colour (Nirav, 2026-12-30) */
+  box-shadow:
+    0 0 0 var(--mdt-focus-gap) hsl(var(--mdt-background)),
+    0 0 0 calc(var(--mdt-focus-gap) + var(--mdt-focus-width)) hsl(var(--mdt-focus-color));
 }
 .mdt-slider__range:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px hsl(var(--mdt-ring) / 0.35);
+  /* the ring, 2px at a 2px gap. A slider thumb is a pseudo-element and cannot take an outline, so the
+     gap is a band of the ground and the ring a band of the focus colour (Nirav, 2026-12-30) */
+  box-shadow:
+    0 0 0 var(--mdt-focus-gap) hsl(var(--mdt-background)),
+    0 0 0 calc(var(--mdt-focus-gap) + var(--mdt-focus-width)) hsl(var(--mdt-focus-color));
 }
 
 /* HOVER (2026-10-01, his word: "provide a hover on progress bar ... so that if i hover on it by mistake they find out
