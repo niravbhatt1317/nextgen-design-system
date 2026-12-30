@@ -1,1 +1,0 @@
-{"version":3,"file":"index-jGJepCav.js","sources":["../../src/components/Heading/index.ts"],"sourcesContent":["export { Heading } from './Heading';\nexport type { HeadingLevel, HeadingProps, HeadingSize } from './Heading.types';\n"],"names":["cov_16k0x058yu","Heading"],"mappings":"wtBAAAA,EAASC"}
