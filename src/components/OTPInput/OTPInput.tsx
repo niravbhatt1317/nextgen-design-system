@@ -210,13 +210,13 @@ const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
               // Base styles
               'mdt-flex',
               'mdt-items-center mdt-justify-center',
-              'mdt-rounded-md mdt-border mdt-border-input',
+              'mdt-rounded-radius-200 mdt-border mdt-border-input',
               'mdt-bg-transparent',
               'mdt-text-center mdt-font-medium mdt-text-foreground',
               'mdt-shadow-sm mdt-transition-colors',
               'placeholder:mdt-text-muted-foreground',
-              'focus-visible:mdt-outline-none',
-              'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
+              'focus:mdt-border-primary focus:mdt-shadow-focus-halo focus-visible:mdt-outline-none',
+              'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint',
               /* Size variants. md WAS 18 until 2026-12-22, when 18 left the ruled
                * scale. It went DOWN to 16, not up to 20, because lg is already 20 -
                * the opposite answer to Avatar's xl, for the same reason: the free

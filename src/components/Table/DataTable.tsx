@@ -1434,7 +1434,7 @@ function DataTable<Row>({
       {drag.drag && (
         <>
           <div
-            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-size-caption mdt-leading-400 mdt-text-neutral-90 mdt-shadow-[0_12px_32px_rgba(29,43,62,0.18)]"
+            className="mdt-pointer-events-none mdt-fixed mdt-z-[40] mdt-inline-flex mdt-h-10 mdt-w-[200px] mdt-items-center mdt-gap-space-250 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-pl-space-300 mdt-pr-space-400 mdt-text-size-caption mdt-leading-400 mdt-text-neutral-90 mdt-shadow-lg"
             style={{ left: drag.drag.x - 20, top: drag.drag.y - 20 }}
             aria-hidden="true"
           >

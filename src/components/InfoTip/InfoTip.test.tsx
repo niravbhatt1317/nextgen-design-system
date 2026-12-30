@@ -52,7 +52,7 @@ describe('InfoTip', () => {
       expect(button.dataset.state).toMatch(/open/);
       expect(grounds()).toEqual([]);
       /* the keyboard still gets its ring */
-      expect(button).toHaveClass('focus-visible:mdt-outline-ring');
+      expect(button).toHaveClass('mdt-focus-ring');
     });
 
     it('shows the help cursor, as every ⓘ does (Pranjal, 2026-10-28)', () => {

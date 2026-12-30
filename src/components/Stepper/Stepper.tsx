@@ -63,8 +63,8 @@ const LABEL_INK: Record<StepLook, string> = {
 
 const DISC_SIZE: Record<AcrossLayout, string> = {
   stacked: 'mdt-h-8 mdt-w-8 mdt-border-2 mdt-text-size-body',
-  inline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small',
-  underline: 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small',
+  inline: 'mdt-h-6 mdt-w-6 mdt-border-width-mark mdt-text-size-body-small',
+  underline: 'mdt-h-6 mdt-w-6 mdt-border-width-mark mdt-text-size-body-small',
 };
 
 const MARK_SIZE: Record<AcrossLayout, 'sm' | 'xs'> = {
@@ -267,7 +267,11 @@ const AcrossStep = (props: AcrossStepProps) => {
       // Exactly one step carries this, and it is what a screen reader
       // uses to say "current step" rather than reading five equal items.
       {...(model.state === 'current' ? { 'aria-current': 'step' as const } : {})}
-      className={cn('mdt-flex', STEP_FLOW[shown], model.state === 'disabled' && 'mdt-opacity-45')}
+      className={cn(
+        'mdt-flex',
+        STEP_FLOW[shown],
+        model.state === 'disabled' && 'mdt-opacity-disabled'
+      )}
     >
       {/*
         A connector cannot be a sibling of a list item - an `ol` may hold

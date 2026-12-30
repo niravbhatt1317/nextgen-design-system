@@ -329,7 +329,7 @@ const ClickableCard = forwardRef<HTMLElement, ClickableCardProps>(
       'mdt-w-full mdt-cursor-pointer mdt-text-left mdt-no-underline',
       'hover:mdt-border-muted-foreground',
       surface === 'elevated' && 'hover:mdt-border-transparent hover:mdt-shadow-lg',
-      'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
+      'mdt-focus-ring',
       className
     );
 
@@ -421,7 +421,7 @@ const CollapsibleCard = forwardRef<HTMLDivElement, CollapsibleCardProps>(
               aria-controls={panelId}
               className={cn(
                 'mdt-block mdt-w-full mdt-cursor-pointer mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-left',
-                'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-ring'
+                'mdt-focus-ring-inset'
               )}
               data-testid="card-toggle"
             >

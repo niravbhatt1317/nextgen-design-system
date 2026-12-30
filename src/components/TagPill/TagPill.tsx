@@ -118,7 +118,7 @@ const REMOVE_CLASSES = [
   // One step above the hovered chip. Two steps measured 2.18 against it and
   // read as a hard grey blob rather than a surface.
   'hover:mdt-bg-neutral-30 hover:mdt-text-neutral-130',
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
+  'mdt-focus-ring',
   'disabled:mdt-pointer-events-none',
 ];
 

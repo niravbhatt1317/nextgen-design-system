@@ -13,9 +13,8 @@ import type {
 // ============================================================================
 // Shared CSS class constants to reduce duplication (SonarJS: no-duplicate-string)
 // ============================================================================
-const FOCUS_RING_CLASSES =
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2';
-const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50';
+const FOCUS_RING_CLASSES = 'mdt-focus-ring';
+const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-disabled';
 const CARD_CHECKED_CLASSES =
   'data-[state=checked]:mdt-border-primary data-[state=checked]:mdt-bg-accent';
 

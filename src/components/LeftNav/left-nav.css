@@ -66,7 +66,9 @@
   ); /* the console's danger red; the library default is red-65, still open */
 }
 
-/* ── the design system's focus recipe (ring-2 ring-ring offset-1) in plain CSS ── */
+/* ── keyboard focus: the inside ring. A rail row runs edge to edge, so a ring drawn outside it
+   comes within a pixel of the rail's own edge; inside it is whole (Nirav, 2026-12-29). The same
+   two lines as the mdt-focus-ring-inset class, written out because these are not utility classes. ── */
 .snv-row:focus-visible,
 .snv-trigger:focus-visible,
 .ogsw-card:focus-visible,
@@ -75,10 +77,8 @@
 .ogsw-door:focus-visible,
 .ogsw-out:focus-visible,
 .ogsw-tseg button:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 1px hsl(var(--mdt-background)),
-    0 0 0 3px hsl(var(--mdt-ring));
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: calc(var(--mdt-focus-gap) * -1);
 }
 
 .snv-mid {
@@ -111,8 +111,10 @@
   cursor: text;
   transition: border-color 0.12s;
 }
+/* the rail's search is a field, so it focuses as one: the primary border and the halo */
 .snv-srch:focus-within {
-  border-color: hsl(var(--mdt-muted-foreground));
+  border-color: hsl(var(--mdt-primary));
+  box-shadow: var(--mdt-focus-halo);
 }
 .snv-srch svg {
   color: hsl(var(--mdt-muted-foreground));
@@ -249,7 +251,7 @@
 }
 .snv-off > svg,
 .snv-off .snv-lbl {
-  opacity: 0.4;
+  opacity: var(--mdt-opacity-disabled);
 }
 /* the console's disabled look (Nothing starred yet): whole row, ink at 50% */
 .snv-dis {
@@ -392,7 +394,7 @@
   font-weight: var(--mdt-font-weight-medium);
   line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-nav-text));
-  opacity: 0.7;
+  opacity: var(--mdt-opacity-dimmed);
   background: hsl(var(--mdt-nav-soon-bg));
   border-radius: 99px;
   padding: var(--mdt-space-025) 7px;

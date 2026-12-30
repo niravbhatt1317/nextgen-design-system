@@ -126,7 +126,7 @@ const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function InfoTip(
               'data-[state=delayed-open]:mdt-text-neutral-60',
               'data-[state=instant-open]:mdt-text-neutral-60',
               'focus-visible:mdt-text-neutral-60',
-              'focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:mdt-outline-offset-0 focus-visible:mdt-outline-ring',
+              'mdt-focus-ring',
               className
             )}
             onPointerDown={hold}
@@ -168,7 +168,7 @@ const InfoTip = forwardRef<HTMLButtonElement, InfoTipProps>(function InfoTip(
                 /* out of the page's tab order: the bubble is portalled, so Tab from the ⓘ moves here instead */
                 tabIndex={-1}
                 {...(learnMore.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="mdt-rounded-sm mdt-font-medium mdt-text-inverse-foreground mdt-underline mdt-underline-offset-2 focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring"
+                className="mdt-focus-ring mdt-rounded-sm mdt-font-medium mdt-text-inverse-foreground mdt-underline mdt-underline-offset-2"
                 onKeyDown={onLinkKeyDown}
               >
                 {learnMore.label ?? 'Learn more'}

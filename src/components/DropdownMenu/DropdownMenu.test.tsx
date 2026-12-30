@@ -177,7 +177,7 @@ describe('DropdownMenu', () => {
   });
 
   describe('THE ONE DROPDOWN (the Users menu at the root, 2026-09-22)', () => {
-    it('an item is 34 tall with corners 7, 0 10 inside, 13/500, 10 to its glyph', async () => {
+    it('an item is 34 tall with corners 6, 0 10 inside, 13/500, 10 to its glyph', async () => {
       const user = userEvent.setup();
       render(
         <DropdownMenu>
@@ -191,7 +191,7 @@ describe('DropdownMenu', () => {
       const item = await screen.findByRole('menuitem', { name: 'Edit details' });
       for (const c of [
         'mdt-min-h-[34px]',
-        'mdt-rounded-[7px]',
+        'mdt-rounded-radius-150',
         'mdt-px-space-250',
         'mdt-py-space-0',
         'mdt-gap-space-250',
@@ -220,7 +220,7 @@ describe('DropdownMenu', () => {
       await user.click(screen.getByText('Open'));
       const box = await screen.findByRole('menu');
       for (const c of [
-        'mdt-rounded-[10px]',
+        'mdt-rounded-radius-250',
         'mdt-p-space-150',
         'mdt-border-neutral-30',
         'mdt-shadow-lg',

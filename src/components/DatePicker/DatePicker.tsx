@@ -113,7 +113,7 @@ const TITLE = cn(
 );
 /* a cell: a day, a month, a year - 36 high, corners 8, 13 / 500 in the secondary ink, figures of one width */
 const CELL =
-  'mdt-flex mdt-h-9 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-bg-transparent mdt-p-space-0 mdt-text-size-body mdt-font-medium mdt-leading-flat mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
+  'mdt-flex mdt-h-9 mdt-items-center mdt-justify-center mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-bg-transparent mdt-p-space-0 mdt-text-size-body mdt-font-medium mdt-leading-flat mdt-tabular-nums mdt-transition-colors mdt-focus-ring-inset';
 const CELL_OK = cn('mdt-cursor-pointer mdt-text-neutral-90', HOVER);
 const CELL_OUT = 'mdt-text-faint';
 const CELL_OFF = 'mdt-cursor-default mdt-text-faint mdt-opacity-50';

@@ -154,6 +154,13 @@ describe('the shape tokens', () => {
       );
     });
 
+    it('lets a field halo and another shadow replace each other', () => {
+      expect(cn('mdt-shadow-focus-halo', 'mdt-shadow-none')).toBe('mdt-shadow-none');
+      expect(cn('mdt-shadow-sm', 'mdt-shadow-focus-halo-danger')).toBe(
+        'mdt-shadow-focus-halo-danger'
+      );
+    });
+
     it('lets the later opacity win', () => {
       expect(cn('mdt-opacity-50', 'mdt-opacity-disabled')).toBe('mdt-opacity-disabled');
       expect(cn('mdt-opacity-dimmed', 'mdt-opacity-busy')).toBe('mdt-opacity-busy');

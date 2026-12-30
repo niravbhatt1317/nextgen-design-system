@@ -140,7 +140,7 @@ describe('PickCard', () => {
         'hover:mdt-border-input',
         'hover:mdt-bg-secondary',
         'mdt-w-full',
-        'focus-visible:mdt-ring-2',
+        'mdt-focus-ring',
       ])
         expect(cls).toContain(c);
     });

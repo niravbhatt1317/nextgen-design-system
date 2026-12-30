@@ -245,7 +245,7 @@
 }
 .tbl-head[data-dragging='true'],
 .tbl-cell[data-dragging='true'] {
-  opacity: 0.4;
+  opacity: var(--mdt-opacity-dragging);
 }
 .tbl-head[data-open='true'] .tbl-more {
   background: hsl(var(--mdt-neutral-20));
@@ -278,5 +278,5 @@
     inset 0 -1px 0 var(--tbl-divider);
 }
 .tbl-table[data-refreshing='true'] > tbody {
-  opacity: 0.6;
+  opacity: var(--mdt-opacity-busy);
 }

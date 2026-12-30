@@ -150,7 +150,7 @@ export const ToastBody = ({
             className={cn(
               'mdt-mt-space-200 mdt-rounded-sm mdt-font-semibold mdt-underline-offset-2',
               'hover:mdt-underline',
-              'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
+              'mdt-focus-ring',
               FEEDBACK_ICON_COLOUR[tone]
             )}
             data-testid="toast-action"
@@ -181,7 +181,7 @@ export const ToastBody = ({
             'mdt-text-feedback-text/70 hover:mdt-text-feedback-text',
             'hover:mdt-bg-feedback-text/10',
             'mdt-transition-colors',
-            'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
+            'mdt-focus-ring',
             ICON_SIZE[size],
             // 20px from the text to the close: the row gap plus this (sm 10 + 10, md 12 + 8)
             size === 'sm' ? 'mdt-ml-space-250' : 'mdt-ml-space-200',

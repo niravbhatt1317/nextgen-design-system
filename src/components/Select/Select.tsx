@@ -39,7 +39,7 @@ const OPTION_ITEM_BASE_CLASSES =
 /* every option takes 8 above and below, one line or two (Pranjal, 2026-10-16: "8 of padding top and bottom per option" -
  * what the console has drawn since) */
 const OPTION_ITEM_STYLE_CLASSES =
-  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none';
+  'mdt-rounded-[calc(var(--mdt-radius-250)_-_var(--mdt-space-100))] mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none';
 /* the option's prefix and words: they take the room the tick slot leaves and may shrink, so the words can end in "…" */
 const OPTION_LEAD_CLASSES = 'mdt-flex mdt-min-w-0 mdt-flex-1 mdt-items-center mdt-gap-space-200';
 /* THE CLOSED FIELD'S VALUE (Pranjal, 2026-10-16: "only show the selection" + "and truncate it"): the chosen label alone,
@@ -49,9 +49,9 @@ const TRIGGER_VALUE_CLASSES = 'mdt-min-w-0 mdt-flex-1 mdt-truncate mdt-text-left
  * or the window less 16 a side on a narrow screen. Past that an option ends in "…". */
 const LIST_MAX_WIDTH_CLASSES = 'mdt-max-w-[min(320px,calc(100vw_-_32px))]';
 const OPTION_ITEM_STATE_CLASSES =
-  'mdt-text-foreground hover:mdt-bg-neutral-10 disabled:mdt-pointer-events-none disabled:mdt-opacity-50';
+  'mdt-text-foreground hover:mdt-bg-neutral-10 disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled';
 const OPTION_ITEM_DATA_STATE_CLASSES =
-  'data-[disabled]:mdt-pointer-events-none data-[disabled]:mdt-opacity-50';
+  'data-[disabled]:mdt-pointer-events-none data-[disabled]:mdt-opacity-disabled';
 const SHRINK_TRANSITION_OPACITY = 'mdt-shrink-0 mdt-transition-opacity';
 const OPACITY_HIDDEN_ON_HOVER = 'mdt-opacity-0 group-hover:mdt-opacity-50';
 
@@ -245,9 +245,9 @@ export const selectTriggerVariants = cva(
      * because a placeholder inherits it otherwise. */
     'mdt-bg-background mdt-font-medium mdt-text-neutral-130',
     'mdt-transition-[border-color,box-shadow]',
-    'focus-visible:mdt-border-primary focus-visible:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
-    'data-[state=open]:mdt-border-primary data-[state=open]:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
-    'aria-expanded:mdt-border-primary aria-expanded:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+    'focus-visible:mdt-border-primary focus-visible:mdt-shadow-focus-halo focus-visible:mdt-outline-none',
+    'data-[state=open]:mdt-border-primary data-[state=open]:mdt-shadow-focus-halo',
+    'aria-expanded:mdt-border-primary aria-expanded:mdt-shadow-focus-halo',
     'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint',
     'data-[placeholder]:mdt-font-normal data-[placeholder]:mdt-text-faint',
   ],
@@ -428,7 +428,7 @@ function renderSingleSelectMode(props: {
               'mdt-relative mdt-z-50 mdt-overflow-hidden',
               'mdt-min-w-[max(8rem,var(--radix-select-trigger-width,0px))]',
               LIST_MAX_WIDTH_CLASSES,
-              'mdt-rounded-md mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-md',
+              'mdt-rounded-radius-250 mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-lg',
               'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
               'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
               'data-[state=closed]:mdt-zoom-out-95 data-[state=open]:mdt-zoom-in-95',
@@ -1970,9 +1970,9 @@ function renderMultiSelectMode(props: MultiSelectModeProps): ReactNode {
             className={cn(
               /* at least the field, as wide as its longest option, never past 320 (Pranjal, 2026-10-17) - it was held
                * to the field's width, so long names wrapped */
-              'mdt-z-50 mdt-w-max mdt-min-w-[var(--radix-popover-trigger-width)] mdt-rounded-md',
+              'mdt-z-50 mdt-w-max mdt-min-w-[var(--radix-popover-trigger-width)] mdt-rounded-radius-250',
               LIST_MAX_WIDTH_CLASSES,
-              'mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-md',
+              'mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-lg',
               'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
               'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
               'data-[state=closed]:mdt-zoom-out-95 data-[state=open]:mdt-zoom-in-95',

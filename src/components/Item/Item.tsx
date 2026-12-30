@@ -13,7 +13,7 @@ export const itemVariants = cva(
     'mdt-text-size-body-large mdt-font-medium',
     'mdt-transition-colors',
     'focus-visible:mdt-outline-none focus-visible:mdt-ring-2',
-    'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
+    'disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled',
   ],
   {
     variants: {

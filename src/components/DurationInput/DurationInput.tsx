@@ -86,7 +86,7 @@ const SEGS: { key: Seg; word: string }[] = [
    reading from the left, as a column dropped alone under a field does (the select lists read so). The plain and the
    picked looks share no class the other must beat. */
 const ROW =
-  'mdt-flex mdt-h-8 mdt-w-full mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-px-space-200 mdt-py-space-0 mdt-text-size-body mdt-leading-flat mdt-tabular-nums mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40';
+  'mdt-flex mdt-h-8 mdt-w-full mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-rounded-lg mdt-border mdt-border-solid mdt-border-transparent mdt-px-space-200 mdt-py-space-0 mdt-text-size-body mdt-leading-flat mdt-tabular-nums mdt-transition-colors mdt-focus-ring-inset';
 const ROW_PLAIN =
   'mdt-bg-transparent mdt-font-medium mdt-text-neutral-90 hover:mdt-bg-[color:hsl(var(--mdt-overlay-hover))]';
 const ROW_PICKED =
@@ -302,9 +302,9 @@ export const DurationInput = forwardRef<HTMLDivElement, DurationInputProps>(func
           InputVariants({ size, hasError }),
           /* the frame's padding given up to the segments; the focus look while any of them holds the caret */
           'mdt-cursor-text mdt-items-stretch mdt-overflow-hidden mdt-p-space-0',
-          'focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+          'focus-within:mdt-border-primary focus-within:mdt-shadow-focus-halo',
           hasError &&
-            'focus-within:mdt-border-destructive focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-destructive)/0.14)]',
+            'focus-within:mdt-border-destructive focus-within:mdt-shadow-focus-halo-danger',
           off &&
             'mdt-cursor-not-allowed mdt-bg-neutral-10 mdt-text-faint hover:mdt-border-neutral-30',
           className

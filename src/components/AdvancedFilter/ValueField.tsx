@@ -58,8 +58,7 @@ export interface ValueFieldProps {
 /* the label ink of the panel (neutral-90), at the panel's 13 */
 const QUIET = 'mdt-text-size-body mdt-leading-500 mdt-text-neutral-90';
 /* a keyboard stop wears the panel's own focus mark (the 28 box's) */
-const FOCUS =
-  'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none';
+const FOCUS = 'mdt-focus-ring';
 /* the Select's pill and its "+N", class for class (Select.tsx renderPill / renderSelectedValueDisplay) */
 const PILL =
   'mdt-select-pill mdt-inline-flex mdt-h-[22px] mdt-min-w-0 mdt-max-w-full mdt-shrink mdt-items-center mdt-gap-space-100 mdt-rounded-md mdt-bg-neutral-20 mdt-py-space-0 mdt-pl-space-200 mdt-pr-space-100 mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90';
@@ -68,7 +67,7 @@ const OVERFLOW =
 /* the Select's option row (Select.tsx OPTION_ITEM_*): 8 above and below, the words left on one line */
 const OPTION = cn(
   'mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-text-left',
-  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
+  'mdt-rounded-[calc(var(--mdt-radius-250)_-_var(--mdt-space-100))] mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
   'hover:mdt-bg-neutral-10 focus-visible:mdt-bg-neutral-10',
   /* a picked row keeps its pale ground under the keyboard too, so the keyboard's place is an inner line */
   'focus-visible:mdt-shadow-[inset_0_0_0_1px_hsl(var(--mdt-primary))]'
@@ -210,7 +209,7 @@ export function ValueField({ label, options, value, onChange, className }: Value
           'mdt-group mdt-relative',
           selectTriggerVariants({ size: 'sm' }),
           /* the field lights for its door alone: a chip's ✕ shows its own focus */
-          '[&:has([role=combobox]:focus-visible)]:mdt-border-primary [&:has([role=combobox]:focus-visible)]:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+          '[&:has([role=combobox]:focus-visible)]:mdt-border-primary [&:has([role=combobox]:focus-visible)]:mdt-shadow-focus-halo',
           className
         )}
         data-filter-value=""
@@ -252,7 +251,7 @@ export function ValueField({ label, options, value, onChange, className }: Value
                   <button
                     type="button"
                     aria-label={'Remove ' + v}
-                    className="mdt-pointer-events-auto mdt-ml-space-050 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-inherit hover:mdt-text-neutral-130 focus-visible:mdt-outline focus-visible:mdt-outline-1 focus-visible:mdt-outline-primary"
+                    className="mdt-focus-ring-inset mdt-pointer-events-auto mdt-ml-space-050 mdt-cursor-pointer mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-inherit hover:mdt-text-neutral-130"
                     /* a press while the list is open leaves the focus in the list */
                     onMouseDown={(e) => {
                       if (open) e.preventDefault();
@@ -301,7 +300,7 @@ export function ValueField({ label, options, value, onChange, className }: Value
           className={cn(
             /* at least the field, never under 352 so the header keeps to one line, never past the window */
             'mdt-z-50 mdt-flex mdt-w-[max(var(--radix-popover-trigger-width),22rem)] mdt-max-w-[calc(100vw_-_32px)] mdt-flex-col',
-            'mdt-rounded-md mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-md',
+            'mdt-rounded-radius-250 mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-lg',
             'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
             'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
             'data-[state=closed]:mdt-zoom-out-95 data-[state=open]:mdt-zoom-in-95',

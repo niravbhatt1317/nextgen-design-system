@@ -117,3 +117,10 @@ export const FOCUS_STEPS = Object.keys(FOCUS_SCALE) as FocusStep[];
 
 /** The two classes a part uses to draw keyboard focus. Written by hand in `globals.css`. */
 export const FOCUS_CLASSES = ['focus-ring', 'focus-ring-inset'] as const;
+
+/**
+ * The halo as box-shadow utilities: `mdt-shadow-focus-halo` and its error twin. They are named keys
+ * because Tailwind reads an arbitrary `var()` after `shadow-` as a shadow colour, which compiles and
+ * paints nothing.
+ */
+export const FOCUS_SHADOW_KEYS = ['focus-halo', 'focus-halo-danger'] as const;

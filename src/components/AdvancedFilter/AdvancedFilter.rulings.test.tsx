@@ -67,13 +67,9 @@ describe('AdvancedFilter - the one-second light', () => {
     render(<Host />);
     const classes = panel().className;
     expect(classes).toContain('mdt-transition-shadow');
-    expect(classes).toContain(
-      'data-[nudge]:mdt-shadow-[0_0_0_4px_hsl(var(--mdt-nudge)/0.12),0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]'
-    );
+    expect(classes).toContain('data-[nudge]:mdt-shadow-nudge');
     /* the panel's own shadow stays, so it does not drop while lit */
-    expect(classes).toContain(
-      'mdt-shadow-[0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]'
-    );
+    expect(classes).toContain('mdt-shadow-lg');
     expect(classes).not.toContain('data-[nudge]:mdt-border');
     expect(classes).not.toMatch(/mdt-outline/);
   });

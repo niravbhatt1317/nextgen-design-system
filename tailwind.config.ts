@@ -348,6 +348,14 @@ const config: Config = {
         md: 'var(--mdt-shadow-md)',
         lg: 'var(--mdt-shadow-lg)',
         xl: 'var(--mdt-shadow-xl)',
+        // A field's focus halo, and the red one it takes in error. Named keys, not
+        // `shadow-[var(...)]`: Tailwind reads an arbitrary `var()` after `shadow-`
+        // as a shadow COLOUR, so that spelling compiles and paints nothing.
+        'focus-halo': 'var(--mdt-focus-halo)',
+        'focus-halo-danger': 'var(--mdt-focus-halo-danger)',
+        // The filter panel's one-second light: a 4px glow in the nudge colour over
+        // the floating shadow. A named key for the same reason as the halo.
+        nudge: '0 0 0 4px hsl(var(--mdt-nudge) / 0.12), var(--mdt-shadow-lg)',
       },
       // Layering. Named intent instead of `z-50` everywhere - see globals.css
       // for why a tooltip sits above a modal.

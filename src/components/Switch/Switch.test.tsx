@@ -255,7 +255,7 @@ describe('MotadataSwitch', () => {
       const switchElement = screen.getByRole('switch');
       // Check that disabled pseudo-class variants are in the className
       expect(switchElement).toHaveClass('disabled:mdt-cursor-not-allowed');
-      expect(switchElement).toHaveClass('disabled:mdt-opacity-50');
+      expect(switchElement).toHaveClass('disabled:mdt-opacity-disabled');
     });
 
     it('cannot be toggled when disabled', async () => {

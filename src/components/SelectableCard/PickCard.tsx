@@ -72,7 +72,7 @@ const PickCard = forwardRef<HTMLButtonElement, PickCardProps>(function PickCard(
         'mdt-group mdt-relative mdt-box-border mdt-flex mdt-w-full mdt-min-w-0 mdt-cursor-pointer mdt-select-none mdt-flex-col mdt-gap-space-150',
         'mdt-rounded-xl mdt-border mdt-border-solid mdt-bg-background mdt-p-space-350 mdt-text-left mdt-font-[inherit] mdt-text-foreground',
         'mdt-transition-[border-color,box-shadow] mdt-duration-100 hover:mdt-bg-secondary',
-        'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
+        'mdt-focus-ring',
         SELECTABLE_CARD_EDGE.rest,
         SELECTABLE_CARD_EDGE.hover,
         className

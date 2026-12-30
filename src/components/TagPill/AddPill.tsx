@@ -38,10 +38,10 @@ const ADD_PILL_CLASSES = [
   'mdt-border mdt-border-dashed mdt-border-neutral-40 mdt-bg-transparent',
   'mdt-cursor-pointer mdt-whitespace-nowrap mdt-text-size-body-small mdt-font-medium mdt-text-neutral-90',
   'mdt-transition-colors hover:mdt-bg-neutral-10 hover:mdt-text-neutral-110',
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
+  'mdt-focus-ring',
   // Not in the console's AddChip (it had no disabled state); TagPill's disabled look, so a
   // button that cannot be pressed does not look pressable.
-  'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
+  'disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled',
 ];
 
 /** The console's plus, at its 10px. */

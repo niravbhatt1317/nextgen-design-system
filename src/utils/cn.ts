@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
 import { LEADING_NAMED_STEPS } from '@/styles/leading';
-import { BORDER_WIDTH_KEYS, OPACITY_KEYS, RADIUS_STEPS } from '@/styles/shape';
+import { BORDER_WIDTH_KEYS, FOCUS_SHADOW_KEYS, OPACITY_KEYS, RADIUS_STEPS } from '@/styles/shape';
 import { TRACKING_STEPS } from '@/styles/tracking';
 import { SPACE_STEPS } from '@/styles/spacing';
 import { TYPE_STEPS } from '@/styles/type';
@@ -66,6 +66,9 @@ const twMerge = extendTailwindMerge({
       leading: [{ leading: [...LEADING_NAMED_STEPS] }],
       // `caps` is not a name the merger knows as a letter spacing.
       tracking: [{ tracking: [...TRACKING_STEPS] }],
+      // A field's halo is a box shadow the merger has no name for; without this it and a
+      // `shadow-none` would both survive.
+      shadow: [{ shadow: [...FOCUS_SHADOW_KEYS, 'nudge'] }],
     },
   },
 });

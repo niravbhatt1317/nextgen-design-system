@@ -30,8 +30,7 @@ export const InputVariants = cva(
     'file:mdt-border-0 file:mdt-bg-transparent file:mdt-text-size-body-large file:mdt-font-medium',
     'placeholder:mdt-font-normal placeholder:mdt-text-faint',
     'hover:mdt-border-primary',
-    'focus:mdt-border-primary focus-visible:mdt-outline-none ' +
-      'focus:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+    'focus:mdt-border-primary focus-visible:mdt-outline-none ' + 'focus:mdt-shadow-focus-halo',
     'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint disabled:hover:mdt-border-neutral-30',
   ],
   {
@@ -52,7 +51,7 @@ export const InputVariants = cva(
       hasError: {
         true:
           'mdt-border-destructive hover:mdt-border-destructive focus:mdt-border-destructive ' +
-          'focus:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-destructive)/0.14)]',
+          'focus:mdt-shadow-focus-halo-danger',
         false: '',
       },
     },
@@ -209,7 +208,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
                 onClear?.();
                 own.current?.focus();
               }}
-              className="mdt-absolute mdt-right-1.5 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90 focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-primary"
+              className="mdt-focus-ring-inset mdt-absolute mdt-right-1.5 mdt-inline-flex mdt-h-5 mdt-w-5 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-faint hover:mdt-bg-neutral-20 hover:mdt-text-neutral-90"
             >
               <Icon name="x" size={14} aria-hidden />
             </button>

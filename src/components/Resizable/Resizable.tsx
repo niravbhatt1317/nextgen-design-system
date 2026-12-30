@@ -80,7 +80,7 @@ const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
         // Hover area for easier grabbing (horizontal layout)
         'after:mdt-absolute after:mdt-inset-y-0 after:mdt-left-1/2 after:mdt-w-1 after:-mdt-translate-x-1/2',
         // Focus styles
-        'focus-visible:mdt-outline-none focus-visible:mdt-ring-1 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-1',
+        'mdt-focus-ring',
         // Horizontal separator line (aria-orientation=horizontal means vertical panel layout)
         '[&[aria-orientation=horizontal]]:mdt-h-px',
         '[&[aria-orientation=horizontal]]:mdt-w-full',

@@ -147,7 +147,16 @@ export function shippedTypeClasses(): string[] {
 const TAILWIND_RADIUS_KEYS = ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const;
 
 /** The six elevation steps. `shadow` alone is the default, `sm`. */
-const SHADOW_KEYS = ['none', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SHADOW_KEYS = [
+  'none',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  'focus-halo',
+  'focus-halo-danger',
+] as const;
 
 /** Tailwind's own border widths and the opacity steps products are most likely to have written. */
 const TAILWIND_BORDER_WIDTH_KEYS = ['0', '2'] as const;

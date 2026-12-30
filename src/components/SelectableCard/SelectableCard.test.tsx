@@ -186,18 +186,17 @@ describe('tiles', () => {
     expect(aws).toHaveAccessibleDescription('Public cloud');
   });
 
-  it('the dot is 15 in the corner, its ring 4.5 on the chosen tile only', () => {
+  it('the dot is 15 in the corner, and fills with a 6px centre on the chosen tile only', () => {
     render(<Tiles />);
     const chosen = dotOf(screen.getByRole('radio', { name: 'AWS' }));
-    expect(chosen).toHaveClass(
-      'mdt-size-[15px]',
-      'mdt-right-2.5',
-      'mdt-top-2.5',
-      'mdt-border-[4.5px]'
-    );
+    expect(chosen).toHaveClass('mdt-size-[15px]', 'mdt-right-2.5', 'mdt-top-2.5');
+    // chosen: the mark fills and shows a dot of the ground, not a thickened border
+    expect(chosen).toHaveClass('mdt-bg-foreground', 'mdt-border-width-mark');
+    expect(chosen.querySelector('.mdt-size-space-150')).not.toBeNull();
     const plain = dotOf(screen.getByRole('radio', { name: 'OCI' }));
-    expect(plain).toHaveClass('mdt-size-[15px]');
-    expect(plain).not.toHaveClass('mdt-border-[4.5px]');
+    expect(plain).toHaveClass('mdt-size-[15px]', 'mdt-border-width-mark');
+    expect(plain).not.toHaveClass('mdt-bg-foreground');
+    expect(plain.querySelector('.mdt-size-space-150')).toBeNull();
   });
 
   it('leaves a card that is not a tile untouched', () => {

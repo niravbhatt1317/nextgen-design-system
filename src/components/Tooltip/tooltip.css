@@ -4,7 +4,7 @@
 .tt-li::before {
   content: '•';
   margin-right: var(--mdt-space-150);
-  opacity: 0.55;
+  opacity: var(--mdt-opacity-dimmed);
 }
 .tt-list {
   scrollbar-width: thin;

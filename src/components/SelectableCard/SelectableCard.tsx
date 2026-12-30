@@ -56,7 +56,7 @@ const COLUMNS = {
  * more so could we make provider type user friendly, clean and attractive"): the same card re-flowed - the mark on top,
  * the name and its one faint word centred under it, the dot in the top-right corner (a tile has no title line for it
  * to sit on). 12 down and 10 across inside, the parts 8 apart, at the console card's SMALL size - the name 13, corners
- * 10, the dot 15 (its chosen ring 4.5). Each part reads its class from here, so a card that is not a tile reads the
+ * 10, the dot 15. Each part reads its class from here, so a card that is not a tile reads the
  * empty set and nothing else changes. */
 const TILE = {
   card: 'mdt-rounded-[10px] mdt-px-space-250 mdt-py-space-300',
@@ -67,7 +67,6 @@ const TILE = {
   // no leading of its own: it had a 1.45 ratio (17.4px on 12), which is the 18 step the base already gives
   desc: 'mdt-max-w-full mdt-truncate',
   control: 'mdt-absolute mdt-right-2.5 mdt-top-2.5 mdt-m-space-0 mdt-size-[15px]',
-  controlOn: 'mdt-border-[4.5px]',
 };
 const NOT_TILE: Record<keyof typeof TILE, undefined> = {
   card: undefined,
@@ -77,7 +76,6 @@ const NOT_TILE: Record<keyof typeof TILE, undefined> = {
   title: undefined,
   desc: undefined,
   control: undefined,
-  controlOn: undefined,
 };
 
 /** The three edges, each a 1px border plus a 0.5px inset ring of the same colour. */
@@ -103,16 +101,20 @@ const Control = ({
     aria-hidden
     className={cn(
       'mdt-ml-space-200 mdt-mt-space-050 mdt-inline-flex mdt-size-4 mdt-shrink-0 mdt-items-center mdt-justify-center',
-      'mdt-border-[1.5px] mdt-border-input mdt-bg-background mdt-text-background',
-      'mdt-transition-[border-color,border-width,background-color] mdt-duration-100',
+      'mdt-border-width-mark mdt-border-input mdt-bg-background mdt-text-background',
+      'mdt-transition-[border-color,background-color] mdt-duration-100',
       'group-hover:mdt-border-faint',
       radio ? 'mdt-rounded-full' : 'mdt-rounded',
       on && 'mdt-border-foreground group-hover:mdt-border-foreground',
-      on && (radio ? 'mdt-border-[5px]' : 'mdt-bg-foreground'),
+      // Chosen: the mark fills, and a radio shows a 6px dot of the ground in its middle. It used to
+      // be drawn by thickening the border to 5px until only the middle showed, which left the dot's
+      // size to whatever the box and the border happened to subtract to (Nirav, 2026-12-28).
+      on && 'mdt-bg-foreground',
       className
     )}
   >
     {!radio && on && <Icon name="check" size={12} strokeWidth={2.5} />}
+    {radio && on && <span className="mdt-size-space-150 mdt-rounded-full mdt-bg-background" />}
   </span>
 );
 
@@ -259,7 +261,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
         'mdt-group mdt-relative mdt-flex mdt-min-w-0 mdt-cursor-pointer mdt-select-none mdt-flex-col mdt-gap-space-150',
         'mdt-rounded-xl mdt-border mdt-bg-background mdt-p-space-300 mdt-text-left mdt-text-foreground',
         'mdt-transition-[border-color,box-shadow] mdt-duration-100',
-        'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
+        'mdt-focus-ring',
         on ? EDGE.chosen : [EDGE.rest, EDGE.hover],
         chip && 'mdt-inline-flex mdt-w-auto mdt-flex-row mdt-items-center',
         off && 'mdt-pointer-events-none mdt-opacity-50',
@@ -331,11 +333,7 @@ const SelectableCard = forwardRef<HTMLDivElement, SelectableCardProps>(function 
             </span>
           )}
         </span>
-        <Control
-          radio={radio}
-          on={on}
-          className={cn(face.control, on && radio && face.controlOn)}
-        />
+        <Control radio={radio} on={on} className={face.control} />
       </span>
       {children !== undefined && children !== null && children !== false && (
         <span className="mdt-mt-auto mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-150 mdt-pt-space-050">

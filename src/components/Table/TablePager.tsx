@@ -14,7 +14,7 @@ import type { TableLoadMoreProps, TablePagerProps } from './Table.types';
 const fmt = (n: number) => n.toLocaleString('en-US');
 
 const CONTROL =
-  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-text-size-body mdt-font-medium mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 disabled:mdt-cursor-default disabled:mdt-opacity-[0.45] disabled:hover:mdt-border-neutral-30 disabled:hover:mdt-bg-background';
+  'mdt-inline-flex mdt-h-8 mdt-items-center mdt-justify-center mdt-gap-space-150 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-bg-background mdt-text-size-body mdt-font-medium mdt-text-neutral-90 hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10 disabled:mdt-cursor-default disabled:mdt-opacity-disabled disabled:hover:mdt-border-neutral-30 disabled:hover:mdt-bg-background';
 
 /**
  * The pager on the card's foot: the count on the left, rows per page, first,
@@ -109,7 +109,7 @@ function TablePager({
           className={cn(
             CONTROL,
             /* the typed page wears the reading ink at 14, as every field's value (Pranjal, 2026-09-27) */
-            'mdt-w-11 mdt-text-center mdt-text-size-body-large mdt-tabular-nums mdt-text-neutral-130 mdt-outline-none focus:mdt-border-neutral-90'
+            'mdt-w-11 mdt-text-center mdt-text-size-body-large mdt-tabular-nums mdt-text-neutral-130 mdt-outline-none focus:mdt-border-primary focus:mdt-shadow-focus-halo'
           )}
           value={typed}
           inputMode="numeric"

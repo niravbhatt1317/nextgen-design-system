@@ -327,7 +327,7 @@ export const Banner = ({
                 'mdt-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-items-center mdt-justify-center',
                 'mdt-rounded-md mdt-transition-colors',
                 'mdt-text-feedback-text/70 hover:mdt-bg-feedback-text/10 hover:mdt-text-feedback-text',
-                'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+                'mdt-focus-ring'
               )}
             >
               <Icon name="tabler-x" size="sm" aria-hidden />

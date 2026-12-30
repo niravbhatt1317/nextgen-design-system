@@ -59,7 +59,7 @@ export const ToastPromo = ({
             'mdt-mt-space-050 mdt-shrink-0 mdt-rounded-sm mdt-p-space-050',
             'mdt-text-muted-foreground hover:mdt-bg-muted hover:mdt-text-foreground',
             'mdt-transition-colors',
-            'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+            'mdt-focus-ring'
           )}
           data-testid="toast-promo-close"
         >
@@ -101,7 +101,7 @@ export const ToastPromo = ({
             'mdt-text-size-body-small mdt-font-medium mdt-text-foreground',
             'hover:mdt-bg-muted',
             'mdt-transition-colors',
-            'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+            'mdt-focus-ring'
           )}
           data-testid="toast-promo-action"
         >

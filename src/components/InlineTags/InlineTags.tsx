@@ -25,8 +25,7 @@ import type { InlineTagsProps } from './InlineTags.types';
  */
 
 /** The keyboard ring every control in the row wears. */
-const FOCUS_RING =
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring';
+const FOCUS_RING = 'mdt-focus-ring';
 
 /** The info badge's ink: azure-60 in light, #7FB2E0 in dark - the mock's blue in both themes. */
 const ADD_CLASSES = [
@@ -40,7 +39,7 @@ const ADD_CLASSES = [
 /** The popover's surface; the halo is the AdvancedFilter's "finish or close me" light. */
 const POP_CLASSES = [
   'mdt-w-auto mdt-p-space-0 mdt-transition-shadow',
-  'data-[nudge]:mdt-shadow-[0_0_0_4px_hsl(var(--mdt-nudge)/0.12),0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]',
+  'data-[nudge]:mdt-shadow-nudge',
 ];
 
 /** The popover variant's door: the tags in a row, or the quiet "Add tags". */

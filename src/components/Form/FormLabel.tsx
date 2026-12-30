@@ -10,7 +10,7 @@ import type { FormLabelProps } from './Form.types';
 export const formLabelVariants = cva(
   [
     'mdt-text-size-body-large mdt-leading-flat',
-    'peer-disabled:mdt-cursor-not-allowed peer-disabled:mdt-opacity-70',
+    'peer-disabled:mdt-cursor-not-allowed peer-disabled:mdt-opacity-disabled',
   ],
   {
     variants: {

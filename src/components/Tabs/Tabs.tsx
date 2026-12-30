@@ -56,6 +56,11 @@ interface TabsListContextValue {
   hairline: boolean;
 }
 
+/**
+ * Keyboard focus for everything in a tab strip: the ring drawn inside the edge. Tabs butt against
+ * each other and against the strip, so a ring drawn outside would land on a neighbour.
+ */
+const FOCUS_INSIDE = 'mdt-focus-ring-inset';
 /** The type and the hairline, set once on the TabsList, read by every trigger inside it. */
 const TabsListContext = createContext<TabsListContextValue>({ type: 'underline', hairline: true });
 
@@ -80,7 +85,7 @@ const FIRST_TAB_ON_EDGE = cn(
  * 2026-10-23), 2 between chips. */
 const listClass = (type: TabsType, hairline: boolean): string => {
   if (type === 'filled') {
-    return 'mdt-inline-flex mdt-h-10 mdt-items-center mdt-gap-space-050 mdt-rounded-[8px] mdt-bg-neutral-20 mdt-px-space-100 mdt-py-space-0';
+    return 'mdt-inline-flex mdt-h-10 mdt-items-center mdt-gap-space-050 mdt-rounded-radius-200 mdt-bg-neutral-20 mdt-px-space-100 mdt-py-space-0';
   }
   return cn(
     hairline
@@ -103,7 +108,7 @@ const TRIGGER_BASE = cn(
   'hover:mdt-text-neutral-90',
   'data-[state=active]:mdt-text-primary data-[state=active]:hover:mdt-text-primary',
   'disabled:mdt-cursor-not-allowed disabled:mdt-text-neutral-40',
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-1 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40'
+  FOCUS_INSIDE
 );
 
 /* THE ACTIVE LINE IS THE LABEL'S WIDTH (option B, Pranjal 2026-10-14). Drawn
@@ -131,10 +136,10 @@ const triggerClass = (type: TabsType, hairline: boolean): string => {
      * (K-Tabs-11). Hover: primary at 4% (K-Tabs-04); the active chip stays
      * the paper. */
     return cn(
-      'mdt-h-8 mdt-rounded-[5px] mdt-bg-transparent mdt-px-space-250',
+      'mdt-h-8 mdt-rounded-[calc(var(--mdt-radius-200)_-_var(--mdt-space-100))] mdt-bg-transparent mdt-px-space-250',
       'hover:mdt-bg-primary/[0.04]',
       'data-[state=active]:mdt-bg-background data-[state=active]:mdt-font-medium data-[state=active]:hover:mdt-bg-background',
-      'data-[state=active]:mdt-shadow-[0_1px_2px_rgba(29,43,62,0.10),0_0_0_1px_rgba(29,43,62,0.04)]',
+      'data-[state=active]:mdt-shadow-sm',
       'disabled:mdt-bg-transparent'
     );
   }
@@ -403,7 +408,7 @@ const TabsTrigger = forwardRef<ElementRef<typeof TabsPrimitive.Trigger>, TabsTri
             '[[data-state=active]+&]:mdt-pointer-events-auto [[data-state=active]+&]:mdt-opacity-100',
             // Keyboard users never hover, so tabbing to it has to reveal it too.
             'focus-visible:mdt-pointer-events-auto focus-visible:mdt-opacity-100',
-            'focus-visible:mdt-outline-none focus-visible:mdt-ring-1 focus-visible:mdt-ring-blue-40'
+            FOCUS_INSIDE
           )}
           data-testid="tab-close"
         >
@@ -430,7 +435,7 @@ const TabsAdd = forwardRef<HTMLButtonElement, TabsAddProps>(
         'mdt-inline-flex mdt-size-8 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-sm',
         'mdt-text-neutral-70 hover:mdt-bg-neutral-20 hover:mdt-text-primary',
         'mdt-transition-colors',
-        'focus-visible:mdt-outline-none focus-visible:mdt-ring-1 focus-visible:mdt-ring-inset focus-visible:mdt-ring-blue-40',
+        FOCUS_INSIDE,
         className
       )}
       data-testid="tab-add"
@@ -449,14 +454,7 @@ TabsAdd.displayName = 'TabsAdd';
  */
 const TabsContent = forwardRef<ElementRef<typeof TabsPrimitive.Content>, TabsContentProps>(
   ({ className, ...props }, ref) => (
-    <TabsPrimitive.Content
-      ref={ref}
-      className={cn(
-        'focus-visible:mdt-outline-none focus-visible:mdt-ring-1 focus-visible:mdt-ring-blue-40',
-        className
-      )}
-      {...props}
-    />
+    <TabsPrimitive.Content ref={ref} className={cn(FOCUS_INSIDE, className)} {...props} />
   )
 );
 TabsContent.displayName = 'TabsContent';

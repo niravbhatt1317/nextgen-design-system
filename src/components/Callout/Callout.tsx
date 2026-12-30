@@ -216,7 +216,7 @@ const Callout = forwardRef<HTMLDivElement, CalloutProps>(
               LINE_BOX[size],
               'mdt-w-5 mdt-rounded-sm',
               'mdt-text-feedback-text/70 hover:mdt-text-feedback-text',
-              'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+              'mdt-focus-ring'
             )}
           >
             <Icon name="x" className={ICON_SIZE[size]} aria-hidden />

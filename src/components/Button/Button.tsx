@@ -20,9 +20,8 @@ export const buttonVariants = cva(
     'mdt-whitespace-nowrap mdt-rounded-lg mdt-border mdt-border-transparent',
     'mdt-text-size-body mdt-font-medium mdt-leading-500',
     'mdt-transition-colors mdt-duration-150',
-    'focus-visible:mdt-outline-none',
-    'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
-    'aria-disabled:mdt-pointer-events-none aria-disabled:mdt-opacity-50',
+    'disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled',
+    'aria-disabled:mdt-pointer-events-none aria-disabled:mdt-opacity-disabled',
     '[&_svg]:mdt-pointer-events-none [&_svg]:mdt-size-4 [&_svg]:mdt-shrink-0',
   ].join(' '),
   {
@@ -107,17 +106,14 @@ const SQUARE: Record<ButtonSize, string> = {
 };
 
 /**
- * The focus edge.
+ * Keyboard focus: the ring every pressed part takes, 2px in the focus colour at a 2px gap.
  *
- * The button's own edge takes a muted blue and doubles to 2, and the fill lifts
- * to its hover step. Nothing is drawn outside the button, so the ring can never
- * touch a neighbour and the layout never moves. Two gentle signals rather than
- * one loud one — a bright ring around a 32px control shouts.
+ * Until 2026-12-29 the button lit its own edge in blue-40 instead and drew nothing outside itself.
+ * That edge measured 2.56:1 against white, under the 3:1 a focus mark needs, and it made the button
+ * the one pressed part that did not look focused the way the rest do. Nirav ruled it onto the ring
+ * from pictures of all six variants. The fill still lifts to its hover step.
  */
-const FOCUS = [
-  'focus-visible:mdt-border-blue-40',
-  'focus-visible:mdt-shadow-[inset_0_0_0_1px_hsl(var(--mdt-blue-40))]',
-].join(' ');
+const FOCUS = 'mdt-focus-ring';
 
 /** Held on (`active`): the variants whose pressed face is not the neutral wash. */
 const HELD: Partial<Record<ButtonVariant, string>> = {

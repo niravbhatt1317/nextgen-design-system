@@ -114,7 +114,7 @@ export interface CodeWellProps extends Omit<
 }
 
 const CONTROL =
-  'mdt-rounded-sm mdt-px-space-200 mdt-py-space-100 mdt-text-size-body-small mdt-font-medium mdt-transition-colors focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring';
+  'mdt-rounded-sm mdt-px-space-200 mdt-py-space-100 mdt-text-size-body-small mdt-font-medium mdt-transition-colors mdt-focus-ring';
 
 const CONTROL_SURFACE: Record<CodeWellSurface, string> = {
   light: 'mdt-text-muted-foreground hover:mdt-bg-background hover:mdt-text-foreground',

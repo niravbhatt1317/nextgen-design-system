@@ -66,7 +66,7 @@ export const uploadVariants = cva(
         // fill shouts about a wrong file type.
         error: 'mdt-border-destructive mdt-bg-background mdt-text-muted-foreground',
         disabled:
-          'mdt-border-neutral-50 mdt-bg-background mdt-text-muted-foreground mdt-opacity-45',
+          'mdt-border-neutral-50 mdt-bg-background mdt-text-muted-foreground mdt-opacity-disabled',
       },
     },
     defaultVariants: { state: 'rest' },
@@ -113,7 +113,7 @@ const OVERLAY_ACTION = cn(
   'mdt-text-size-body-large mdt-font-medium mdt-text-foreground mdt-shadow-sm',
   'mdt-transition-[background-color,border-color,box-shadow] mdt-duration-150',
   'hover:mdt-border-neutral-100 hover:mdt-bg-muted hover:mdt-shadow-md',
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2'
+  'mdt-focus-ring'
 );
 
 /**
