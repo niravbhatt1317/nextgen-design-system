@@ -57,7 +57,19 @@ const PRIMITIVE_FAMILIES = new Set([
 ]);
 
 /** Non-colour scales: a finished value with its unit, never a triplet. */
-const SCALE_FAMILIES = new Set(['space', 'radius', 'shadow', 'z']);
+const SCALE_FAMILIES = new Set(['space', 'radius', 'shadow', 'z', 'opacity']);
+
+/**
+ * Scale tokens whose family is two words, or shares its first word with a colour. `--mdt-border`
+ * is a colour and `--mdt-border-width-hairline` is a length; `--mdt-focus-color` is a colour and
+ * `--mdt-focus-gap` is a length. The first word alone cannot tell them apart.
+ */
+const SCALE_PREFIXES = [
+  ['border-width-', 'border-width'],
+  ['focus-width', 'focus'],
+  ['focus-gap', 'focus'],
+  ['focus-halo', 'focus'],
+];
 
 const DECLARATION =
   /^[ \t]*(--mdt-[a-z0-9-]+)[ \t]*:[ \t]*([^;]+);(?:[ \t]*\/\*[ \t]*(.*?)[ \t]*\*\/)?/gim;
@@ -67,6 +79,8 @@ function familyOf(name) {
   const bare = name.replace(/^--mdt-/, '');
   const stem = bare.replace(/-\d+$/, '');
   if (PRIMITIVE_FAMILIES.has(stem)) return { tier: 'primitive', family: stem };
+  const prefixed = SCALE_PREFIXES.find(([prefix]) => bare.startsWith(prefix));
+  if (prefixed) return { tier: 'scale', family: prefixed[1] };
   const head = bare.split('-')[0];
   if (SCALE_FAMILIES.has(head)) return { tier: 'scale', family: head };
   return { tier: 'semantic', family: head };

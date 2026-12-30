@@ -167,7 +167,7 @@ describe('Toggle', () => {
     it('has disabled opacity class', () => {
       render(<Toggle disabled>Disabled</Toggle>);
       const toggle = screen.getByRole('button');
-      expect(toggle).toHaveClass('disabled:mdt-opacity-50');
+      expect(toggle).toHaveClass('disabled:mdt-opacity-disabled');
     });
 
     it('has disabled pointer events class', () => {
@@ -216,7 +216,7 @@ describe('Toggle', () => {
     it('has focus ring classes', () => {
       render(<Toggle>Toggle</Toggle>);
       const toggle = screen.getByRole('button');
-      expect(toggle).toHaveClass('focus-visible:mdt-ring-2');
+      expect(toggle).toHaveClass('mdt-focus-ring');
     });
   });
 

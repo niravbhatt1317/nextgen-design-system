@@ -20,8 +20,8 @@ export const comboboxTriggerVariants = cva(
     'mdt-rounded-md',
     'mdt-bg-background mdt-text-foreground',
     'mdt-transition-colors',
-    'focus:mdt-outline-none',
-    'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
+    'focus:mdt-outline-none focus-visible:mdt-border-primary focus-visible:mdt-shadow-focus-halo',
+    'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint',
     '[&>span]:mdt-line-clamp-1',
   ],
   {
@@ -283,7 +283,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                     <button
                       type="button"
                       onClick={handleClear}
-                      className="mdt-flex mdt-h-4 mdt-w-4 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-opacity-50 hover:mdt-opacity-100 focus:mdt-opacity-100 focus:mdt-outline-none"
+                      className="mdt-focus-ring-inset mdt-flex mdt-h-4 mdt-w-4 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-opacity-50 hover:mdt-opacity-100 focus:mdt-opacity-100"
                       aria-label="Clear selection"
                     >
                       <Icon name="x" size="xs" aria-hidden />
@@ -306,8 +306,8 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                 e.preventDefault();
               }}
               className={cn(
-                'mdt-z-50 mdt-w-[var(--radix-popover-trigger-width)] mdt-rounded-md',
-                'mdt-border mdt-bg-popover mdt-p-space-0 mdt-text-popover-foreground mdt-shadow-md',
+                'mdt-z-50 mdt-w-[var(--radix-popover-trigger-width)] mdt-rounded-radius-250',
+                'mdt-border mdt-bg-popover mdt-p-space-0 mdt-text-popover-foreground mdt-shadow-lg',
                 'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
                 'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
                 'data-[state=closed]:mdt-zoom-out-95 data-[state=open]:mdt-zoom-in-95',
@@ -316,7 +316,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
               )}
             >
               <CommandPrimitive
-                className="mdt-flex mdt-h-full mdt-w-full mdt-flex-col mdt-overflow-hidden mdt-rounded-md mdt-bg-popover mdt-text-popover-foreground"
+                className="mdt-flex mdt-h-full mdt-w-full mdt-flex-col mdt-overflow-hidden mdt-rounded-[inherit] mdt-bg-popover mdt-text-popover-foreground"
                 shouldFilter={false}
               >
                 <div className="mdt-flex mdt-items-center mdt-border-b mdt-px-space-300">
@@ -328,7 +328,7 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                       'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300',
                       'mdt-text-size-body-large mdt-outline-none',
                       'placeholder:mdt-text-muted-foreground',
-                      'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50'
+                      'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint'
                     )}
                   />
                 </div>
@@ -359,11 +359,11 @@ const ComboboxInList = forwardRef<HTMLButtonElement, ComboboxProps>(
                         }}
                         {...(option.disabled ? { disabled: true } : {})}
                         className={cn(
-                          'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm',
+                          'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-[calc(var(--mdt-radius-250)_-_var(--mdt-space-100))]',
                           'mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-outline-none',
                           'mdt-text-foreground',
                           'hover:mdt-bg-neutral-10',
-                          "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-50",
+                          "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-disabled",
                           'aria-selected:mdt-bg-neutral-10',
                           /* the picked option on the pale ground in every state, the highlight under the pointer
                            * or the keys stays grey (Pranjal, 2026-10-21: every selection looks the same) */

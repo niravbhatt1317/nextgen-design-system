@@ -2,6 +2,7 @@ import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 
 import { LEADING_NAMED_STEPS } from '@/styles/leading';
+import { BORDER_WIDTH_KEYS, FOCUS_SHADOW_KEYS, OPACITY_KEYS, RADIUS_STEPS } from '@/styles/shape';
 import { TRACKING_STEPS } from '@/styles/tracking';
 import { SPACE_STEPS } from '@/styles/spacing';
 import { TYPE_STEPS } from '@/styles/type';
@@ -47,7 +48,17 @@ import { TYPE_STEPS } from '@/styles/type';
 const twMerge = extendTailwindMerge({
   prefix: 'mdt-',
   extend: {
-    theme: { spacing: [...SPACE_STEPS] },
+    // The shape steps go in as THEME values, the same door spacing uses: the merger then knows
+    // `mdt-rounded-radius-200` is a radius, `mdt-border-width-strong` a border width and
+    // `mdt-opacity-disabled` an opacity, on every side and corner each family has, without a
+    // class group being spelled out for each. Without these, a size's corner and a shape's corner
+    // would both survive one `cn()` call. Measured in cn.test.ts.
+    theme: {
+      spacing: [...SPACE_STEPS],
+      borderRadius: [...RADIUS_STEPS],
+      borderWidth: [...BORDER_WIDTH_KEYS],
+      opacity: [...OPACITY_KEYS],
+    },
     classGroups: {
       'font-size': [{ text: [...TYPE_STEPS] }],
       // The numbered leading steps already read as lengths. `flat` does not, so
@@ -55,6 +66,9 @@ const twMerge = extendTailwindMerge({
       leading: [{ leading: [...LEADING_NAMED_STEPS] }],
       // `caps` is not a name the merger knows as a letter spacing.
       tracking: [{ tracking: [...TRACKING_STEPS] }],
+      // A field's halo is a box shadow the merger has no name for; without this it and a
+      // `shadow-none` would both survive.
+      shadow: [{ shadow: [...FOCUS_SHADOW_KEYS, 'nudge'] }],
     },
   },
 });

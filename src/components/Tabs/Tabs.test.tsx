@@ -381,7 +381,7 @@ describe('filled geometry (K-Tabs-09 to 11)', () => {
     render(three('filled'));
     expect(list()).toHaveClass(
       'mdt-h-10',
-      'mdt-rounded-[8px]',
+      'mdt-rounded-radius-200',
       'mdt-bg-neutral-20',
       'mdt-px-space-100',
       'mdt-py-space-0',
@@ -391,17 +391,21 @@ describe('filled geometry (K-Tabs-09 to 11)', () => {
     expect(list()).not.toHaveClass('mdt-px-[3.5px]');
   });
 
-  it('draws a 32 chip, the regular button height, with corners 5 and 10 at the sides', () => {
+  it('draws a 32 chip, the regular button height, its corner the 8 of the track less the 4 between them, and 10 at the sides', () => {
     render(three('filled'));
-    expect(tab('Grants')).toHaveClass('mdt-h-8', 'mdt-rounded-[5px]', 'mdt-px-space-250');
+    expect(tab('Grants')).toHaveClass(
+      'mdt-h-8',
+      'mdt-rounded-[calc(var(--mdt-radius-200)_-_var(--mdt-space-100))]',
+      'mdt-px-space-250'
+    );
     expect(tab('Grants')).not.toHaveClass('mdt-h-[25px]');
   });
 
-  it('paints the active chip white under the hairline shadow', () => {
+  it('paints the active chip white under the small shadow', () => {
     render(three('filled'));
     expect(tab('About')).toHaveClass(
       'data-[state=active]:mdt-bg-background',
-      'data-[state=active]:mdt-shadow-[0_1px_2px_rgba(29,43,62,0.10),0_0_0_1px_rgba(29,43,62,0.04)]'
+      'data-[state=active]:mdt-shadow-sm'
     );
   });
 
@@ -447,7 +451,7 @@ describe('the icon and the count (K-Tabs-13, 14, 20)', () => {
     expect(count).toHaveClass(
       'mdt-h-[18px]',
       'mdt-min-w-[18px]',
-      'mdt-rounded-[9px]',
+      'mdt-rounded-radius-full',
       'mdt-text-size-caption',
       'mdt-font-semibold',
       'mdt-leading-flat'

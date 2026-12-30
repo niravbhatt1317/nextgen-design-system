@@ -255,7 +255,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
               className={cn(
                 selectTriggerVariants({ size, hasError }),
                 'mdt-relative mdt-cursor-text',
-                'focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+                'focus-within:mdt-border-primary focus-within:mdt-shadow-focus-halo',
                 disabled &&
                   'mdt-cursor-not-allowed mdt-bg-neutral-10 mdt-text-faint hover:mdt-border-neutral-30',
                 className
@@ -351,7 +351,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                       onValueChange?.(null);
                     }
                   }}
-                  className="mdt-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground hover:mdt-text-foreground focus-visible:mdt-outline-none"
+                  className="mdt-focus-ring-inset mdt-flex mdt-h-5 mdt-w-5 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-sm mdt-border-0 mdt-bg-transparent mdt-p-space-0 mdt-text-muted-foreground hover:mdt-text-foreground"
                 >
                   <Icon name="x" size={14} aria-hidden />
                 </button>
@@ -432,7 +432,7 @@ export const ComboboxFieldSearch = forwardRef<HTMLInputElement, ComboboxProps>(
                         }}
                         className={cn(
                           'mdt-relative mdt-flex mdt-w-full mdt-cursor-pointer mdt-select-none mdt-items-center mdt-gap-space-200',
-                          'mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
+                          'mdt-rounded-[calc(var(--mdt-radius-250)_-_var(--mdt-space-100))] mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-text-foreground mdt-outline-none',
                           i === active && 'mdt-bg-neutral-10',
                           option.disabled && 'mdt-pointer-events-none mdt-opacity-50',
                           /* the pick on the pale ground in every state, its tick at the right (2026-10-21) */

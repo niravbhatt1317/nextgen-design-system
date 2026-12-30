@@ -49,7 +49,7 @@ describe('ToolbarButton', () => {
     it('dims and stops responding when disabled', () => {
       render(<ToolbarButton disabled>Filters</ToolbarButton>);
       expect(screen.getByRole('button')).toBeDisabled();
-      expect(screen.getByRole('button')).toHaveClass('disabled:mdt-opacity-50');
+      expect(screen.getByRole('button')).toHaveClass('disabled:mdt-opacity-disabled');
     });
   });
 

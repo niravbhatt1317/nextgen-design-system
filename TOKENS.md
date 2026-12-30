@@ -814,21 +814,21 @@ read.
 
 <!-- generated:census:start -->
 
-**392 tokens**, counted by parsing the sources rather than by hand.
+**413 tokens**, counted by parsing the sources rather than by hand.
 
 | Tier                                        | Families | Tokens  |
 | ------------------------------------------- | -------- | ------- |
 | Tier 1 · primitive ramps                    | 17       | **147** |
-| Tier 2 · semantic                           | 34       | **197** |
-| Tier 2 · non-colour scales                  | 4        | **40**  |
+| Tier 2 · semantic                           | 35       | **198** |
+| Tier 2 · non-colour scales                  | 7        | **60**  |
 | Tier 3 · declared in a component stylesheet | 4        | **8**   |
-|                                             |          | **392** |
+|                                             |          | **413** |
 
 **Tier 1 · primitive ramps** — `neutral` 16 · `blue` 13 · `orange` 12 · `red` 12 · `cyan` 11 · `green` 11 · `indigo` 11 · `lime` 11 · `magenta` 11 · `purple` 11 · `teal` 11 · `yellow` 11 · `ink` 2 · `azure` 1 · `black` 1 · `emerald` 1 · `white` 1
 
-**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `font` 16 · `avatar` 12 · `nav` 11 · `leading` 9 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `tracking` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
+**Tier 2 · semantic** — `chart` 48 · `badge` 24 · `feedback` 20 · `font` 16 · `avatar` 12 · `nav` 11 · `leading` 9 · `fixed` 7 · `destructive` 6 · `primary` 6 · `ai` 4 · `muted` 3 · `accent` 2 · `card` 2 · `info` 2 · `inverse` 2 · `popover` 2 · `secondary` 2 · `success` 2 · `tracking` 2 · `warning` 2 · `background` 1 · `border` 1 · `divider` 1 · `faint` 1 · `focus` 1 · `foreground` 1 · `input` 1 · `nudge` 1 · `option` 1 · `overlay` 1 · `ring` 1 · `surface` 1 · `tile` 1 · `toast` 1
 
-**Tier 2 · non-colour scales** — `space` 23 · `z` 10 · `shadow` 6 · `radius` 1
+**Tier 2 · non-colour scales** — `space` 23 · `z` 10 · `radius` 8 · `shadow` 6 · `opacity` 5 · `border-width` 4 · `focus` 4
 
 **Tier 3 · declared in a component stylesheet** — `band` 3 · `chart` 3 · `slider` 1 · `thead` 1
 
@@ -842,11 +842,31 @@ read.
 
 Every token the package declares. Generated, so it cannot drift from the source.
 
-### Non-colour scales — 40
+### Non-colour scales — 60
 
 | Token                              | Light                                                                 | Dark                                                                   | Note                                |
 | ---------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------- |
-| `--mdt-radius`                     | `0.5rem`                                                              | _same_                                                                 |                                     |
+| `--mdt-border-width-hairline`      | `1px`                                                                 | _same_                                                                 |                                     |
+| `--mdt-border-width-mark`          | `1.5px`                                                               | _same_                                                                 |                                     |
+| `--mdt-border-width-none`          | `0`                                                                   | _same_                                                                 |                                     |
+| `--mdt-border-width-strong`        | `2px`                                                                 | _same_                                                                 |                                     |
+| `--mdt-focus-gap`                  | `2px`                                                                 | _same_                                                                 |                                     |
+| `--mdt-focus-halo`                 | `0 0 0 3px hsl(var(--mdt-primary) / 0.08)`                            | _same_                                                                 |                                     |
+| `--mdt-focus-halo-danger`          | `0 0 0 3px hsl(var(--mdt-destructive) / 0.14)`                        | _same_                                                                 |                                     |
+| `--mdt-focus-width`                | `2px`                                                                 | _same_                                                                 |                                     |
+| `--mdt-opacity-busy`               | `0.6`                                                                 | _same_                                                                 |                                     |
+| `--mdt-opacity-dimmed`             | `0.65`                                                                | _same_                                                                 |                                     |
+| `--mdt-opacity-disabled`           | `0.5`                                                                 | _same_                                                                 |                                     |
+| `--mdt-opacity-dragging`           | `0.4`                                                                 | _same_                                                                 |                                     |
+| `--mdt-opacity-glyph`              | `0.5`                                                                 | _same_                                                                 |                                     |
+| `--mdt-radius`                     | `var(--mdt-radius-200)`                                               | _same_                                                                 |                                     |
+| `--mdt-radius-0`                   | `0`                                                                   | _same_                                                                 |                                     |
+| `--mdt-radius-100`                 | `0.25rem`                                                             | _same_                                                                 | 4px                                 |
+| `--mdt-radius-150`                 | `0.375rem`                                                            | _same_                                                                 | 6px                                 |
+| `--mdt-radius-200`                 | `0.5rem`                                                              | _same_                                                                 | 8px                                 |
+| `--mdt-radius-250`                 | `0.625rem`                                                            | _same_                                                                 | 10px                                |
+| `--mdt-radius-300`                 | `0.75rem`                                                             | _same_                                                                 | 12px                                |
+| `--mdt-radius-full`                | `999px`                                                               | _same_                                                                 |                                     |
 | `--mdt-shadow-lg`                  | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)`  | `0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 15px -3px rgb(0 0 0 / 0.5), |
 | 0 4px 6px -4px rgb(0 0 0 / 0.5)`   |                                                                       |
 | `--mdt-shadow-md`                  | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)`    | `0 0 0 1px rgb(255 255 255 / 0.08), 0 4px 6px -1px rgb(0 0 0 / 0.45),  |
@@ -890,7 +910,7 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-z-toast`                    | `1050`                                                                | _same_                                                                 |                                     |
 | `--mdt-z-tooltip`                  | `1040`                                                                | _same_                                                                 |                                     |
 
-### Semantic — 197
+### Semantic — 198
 
 | Token                               | Light                                                                                           | Dark                            | Note                                  |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------- |
@@ -1023,6 +1043,7 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-fixed-fill-hover`            | `var(--mdt-neutral-10)`                                                                         | `210 50% 97.65%`                |                                       |
 | `--mdt-fixed-foreground`            | `var(--mdt-neutral-90)`                                                                         | `217.5 22.86% 41.18%`           |                                       |
 | `--mdt-fixed-foreground-hover`      | `var(--mdt-neutral-130)`                                                                        | `216.36 36.26% 17.84%`          |                                       |
+| `--mdt-focus-color`                 | `var(--mdt-azure-60)`                                                                           | _same_                          |                                       |
 | `--mdt-font-mono`                   | `'JetBrains Mono', ui-monospace, 'Fira Code', Consolas, monospace`                              | _same_                          |                                       |
 | `--mdt-font-sans`                   | `'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', |
 
@@ -1093,9 +1114,7 @@ Every token the package declares. Generated, so it cannot drift from the source.
 | `--mdt-primary-foreground-muted` | `var(--mdt-neutral-30)` | `217.33 23.81% 37.06%` | |
 | `--mdt-primary-foreground-subtle` | `var(--mdt-neutral-100)` | `216.67 22.13% 52.16%` | |
 | `--mdt-primary-hover` | `var(--mdt-neutral-110)` | `210 50% 97.65%` | |
-| `--mdt-ring` | `var(
-      --mdt-azure-60
-    )` | `217.09 24.02% 55.1%` | 2026-09-03: focus rings in the interactive blue; were near-black |
+| `--mdt-ring` | `var(--mdt-focus-color)` | `207.06 100% 50%` | |
 | `--mdt-secondary` | `var(--mdt-neutral-10)` | `216.43 56% 9.8%` | |
 | `--mdt-secondary-foreground` | `var(--mdt-black)` | `220 36.59% 91.96%` | |
 | `--mdt-success` | `var(

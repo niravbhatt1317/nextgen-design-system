@@ -79,7 +79,7 @@ describe('Avatar', () => {
       const el = screen.getByRole('img', { name: 'Design team' });
       expect(screen.getByTestId('glyph')).toBeInTheDocument();
       expect(el).not.toHaveTextContent(/\S/);
-      expect(el.className).toContain('mdt-rounded-[6px]');
+      expect(el.className).toContain('mdt-rounded-radius-150');
     });
 
     it('lets an icon be forced into a circle', () => {
@@ -138,7 +138,7 @@ describe('Avatar', () => {
   describe('shape', () => {
     const cases: [AvatarShape, string][] = [
       ['circle', 'mdt-rounded-full'],
-      ['rounded', 'mdt-rounded-[6px]'],
+      ['rounded', 'mdt-rounded-radius-150'],
     ];
 
     it.each(cases)('applies the %s shape', (shape, expected) => {
@@ -158,7 +158,7 @@ describe('Avatar', () => {
 
     it('keeps corners 6 at lg when rounded', () => {
       render(<Avatar name={NAME} shape="rounded" size="lg" />);
-      expect(getAvatar()).toHaveClass('mdt-rounded-[6px]');
+      expect(getAvatar()).toHaveClass('mdt-rounded-radius-150');
     });
 
     it('does not soften a circle at large sizes', () => {
@@ -279,7 +279,7 @@ describe('Avatar', () => {
       const el = screen.getByRole('img', { name: 'Acme Corp' });
       expect(el).toHaveTextContent(/^A$/);
       expect(el).toHaveClass('mdt-bg-blue-10');
-      expect(el).toHaveClass('mdt-rounded-[6px]');
+      expect(el).toHaveClass('mdt-rounded-radius-150');
     });
 
     it('shows the letter when the logo is an empty string', () => {
@@ -448,7 +448,7 @@ describe('AvatarStack', () => {
   it('applies its shape to every avatar', () => {
     stack({ shape: 'rounded' });
     for (const a of screen.getAllByRole('img')) {
-      expect(a).toHaveClass('mdt-rounded-[6px]');
+      expect(a).toHaveClass('mdt-rounded-radius-150');
     }
   });
 

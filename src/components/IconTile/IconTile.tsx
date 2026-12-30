@@ -71,7 +71,7 @@ export const iconTileVariants = cva(
     compoundVariants: [
       { size: '2xl', shape: 'square', class: 'mdt-rounded-xl' },
       /* the brand plate at 48 rounds to 10, as the console draws it (providerPicker.css .dp-pmark) */
-      { tone: 'brand', size: 'xl', shape: 'square', class: 'mdt-rounded-[10px]' },
+      { tone: 'brand', size: 'xl', shape: 'square', class: 'mdt-rounded-radius-250' },
     ],
     defaultVariants: { tone: 'slate', size: 'md', shape: 'square' },
   }
@@ -135,7 +135,7 @@ export interface IconTileProps extends Omit<
 const PRESSABLE = [
   'mdt-relative mdt-cursor-pointer mdt-p-space-0 mdt-transition-colors mdt-duration-150',
   'hover:mdt-z-40 data-[state=instant-open]:mdt-z-40 data-[state=delayed-open]:mdt-z-40',
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-1',
+  'mdt-focus-ring',
 ].join(' ');
 const OUTLINE_PRESSABLE = [
   'hover:mdt-border-neutral-40 hover:mdt-bg-neutral-10 hover:mdt-text-neutral-130',

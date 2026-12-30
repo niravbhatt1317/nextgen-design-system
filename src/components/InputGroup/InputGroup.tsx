@@ -16,7 +16,10 @@ import type {
 // ============================================================================
 const INLINE_START = 'inline-start';
 const INLINE_END = 'inline-end';
-const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50';
+/* A disabled field sits on the grey ground and keeps its full ink, as the Input does: a faded
+ * field loses its border and its value together (Nirav, 2026-12-28). */
+const DISABLED_CLASSES =
+  'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint';
 const INLINE_FLEX_CENTER = 'mdt-inline-flex mdt-items-center mdt-justify-center';
 const ROUNDED_L_NONE_BORDER_L = 'mdt-rounded-l-none mdt-border-l-0';
 const ROUNDED_R_NONE_BORDER_R = 'mdt-rounded-r-none mdt-border-r-0';
@@ -57,7 +60,8 @@ const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps>(
         className={cn(
           // Base styles
           'mdt-flex mdt-h-9 mdt-w-full mdt-min-w-0',
-          'mdt-rounded-md mdt-border mdt-border-input',
+          'mdt-rounded-radius-200 mdt-border mdt-border-input',
+          'focus:mdt-border-primary focus:mdt-shadow-focus-halo',
           'mdt-bg-transparent mdt-px-space-300 mdt-py-space-100',
           'mdt-text-size-heading-small mdt-text-foreground',
           SHADOW_TRANSITION,
@@ -197,7 +201,7 @@ const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaPro
       <textarea
         className={cn(
           'mdt-flex mdt-min-h-[60px] mdt-w-full mdt-min-w-0',
-          'mdt-rounded-md mdt-border mdt-border-input',
+          'mdt-rounded-radius-200 mdt-border mdt-border-input',
           'mdt-bg-transparent mdt-px-space-300 mdt-py-space-200',
           'mdt-text-size-heading-small mdt-text-foreground',
           SHADOW_TRANSITION,

@@ -200,6 +200,7 @@ const UNTOKENISED_RULES = [
   {
     id: 'opacity',
     category: 'Opacity',
+    migrating: true, // 5 job-named tokens exist (2026-12-30); numeric steps still in use are the backlog
     pattern: /\bmdt-opacity-[0-9]+\b/g,
   },
   {
@@ -210,6 +211,7 @@ const UNTOKENISED_RULES = [
   {
     id: 'border-width',
     category: 'Border width',
+    migrating: true, // 4 tokens exist (2026-12-30)
     pattern: /\bmdt-border-[0-9]+\b/g,
   },
   {

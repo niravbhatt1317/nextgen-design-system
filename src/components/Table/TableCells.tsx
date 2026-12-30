@@ -35,7 +35,7 @@ function PersonCell({ name, avatar, owner = false, muted = false, className }: P
           size="md"
           className={cn(
             'mdt-shrink-0 mdt-text-size-body-small mdt-font-semibold',
-            muted && 'mdt-opacity-70'
+            muted && 'mdt-opacity-dimmed'
           )}
         />
       )}

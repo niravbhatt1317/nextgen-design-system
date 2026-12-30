@@ -12,8 +12,8 @@
   padding: var(--mdt-space-100);
   max-height: 320px;
   overflow: auto;
-  border: 1px solid hsl(var(--mdt-neutral-30));
-  border-radius: 8px;
+  border: var(--mdt-border-width-hairline) solid hsl(var(--mdt-neutral-30));
+  border-radius: var(--mdt-radius-200);
 }
 
 .mdt-tree__row {
@@ -26,7 +26,7 @@
   padding-top: var(--mdt-space-125);
   padding-right: var(--mdt-space-200);
   padding-bottom: var(--mdt-space-125);
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   cursor: pointer;
   font-size: var(--mdt-font-size-body-small);
   font-weight: var(--mdt-font-weight-medium);
@@ -34,7 +34,9 @@
   outline: none;
 }
 .mdt-tree__row:focus-visible {
-  box-shadow: inset 0 0 0 1px hsl(var(--mdt-primary));
+  /* a row: the ring inside the edge (was a 1px primary edge until 2026-12-30) */
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: calc(var(--mdt-focus-gap) * -1);
 }
 
 /* a folder: 7 between the 12 chevron, the 13 folder and the label, in the reading ink; the folder blue while open,

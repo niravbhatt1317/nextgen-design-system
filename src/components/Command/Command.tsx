@@ -38,7 +38,7 @@ const Command = forwardRef<HTMLDivElement, CommandProps>(({ className, ...props 
   <CommandPrimitive
     ref={ref}
     className={cn(
-      'mdt-flex mdt-h-full mdt-w-full mdt-flex-col mdt-overflow-hidden mdt-rounded-md mdt-bg-popover mdt-text-popover-foreground',
+      'mdt-flex mdt-h-full mdt-w-full mdt-flex-col mdt-overflow-hidden mdt-rounded-radius-250 mdt-bg-popover mdt-text-popover-foreground',
       className
     )}
     {...props}
@@ -72,7 +72,7 @@ const CommandDialog = ({ children, ...props }: CommandDialogProps) => {
         class away from doing so.
       */}
       <div className="mdt-flex mdt-min-h-full mdt-items-center mdt-justify-center">
-        <div className="mdt-grid mdt-w-full mdt-max-w-lg mdt-gap-space-400 mdt-rounded-lg mdt-border mdt-bg-background mdt-p-space-600 mdt-shadow-lg mdt-duration-200">
+        <div className="mdt-grid mdt-w-full mdt-max-w-lg mdt-gap-space-400 mdt-rounded-radius-300 mdt-border mdt-bg-background mdt-p-space-600 mdt-shadow-lg mdt-duration-200">
           <Command
             className="[&_[cmdk-group-heading]]:mdt-px-space-200 [&_[cmdk-group-heading]]:mdt-font-medium [&_[cmdk-group-heading]]:mdt-text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:mdt-pt-space-0 [&_[cmdk-group]]:mdt-px-space-200 [&_[cmdk-input-wrapper]_svg]:mdt-h-5 [&_[cmdk-input-wrapper]_svg]:mdt-w-5 [&_[cmdk-input]]:mdt-h-12 [&_[cmdk-item]]:mdt-px-space-200 [&_[cmdk-item]]:mdt-py-space-300 [&_[cmdk-item]_svg]:mdt-h-5 [&_[cmdk-item]_svg]:mdt-w-5"
             {...props}
@@ -108,7 +108,7 @@ const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(
       <CommandPrimitive.Input
         ref={ref}
         className={cn(
-          'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300 mdt-text-size-body-large mdt-outline-none placeholder:mdt-text-muted-foreground disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50',
+          'mdt-flex mdt-h-10 mdt-w-full mdt-rounded-md mdt-bg-transparent mdt-py-space-300 mdt-text-size-body-large mdt-outline-none placeholder:mdt-text-muted-foreground disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint',
           className
         )}
         {...props}
@@ -215,10 +215,10 @@ const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(({ className, .
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-sm mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-outline-none',
+      'mdt-relative mdt-flex mdt-cursor-pointer mdt-select-none mdt-items-center mdt-rounded-[calc(var(--mdt-radius-250)_-_var(--mdt-space-100))] mdt-px-space-200 mdt-py-space-150 mdt-text-size-body-large mdt-outline-none',
       'mdt-text-foreground',
       'hover:mdt-bg-neutral-10',
-      "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-50",
+      "data-[disabled='true']:mdt-pointer-events-none data-[disabled='true']:mdt-opacity-disabled",
       'aria-selected:mdt-bg-neutral-10',
       className
     )}

@@ -114,7 +114,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
                   /* a button centres its text; the field starts it at the left and never wraps */
                   'mdt-cursor-pointer mdt-items-center mdt-justify-start mdt-whitespace-nowrap mdt-text-left',
                   /* open, the field keeps the focus look - the primary border and the halo */
-                  'data-[state=open]:mdt-border-primary data-[state=open]:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+                  'data-[state=open]:mdt-border-primary data-[state=open]:mdt-shadow-focus-halo',
                   /* the text stops before the glyph: 12 + the 16 calendar + 8 = 36; held, 12 + the 14 lock + 8 = 34 */
                   held ? 'mdt-pr-[34px]' : 'mdt-pr-space-900',
                   className
@@ -146,7 +146,7 @@ const DateInput = forwardRef<HTMLButtonElement, DateInputProps>(
              * own padding inside the picker; the overlay ground, the neutral-30 hairline and the lg shadow */
             sideOffset={4}
             collisionPadding={8}
-            className="mdt-w-auto mdt-rounded-xl mdt-p-space-0"
+            className="mdt-w-auto mdt-rounded-radius-250 mdt-p-space-0"
             onOpenAutoFocus={(e) => {
               /* the focus lands on the picked day (or today), not on the first arrow */
               e.preventDefault();

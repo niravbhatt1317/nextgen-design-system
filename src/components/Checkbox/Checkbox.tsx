@@ -13,9 +13,8 @@ import type {
 // ============================================================================
 // Shared CSS class constants to reduce duplication (SonarJS: no-duplicate-string)
 // ============================================================================
-const FOCUS_RING_CLASSES =
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2';
-const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50';
+const FOCUS_RING_CLASSES = 'mdt-focus-ring';
+const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-disabled';
 const CARD_CHECKED_CLASSES =
   'data-[state=checked]:mdt-border-primary data-[state=checked]:mdt-bg-accent';
 
@@ -69,7 +68,7 @@ export const checkboxVariants = cva([], {
         MARKED_CLASSES,
       ],
       card: [
-        'mdt-peer mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
+        'mdt-peer mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-width-strong mdt-border-input',
         'mdt-p-space-400 mdt-transition-all',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
@@ -114,7 +113,7 @@ export const checkboxVariants = cva([], {
         '[&_svg]:mdt-size-4 [&_svg]:mdt-shrink-0',
       ],
       'card-with-checkbox': [
-        'mdt-peer mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
+        'mdt-peer mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-width-strong mdt-border-input',
         'mdt-p-space-400 mdt-transition-all',
         'mdt-flex mdt-items-start mdt-gap-space-300',
         'hover:mdt-border-primary hover:mdt-bg-accent',

@@ -57,7 +57,8 @@ function Grip({ hidden }: { hidden?: boolean }) {
 }
 
 /* 264 wide and 10 corners - the Users table's Columns panel (Pranjal, 2026-09-17: "same for column management") */
-const PANEL = 'mdt-w-[264px] mdt-rounded-[10px] mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-350';
+const PANEL =
+  'mdt-w-[264px] mdt-rounded-radius-250 mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-350';
 const ROW =
   'mdt-flex mdt-min-h-[34px] mdt-w-full mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-0 mdt-text-left mdt-text-size-body mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10';
 const SECTION =
@@ -75,7 +76,7 @@ function Search({
   label: string;
 }) {
   return (
-    <label className="mdt-mb-space-300 mdt-flex mdt-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-px-space-250 mdt-text-muted-foreground focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]">
+    <label className="mdt-mb-space-300 mdt-flex mdt-h-8 mdt-items-center mdt-gap-space-200 mdt-rounded-lg mdt-border mdt-border-solid mdt-border-neutral-30 mdt-px-space-250 mdt-text-muted-foreground focus-within:mdt-border-primary focus-within:mdt-shadow-focus-halo">
       <Icon name="search" size={14} />
       <input
         /* ONE RING (Pranjal, 2026-09-23: "theres an extra blue color outline"): the wrapper draws the Input's focus look;

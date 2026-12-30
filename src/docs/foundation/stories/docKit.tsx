@@ -253,7 +253,7 @@ export const PageLink = ({
     className={cn(
       'mdt-group mdt-cursor-pointer mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-500 mdt-text-left',
       'mdt-transition-colors hover:mdt-border-primary',
-      'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+      'mdt-focus-ring'
     )}
   >
     <div className="mdt-flex mdt-items-center mdt-justify-between mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">
@@ -281,7 +281,7 @@ export const EvidenceLink = ({
     className={cn(
       'mdt-block mdt-rounded-lg mdt-border mdt-border-border mdt-bg-card mdt-p-space-500 mdt-no-underline',
       'mdt-transition-colors hover:mdt-border-primary',
-      'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+      'mdt-focus-ring'
     )}
   >
     <div className="mdt-flex mdt-items-center mdt-justify-between mdt-text-size-heading-small mdt-font-semibold mdt-text-foreground">

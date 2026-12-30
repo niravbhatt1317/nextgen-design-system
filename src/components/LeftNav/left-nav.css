@@ -66,7 +66,9 @@
   ); /* the console's danger red; the library default is red-65, still open */
 }
 
-/* ── the design system's focus recipe (ring-2 ring-ring offset-1) in plain CSS ── */
+/* ── keyboard focus: the inside ring. A rail row runs edge to edge, so a ring drawn outside it
+   comes within a pixel of the rail's own edge; inside it is whole (Nirav, 2026-12-29). The same
+   two lines as the mdt-focus-ring-inset class, written out because these are not utility classes. ── */
 .snv-row:focus-visible,
 .snv-trigger:focus-visible,
 .ogsw-card:focus-visible,
@@ -75,10 +77,8 @@
 .ogsw-door:focus-visible,
 .ogsw-out:focus-visible,
 .ogsw-tseg button:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 1px hsl(var(--mdt-background)),
-    0 0 0 3px hsl(var(--mdt-ring));
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: calc(var(--mdt-focus-gap) * -1);
 }
 
 .snv-mid {
@@ -105,14 +105,16 @@
   margin: 0 var(--mdt-space-300) var(--mdt-space-150);
   padding: 0 var(--mdt-space-200);
   /* one step up from --mdt-border — the faintest grey was invisible at rest */
-  border: 1px solid hsl(var(--mdt-neutral-30));
-  border-radius: 8px;
+  border: var(--mdt-border-width-hairline) solid hsl(var(--mdt-neutral-30));
+  border-radius: var(--mdt-radius-200);
   background: transparent;
   cursor: text;
   transition: border-color 0.12s;
 }
+/* the rail's search is a field, so it focuses as one: the primary border and the halo */
 .snv-srch:focus-within {
-  border-color: hsl(var(--mdt-muted-foreground));
+  border-color: hsl(var(--mdt-primary));
+  box-shadow: var(--mdt-focus-halo);
 }
 .snv-srch svg {
   color: hsl(var(--mdt-muted-foreground));
@@ -157,7 +159,7 @@
 }
 .snv-body::-webkit-scrollbar-thumb {
   background: hsl(var(--mdt-border));
-  border-radius: 99px;
+  border-radius: var(--mdt-radius-full);
 }
 @keyframes snv-in {
   from {
@@ -192,7 +194,7 @@
   padding: 0 var(--mdt-space-300);
   border: 0;
   background: transparent;
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   cursor: pointer;
   text-align: left;
   font: inherit;
@@ -233,7 +235,7 @@
 .snv-livedot {
   width: 8px;
   height: 8px;
-  border-radius: 99px;
+  border-radius: var(--mdt-radius-full);
   background: hsl(var(--mdt-success));
   display: inline-block;
   flex: 0 0 auto;
@@ -249,13 +251,13 @@
 }
 .snv-off > svg,
 .snv-off .snv-lbl {
-  opacity: 0.4;
+  opacity: var(--mdt-opacity-disabled);
 }
 /* the console's disabled look (Nothing starred yet): whole row, ink at 50% */
 .snv-dis {
   cursor: default;
   color: hsl(var(--mdt-nav-text));
-  opacity: 0.5;
+  opacity: var(--mdt-opacity-disabled);
 }
 .snv-dis:hover {
   background: transparent;
@@ -327,8 +329,8 @@
   top: calc(50% - 7px);
   height: 7px;
   width: 9px;
-  border-left: 1px solid hsl(var(--mdt-muted-foreground) / 0.3);
-  border-bottom: 1px solid hsl(var(--mdt-muted-foreground) / 0.3);
+  border-left: var(--mdt-border-width-hairline) solid hsl(var(--mdt-muted-foreground) / 0.3);
+  border-bottom: var(--mdt-border-width-hairline) solid hsl(var(--mdt-muted-foreground) / 0.3);
   border-bottom-left-radius: 7px;
   transition: border-color 0.15s;
   pointer-events: none;
@@ -378,7 +380,7 @@
 
 /* ── the pinned bottom zone (Settings) ── */
 .snv-pinned {
-  border-top: 1px solid hsl(var(--mdt-nav-line));
+  border-top: var(--mdt-border-width-hairline) solid hsl(var(--mdt-nav-line));
   padding: var(--mdt-space-150) var(--mdt-space-300);
   flex: 0 0 auto;
 }
@@ -392,9 +394,9 @@
   font-weight: var(--mdt-font-weight-medium);
   line-height: var(--mdt-leading-400);
   color: hsl(var(--mdt-nav-text));
-  opacity: 0.7;
+  opacity: var(--mdt-opacity-dimmed);
   background: hsl(var(--mdt-nav-soon-bg));
-  border-radius: 99px;
+  border-radius: var(--mdt-radius-full);
   padding: var(--mdt-space-025) 7px;
 }
 
@@ -408,7 +410,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   cursor: pointer;
   color: hsl(var(--mdt-muted-foreground));
   flex: 0 0 auto;
@@ -529,7 +531,7 @@
 .ogsw-av {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   background: hsl(var(--mdt-info));
   /* the ink on the info fill, both themes (white in light) - never a typed white (2026-09-26) */
   color: hsl(var(--mdt-info-foreground));
@@ -575,12 +577,12 @@
   gap: 9px;
   padding: var(--mdt-space-250) var(--mdt-space-300);
   cursor: default;
-  border-bottom: 1px solid hsl(var(--mdt-nav-line));
+  border-bottom: var(--mdt-border-width-hairline) solid hsl(var(--mdt-nav-line));
 }
 .ogsw-hic {
   width: 26px;
   height: 26px;
-  border-radius: 7px;
+  border-radius: var(--mdt-radius-200);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -636,7 +638,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   cursor: pointer;
   color: hsl(var(--mdt-muted-foreground));
 }
@@ -662,8 +664,8 @@
   height: 32px;
   padding: 0 var(--mdt-space-100) 0 var(--mdt-space-300);
   background: transparent;
-  border: 1px solid hsl(var(--mdt-border));
-  border-radius: 7px;
+  border: var(--mdt-border-width-hairline) solid hsl(var(--mdt-border));
+  border-radius: var(--mdt-radius-200);
   transition: border-color 0.12s;
 }
 .ogsw-inputbox:focus-within {
@@ -714,7 +716,7 @@
 }
 .ogsw-list::-webkit-scrollbar-thumb {
   background: hsl(var(--mdt-border));
-  border-radius: 99px;
+  border-radius: var(--mdt-radius-full);
 }
 .ogsw-row {
   display: flex;
@@ -724,7 +726,7 @@
   padding: var(--mdt-space-150) var(--mdt-space-200);
   border: 0;
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   cursor: pointer;
   text-align: left;
   font: inherit;
@@ -736,7 +738,7 @@
 .ogsw-glyph {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -779,7 +781,7 @@
 
 /* The way back up — only exists while inside an organization. */
 .ogsw-doorsec {
-  border-top: 1px solid hsl(var(--mdt-nav-line));
+  border-top: var(--mdt-border-width-hairline) solid hsl(var(--mdt-nav-line));
   flex: 0 0 auto;
 }
 .ogsw-door {
@@ -789,9 +791,9 @@
   margin: var(--mdt-space-150);
   width: calc(100% - 12px);
   padding: var(--mdt-space-200) var(--mdt-space-250);
-  border: 1px dashed hsl(var(--mdt-info) / 0.4);
+  border: var(--mdt-border-width-hairline) dashed hsl(var(--mdt-info) / 0.4);
   background: hsl(var(--mdt-nav-door-bg));
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   cursor: pointer;
   text-align: left;
   font: inherit;
@@ -803,7 +805,7 @@
 .ogsw-fic {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -826,7 +828,7 @@
 
 /* Footer: email + ⋯ row and the theme tabs… */
 .ogsw-footsec {
-  border-top: 1px solid hsl(var(--mdt-nav-line));
+  border-top: var(--mdt-border-width-hairline) solid hsl(var(--mdt-nav-line));
   padding: var(--mdt-space-150);
   display: flex;
   flex-direction: column;
@@ -840,7 +842,7 @@
   width: 100%;
   min-height: 32px;
   padding: var(--mdt-space-050) var(--mdt-space-100) var(--mdt-space-050) var(--mdt-space-200);
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
 }
 .ogsw-mail {
   flex: 1;
@@ -858,7 +860,7 @@
   gap: var(--mdt-space-050);
   /* the track is a WELL, not a hairline (2026-09-24: on the dark panel the two tokens met and the tabs vanished) */
   background: hsl(var(--mdt-nav-well));
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   padding: var(--mdt-space-075);
   margin: var(--mdt-space-100) var(--mdt-space-200);
 }
@@ -870,7 +872,7 @@
   gap: var(--mdt-space-125);
   border: 0;
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   height: 32px;
   padding: 0 var(--mdt-space-250);
   font: inherit;
@@ -887,7 +889,7 @@
 
 /* …then Log out, sectioned off on its own, red with a light-red hover. */
 .ogsw-outsec {
-  border-top: 1px solid hsl(var(--mdt-nav-line));
+  border-top: var(--mdt-border-width-hairline) solid hsl(var(--mdt-nav-line));
   padding: var(--mdt-space-150);
   display: flex;
   flex-direction: column;
@@ -902,7 +904,7 @@
   padding: var(--mdt-space-050) var(--mdt-space-100) var(--mdt-space-050) var(--mdt-space-200);
   border: 0;
   background: transparent;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   cursor: pointer;
   font: inherit;
   font-size: var(--mdt-font-size-body-small);
@@ -926,7 +928,7 @@
   flex: 0 0 auto;
   /* its own grey band at the foot of the switcher (Pranjal 2026-10-06: "keep the powered by motadata in grey area") */
   background: hsl(var(--mdt-secondary));
-  border-top: 1px solid hsl(var(--mdt-border));
+  border-top: var(--mdt-border-width-hairline) solid hsl(var(--mdt-border));
 }
 .ogsw-powered svg {
   display: block;
@@ -999,7 +1001,7 @@
   height: 22px;
   padding: 0 var(--mdt-space-150);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   background: transparent;
   font: inherit;
   font-size: var(--mdt-font-size-body-small);
@@ -1050,7 +1052,7 @@ button.snv-chip:hover {
   padding: 0;
   border: 0;
   background: transparent;
-  border-radius: 8px;
+  border-radius: var(--mdt-radius-200);
   color: hsl(var(--mdt-muted-foreground));
   opacity: 0;
   transform: scale(0.85);
@@ -1093,7 +1095,7 @@ button.snv-chip:hover {
   align-items: center;
   padding: var(--mdt-space-200) 0;
   flex: 0 0 auto;
-  border-bottom: 1px solid hsl(var(--mdt-nav-line));
+  border-bottom: var(--mdt-border-width-hairline) solid hsl(var(--mdt-nav-line));
 }
 
 .snv-ccol .snv-row {

@@ -96,7 +96,6 @@
 /* On a filled chip the tone colour would vanish into the fill, so the dot borrows the text colour. */
 .bdg-solid .bdg-dot {
   background: currentColor;
-  opacity: 0.8;
 }
 /* The unread marker: a dot with no chip around it. */
 .bdg-mark {

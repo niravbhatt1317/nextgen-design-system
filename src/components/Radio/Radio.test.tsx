@@ -290,12 +290,14 @@ describe('RadioGroup · segmented', () => {
     const { container } = render3();
     const group = strip(container);
     expect(group).toHaveClass('mdt-border');
-    expect(group).toHaveClass('mdt-rounded-md');
+    expect(group).toHaveClass('mdt-rounded-radius-200');
     // the strip must not clip, or the chosen segment's edge is cut off at the
     // top and bottom - so the two ends carry the strip's corners themselves
     expect(group).not.toHaveClass('mdt-overflow-hidden');
-    expect(group).toHaveClass('[&>*:first-child]:mdt-rounded-l-[5px]');
-    expect(group).toHaveClass('[&>*:last-child]:mdt-rounded-r-[5px]');
+    expect(group).toHaveClass(
+      '[&>*:first-child]:mdt-rounded-l-[calc(var(--mdt-radius-200)_-_1px)]'
+    );
+    expect(group).toHaveClass('[&>*:last-child]:mdt-rounded-r-[calc(var(--mdt-radius-200)_-_1px)]');
     // no tray and no gaps - the joint is the shape
     expect(group).not.toHaveClass('mdt-gap-space-200');
     expect(group).not.toHaveClass('mdt-p-space-100');
@@ -332,15 +334,15 @@ describe('RadioGroup · segmented', () => {
     expect(chosen).toHaveClass('mdt-relative');
     expect(chosen).toHaveClass('data-[state=checked]:mdt-z-10');
     // the two ends reach the strip's outer corners, so they take the strip's radius
-    expect(chosen).toHaveClass('first:after:mdt-rounded-l-md');
-    expect(chosen).toHaveClass('last:after:mdt-rounded-r-md');
+    expect(chosen).toHaveClass('first:after:mdt-rounded-l-[calc(var(--mdt-radius-200)_-_1px)]');
+    expect(chosen).toHaveClass('last:after:mdt-rounded-r-[calc(var(--mdt-radius-200)_-_1px)]');
   });
 
   it('draws focus inside the segment, because butted segments leave no room outside', () => {
     const { container } = render3();
     const seg = segments(container)[0];
-    expect(seg).toHaveClass('focus-visible:mdt-ring-inset');
-    expect(seg).not.toHaveClass('focus-visible:mdt-ring-offset-2');
+    expect(seg).toHaveClass('mdt-focus-ring-inset');
+    expect(seg).not.toHaveClass('mdt-focus-ring');
   });
 
   it('takes the variant from the group, so a segment does not repeat it', () => {

@@ -180,24 +180,23 @@ describe('tiles', () => {
     expect(group).toHaveClass('mdt-grid-cols-5');
     const aws = screen.getByRole('radio', { name: 'AWS' });
     expect(aws).toHaveAttribute('aria-checked', 'true');
-    expect(aws).toHaveClass('mdt-rounded-[10px]', 'mdt-px-space-250', 'mdt-py-space-300');
+    expect(aws).toHaveClass('mdt-rounded-radius-250', 'mdt-px-space-250', 'mdt-py-space-300');
     expect(screen.getByText('AWS')).toHaveClass('mdt-justify-center', 'mdt-text-size-body');
     expect(screen.getAllByText('Public cloud')[0]).toHaveClass('mdt-truncate');
     expect(aws).toHaveAccessibleDescription('Public cloud');
   });
 
-  it('the dot is 15 in the corner, its ring 4.5 on the chosen tile only', () => {
+  it('the dot is 15 in the corner, and fills with a 6px centre on the chosen tile only', () => {
     render(<Tiles />);
     const chosen = dotOf(screen.getByRole('radio', { name: 'AWS' }));
-    expect(chosen).toHaveClass(
-      'mdt-size-[15px]',
-      'mdt-right-2.5',
-      'mdt-top-2.5',
-      'mdt-border-[4.5px]'
-    );
+    expect(chosen).toHaveClass('mdt-size-[15px]', 'mdt-right-2.5', 'mdt-top-2.5');
+    // chosen: the mark fills and shows a dot of the ground, not a thickened border
+    expect(chosen).toHaveClass('mdt-bg-foreground', 'mdt-border-width-mark');
+    expect(chosen.querySelector('.mdt-size-space-150')).not.toBeNull();
     const plain = dotOf(screen.getByRole('radio', { name: 'OCI' }));
-    expect(plain).toHaveClass('mdt-size-[15px]');
-    expect(plain).not.toHaveClass('mdt-border-[4.5px]');
+    expect(plain).toHaveClass('mdt-size-[15px]', 'mdt-border-width-mark');
+    expect(plain).not.toHaveClass('mdt-bg-foreground');
+    expect(plain.querySelector('.mdt-size-space-150')).toBeNull();
   });
 
   it('leaves a card that is not a tile untouched', () => {
@@ -207,7 +206,7 @@ describe('tiles', () => {
       </SelectableCardGroup>
     );
     const a = screen.getByRole('radio', { name: 'A' });
-    expect(a).not.toHaveClass('mdt-rounded-[10px]');
+    expect(a).not.toHaveClass('mdt-rounded-radius-250');
     expect(a.querySelector('.mdt-absolute')).toBeNull();
     expect(screen.getByText('A')).not.toHaveClass('mdt-text-size-body');
   });

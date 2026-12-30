@@ -475,7 +475,7 @@ describe('Dialog', () => {
       );
       const classes = screen.getByRole('dialog').getAttribute('class') ?? '';
       expect(classes).toContain('mdt-rounded-none');
-      expect(classes).toContain('sm:mdt-rounded-lg');
+      expect(classes).toContain('sm:mdt-rounded-radius-300');
       expect(classes).toContain('mdt-min-h-full');
       expect(classes).toContain('sm:mdt-min-h-0');
     });
@@ -880,7 +880,7 @@ describe('the Panel slots', () => {
     panel();
     const media = screen.getByRole('dialog').firstElementChild;
     expect(media?.className).toContain('mdt-rounded-none');
-    expect(media?.className).toContain('sm:mdt-rounded-t-lg');
+    expect(media?.className).toContain('sm:mdt-rounded-t-radius-300');
   });
 
   it('draws no row above the title when there is nothing to put in it', () => {
@@ -983,7 +983,7 @@ describe('the close button', () => {
     const className = close().className;
     expect(className).toContain('mdt-text-neutral-90');
     expect(className).not.toContain('mdt-text-muted-foreground');
-    expect(className).toContain('mdt-rounded-[6px]');
+    expect(className).toContain('mdt-rounded-radius-150');
     expect(className).toContain('hover:mdt-bg-neutral-20');
     expect(className).toContain('hover:mdt-text-primary');
   });

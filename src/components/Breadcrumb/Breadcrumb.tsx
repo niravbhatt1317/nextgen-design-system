@@ -66,11 +66,7 @@ const CURRENT: Record<BreadcrumbVariant, string> = {
  * keyboard gets a ring, because the console's span cannot be reached by
  * keyboard and this one can. The drawer adds its own hover (`DRAWER_LINK`).
  */
-const LINK = [
-  'mdt-cursor-pointer mdt-rounded-sm',
-  'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring',
-  'focus-visible:mdt-ring-offset-2 focus-visible:mdt-ring-offset-background',
-].join(' ');
+const LINK = ['mdt-cursor-pointer mdt-rounded-sm', 'mdt-focus-ring'].join(' ');
 
 /**
  * An earlier step of a drawer's trail that can be gone back to: the row's faint

@@ -391,16 +391,16 @@ const PRE = cn(
  * shared with the Any / All switch docked in a value field; that switch is gone and they are back where they were,
  * class for class.) */
 const SWITCH = cn(
-  'mdt-inline-flex mdt-h-8 mdt-cursor-pointer mdt-items-center mdt-gap-space-150 mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-space-200',
+  'mdt-inline-flex mdt-h-8 mdt-cursor-pointer mdt-items-center mdt-gap-space-150 mdt-rounded-radius-200 mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-space-200',
   'mdt-text-size-body mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-border-primary hover:mdt-text-primary',
-  'focus-visible:mdt-border-primary focus-visible:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
+  'focus-visible:mdt-border-primary focus-visible:mdt-shadow-focus-halo focus-visible:mdt-outline-none',
   '[&>svg]:mdt-text-neutral-70 hover:[&>svg]:mdt-text-primary'
 );
 /* the 28 box: the ✕ and the three-dot action share the close button's treatment */
 const BOX = cn(
-  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-p-space-0',
+  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-radius-150 mdt-border-0 mdt-bg-transparent mdt-p-space-0',
   'mdt-text-neutral-90 mdt-transition-colors hover:mdt-bg-neutral-20 hover:mdt-text-primary',
-  'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
+  'mdt-focus-ring',
   'data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-primary'
 );
 /* a value the panel's fields hold reads in the reading ink (Pranjal's "H"): set here, on the panel's own field classes,
@@ -1025,13 +1025,13 @@ export function AdvancedFilter<Row = unknown>({
       role="dialog"
       aria-label={title}
       className={cn(
-        'mdt-absolute mdt-left-0 mdt-top-10 mdt-box-border mdt-flex mdt-flex-col mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-p-space-300 mdt-text-left mdt-text-popover-foreground',
-        'mdt-shadow-[0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]',
+        'mdt-absolute mdt-left-0 mdt-top-10 mdt-box-border mdt-flex mdt-flex-col mdt-rounded-radius-250 mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-p-space-300 mdt-text-left mdt-text-popover-foreground',
+        'mdt-shadow-lg',
         /* the nudge (Pranjal, 2026-09-27): for one second after a press outside, a 4px halo of --mdt-nudge at 12% - the
          * edge stays as it is. The panel's own shadow is repeated after the halo, or it would drop while lit: keep the
          * two lists the same. */
         'mdt-transition-shadow mdt-duration-150',
-        'data-[nudge]:mdt-shadow-[0_0_0_4px_hsl(var(--mdt-nudge)/0.12),0_12px_32px_-12px_rgba(29,43,62,0.22),0_2px_8px_rgba(29,43,62,0.06)]',
+        'data-[nudge]:mdt-shadow-nudge',
         className
       )}
       data-nudge={nudge ? '' : undefined}
@@ -1082,7 +1082,7 @@ export function AdvancedFilter<Row = unknown>({
                    the #07101F card. The `dark:mdt-bg-neutral-150` twin this used to carry was
                    written when ramp steps did not flip, and under the generated map it painted
                    the near-white panel it was added to prevent. */
-                  className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-300 mdt-rounded-[8px] mdt-bg-neutral-10 mdt-p-space-300"
+                  className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-300 mdt-rounded-radius-200 mdt-bg-neutral-10 mdt-p-space-300"
                   data-panel=""
                 >
                   <div
@@ -1216,7 +1216,7 @@ export function AdvancedFilter<Row = unknown>({
           Apply
           <span
             aria-hidden
-            className="mdt-ml-space-100 mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-items-center mdt-justify-center mdt-rounded-[4px] mdt-border mdt-border-primary-foreground/[0.28]"
+            className="mdt-ml-space-100 mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-items-center mdt-justify-center mdt-rounded-radius-100 mdt-border mdt-border-primary-foreground/[0.28]"
           >
             <Icon name="corner-down-left" size={10} />
           </span>

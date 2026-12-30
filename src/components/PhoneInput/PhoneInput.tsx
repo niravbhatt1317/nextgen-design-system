@@ -189,7 +189,7 @@ const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(
                 data-phone-cc=""
                 disabled={off}
                 title={sel ? `${sel.name} +${sel.dial}` : countryLabel}
-                className="mdt-inline-flex mdt-h-6 mdt-cursor-pointer mdt-items-center mdt-gap-space-100 mdt-rounded mdt-border-0 mdt-bg-transparent mdt-px-space-100 mdt-text-muted-foreground hover:mdt-bg-neutral-10 focus-visible:mdt-outline focus-visible:mdt-outline-2 focus-visible:mdt-outline-offset-1 focus-visible:mdt-outline-ring disabled:mdt-cursor-not-allowed disabled:hover:mdt-bg-transparent data-[state=open]:mdt-bg-neutral-10"
+                className="mdt-focus-ring mdt-inline-flex mdt-h-6 mdt-cursor-pointer mdt-items-center mdt-gap-space-100 mdt-rounded mdt-border-0 mdt-bg-transparent mdt-px-space-100 mdt-text-muted-foreground hover:mdt-bg-neutral-10 disabled:mdt-cursor-not-allowed disabled:hover:mdt-bg-transparent data-[state=open]:mdt-bg-neutral-10"
               >
                 <FlagMark code={current.country} renderFlag={renderFlag} />
                 {sel && (

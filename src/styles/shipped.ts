@@ -1,4 +1,5 @@
 import { LEADING_UTILITIES } from './leading';
+import { BORDER_WIDTH_UTILITIES, OPACITY_UTILITIES, RADIUS_UTILITIES } from './shape';
 import { SPACE_UTILITIES } from './spacing';
 import { TRACKING_UTILITIES } from './tracking';
 import { TYPE_FONT_SIZE } from './type';
@@ -142,7 +143,52 @@ export function shippedTypeClasses(): string[] {
   return [...tokenNamed, ...TAILWIND_TYPE_CLASSES].map((name) => `${SHIPPED_PREFIX}${name}`);
 }
 
+/** Tailwind's own names for a corner, as the components and products wrote them before the tokens. */
+const TAILWIND_RADIUS_KEYS = ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const;
+
+/** The six elevation steps. `shadow` alone is the default, `sm`. */
+const SHADOW_KEYS = [
+  'none',
+  'xs',
+  'sm',
+  'md',
+  'lg',
+  'xl',
+  'focus-halo',
+  'focus-halo-danger',
+] as const;
+
+/** Tailwind's own border widths and the opacity steps products are most likely to have written. */
+const TAILWIND_BORDER_WIDTH_KEYS = ['0', '2'] as const;
+const TAILWIND_OPACITY_KEYS = ['0', '40', '50', '60', '70', '80', '100'] as const;
+
+/**
+ * Every shape class the stylesheet always carries: corner, shadow, border width and opacity, in the
+ * token names and in Tailwind's own.
+ *
+ * The same reason as spacing, met a second time. The shape release moves the components from
+ * `rounded-md` to `rounded-radius-200`, from `shadow-md` to `shadow-lg`, and so on; without this
+ * list each old class would leave `styles.css` the moment the last component stopped writing it,
+ * and a product still writing it would lose the corner or the shadow with no error.
+ */
+export function shippedShapeClasses(): string[] {
+  const names = [
+    'rounded',
+    ...[...TAILWIND_RADIUS_KEYS, ...Object.keys(RADIUS_UTILITIES)].map((key) => `rounded-${key}`),
+    'shadow',
+    ...SHADOW_KEYS.map((key) => `shadow-${key}`),
+    'border',
+    ...[...TAILWIND_BORDER_WIDTH_KEYS, ...Object.keys(BORDER_WIDTH_UTILITIES)].map(
+      (key) => `border-${key}`
+    ),
+    ...[...TAILWIND_OPACITY_KEYS, ...Object.keys(OPACITY_UTILITIES)].map((key) => `opacity-${key}`),
+  ];
+  return names.map((name) => `${SHIPPED_PREFIX}${name}`);
+}
+
 /** The list handed to Tailwind's `safelist`. */
 export function shippedClasses(): string[] {
-  return [...new Set([...shippedSpacingClasses(), ...shippedTypeClasses()])];
+  return [
+    ...new Set([...shippedSpacingClasses(), ...shippedTypeClasses(), ...shippedShapeClasses()]),
+  ];
 }

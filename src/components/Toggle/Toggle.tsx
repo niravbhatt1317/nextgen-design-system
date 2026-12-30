@@ -14,8 +14,8 @@ export const toggleVariants = cva(
     'mdt-inline-flex mdt-items-center mdt-justify-center',
     'mdt-rounded-md mdt-font-medium',
     'mdt-transition-colors',
-    'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2',
-    'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
+    'mdt-focus-ring',
+    'disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled',
     '[&_svg]:mdt-pointer-events-none [&_svg]:mdt-shrink-0',
   ],
   {

@@ -318,7 +318,7 @@ const DialogContent = forwardRef<
                     // Full-bleed on a phone, a card above that. Corners and a
                     // border on something that reaches every edge are decoration
                     // on a seam that does not exist.
-                    'mdt-min-h-full mdt-rounded-none sm:mdt-min-h-0 sm:mdt-rounded-lg',
+                    'mdt-min-h-full mdt-rounded-none sm:mdt-min-h-0 sm:mdt-rounded-radius-300',
                     'mdt-border mdt-border-border mdt-bg-background mdt-shadow-lg',
                     'mdt-duration-200 mdt-ease-in-out',
                     'data-[state=closed]:mdt-animate-zoom-out data-[state=open]:mdt-animate-zoom-in',
@@ -352,9 +352,9 @@ const DialogContent = forwardRef<
                         /* THE CLOSE (Pranjal, 2026-09-17): the same as the Sheet's - corners 6, neutral-90,
                          * neutral-20 + primary under the pointer, the primary ring + halo on keyboard focus only */
                         /* corners 6: the console's 28-high controls all sit at 6 (rounded-md is 8 here) */
-                        'mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-text-neutral-90 mdt-transition-colors mdt-duration-[120ms]' /* 120ms: the console's .kit-close (ST-87, K-Sheet-15) */,
+                        'mdt-rounded-radius-150 mdt-border-0 mdt-bg-transparent mdt-text-neutral-90 mdt-transition-colors mdt-duration-[120ms]' /* 120ms: the console's .kit-close (ST-87, K-Sheet-15) */,
                         'hover:mdt-bg-neutral-20 hover:mdt-text-primary',
-                        'focus-visible:mdt-shadow-[0_0_0_1px_hsl(var(--mdt-primary)),0_0_0_4px_hsl(var(--mdt-primary)/0.08)] focus-visible:mdt-outline-none',
+                        'mdt-focus-ring',
                         'disabled:mdt-pointer-events-none disabled:mdt-text-neutral-40'
                       )}
                     >
@@ -404,7 +404,7 @@ const DialogMedia = forwardRef<HTMLDivElement, DialogMediaProps>(({ className, .
       'mdt-shrink-0 mdt-overflow-hidden',
       // Matches `DialogContent`'s own corners, and stays square on a phone
       // where the dialog is full-bleed.
-      'mdt-rounded-none sm:mdt-rounded-t-lg',
+      'mdt-rounded-none sm:mdt-rounded-t-radius-300',
       className
     )}
     {...props}
@@ -453,7 +453,7 @@ const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(
                 // Measured at 2px out before this.
                 'mdt--ml-1 mdt-flex mdt-h-5 mdt-items-center mdt-gap-space-100 mdt-rounded-sm mdt-px-space-100',
                 'mdt-text-size-body-large mdt-text-muted-foreground mdt-transition-colors hover:mdt-text-foreground',
-                'focus-visible:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring'
+                'mdt-focus-ring'
               )}
             >
               <Icon name="arrow-left" size="xs" aria-hidden />

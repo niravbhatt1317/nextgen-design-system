@@ -61,10 +61,10 @@ export interface OperatorFieldProps {
 /* the Select's option row (Select.tsx OPTION_ITEM_*), with the keyboard's grey ground and the picked row's blue-10 */
 const OPTION = cn(
   'mdt-group mdt-relative mdt-flex mdt-w-full mdt-cursor-default mdt-select-none mdt-items-center mdt-justify-between mdt-gap-space-200 mdt-text-left',
-  'mdt-rounded-sm mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none',
+  'mdt-rounded-[calc(var(--mdt-radius-250)_-_var(--mdt-space-100))] mdt-py-space-200 mdt-pl-space-200 mdt-pr-space-200 mdt-text-size-body-large mdt-outline-none',
   'mdt-text-foreground hover:mdt-bg-neutral-10 data-[highlighted]:mdt-bg-neutral-10',
   CHECKED_ROW_CLASSES,
-  'data-[disabled]:mdt-pointer-events-none data-[disabled]:mdt-opacity-50'
+  'data-[disabled]:mdt-pointer-events-none data-[disabled]:mdt-opacity-disabled'
 );
 /* THE HIGHLIGHT'S LAYERS: over the whole field, out of the pointer's way, unseen before and after their second */
 const FLASH = cn(
@@ -193,7 +193,7 @@ export function OperatorField({
               'mdt-relative mdt-z-50 mdt-overflow-hidden',
               'mdt-min-w-[max(8rem,var(--radix-select-trigger-width,0px))]',
               'mdt-max-w-[min(320px,calc(100vw_-_32px))]',
-              'mdt-rounded-md mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-md',
+              'mdt-rounded-radius-250 mdt-border mdt-bg-popover mdt-text-popover-foreground mdt-shadow-lg',
               'data-[state=open]:mdt-animate-in data-[state=closed]:mdt-animate-out',
               'data-[state=closed]:mdt-fade-out-0 data-[state=open]:mdt-fade-in-0',
               'data-[state=closed]:mdt-zoom-out-95 data-[state=open]:mdt-zoom-in-95',

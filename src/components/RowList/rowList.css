@@ -14,12 +14,12 @@
   background: hsl(var(--mdt-card));
 }
 .mdt-rowlist[data-bordered] {
-  border: 1px solid hsl(var(--mdt-neutral-20));
+  border: var(--mdt-border-width-hairline) solid hsl(var(--mdt-neutral-20));
   border-radius: var(--mdt-radius);
   overflow: hidden;
 }
 .mdt-rowlist > *:not(:last-child) {
-  border-bottom: 1px solid hsl(var(--mdt-neutral-20));
+  border-bottom: var(--mdt-border-width-hairline) solid hsl(var(--mdt-neutral-20));
 }
 
 .mdt-rowlist__row {
@@ -74,16 +74,16 @@
   background: hsl(var(--mdt-blue-10));
 }
 .mdt-rowlist__row[data-row-state='dimmed'] {
-  opacity: 0.65;
+  opacity: var(--mdt-opacity-dimmed);
 }
 .mdt-rowlist__row[data-row-state='disabled'] {
-  opacity: 0.55;
+  opacity: var(--mdt-opacity-disabled);
   cursor: not-allowed;
 }
 /* the ring is drawn inside the row, so the list's frame never clips it (rulebook B-86) */
 .mdt-rowlist__row:focus-visible {
-  outline: 2px solid hsl(var(--mdt-ring));
-  outline-offset: -2px;
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: calc(var(--mdt-focus-gap) * -1);
 }
 
 /* A row's own words, on the table cell's type roles: primary 12/500, secondary 11/400 in the secondary ink, mono 12/500
@@ -139,7 +139,7 @@
   min-width: 0;
 }
 .mdt-kvlist[data-separated] > .mdt-kvlist__row:not(:last-child) {
-  border-bottom: 1px solid hsl(var(--mdt-neutral-20));
+  border-bottom: var(--mdt-border-width-hairline) solid hsl(var(--mdt-neutral-20));
 }
 .mdt-kvlist__label,
 .mdt-kvlist__value {
@@ -174,7 +174,7 @@
   width: 7px;
   height: 7px;
   margin-top: var(--mdt-space-125);
-  border-radius: 999px;
+  border-radius: var(--mdt-radius-full);
   flex-shrink: 0;
   background: hsl(var(--mdt-neutral-50));
 }

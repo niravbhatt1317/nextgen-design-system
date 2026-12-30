@@ -12,9 +12,8 @@ import type {
 // ============================================================================
 // Shared CSS class constants to reduce duplication (SonarJS: no-duplicate-string)
 // ============================================================================
-const FOCUS_RING_CLASSES =
-  'focus:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-ring focus-visible:mdt-ring-offset-2';
-const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50';
+const FOCUS_RING_CLASSES = 'mdt-focus-ring';
+const DISABLED_CLASSES = 'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-disabled';
 const CARD_CHECKED_CLASSES =
   'data-[state=checked]:mdt-border-primary data-[state=checked]:mdt-bg-accent';
 
@@ -52,11 +51,11 @@ export const radioGroupVariants = cva('', {
       default: 'mdt-grid mdt-gap-space-200',
       segmented: [
         'mdt-inline-flex mdt-max-w-full',
-        'mdt-rounded-md mdt-border mdt-border-input mdt-bg-background',
+        'mdt-rounded-radius-200 mdt-border mdt-border-input mdt-bg-background',
         // the shared line: every segment but the first draws its own left edge
         '[&>*:not(:first-child)]:mdt-border-l [&>*:not(:first-child)]:mdt-border-input',
         // the ends take the strip's corners: 6px outside, so 5px inside
-        '[&>*:first-child]:mdt-rounded-l-[5px] [&>*:last-child]:mdt-rounded-r-[5px]',
+        '[&>*:first-child]:mdt-rounded-l-[calc(var(--mdt-radius-200)_-_1px)] [&>*:last-child]:mdt-rounded-r-[calc(var(--mdt-radius-200)_-_1px)]',
       ],
     },
     fullWidth: { true: '', false: '' },
@@ -128,13 +127,15 @@ export const radioGroupItemVariants = cva([], {
      */
     variant: {
       default: [
-        'mdt-aspect-square mdt-h-4 mdt-w-4 mdt-rounded-full mdt-border mdt-border-primary',
+        // the ring of a small round mark is 1.5px: 1 reads thin on a 16px circle and 2 reads heavy
+        // (Nirav, 2026-12-28; it was 1)
+        'mdt-aspect-square mdt-h-4 mdt-w-4 mdt-rounded-full mdt-border-width-mark mdt-border-primary',
         'mdt-text-primary mdt-ring-offset-background',
         FOCUS_RING_CLASSES,
         DISABLED_CLASSES,
       ],
       card: [
-        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
+        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-width-strong mdt-border-input',
         'mdt-p-space-400 mdt-transition-all',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
@@ -142,7 +143,7 @@ export const radioGroupItemVariants = cva([], {
         DISABLED_CLASSES,
       ],
       'card-with-radio': [
-        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
+        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-width-strong mdt-border-input',
         'mdt-p-space-400 mdt-transition-all',
         'mdt-flex mdt-items-start mdt-gap-space-300',
         'hover:mdt-border-primary hover:mdt-bg-accent',
@@ -191,9 +192,9 @@ export const radioGroupItemVariants = cva([], {
         'after:mdt-opacity-0 after:mdt-transition-opacity data-[state=checked]:after:mdt-opacity-100',
         // at the two ends it reaches the strip's outer corner, so it takes the
         // strip's own radius (the segment underneath has the inner one)
-        'first:after:mdt-rounded-l-md last:after:mdt-rounded-r-md',
-        'focus:mdt-outline-none focus-visible:mdt-ring-2 focus-visible:mdt-ring-inset focus-visible:mdt-ring-ring',
-        'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-50 disabled:hover:mdt-bg-transparent',
+        'first:after:mdt-rounded-l-[calc(var(--mdt-radius-200)_-_1px)] last:after:mdt-rounded-r-[calc(var(--mdt-radius-200)_-_1px)]',
+        'mdt-focus-ring-inset',
+        'disabled:mdt-cursor-not-allowed disabled:mdt-opacity-disabled disabled:hover:mdt-bg-transparent',
         '[&_svg]:mdt-size-4 [&_svg]:mdt-shrink-0',
       ],
     },
@@ -273,7 +274,7 @@ const RadioGroupItem = forwardRef<
         className={cn(radioGroupItemVariants({ variant: resolved }), className)}
         {...props}
       >
-        <div className="mdt-mt-space-050 mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border mdt-border-primary mdt-text-primary">
+        <div className="mdt-mt-space-050 mdt-flex mdt-h-4 mdt-w-4 mdt-shrink-0 mdt-items-center mdt-justify-center mdt-rounded-full mdt-border-width-mark mdt-border-primary mdt-text-primary">
           <RadioGroupPrimitive.Indicator className="mdt-flex mdt-items-center mdt-justify-center">
             <div className="mdt-h-2 mdt-w-2 mdt-rounded-full mdt-bg-primary" />
           </RadioGroupPrimitive.Indicator>

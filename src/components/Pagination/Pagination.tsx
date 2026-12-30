@@ -18,10 +18,10 @@ const paginationLinkVariants = cva(
   [
     'mdt-inline-flex mdt-items-center mdt-justify-center',
     'mdt-h-9 mdt-min-w-9 mdt-px-space-300',
-    'mdt-rounded-md mdt-text-size-body-large mdt-font-medium',
+    'mdt-rounded-radius-200 mdt-text-size-body-large mdt-font-medium',
     'mdt-transition-colors',
-    'focus-visible:mdt-outline-none focus-visible:mdt-ring-2',
-    'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
+    'mdt-focus-ring',
+    'disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled',
   ],
   {
     variants: {

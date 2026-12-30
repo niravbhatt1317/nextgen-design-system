@@ -112,7 +112,7 @@ function TableBlank({ kind, title, body, action, onAction }: TableBlankProps) {
   );
 }
 
-const BAR = 'mdt-inline-block mdt-h-2.5 mdt-rounded-[5px] mdt-bg-neutral-20 mdt-align-middle';
+const BAR = 'mdt-inline-block mdt-h-2.5 mdt-rounded-radius-full mdt-bg-neutral-20 mdt-align-middle';
 const SHAPES = [120, 96, 132, 108, 124];
 
 /** Five grey rows while the list loads. Bars fall where the content will. */

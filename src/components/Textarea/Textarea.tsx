@@ -24,8 +24,7 @@ export const textareaVariants = cva(
     'mdt-transition-[border-color,box-shadow]',
     'placeholder:mdt-font-normal placeholder:mdt-text-faint',
     'hover:mdt-border-primary',
-    'focus:mdt-border-primary focus-visible:mdt-outline-none ' +
-      'focus:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]',
+    'focus:mdt-border-primary focus-visible:mdt-outline-none ' + 'focus:mdt-shadow-focus-halo',
     'disabled:mdt-cursor-not-allowed disabled:mdt-bg-neutral-10 disabled:mdt-text-faint disabled:hover:mdt-border-neutral-30',
   ],
   {
@@ -52,7 +51,7 @@ export const textareaVariants = cva(
       hasError: {
         true:
           'mdt-border-destructive hover:mdt-border-destructive focus:mdt-border-destructive ' +
-          'focus:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-destructive)/0.14)]',
+          'focus:mdt-shadow-focus-halo-danger',
         false: '',
       },
       /**

@@ -77,7 +77,7 @@ import type {
 
 /** The overlay surface as one class list: ground, ink, hairline edge, radius, the elevated shadow. */
 export const popoverSurface =
-  'mdt-rounded-md mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-text-popover-foreground mdt-shadow-lg';
+  'mdt-rounded-radius-250 mdt-border mdt-border-neutral-30 mdt-bg-popover mdt-text-popover-foreground mdt-shadow-lg';
 
 const isMenu = (v: PopoverVariant) => v !== 'card';
 const VariantContext = createContext<PopoverVariant>('card');

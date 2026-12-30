@@ -21,7 +21,7 @@ decision we made on purpose.
 | **Colour — the quiet-variant pair**  | ❌ Missing    | Badge, Button (7 variants)         |
 | **Colour — status tones beyond six** | ⚠️ Decision   | Table cell recipes (status column) |
 | **Colour — dark surface steps**      | ❌ Missing    | Feedback surfaces (Toast, Banner)  |
-| Border radius                        | ⚠️ Partial    | One base value only, no scale      |
+| Border radius                        | ✅ Complete   | — (seven steps, 2026-12-30)        |
 | Typography — family                  | ✅ Complete   | —                                  |
 | Elevation / shadow                   | ✅ Complete   | —                                  |
 | Layering / z-index                   | ✅ Complete   | —                                  |
@@ -29,8 +29,8 @@ decision we made on purpose.
 | Type scale (size)                    | ✅ Complete   | 9 steps, named, rem, no migration  |
 | **Font weight**                      | ❌ Missing    | Most components                    |
 | **Letter spacing**                   | ❌ Missing    | Command                            |
-| **Opacity**                          | ❌ Missing    | ~25 components                     |
-| **Border width**                     | ❌ Missing    | ~10 components                     |
+| **Opacity**                          | ✅ Complete   | — (five jobs, 2026-12-30)          |
+| **Border width**                     | ✅ Complete   | — (four steps, 2026-12-30)         |
 | **Motion — duration & easing**       | ❌ Missing    | ~8 components + all 14 animations  |
 | **Breakpoints**                      | ❌ Missing    | Container only                     |
 | **Hardcoded sizes**                  | ❌ Violations | 10 shipped components              |
@@ -476,7 +476,11 @@ WCAG concern and should be handled at the token layer.
 
 ---
 
-## 6 · Opacity — MISSING
+## 6 · Opacity — ✅ DONE
+
+**Shipped 2026-12-30:** five tokens, one per job (`--mdt-opacity-disabled`, `-dimmed`, `-dragging`,
+`-busy`, `-glyph`). See DECISIONS.md, 2026-12-30, and `src/styles/shape.ts`. What follows is the gap
+as it was first written, kept as the record.
 
 **Priority: MEDIUM.**
 
@@ -499,7 +503,10 @@ is inconsistent between components — a visible inconsistency users can notice.
 
 ---
 
-## 7 · Border width — MISSING
+## 7 · Border width — ✅ DONE
+
+**Shipped 2026-12-30:** four tokens (`--mdt-border-width-none`, `-hairline`, `-mark`, `-strong`). See
+DECISIONS.md, 2026-12-30. What follows is the gap as it was first written.
 
 **Priority: LOW.**
 
@@ -509,7 +516,11 @@ is inconsistent between components — a visible inconsistency users can notice.
 
 ---
 
-## 8 · Border radius — PARTIAL
+## 8 · Border radius — ✅ DONE
+
+**Shipped 2026-12-30:** seven numbered steps (`--mdt-radius-0` to `--mdt-radius-full`), with
+`--mdt-radius` kept as another name for the 8px step. The focus ring got its tokens in the same
+release. See DECISIONS.md, 2026-12-30. What follows is the gap as it was first written.
 
 **Priority: MEDIUM.**
 

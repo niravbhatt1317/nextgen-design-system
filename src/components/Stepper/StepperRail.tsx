@@ -41,7 +41,7 @@ const LABEL_INK: Record<StepLook, string> = {
 };
 
 /** The rail's disc: 24 across, a 1.5px edge, a 12px number. */
-const DISC_SIZE = 'mdt-h-6 mdt-w-6 mdt-border-[1.5px] mdt-text-size-body-small';
+const DISC_SIZE = 'mdt-h-6 mdt-w-6 mdt-border-width-mark mdt-text-size-body-small';
 
 /** The row: disc, then the text, 12px apart - the same box whether or not it is a button. */
 const ROW = 'mdt-w-full mdt-items-start mdt-gap-space-300 mdt-text-left';
@@ -140,7 +140,7 @@ export const StepperRail = ({
               className={cn(
                 'mdt-relative',
                 index < steps.length - 1 && 'mdt-pb-space-500',
-                model.state === 'disabled' && 'mdt-opacity-45'
+                model.state === 'disabled' && 'mdt-opacity-disabled'
               )}
             >
               {index < steps.length - 1 ? (

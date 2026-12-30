@@ -30,10 +30,10 @@ export const toolbarButtonVariants = cva(
     '[&_svg]:mdt-pointer-events-none [&_svg]:mdt-size-3.5 [&_svg]:mdt-shrink-0',
     // hover and keyboard focus: the ground lifts one step, the edge turns slate
     'hover:mdt-border-neutral-90 hover:mdt-bg-neutral-10',
-    'focus-visible:mdt-border-neutral-90 focus-visible:mdt-bg-neutral-10 focus-visible:mdt-outline-none',
+    'mdt-focus-ring focus-visible:mdt-border-neutral-90 focus-visible:mdt-bg-neutral-10',
     // open, as a Radix trigger reports it: the same as hover
     'data-[state=open]:mdt-border-neutral-90 data-[state=open]:mdt-bg-neutral-10',
-    'disabled:mdt-pointer-events-none disabled:mdt-opacity-50',
+    'disabled:mdt-pointer-events-none disabled:mdt-opacity-disabled',
   ],
   {
     variants: {

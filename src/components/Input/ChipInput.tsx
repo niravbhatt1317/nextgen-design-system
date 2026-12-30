@@ -21,10 +21,9 @@ const splitValues = (raw: string) =>
  * the left side and make the same spacing ... which we have used top and bottom") */
 const BOX =
   'mdt-h-auto mdt-min-h-8 mdt-cursor-text mdt-flex-wrap mdt-items-center mdt-gap-space-150 mdt-p-space-050';
-const BOX_FOCUS =
-  'focus-within:mdt-border-primary focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-primary)/0.08)]';
+const BOX_FOCUS = 'focus-within:mdt-border-primary focus-within:mdt-shadow-focus-halo';
 const BOX_ERROR_FOCUS =
-  'focus-within:mdt-border-destructive focus-within:mdt-shadow-[0_0_0_3px_hsl(var(--mdt-destructive)/0.14)]';
+  'focus-within:mdt-border-destructive focus-within:mdt-shadow-focus-halo-danger';
 const BOX_DISABLED = 'mdt-cursor-not-allowed mdt-bg-neutral-10 hover:mdt-border-neutral-30';
 
 /**
