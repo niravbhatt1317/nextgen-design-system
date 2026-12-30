@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 import { shippedClasses } from './src/styles/shipped';
+import { BORDER_WIDTH_UTILITIES, OPACITY_UTILITIES, RADIUS_UTILITIES } from './src/styles/shape';
 import { SPACE_UTILITIES } from './src/styles/spacing';
 import { LEADING_UTILITIES } from './src/styles/leading';
 import { TRACKING_UTILITIES } from './src/styles/tracking';
@@ -316,11 +317,24 @@ const config: Config = {
       width: {
         toast: 'var(--mdt-toast-width)',
       },
+      // Corner radius. The seven ruled steps carry their own `radius-` namespace,
+      // so a utility reads `mdt-rounded-radius-200`, as spacing reads
+      // `mdt-p-space-200`. `sm`, `md` and `lg` are the three names the
+      // components wrote first; they used to be sums on `--mdt-radius` (8, 8 - 2,
+      // 8 - 4) and now point straight at the step each one always resolved to,
+      // so nothing moves and no arithmetic is left to drift. See
+      // src/styles/shape.ts.
       borderRadius: {
-        lg: 'var(--mdt-radius)',
-        md: 'calc(var(--mdt-radius) - 2px)',
-        sm: 'calc(var(--mdt-radius) - 4px)',
+        ...RADIUS_UTILITIES,
+        lg: 'var(--mdt-radius-200)',
+        md: 'var(--mdt-radius-150)',
+        sm: 'var(--mdt-radius-100)',
       },
+      // Border width: four steps in px. The key keeps `width-` because a bare
+      // `border-none` is already Tailwind's `border-style: none`.
+      borderWidth: BORDER_WIDTH_UTILITIES,
+      // Opacity: one name per job, beside Tailwind's own numeric steps.
+      opacity: OPACITY_UTILITIES,
       // Elevation. These REPLACE Tailwind's defaults rather than extending
       // them, so `mdt-shadow-md` now reads our token instead of a value nobody
       // chose. The light values are identical to what Tailwind shipped, so
