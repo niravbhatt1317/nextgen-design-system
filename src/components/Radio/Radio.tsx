@@ -135,7 +135,7 @@ export const radioGroupItemVariants = cva([], {
         DISABLED_CLASSES,
       ],
       card: [
-        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
+        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-width-strong mdt-border-input',
         'mdt-p-space-400 mdt-transition-all',
         'hover:mdt-border-primary hover:mdt-bg-accent',
         FOCUS_RING_CLASSES,
@@ -143,7 +143,7 @@ export const radioGroupItemVariants = cva([], {
         DISABLED_CLASSES,
       ],
       'card-with-radio': [
-        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-2 mdt-border-input',
+        'mdt-w-full mdt-cursor-pointer mdt-rounded-lg mdt-border-width-strong mdt-border-input',
         'mdt-p-space-400 mdt-transition-all',
         'mdt-flex mdt-items-start mdt-gap-space-300',
         'hover:mdt-border-primary hover:mdt-bg-accent',

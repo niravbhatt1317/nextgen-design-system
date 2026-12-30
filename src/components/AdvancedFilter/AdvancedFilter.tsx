@@ -391,14 +391,14 @@ const PRE = cn(
  * shared with the Any / All switch docked in a value field; that switch is gone and they are back where they were,
  * class for class.) */
 const SWITCH = cn(
-  'mdt-inline-flex mdt-h-8 mdt-cursor-pointer mdt-items-center mdt-gap-space-150 mdt-rounded-[8px] mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-space-200',
+  'mdt-inline-flex mdt-h-8 mdt-cursor-pointer mdt-items-center mdt-gap-space-150 mdt-rounded-radius-200 mdt-border mdt-border-neutral-30 mdt-bg-background mdt-px-space-200',
   'mdt-text-size-body mdt-font-medium mdt-text-neutral-90 mdt-transition-colors hover:mdt-border-primary hover:mdt-text-primary',
   'focus-visible:mdt-border-primary focus-visible:mdt-shadow-focus-halo focus-visible:mdt-outline-none',
   '[&>svg]:mdt-text-neutral-70 hover:[&>svg]:mdt-text-primary'
 );
 /* the 28 box: the ✕ and the three-dot action share the close button's treatment */
 const BOX = cn(
-  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-p-space-0',
+  'mdt-inline-flex mdt-h-7 mdt-w-7 mdt-shrink-0 mdt-cursor-pointer mdt-items-center mdt-justify-center mdt-rounded-radius-150 mdt-border-0 mdt-bg-transparent mdt-p-space-0',
   'mdt-text-neutral-90 mdt-transition-colors hover:mdt-bg-neutral-20 hover:mdt-text-primary',
   'mdt-focus-ring',
   'data-[state=open]:mdt-bg-neutral-20 data-[state=open]:mdt-text-primary'
@@ -1082,7 +1082,7 @@ export function AdvancedFilter<Row = unknown>({
                    the #07101F card. The `dark:mdt-bg-neutral-150` twin this used to carry was
                    written when ramp steps did not flip, and under the generated map it painted
                    the near-white panel it was added to prevent. */
-                  className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-300 mdt-rounded-[8px] mdt-bg-neutral-10 mdt-p-space-300"
+                  className="mdt-flex mdt-min-w-0 mdt-flex-col mdt-gap-space-300 mdt-rounded-radius-200 mdt-bg-neutral-10 mdt-p-space-300"
                   data-panel=""
                 >
                   <div
@@ -1216,7 +1216,7 @@ export function AdvancedFilter<Row = unknown>({
           Apply
           <span
             aria-hidden
-            className="mdt-ml-space-100 mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-items-center mdt-justify-center mdt-rounded-[4px] mdt-border mdt-border-primary-foreground/[0.28]"
+            className="mdt-ml-space-100 mdt-inline-flex mdt-h-[18px] mdt-w-[18px] mdt-items-center mdt-justify-center mdt-rounded-radius-100 mdt-border mdt-border-primary-foreground/[0.28]"
           >
             <Icon name="corner-down-left" size={10} />
           </span>

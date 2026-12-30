@@ -27,7 +27,7 @@
 .mdt-slider__range::-webkit-slider-runnable-track {
   height: 8px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--mdt-radius-100);
   background: linear-gradient(
     to right,
     var(--mdt-slider-fill) var(--mdt-slider-p),
@@ -37,12 +37,12 @@
 .mdt-slider__range::-moz-range-track {
   height: 8px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--mdt-radius-100);
   background: hsl(var(--mdt-neutral-20));
 }
 .mdt-slider__range::-moz-range-progress {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--mdt-radius-100);
   background: var(--mdt-slider-fill);
 }
 .mdt-slider__range::-webkit-slider-thumb {
@@ -52,7 +52,7 @@
   margin-top: calc(var(--mdt-space-100) * -1);
   border-radius: 50%;
   background: hsl(var(--mdt-background));
-  border: 2px solid var(--mdt-slider-fill);
+  border: var(--mdt-border-width-strong) solid var(--mdt-slider-fill);
   box-shadow: var(--mdt-shadow-sm);
   transition:
     box-shadow 120ms,
@@ -63,7 +63,7 @@
   height: 12px;
   border-radius: 50%;
   background: hsl(var(--mdt-background));
-  border: 2px solid var(--mdt-slider-fill);
+  border: var(--mdt-border-width-strong) solid var(--mdt-slider-fill);
   box-shadow: var(--mdt-shadow-sm);
   transition:
     box-shadow 120ms,
@@ -107,8 +107,8 @@
   bottom: 6px;
   margin: 0;
   padding: var(--mdt-space-050) var(--mdt-space-200);
-  border-radius: 6px;
-  border: 1px solid hsl(var(--mdt-primary));
+  border-radius: var(--mdt-radius-150);
+  border: var(--mdt-border-width-hairline) solid hsl(var(--mdt-primary));
   background: hsl(var(--mdt-primary));
   color: hsl(var(--mdt-primary-foreground));
   font-family: inherit;
@@ -141,8 +141,8 @@ button.mdt-slider__tag:hover .mdt-slider__tag-n {
   text-decoration-style: solid;
 }
 button.mdt-slider__tag:focus-visible {
-  outline: 2px solid hsl(var(--mdt-ring));
-  outline-offset: 2px;
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: var(--mdt-focus-gap);
 }
 /* ...and pressed it is the field, in the same place, the unit after it; a number outside the range turns the edge red */
 .mdt-slider__tag--edit {
@@ -178,7 +178,7 @@ button.mdt-slider__tag:focus-visible {
   width: 2px;
   height: 16px;
   margin-left: calc(var(--mdt-space-025) * -1);
-  border-radius: 999px;
+  border-radius: var(--mdt-radius-full);
   background: var(--mdt-badge-warning-dot);
   pointer-events: none;
 }
@@ -190,8 +190,8 @@ button.mdt-slider__tag:focus-visible {
   margin: 0;
   padding: 0 var(--mdt-space-150);
   height: 18px;
-  border: 1px dashed hsl(var(--mdt-neutral-50));
-  border-radius: 4px;
+  border: var(--mdt-border-width-hairline) dashed hsl(var(--mdt-neutral-50));
+  border-radius: var(--mdt-radius-100);
   background: hsl(var(--mdt-neutral-20));
   color: hsl(var(--mdt-foreground));
   font-family: inherit;
@@ -206,8 +206,8 @@ button.mdt-slider__tag:focus-visible {
   border-color: hsl(var(--mdt-foreground) / 0.6);
 }
 .mdt-slider__saved:focus-visible {
-  outline: 2px solid hsl(var(--mdt-ring));
-  outline-offset: 2px;
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: var(--mdt-focus-gap);
 }
 
 /* THE RULER: minor ticks light, major ticks a step stronger, numbers only under the majors the ticks picked; ink from

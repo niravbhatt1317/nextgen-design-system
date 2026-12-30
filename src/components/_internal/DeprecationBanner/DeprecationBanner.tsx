@@ -13,7 +13,7 @@ export const DeprecationBanner = ({ componentName, deprecationInfo }: Deprecatio
 
   return (
     <div
-      className="mdt-mb-space-600 mdt-rounded-md mdt-border-2 mdt-border-orange-500 mdt-bg-orange-30 mdt-p-space-400"
+      className="mdt-mb-space-600 mdt-rounded-md mdt-border-width-strong mdt-border-orange-500 mdt-bg-orange-30 mdt-p-space-400"
       role="alert"
     >
       <div className="mdt-flex mdt-items-start mdt-gap-space-300">

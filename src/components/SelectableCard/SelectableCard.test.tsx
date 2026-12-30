@@ -180,7 +180,7 @@ describe('tiles', () => {
     expect(group).toHaveClass('mdt-grid-cols-5');
     const aws = screen.getByRole('radio', { name: 'AWS' });
     expect(aws).toHaveAttribute('aria-checked', 'true');
-    expect(aws).toHaveClass('mdt-rounded-[10px]', 'mdt-px-space-250', 'mdt-py-space-300');
+    expect(aws).toHaveClass('mdt-rounded-radius-250', 'mdt-px-space-250', 'mdt-py-space-300');
     expect(screen.getByText('AWS')).toHaveClass('mdt-justify-center', 'mdt-text-size-body');
     expect(screen.getAllByText('Public cloud')[0]).toHaveClass('mdt-truncate');
     expect(aws).toHaveAccessibleDescription('Public cloud');
@@ -206,7 +206,7 @@ describe('tiles', () => {
       </SelectableCardGroup>
     );
     const a = screen.getByRole('radio', { name: 'A' });
-    expect(a).not.toHaveClass('mdt-rounded-[10px]');
+    expect(a).not.toHaveClass('mdt-rounded-radius-250');
     expect(a.querySelector('.mdt-absolute')).toBeNull();
     expect(screen.getByText('A')).not.toHaveClass('mdt-text-size-body');
   });

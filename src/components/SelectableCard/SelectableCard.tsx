@@ -59,7 +59,7 @@ const COLUMNS = {
  * 10, the dot 15. Each part reads its class from here, so a card that is not a tile reads the
  * empty set and nothing else changes. */
 const TILE = {
-  card: 'mdt-rounded-[10px] mdt-px-space-250 mdt-py-space-300',
+  card: 'mdt-rounded-radius-250 mdt-px-space-250 mdt-py-space-300',
   row: 'mdt-flex-col mdt-items-center mdt-gap-space-200',
   icon: 'mdt-h-auto [&_svg]:mdt-size-auto',
   text: 'mdt-w-full mdt-items-center mdt-pr-space-0 mdt-text-center',

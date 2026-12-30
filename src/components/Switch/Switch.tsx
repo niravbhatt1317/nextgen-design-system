@@ -16,7 +16,7 @@ export const motadataSwitchRootVariants = cva(
     'mdt-cursor-pointer',
     'mdt-items-center',
     'mdt-rounded-full',
-    'mdt-border-2',
+    'mdt-border-width-strong',
     'mdt-border-transparent',
     'mdt-transition-colors',
     'mdt-focus-ring',

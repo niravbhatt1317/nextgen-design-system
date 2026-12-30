@@ -57,7 +57,8 @@ function Grip({ hidden }: { hidden?: boolean }) {
 }
 
 /* 264 wide and 10 corners - the Users table's Columns panel (Pranjal, 2026-09-17: "same for column management") */
-const PANEL = 'mdt-w-[264px] mdt-rounded-[10px] mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-350';
+const PANEL =
+  'mdt-w-[264px] mdt-rounded-radius-250 mdt-px-space-350 mdt-pb-space-250 mdt-pt-space-350';
 const ROW =
   'mdt-flex mdt-min-h-[34px] mdt-w-full mdt-items-center mdt-gap-space-250 mdt-rounded-md mdt-border-0 mdt-bg-transparent mdt-px-space-0 mdt-text-left mdt-text-size-body mdt-font-medium mdt-text-neutral-130 hover:mdt-bg-neutral-10';
 const SECTION =

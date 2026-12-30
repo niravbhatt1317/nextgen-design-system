@@ -62,7 +62,7 @@ const LABEL_INK: Record<StepLook, string> = {
 };
 
 const DISC_SIZE: Record<AcrossLayout, string> = {
-  stacked: 'mdt-h-8 mdt-w-8 mdt-border-2 mdt-text-size-body',
+  stacked: 'mdt-h-8 mdt-w-8 mdt-border-width-strong mdt-text-size-body',
   inline: 'mdt-h-6 mdt-w-6 mdt-border-width-mark mdt-text-size-body-small',
   underline: 'mdt-h-6 mdt-w-6 mdt-border-width-mark mdt-text-size-body-small',
 };

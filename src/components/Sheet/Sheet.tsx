@@ -255,7 +255,7 @@ const hasContent = (node: ReactNode): boolean =>
 const CLOSE_BOX = [
   'mdt-flex mdt-h-7 mdt-w-7 mdt-items-center mdt-justify-center',
   /* corners 6: the console's 28-high controls all sit at 6 (rounded-md is 8 here) */
-  'mdt-rounded-[6px] mdt-border-0 mdt-bg-transparent mdt-text-neutral-90 mdt-transition-colors mdt-duration-[120ms]' /* 120ms: the console's .kit-close (ST-87, K-Sheet-15) */,
+  'mdt-rounded-radius-150 mdt-border-0 mdt-bg-transparent mdt-text-neutral-90 mdt-transition-colors mdt-duration-[120ms]' /* 120ms: the console's .kit-close (ST-87, K-Sheet-15) */,
   'hover:mdt-bg-neutral-20 hover:mdt-text-primary',
   'mdt-focus-ring',
   'disabled:mdt-pointer-events-none disabled:mdt-text-neutral-40',

@@ -38,7 +38,9 @@
   height: 30px;
   padding: 0 19px;
   border: 0;
-  border-radius: 0 7px 7px 0;
+  /* an inner corner: the field's 8 less its 1px border */
+  border-radius: 0 calc(var(--mdt-radius-200) - var(--mdt-border-width-hairline))
+    calc(var(--mdt-radius-200) - var(--mdt-border-width-hairline)) 0;
   background: transparent;
   cursor: pointer;
   font: inherit;

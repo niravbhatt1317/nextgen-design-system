@@ -71,7 +71,7 @@ export const iconTileVariants = cva(
     compoundVariants: [
       { size: '2xl', shape: 'square', class: 'mdt-rounded-xl' },
       /* the brand plate at 48 rounds to 10, as the console draws it (providerPicker.css .dp-pmark) */
-      { tone: 'brand', size: 'xl', shape: 'square', class: 'mdt-rounded-[10px]' },
+      { tone: 'brand', size: 'xl', shape: 'square', class: 'mdt-rounded-radius-250' },
     ],
     defaultVariants: { tone: 'slate', size: 'md', shape: 'square' },
   }

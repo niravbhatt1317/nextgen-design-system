@@ -51,7 +51,7 @@ describe('MotadataSwitch', () => {
       const switchElement = screen.getByRole('switch');
       expect(switchElement).toHaveClass(
         'mdt-rounded-full',
-        'mdt-border-2',
+        'mdt-border-width-strong',
         'mdt-border-transparent'
       );
       expect(thumbOf(switchElement)).toHaveClass('mdt-rounded-full', 'mdt-bg-background');

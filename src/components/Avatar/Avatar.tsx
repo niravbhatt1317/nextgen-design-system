@@ -81,7 +81,7 @@ export const avatarVariants = cva(
        * 2026-09-12). */
       shape: {
         circle: 'mdt-rounded-full',
-        rounded: 'mdt-rounded-[6px]',
+        rounded: 'mdt-rounded-radius-150',
       },
       /** Separates overlapping avatars in a stack. */
       ring: {

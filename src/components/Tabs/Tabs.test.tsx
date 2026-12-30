@@ -451,7 +451,7 @@ describe('the icon and the count (K-Tabs-13, 14, 20)', () => {
     expect(count).toHaveClass(
       'mdt-h-[18px]',
       'mdt-min-w-[18px]',
-      'mdt-rounded-[9px]',
+      'mdt-rounded-radius-full',
       'mdt-text-size-caption',
       'mdt-font-semibold',
       'mdt-leading-flat'

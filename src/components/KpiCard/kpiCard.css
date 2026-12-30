@@ -23,7 +23,7 @@
   position: absolute;
   inset: 6px;
   z-index: -1;
-  border-radius: 6px;
+  border-radius: var(--mdt-radius-150);
   background: transparent;
   transition: background 100ms ease-out;
 }
@@ -39,7 +39,7 @@
 }
 .kpi-btn:focus-visible {
   box-shadow: inset 0 0 0 2px hsl(var(--mdt-ring));
-  border-radius: 10px;
+  border-radius: var(--mdt-radius-250);
 }
 .kpi-btn:hover .kpi-label,
 .kpi-btn:focus-visible .kpi-label {
@@ -84,8 +84,8 @@
   scroll-snap-align: start;
 }
 .kpi-strip:focus-visible {
-  outline: 2px solid hsl(var(--mdt-ring));
-  outline-offset: 2px;
+  outline: var(--mdt-focus-width) solid hsl(var(--mdt-focus-color));
+  outline-offset: var(--mdt-focus-gap);
 }
 
 /* charts: the neutral ladder, the threshold in the danger colour */

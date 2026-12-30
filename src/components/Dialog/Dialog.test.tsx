@@ -983,7 +983,7 @@ describe('the close button', () => {
     const className = close().className;
     expect(className).toContain('mdt-text-neutral-90');
     expect(className).not.toContain('mdt-text-muted-foreground');
-    expect(className).toContain('mdt-rounded-[6px]');
+    expect(className).toContain('mdt-rounded-radius-150');
     expect(className).toContain('hover:mdt-bg-neutral-20');
     expect(className).toContain('hover:mdt-text-primary');
   });
